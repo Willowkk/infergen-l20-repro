@@ -1479,7 +1479,7 @@
         "evidence": [],
         "values": null
       },
-      "interpretation": "Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O."
+      "interpretation": "Author endpoint wall time is not paper prefill time. No independent full-model timing for this row."
     },
     {
       "id": "fig9-qwen3-8b-overlap_50",
@@ -1521,7 +1521,7 @@
         "evidence": [],
         "values": null
       },
-      "interpretation": "Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O."
+      "interpretation": "Author endpoint wall time is not paper prefill time. No independent full-model timing for this row."
     },
     {
       "id": "fig9-qwen3-8b-overlap_75",
@@ -1563,11 +1563,11 @@
         "evidence": [],
         "values": null
       },
-      "interpretation": "Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O."
+      "interpretation": "Author endpoint wall time is not paper prefill time. No independent full-model timing for this row."
     },
     {
       "id": "fig9-lfm2-2.6b-sharegpt_3turn",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -1602,14 +1602,56 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-fig9-legacy-01.json"
+        ],
+        "values": {
+          "requests": 96,
+          "exact_match_hits": 0,
+          "none_paged": {
+            "wall_s": 17.305,
+            "total_out_tokens": 12288,
+            "scheduler_backend": "rust"
+          },
+          "auto_cow_paged": {
+            "wall_s": 18.791,
+            "total_out_tokens": 12288,
+            "scheduler_backend": "rust",
+            "prefix_stats": {
+              "requests": 96,
+              "hits": 21,
+              "cached_prompt_tokens": 5344,
+              "total_prompt_tokens": 28851,
+              "savepoints_sealed": 98,
+              "cow_restores": 21,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 66,
+              "cached_blocks": 839,
+              "cached_snapshots": 32,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "request_hit_rate": 0.21875,
+              "token_hit_rate": 0.18522754843852898
+            }
+          },
+          "none_dense_copy": {
+            "wall_s": 16.535,
+            "total_out_tokens": 12288,
+            "scheduler_backend": "rust"
+          },
+          "timed_repeats_per_arm": 1,
+          "cuda_compatibility_stack_only": true,
+          "auto_vs_no_cache_e2e_delta_pct": 8.59,
+          "auto_vs_author_e2e_delta_pct": 96.56,
+          "auto_vs_author_hit_delta": -2
+        }
       },
-      "interpretation": "Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O."
+      "interpretation": "Partial: one timed run per arm on L20 with confirmed Rust scheduling. Count and endpoint wall time are comparable to the author archive as reported, not a matched paper prefill comparison. ShareGPT token counts differ; hardware and software effects are not isolated. The dense arm changes both cache and layout."
     },
     {
       "id": "fig9-lfm2-2.6b-overlap_50",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -1644,14 +1686,56 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-fig9-legacy-01.json"
+        ],
+        "values": {
+          "requests": 64,
+          "exact_match_hits": 0,
+          "none_paged": {
+            "wall_s": 16.825,
+            "total_out_tokens": 8192,
+            "scheduler_backend": "rust"
+          },
+          "auto_cow_paged": {
+            "wall_s": 14.65,
+            "total_out_tokens": 8192,
+            "scheduler_backend": "rust",
+            "prefix_stats": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 61440,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 128,
+              "cow_restores": 60,
+              "evictions_blocks": 336,
+              "evictions_snapshots": 96,
+              "cached_blocks": 3952,
+              "cached_snapshots": 32,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "request_hit_rate": 0.9375,
+              "token_hit_rate": 0.46875
+            }
+          },
+          "none_dense_copy": {
+            "wall_s": 16.862,
+            "total_out_tokens": 8192,
+            "scheduler_backend": "rust"
+          },
+          "timed_repeats_per_arm": 1,
+          "cuda_compatibility_stack_only": true,
+          "auto_vs_no_cache_e2e_delta_pct": -12.93,
+          "auto_vs_author_e2e_delta_pct": 97.2,
+          "auto_vs_author_hit_delta": 0
+        }
       },
-      "interpretation": "Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O."
+      "interpretation": "Partial: one timed run per arm on L20 with confirmed Rust scheduling. Count and endpoint wall time are comparable to the author archive as reported, not a matched paper prefill comparison. ShareGPT token counts differ; hardware and software effects are not isolated. The dense arm changes both cache and layout."
     },
     {
       "id": "fig9-lfm2-2.6b-overlap_75",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -1686,10 +1770,52 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-fig9-legacy-01.json"
+        ],
+        "values": {
+          "requests": 64,
+          "exact_match_hits": 0,
+          "none_paged": {
+            "wall_s": 16.801,
+            "total_out_tokens": 8192,
+            "scheduler_backend": "rust"
+          },
+          "auto_cow_paged": {
+            "wall_s": 13.096,
+            "total_out_tokens": 8192,
+            "scheduler_backend": "rust",
+            "prefix_stats": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 92160,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 68,
+              "cow_restores": 60,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 36,
+              "cached_blocks": 2368,
+              "cached_snapshots": 32,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "request_hit_rate": 0.9375,
+              "token_hit_rate": 0.703125
+            }
+          },
+          "none_dense_copy": {
+            "wall_s": 16.784,
+            "total_out_tokens": 8192,
+            "scheduler_backend": "rust"
+          },
+          "timed_repeats_per_arm": 1,
+          "cuda_compatibility_stack_only": true,
+          "auto_vs_no_cache_e2e_delta_pct": -22.05,
+          "auto_vs_author_e2e_delta_pct": 105.72,
+          "auto_vs_author_hit_delta": 0
+        }
       },
-      "interpretation": "Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O."
+      "interpretation": "Partial: one timed run per arm on L20 with confirmed Rust scheduling. Count and endpoint wall time are comparable to the author archive as reported, not a matched paper prefill comparison. ShareGPT token counts differ; hardware and software effects are not isolated. The dense arm changes both cache and layout."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-256mib",

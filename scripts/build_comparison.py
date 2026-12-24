@@ -17,7 +17,7 @@ P11={'Qwen3-8B':{'vllm':(.99,1.01),'sglang':(1.01,1.00),'transformers':(.99,1.01
 WORKLOADS=('sharegpt','humaneval','govreport')
 REPORT='https://github.com/Sunt-ing/InferGen/blob/'+BASE+'/paper-repro/REPRO-REPORT.md'
 
-def build(row, receipts, cpu, legacy, retention):
+def build(row, receipts, cpu, legacy, retention, fig9):
     fig,m,w=row['figure'],row['model'],row['workload']; used=[]
     def author(rel):
         path=receipts/rel
@@ -65,7 +65,14 @@ def build(row, receipts, cpu, legacy, retention):
         if m=='Qwen3-8B' and w=='sharegpt_3turn': p={'auto_hits':92,'requests':96,'exact_hits':0,'prefill_speedup':1.70}
         y=author(f'fig9/{m}.json')['workloads'][w]
         a={'requests':y['num_requests'],'exact_hits':y['exact_match_hits'],'auto_stats':y['auto_cow_paged']['prefix_stats'],'auto_e2e_s':y['auto_cow_paged']['wall_s'],'no_cache_e2e_s':y['none_paged']['wall_s']}
-        note='Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O.'
+        note='Author endpoint wall time is not paper prefill time. No independent full-model timing for this row.'
+        if m=='LFM2-2.6B' and w in fig9.get('workloads',{}):
+            point=fig9['workloads'][w]; auto=point['auto_cow_paged']; base=point['none_paged']
+            n={**point,'timed_repeats_per_arm':1,'cuda_compatibility_stack_only':True,
+               'auto_vs_no_cache_e2e_delta_pct':round((auto['wall_s']/base['wall_s']-1)*100,2),
+               'auto_vs_author_e2e_delta_pct':round((auto['wall_s']/a['auto_e2e_s']-1)*100,2),
+               'auto_vs_author_hit_delta':auto['prefix_stats']['hits']-a['auto_stats']['hits']}
+            note='Partial: one timed run per arm on L20 with confirmed Rust scheduling. Count and endpoint wall time are comparable to the author archive as reported, not a matched paper prefill comparison. ShareGPT token counts differ; hardware and software effects are not isolated. The dense arm changes both cache and layout.'
     elif fig=='fig10ab':
         b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
     elif fig=='fig10c':
@@ -105,7 +112,9 @@ def main():
     assert registry['upstream_sha']==cpu['upstream_sha']==BASE
     legacy=json.loads((args.repo/'results/l20-lfm2-pair-legacy-02.json').read_text())
     retention=json.loads((args.repo/'results/l20-lfm2-retention-01.json').read_text())
-    assert legacy['upstream_sha']==retention['upstream_sha']==BASE
-    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy,retention) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
+    path9=args.repo/'results/l20-lfm2-fig9-legacy-01.json'
+    fig9=json.loads(path9.read_text()) if path9.is_file() else {}
+    assert legacy['upstream_sha']==retention['upstream_sha']==fig9.get('upstream_sha',BASE)==BASE
+    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy,retention,fig9) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
 
 if __name__=='__main__': main()

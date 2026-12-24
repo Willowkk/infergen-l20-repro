@@ -1028,8 +1028,11 @@
         "requests": 96,
         "paper_kv_budget_gib": 8
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-fig9-legacy-01.json"
+      ],
+      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison."
     },
     {
       "id": "fig9-lfm2-2.6b-overlap_50",
@@ -1048,8 +1051,11 @@
         "requests": 64,
         "paper_kv_budget_gib": 8
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-fig9-legacy-01.json"
+      ],
+      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison."
     },
     {
       "id": "fig9-lfm2-2.6b-overlap_75",
@@ -1068,8 +1074,11 @@
         "requests": 64,
         "paper_kv_budget_gib": 8
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-fig9-legacy-01.json"
+      ],
+      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-256mib",

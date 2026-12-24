@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "run_id": "l20-lfm2-fig9-legacy-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "hardware": "1 NVIDIA L20",
+  "python": "3.11.2",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.9.0",
+  "model": "LFM2-2.6B",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "runner": "scripts/run_fig9_legacy.py",
+  "raw_receipt_sha256": "5affa290bf1a0aa3d9cc513d9fad419dad7216e41e994e6db4da996eac74118a",
+  "status": "Partial",
+  "timed_repeats_per_arm": 1,
+  "generation_limit": 128,
+  "started_utc": "2026-12-24T11:18:32.140655+00:00",
+  "finished_utc": "2026-12-24T11:21:35.241022+00:00",
+  "recoverability": "length_bound",
+  "bounded_items": 22,
+  "workloads": {
+    "sharegpt_3turn": {
+      "requests": 96,
+      "exact_match_hits": 0,
+      "none_paged": {
+        "wall_s": 17.305,
+        "total_out_tokens": 12288,
+        "scheduler_backend": "rust"
+      },
+      "auto_cow_paged": {
+        "wall_s": 18.791,
+        "total_out_tokens": 12288,
+        "scheduler_backend": "rust",
+        "prefix_stats": {
+          "requests": 96,
+          "hits": 21,
+          "cached_prompt_tokens": 5344,
+          "total_prompt_tokens": 28851,
+          "savepoints_sealed": 98,
+          "cow_restores": 21,
+          "evictions_blocks": 0,
+          "evictions_snapshots": 66,
+          "cached_blocks": 839,
+          "cached_snapshots": 32,
+          "free_snapshots": 0,
+          "suffix_captures": 0,
+          "suffix_replays": 0,
+          "request_hit_rate": 0.21875,
+          "token_hit_rate": 0.18522754843852898
+        }
+      },
+      "none_dense_copy": {
+        "wall_s": 16.535,
+        "total_out_tokens": 12288,
+        "scheduler_backend": "rust"
+      }
+    },
+    "overlap_50": {
+      "requests": 64,
+      "exact_match_hits": 0,
+      "none_paged": {
+        "wall_s": 16.825,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      },
+      "auto_cow_paged": {
+        "wall_s": 14.65,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust",
+        "prefix_stats": {
+          "requests": 64,
+          "hits": 60,
+          "cached_prompt_tokens": 61440,
+          "total_prompt_tokens": 131072,
+          "savepoints_sealed": 128,
+          "cow_restores": 60,
+          "evictions_blocks": 336,
+          "evictions_snapshots": 96,
+          "cached_blocks": 3952,
+          "cached_snapshots": 32,
+          "free_snapshots": 0,
+          "suffix_captures": 0,
+          "suffix_replays": 0,
+          "request_hit_rate": 0.9375,
+          "token_hit_rate": 0.46875
+        }
+      },
+      "none_dense_copy": {
+        "wall_s": 16.862,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      }
+    },
+    "overlap_75": {
+      "requests": 64,
+      "exact_match_hits": 0,
+      "none_paged": {
+        "wall_s": 16.801,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      },
+      "auto_cow_paged": {
+        "wall_s": 13.096,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust",
+        "prefix_stats": {
+          "requests": 64,
+          "hits": 60,
+          "cached_prompt_tokens": 92160,
+          "total_prompt_tokens": 131072,
+          "savepoints_sealed": 68,
+          "cow_restores": 60,
+          "evictions_blocks": 0,
+          "evictions_snapshots": 36,
+          "cached_blocks": 2368,
+          "cached_snapshots": 32,
+          "free_snapshots": 0,
+          "suffix_captures": 0,
+          "suffix_replays": 0,
+          "request_hit_rate": 0.9375,
+          "token_hit_rate": 0.703125
+        }
+      },
+      "none_dense_copy": {
+        "wall_s": 16.784,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      }
+    }
+  },
+  "limits": [
+    "CUDA 12.8 compatibility stack; one timed measurement per upstream arm.",
+    "Dense comparison also disables the cache; not an isolated COW switch.",
+    "No separate prefill/decode timings, copy bytes, fixed 8 GiB budget or storage-device I/O measurement."
+  ]
+}
