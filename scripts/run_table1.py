@@ -33,8 +33,19 @@ def main():
     upstream = a.upstream.resolve(strict=True)
     out = a.out.resolve()
     assert upstream not in out.parents and not out.exists(), out
-    assert subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], text=True).strip() == BASE
-    assert not subprocess.check_output(['git', '-C', str(upstream), 'status', '--porcelain', '--untracked-files=no'])
+    archive = os.environ.get('INFERGEN_VERIFIED_UPSTREAM_ARCHIVE')
+    if archive:
+        expected = '2d1cc7f12c913c7e93d958e808f4ead2588bd3a6dc3ea92dc11e1792477218e0'
+        assert digest(Path(archive)) == expected, 'upstream archive digest mismatch'
+        import tarfile
+        with tarfile.open(archive, 'r:gz') as tf:
+            for member in tf.getmembers():
+                if member.isfile() and '/paper-repro/results/' not in member.name:
+                    local = upstream / member.name.split('/', 1)[1]
+                    assert hashlib.sha256(tf.extractfile(member).read()).hexdigest() == digest(local), local.name
+    else:
+        assert subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], text=True).strip() == BASE
+        assert not subprocess.check_output(['git', '-C', str(upstream), 'status', '--porcelain', '--untracked-files=no'])
     ds = a.datasets.resolve(strict=True)
     os.environ['INFERGEN_DATASETS_DIR'] = str(ds)
     sys.path.insert(0, str(upstream / 'paper-repro/scripts'))

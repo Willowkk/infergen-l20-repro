@@ -388,9 +388,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
-      "evidence": [],
-      "reason": "Unique worker started; no benchmark receipt yet."
+      "status": "Failed",
+      "evidence": [
+        "results/l20-lfm2-512-01-failure.json"
+      ],
+      "reason": "Public Git clone reset inside worker; retry changes transport, not benchmark settings."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

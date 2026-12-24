@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-512-01",
+  "kind": "table1_fig8ab",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "runner_commit": "96c174300cd6af5683a9de48b316fbcde9207b2f",
+  "model": "LFM2-2.6B",
+  "target_prompt_tokens": 512,
+  "container_started_utc": "2026-12-24T08:44:56Z",
+  "completed_utc": "2026-12-24T08:45:41.196Z",
+  "status": "Failed",
+  "pod_exit_code": 128,
+  "last_confirmed_stage": "Entrypoint printed its start marker; public runner clone attempted",
+  "first_actionable_error": "Git HTTPS clone: connection reset by peer",
+  "measured_rounds": 0,
+  "limits": "The job did not reach CUDA 13 initialization, model loading or timed inference. Do not infer anything about model correctness, CUDA 13 compatibility, or performance from this failure."
+}

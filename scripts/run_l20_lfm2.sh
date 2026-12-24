@@ -41,8 +41,17 @@ PY=$work/venv/bin/python
 export PIP_CACHE_DIR="$work/pip-cache" TORCHINDUCTOR_CACHE_DIR="$work/inductor" TRITON_CACHE_DIR="$work/triton"
 timeout 980 "$PY" -m pip install --timeout 60 --retries 2 --extra-index-url https://download.pytorch.org/whl/cu130 \
     'torch==2.14.0+cu130' 'transformers==5.22.2' 'vllm==0.34.0' 'pyarrow'
-git clone --quiet --single-branch --branch arxiv_repro https://github.com/Sunt-ing/InferGen.git upstream
-git -C upstream checkout --quiet --detach "$base"
+if [[ -n ${INFERGEN_UPSTREAM_TAR:-} ]]; then
+    tar_path=$INFERGEN_UPSTREAM_TAR
+else
+    fetch 75 "https://codeload.github.com/Sunt-ing/InferGen/tar.gz/$base" upstream.tar.gz
+    tar_path=$work/upstream.tar.gz
+fi
+upstream_sha256=2d1cc7f12c913c7e93d958e808f4ead2588bd3a6dc3ea92dc11e1792477218e0
+verify "$upstream_sha256" "$tar_path"
+mkdir upstream
+tar -xf "$tar_path" --strip-components=1 -C upstream
+export INFERGEN_VERIFIED_UPSTREAM_ARCHIVE="$tar_path"
 "$PY" -m pip install --no-deps -e "$work/upstream"
 "$PY" -m pip check
 "$PY" -m pip list --format=json > dependencies.json
