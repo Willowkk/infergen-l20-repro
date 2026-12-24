@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "scope": "single-arm compatibility data; no matched Figure 6 pair",
+  "run_id": "l20-lfm2-fig6-compat-03",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "model_checkpoint_sha256": "15ee648709c5d878c254882ae9539ea8c7b2ea8b863a686b60a7feb76a117b5b",
+  "workload": "govreport",
+  "workload_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "configuration": {"gpus": 1, "gpu": "NVIDIA L20", "tp": 1, "dtype": "bfloat16", "requests": 64, "max_output_tokens": 256, "max_model_len": 16384, "max_num_batched_tokens": 8192, "max_num_seqs": 128, "gpu_memory_utilization": 0.9, "torch": "2.11.0+cu128", "vllm": "0.26.1.dev0+g568afb3a1.d20260824", "python_family": "3.11", "flashinfer_python_and_cubin": "0.6.6"},
+  "pod_started_utc": "2026-12-24T13:49:02.000Z",
+  "completed_utc": "2026-12-24T13:56:20.969Z",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "status": "Partial",
+  "native_vllm": {"warmup_passes": 1, "round_s": [39.584, 40.013, 40.208], "round_output_tokens": [11468, 11468, 11468], "round_tok_s": [289.72, 286.61, 285.22], "median_tok_s": 286.61, "scope": "Native performance in one L20 compatibility allocation only. Timing precision is that of stdout."},
+  "infergen_vllm": {"valid_timed_rounds": 0, "failure_phase": "code emission", "error": "TypeError: make_dataclass() got an unexpected keyword argument 'module'"},
+  "matched_pair_ratio": null,
+  "greedy_agreement": null,
+  "interpretation": "Native vLLM produced a real token and finished three measured workload repetitions, but the generated engine failed before its worker started. This is not a pair, cannot contribute to Figure 6 geomean, and does not verify the target software stack. The failure is in the process-local Python API, not a demonstrated numerical or model-generation failure."
+}
