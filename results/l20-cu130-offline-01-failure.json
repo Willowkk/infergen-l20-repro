@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-cu130-offline-01",
+  "status": "Failed",
+  "completed_utc": "2026-12-24T11:07:27.090Z",
+  "pod_exit_code": 2,
+  "target_packages_verified_locally": 202,
+  "last_observed_worker_transfer": {"complete_wheel_filenames": 103, "directory_bytes_including_partial_files": 2231633953},
+  "observed": "The platform reported job_failed and the worker log recorded SIGTERM while waiting for the full dependency bundle. SSH transfer closed. The wrapper exit print was not a success receipt: no offline_install, runtime_check or CUDA pass marker appeared.",
+  "termination_cause": null,
+  "cuda_compute_verified": false,
+  "vllm_native_extension_verified": false,
+  "model_request_verified": false,
+  "resume": "Stage the verified bundle in approved storage that survives worker exit, or provide a platform-approved prebuilt regional image. Verify a new worker can read and hash the same files before taking a GPU for the full benchmark."
+}
