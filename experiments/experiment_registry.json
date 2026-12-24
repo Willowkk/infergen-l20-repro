@@ -394,7 +394,7 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
         "results/l20-lfm2-512-02-failure.json",
@@ -402,7 +402,7 @@
         "results/l20-lfm2-512-04-failure.json",
         "results/l20-lfm2-512-05-failure.json"
       ],
-      "reason": "Python source built, but isolated binary missed _sqlite3; next build includes isolated SQLite."
+      "reason": "New attempts use the official source build with self-contained SQLite; no performance receipt."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
@@ -553,7 +553,8 @@
       },
       "status": "Blocked",
       "evidence": [
-        "results/l20-tp4-smoke-01-failure.json"
+        "results/l20-tp4-smoke-01-failure.json",
+        "results/l20-tp4-smoke-02-failure.json"
       ],
       "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
     },
@@ -583,7 +584,8 @@
       },
       "status": "Blocked",
       "evidence": [
-        "results/l20-tp4-smoke-01-failure.json"
+        "results/l20-tp4-smoke-01-failure.json",
+        "results/l20-tp4-smoke-02-failure.json"
       ],
       "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
     },
@@ -613,7 +615,8 @@
       },
       "status": "Blocked",
       "evidence": [
-        "results/l20-tp4-smoke-01-failure.json"
+        "results/l20-tp4-smoke-01-failure.json",
+        "results/l20-tp4-smoke-02-failure.json"
       ],
       "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
     },

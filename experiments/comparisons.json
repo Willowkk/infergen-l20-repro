@@ -807,7 +807,7 @@
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -852,7 +852,7 @@
         ],
         "values": null
       },
-      "interpretation": "Python source built, but isolated binary missed _sqlite3; next build includes isolated SQLite."
+      "interpretation": "New attempts use the official source build with self-contained SQLite; no performance receipt."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
@@ -1034,7 +1034,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-tp4-smoke-01-failure.json"
+          "results/l20-tp4-smoke-01-failure.json",
+          "results/l20-tp4-smoke-02-failure.json"
         ],
         "values": null
       },
@@ -1061,7 +1062,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-tp4-smoke-01-failure.json"
+          "results/l20-tp4-smoke-01-failure.json",
+          "results/l20-tp4-smoke-02-failure.json"
         ],
         "values": null
       },
@@ -1088,7 +1090,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-tp4-smoke-01-failure.json"
+          "results/l20-tp4-smoke-01-failure.json",
+          "results/l20-tp4-smoke-02-failure.json"
         ],
         "values": null
       },

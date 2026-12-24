@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-tp4-smoke-02",
+  "hardware_allocation": "one worker with four NVIDIA L20s",
+  "local_bf16_ok_ranks": [0,1,2,3],
+  "change_from_previous": "Loopback interface override for NCCL bootstrap; print local compute and topology before collective",
+  "status": "Failed",
+  "pod_exit_code": 1,
+  "first_actionable_error": "NCCL invalid usage: Bootstrap: no socket interface found",
+  "limits": "All four local matrix computations completed; NCCL did not complete. The interface override was a failed diagnostic, not evidence that the original timeout was caused by a specific interface. No model was loaded."
+}
