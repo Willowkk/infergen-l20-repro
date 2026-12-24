@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "run_id": "l20-smoke-01",
+  "kind": "hardware_and_cuda_provisioning_only",
+  "driver_version": "535.261.03",
+  "created_utc": "2026-12-24T08:33:43.876Z",
+  "container_started_utc": "2026-12-24T08:34:41Z",
+  "completed_utc": "2026-12-24T08:35:27.410Z",
+  "terminal_state": "done",
+  "gpu": "NVIDIA L20",
+  "visible_devices": 1,
+  "compute_capability": [8, 9],
+  "memory_bytes": 47810936832,
+  "nvidia_smi_memory_total_mib": 46068,
+  "nvidia_smi_memory_free_mib_after_gemm": 45221,
+  "volatile_uncorrected_ecc": 0,
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "operation": "256×256 BF16 ones matrix multiplication; synchronize; assert every output equals 256",
+  "passed": true,
+  "limits": "No checkpoint or corpus used. This does not validate CUDA 13 wheels, Triton/vLLM native extensions, NCCL, or a model inference request."
+}

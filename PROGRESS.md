@@ -4,7 +4,7 @@
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).
 - Created the isolated CPU checkout and venv; package and Rust toolchain setup is in progress. Linux reported 8 logical CPUs, 15,768 MiB RAM and no swap. The FP32 weights alone of the two largest models exceed the host's RAM; do not attempt those full-model cold compilations here.
-- Verified L20 allocation shapes for 1, 2, 4 and 8 cards per worker. The resource view has no positive spare count for L20 in the examined queues; that is not a job status. Preparing a one-card provisioning probe, not a performance run.
+- Verified L20 allocation shapes for 1, 2, 4 and 8 cards per worker. Regardless of the queue capacity snapshot, a fresh one-card job did start and finished. An NVIDIA L20 executed and verified a BF16 matrix multiplication with PyTorch 2.11.0+cu128 and driver 535.261.03; volatile uncorrected ECC was zero. [Smoke receipt](results/l20-smoke-01.json). No model or paper GPU benchmark has run yet; CUDA 13 and the native backend extensions still need separate validation.
 - Resume by checking for receipts and existing active jobs, then finish the CPU gate and check the GPU probe before queueing a performance job.
 
 ## Kickoff
