@@ -107,7 +107,8 @@
       "status": "Completed",
       "evidence": [
         "results/cpu-03.json",
-        "results/cpu-regression-extended-01.json"
+        "results/cpu-regression-extended-01.json",
+        "results/cpu-regression-remaining-01.json"
       ]
     },
     {

@@ -5,7 +5,7 @@
 </style></head><body><main>
 <header><small>arXiv:2612.18018v1 · 独立复现</small><h1>InferGen 论文复现阶段报告</h1><p>CPU 机制与两组冷编译已验证。<strong>L20 上 LFM2 的 512 token 样点完成旧环境双臂计时，增量执行快 4.20×；目标软件栈与其余样点仍未验证。</strong></p></header>
 <nav aria-label="报告目录"><a href="#mechanism">原理与 CPU</a><a href="#compile">冷编译</a><a href="#map">逐图逐表</a><a href="#fig9">前缀复用</a><a href="#retention-chart">显存与状态</a><a href="#recover">恢复</a></nav>
-<div class="stats"><div class="card"><b>30 / 41</b>已实跑的 CPU 回归套件（两批均无回归）</div><div class="card"><b>8 / 2 / 2</b>抽查派生 / Replay / 非因果拒绝</div><div class="card"><b>12 轮</b>NanoGPT 冷编译有效计时</div></div>
+<div class="stats"><div class="card"><b>41 / 41</b>必需 CPU 回归条目（三批去重，均通过）</div><div class="card"><b>8 / 2 / 2</b>抽查派生 / Replay / 非因果拒绝</div><div class="card"><b>12 轮</b>NanoGPT 冷编译有效计时</div></div>
 <section id="mechanism"><h2>InferGen 在做什么</h2>
 <div class="flow" aria-label="从训练前向到增量推理"><div class="node"><b>抓取原有 forward</b><br>用 torch.export 看清每个算子读什么</div><div class="arrow">→</div><div class="node"><b>推导每步所需状态</b><br>需要旧 KV 就保存；只看近邻就保留窗口</div><div class="arrow">→</div><div class="node"><b>交给推理运行时</b><br>Native、vLLM、SGLang、Transformers</div></div>
 <p>把它理解成「不用每次重做整本账」。生成下一条时更新新页，需要查旧账就读缓存。完整、稳定的 KV 可以裁掉尾巴；卷积窗口或累积状态不能靠改长度恢复，得回到快照再补算。COW（写时复制）让请求先共享同一页，写入时才隔离修改。</p>

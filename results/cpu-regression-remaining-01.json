@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "run_id": "cpu-regression-remaining-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "source_provenance": "Fresh archive from verified pinned checkout",
+  "hardware": "Designated Linux x86-64 CPU, 8 logical CPUs",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2"
+  },
+  "started_utc": "2026-12-24T11:48:26.924996+00:00",
+  "finished_utc": "2026-12-24T11:53:05.561000+00:00",
+  "elapsed_s": 278.6,
+  "command_options": {
+    "jobs": 1,
+    "only": [
+      "suite.py",
+      "extended_suite.py",
+      "real_model_variants.py",
+      "transformers_output_head.py",
+      "low_precision.py",
+      "fallback_families.py",
+      "yoco.py",
+      "plan_vs_manual.py",
+      "determinism.py",
+      "cache_policy.py",
+      "parallel_dp.py"
+    ],
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4"
+    }
+  },
+  "suite_rows": [
+    {
+      "script": "suite.py",
+      "status": "passed",
+      "passed": 14,
+      "total": 14,
+      "expected": "14/14",
+      "seconds": 11.4,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "extended_suite.py",
+      "status": "passed",
+      "passed": 9,
+      "total": 9,
+      "expected": "9/9",
+      "seconds": 7.7,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "comprehensive_suite.py",
+      "status": "passed",
+      "passed": 17,
+      "total": 17,
+      "expected": "17/17",
+      "seconds": 13.3,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "real_model_variants.py",
+      "status": "passed",
+      "passed": 9,
+      "total": 9,
+      "expected": "9/9",
+      "seconds": 7.7,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "transformers_output_head.py",
+      "status": "passed",
+      "passed": 9,
+      "total": 9,
+      "expected": "9/9",
+      "seconds": 25.2,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "low_precision.py",
+      "status": "passed",
+      "passed": 4,
+      "total": 4,
+      "expected": "4/4",
+      "seconds": 6.8,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "fallback_families.py",
+      "status": "passed",
+      "passed": 21,
+      "total": 21,
+      "expected": "21/21",
+      "seconds": 14.9,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "yoco.py",
+      "status": "passed",
+      "passed": 7,
+      "total": 7,
+      "expected": "7/7",
+      "seconds": 12.9,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "plan_vs_manual.py",
+      "status": "passed",
+      "passed": 11,
+      "total": 11,
+      "expected": "11/11",
+      "seconds": 77.4,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "determinism.py",
+      "status": "passed",
+      "passed": 10,
+      "total": 10,
+      "expected": "10/10",
+      "seconds": 12.2,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "cache_policy.py",
+      "status": "passed",
+      "passed": 10,
+      "total": 10,
+      "expected": "10/10",
+      "seconds": 34.2,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "parallel_dp.py",
+      "status": "passed",
+      "passed": 36,
+      "total": 36,
+      "expected": "36/36",
+      "seconds": 54.8,
+      "exit_code": 0,
+      "fresh_artifact": true
+    }
+  ],
+  "checks_passed_this_run": 157,
+  "new_suite_rows": [
+    "suite.py",
+    "extended_suite.py",
+    "real_model_variants.py",
+    "transformers_output_head.py",
+    "low_precision.py",
+    "fallback_families.py",
+    "yoco.py",
+    "plan_vs_manual.py",
+    "determinism.py",
+    "cache_policy.py",
+    "parallel_dp.py"
+  ],
+  "new_checks": 140,
+  "duplicate_suite_rows": [
+    "comprehensive_suite.py"
+  ],
+  "cumulative_required_suite_rows": 41,
+  "regressions": 0,
+  "not_measured": 0,
+  "raw_sha256": "56ec3530e343440e2b707fa1069f790b87bb7ed146ba201edffe0eddf582bb45"
+}
