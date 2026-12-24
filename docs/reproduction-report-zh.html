@@ -27,7 +27,7 @@
 <tr><td>图 1、5 / 表 4</td><td>背景、引擎绑定与模型清单</td><td>不当作单独吞吐样本；尚未实测减少多少适配工作。</td></tr>
 <tr><td>图 2–4 / 表 2–3 / §7.4</td><td>CPU fixture 与 12 个家族样本</td><td>验证选定机制，不将模式标签外推为全长、所有权重的支持保证。</td></tr>
 <tr><td>表 1 / 图 8a–b</td><td>LFM2 的 512 点尚无有效计时；已记录 Git 连接重置、Python 归档传输超时和一次提交入口语法错误。</td><td>尚无加速比。第六次作业已校验官方 Python 源码，但 SQLite 制品连接超时，仍未加载模型。下一步先打通作业可读的项目制品缓存。</td></tr>
-<tr><td>图 6</td><td>未测模型对照；同一台机器四张 L20 获配，首次 NCCL all-reduce 90 秒超时</td><td>需先确认四卡通信，再跑 30B 原生和生成路径。完整 Figure 6 分母仍为 18 组。</td></tr>
+<tr><td>图 6</td><td>四张 L20 同机，第三次探针关闭 NCCL P2P 后成功：四个 rank 均收到 1+2+3+4=10。仍未测模型对照。</td><td>此次节点和驱动也不同，不能把原超时单独归因给 P2P。下一步在目标软件栈复验通信，再跑 30B 两条路径。图 6 仍为 0/18 组。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-03.json">四卡回执</a></td></tr>
 <tr><td>图 7</td><td>未完成论文协议。另在 L20 上补测两个 NanoGPT 转录模型的 eager 重算和手写缓存；不计入图 7。</td><td>对齐样本与输出长度；Ouro 48×4 的配置不等同论文所述 24×4。</td></tr>
 <tr><td>图 8c–d</td><td>未测</td><td>作者公开的 Off 是 Transformers DynamicCache，不能当严格 vLLM 消融。</td></tr>
 <tr><td>图 9</td><td>小模型恢复/COW 通过，整模型未测</td><td>单独记录输入重复、实际命中、Prefill/Decode、写拷贝和设备 I/O。</td></tr>

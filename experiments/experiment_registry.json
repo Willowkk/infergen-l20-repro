@@ -552,12 +552,13 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Blocked",
+      "status": "Pending",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
-        "results/l20-tp4-smoke-02-failure.json"
+        "results/l20-tp4-smoke-02-failure.json",
+        "results/l20-tp4-smoke-03.json"
       ],
-      "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
+      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
     },
     {
       "id": "fig6-qwen3-30b-a3b-humaneval",
@@ -583,12 +584,13 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Blocked",
+      "status": "Pending",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
-        "results/l20-tp4-smoke-02-failure.json"
+        "results/l20-tp4-smoke-02-failure.json",
+        "results/l20-tp4-smoke-03.json"
       ],
-      "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
+      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
     },
     {
       "id": "fig6-qwen3-30b-a3b-govreport",
@@ -614,12 +616,13 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Blocked",
+      "status": "Pending",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
-        "results/l20-tp4-smoke-02-failure.json"
+        "results/l20-tp4-smoke-02-failure.json",
+        "results/l20-tp4-smoke-03.json"
       ],
-      "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
+      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
     },
     {
       "id": "fig6-qwen3.5-4b-sharegpt",
