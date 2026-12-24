@@ -17,11 +17,24 @@ nvidia-smi --query-gpu=name,driver_version,memory.total,ecc.errors.uncorrected.v
 [[ $(nvidia-smi --query-gpu=name --format=csv,noheader) = 'NVIDIA L20' ]]
 [[ $(nvidia-smi --query-gpu=ecc.errors.uncorrected.volatile.total --format=csv,noheader) = 0 ]]
 df -h .
-fetch() { curl --fail --location --silent --show-error --retry 2 --connect-timeout 15 --max-time "$1" "$2" -o "$3"; }
+stage=${INFERGEN_ARTIFACT_STAGE:-}
+if [[ -n $stage ]]; then
+    [[ $stage = /* && -d $stage && -s $stage/requirements.lock ]]
+    export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+fi
+fetch() {
+    if [[ -n $stage ]]; then
+        local source=$stage/$3
+        [[ -s $source ]] || { printf 'Missing local artifact: %s\n' "$3" >&2; return 1; }
+        ln -s "$source" "$3"
+    else
+        curl --fail --location --silent --show-error --retry 2 --connect-timeout 15 --max-time "$1" "$2" -o "$3"
+    fi
+}
 verify() { printf '%s  %s\n' "$1" "$2" | sha256sum --check -; }
 if [[ ${INFERGEN_ENABLE_CUDA_COMPAT:-0} = 1 ]]; then
-    package=cuda-compat-13-0_580.196.11-1ubuntu1_amd64.deb
-    fetch 150 "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/$package" "$package"
+    package=cuda-compat-13-0.deb
+    fetch 150 'https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-compat-13-0_580.196.11-1ubuntu1_amd64.deb' "$package"
     verify a5be2f03bd67550f7264e6b44863c5252d3e9be82bbfefe504a73ee389990aa2 "$package"
     dpkg-deb -x "$package" compat
     compat_lib=$(dirname "$(find "$work/compat" -name libcuda.so.1 -print -quit)")
@@ -29,6 +42,12 @@ if [[ ${INFERGEN_ENABLE_CUDA_COMPAT:-0} = 1 ]]; then
     export LD_LIBRARY_PATH="$compat_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
 printf '%s\n' 'INFERGEN_PHASE=isolated_environment'
+if [[ -z ${INFERGEN_PYTHON312:-} && -n $stage ]]; then
+    fetch 1 '' python312.tar.gz
+    verify 482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad python312.tar.gz
+    tar -xf python312.tar.gz
+    INFERGEN_PYTHON312=$work/python/bin/python3.12
+fi
 if [[ -z ${INFERGEN_PYTHON312:-} && ${INFERGEN_BUILD_PYTHON:-0} = 1 ]]; then
     printf '%s\n' 'INFERGEN_PHASE=build_python_3_12_12'
     fetch 360 https://www.python.org/ftp/python/3.12.12/Python-3.12.12.tar.xz python-src.tar.xz
@@ -66,8 +85,13 @@ fi
 PY=$work/venv/bin/python
 "$PY" --version
 export PIP_CACHE_DIR="$work/pip-cache" TORCHINDUCTOR_CACHE_DIR="$work/inductor" TRITON_CACHE_DIR="$work/triton"
-timeout 980 "$PY" -m pip install --timeout 60 --retries 2 --extra-index-url https://download.pytorch.org/whl/cu130 \
-    'torch==2.14.0+cu130' 'transformers==5.22.2' 'vllm==0.34.0' 'pyarrow'
+if [[ -n $stage ]]; then
+    "$PY" -c 'import ssl, sqlite3, lzma, zlib, ctypes, ensurepip'
+    timeout 980 "$PY" -m pip install --no-index --find-links "$stage/wheels" --require-hashes -r "$stage/requirements.lock"
+else
+    timeout 980 "$PY" -m pip install --timeout 60 --retries 2 --extra-index-url https://download.pytorch.org/whl/cu130 \
+        'torch==2.14.0+cu130' 'transformers==5.22.2' 'vllm==0.34.0' 'pyarrow'
+fi
 if [[ -n ${INFERGEN_UPSTREAM_TAR:-} ]]; then
     tar_path=$INFERGEN_UPSTREAM_TAR
 else
@@ -79,7 +103,11 @@ verify "$upstream_sha256" "$tar_path"
 mkdir upstream
 tar -xf "$tar_path" --strip-components=1 -C upstream
 export INFERGEN_VERIFIED_UPSTREAM_ARCHIVE="$tar_path"
-"$PY" -m pip install --no-deps -e "$work/upstream"
+if [[ -n $stage ]]; then
+    PIP_NO_INDEX=1 "$PY" -m pip install --no-deps --no-build-isolation -e "$work/upstream"
+else
+    "$PY" -m pip install --no-deps -e "$work/upstream"
+fi
 "$PY" -m pip check
 "$PY" -m pip list --format=json > dependencies.json
 "$PY" "$project/scripts/gpu_smoke.py" --gpus 1 --extensions

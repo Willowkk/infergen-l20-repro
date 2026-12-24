@@ -64,6 +64,8 @@ def main():
                    revision=a.revision, gpu=torch.cuda.get_device_name(0), torch=torch.__version__,
                    cuda=torch.version.cuda, transformers=transformers.__version__, input_tokens=a.length,
                    output_tokens_per_request=128, requests=8, batch=1, dtype='BF16',
+                   upstream_native_allows_unverified_numerics=True,
+                   recompute_attention='sdpa', synthesis_input_attention='eager',
                    govreport_sha256=digest(ds / 'govreport.json'), started_at=started,
                    finished_at=datetime.now(timezone.utc).isoformat(), status='Completed' if min(counts.values()) >= 3 else 'Partial',
                    round_counts=counts, peak_allocator_allocated_bytes=torch.cuda.max_memory_allocated(),
