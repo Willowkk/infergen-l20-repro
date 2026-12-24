@@ -14,7 +14,8 @@
 - L20 attempt 03 failed in the generated job wrapper with an unmatched quote before any download resumed. This was independently reproduced with `bash -n`; syntax-check the whole generated wrapper before submitting again. [Failure receipt](results/l20-lfm2-512-03-failure.json).
 - LFM2 attempt 04 passed shell and source retrieval but still did not complete the resumable interpreter download: transfer timed out at 18,562,567/31,010,528 bytes and subsequent requests reset; the checksum gate correctly stopped execution. [Failure receipt](results/l20-lfm2-512-04-failure.json). No benchmark receipt. Test a different approved source or a job-readable staging location rather than running the same download again. The four-L20 loopback/NCCL diagnostic remains separate.
 - CPU full-checkpoint readiness: FP32 weight-only estimates from BF16 file sizes are 9.57 GiB (LFM2), 9.92 GiB (Zamba2), and 9.94 GiB (Ouro), versus about 11.26 GiB available at a separate readback and no swap. The remaining 1.3–1.7 GiB is not a verified loader/capture peak budget; no full weights were loaded on that host. Recheck available memory and an enforceable process limit before trying; do not count the fixture as a full-model result.
-- Resume by checking for receipts and existing active jobs; do not treat a started container as a successful performance run.
+- LFM2 attempt 05 is using a different transport: the official CPython 3.12.12 source tarball passed SHA-256 on the L20 worker and the environment build began. Same model, workload and timing protocol. No model result yet.
+- The comparison index keeps all 84 planned or referenced cases, with independent values for nine CPU rows. References without a directly mapped metric are null, not zero. Figures 6–11 still require actual matched GPU runs.
 
 ## Kickoff
 

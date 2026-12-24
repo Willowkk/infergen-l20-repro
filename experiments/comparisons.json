@@ -612,7 +612,9 @@
               4.524,
               4.549
             ],
-            "median": 4.549
+            "median": 4.549,
+            "delta_vs_paper_pct": 51.63,
+            "delta_vs_author_archive_pct": 22.88
           },
           "vllm": {
             "seconds": [
@@ -620,7 +622,9 @@
               3.095,
               3.175
             ],
-            "median": 3.095
+            "median": 3.095,
+            "delta_vs_paper_pct": -18.55,
+            "delta_vs_author_archive_pct": -90.7
           }
         }
       },
@@ -656,7 +660,9 @@
               5.87,
               5.909
             ],
-            "median": 5.909
+            "median": 5.909,
+            "delta_vs_paper_pct": 23.1,
+            "delta_vs_author_archive_pct": 22.11
           },
           "vllm": {
             "seconds": [
@@ -664,7 +670,9 @@
               3.675,
               3.679
             ],
-            "median": 3.679
+            "median": 3.679,
+            "delta_vs_paper_pct": -18.24,
+            "delta_vs_author_archive_pct": -90.1
           }
         }
       },
@@ -799,7 +807,7 @@
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
-      "status": "Blocked",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -843,7 +851,7 @@
         ],
         "values": null
       },
-      "interpretation": "Pinned interpreter binary could not be transferred even with resumption; alternate official source build is next."
+      "interpretation": "Official Python 3.12.12 source checksum passed on the worker; isolated interpreter build in progress."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
@@ -1649,7 +1657,7 @@
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
           "shared_vs_independent_throughput": 1.62,
-          "estimated_concurrency_ratio": 2.0
+          "paper_peak_concurrency_ratio": 2.0
         }
       },
       "author": {
@@ -1731,7 +1739,7 @@
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
           "shared_vs_independent_throughput": 1.01,
-          "estimated_concurrency_ratio": 1.53
+          "paper_peak_concurrency_ratio": 1.53
         }
       },
       "author": {

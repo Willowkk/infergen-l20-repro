@@ -32,6 +32,11 @@ def build(row, receipts, cpu):
         if m in cpu['table5']:
             rounds={k:[r['total_s'] for r in rr if r['ok']] for k,rr in cpu['table5'][m].items()}
             n={k:{'seconds':v,'median':median(v) if len(v)>=3 else None} for k,v in rounds.items()}
+            mapping={'native':'native_s','vllm':'vllm_codegen_s'}
+            for key, result in n.items():
+                mid=result['median']
+                result['delta_vs_paper_pct']=round((mid/p[mapping[key]]-1)*100,2) if mid is not None else None
+                result['delta_vs_author_archive_pct']=round((mid/a[key]-1)*100,2) if mid is not None and a[key] else None
             note='Both code-generation paths ran with three cold processes. The author’s archived vLLM render/validation segment differs; no controlled attribution.'
     elif fig=='fig6':
         p={'ratio':P6[m][WORKLOADS.index(w)]}; y=author(f'fig6/{m}.json')
@@ -55,7 +60,7 @@ def build(row, receipts, cpu):
         a={'requests':y['num_requests'],'exact_hits':y['exact_match_hits'],'auto_stats':y['auto_cow_paged']['prefix_stats'],'auto_e2e_s':y['auto_cow_paged']['wall_s'],'no_cache_e2e_s':y['none_paged']['wall_s']}
         note='Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O.'
     elif fig=='fig10ab':
-        b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'estimated_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
+        b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
     elif fig=='fig10c':
         L=w.rsplit('-',1)[1]; y=author('table1_fig8/LFM2-2.6B-inc-and-fig8d.json'); a=y['table1_and_fig8ab']['retention_by_length'][L];p={'constant_conv_state_mib':.34,'cache_reduction_range':[6.4,6.5]}; note='Author raw receipt contains a full-history estimate before the report’s window correction. Recompute from real tensor shapes; no full-model independent result.'
     elif fig=='fig11ab-original':
