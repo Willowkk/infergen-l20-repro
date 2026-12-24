@@ -1,0 +1,55 @@
+{
+  "experiment": "supplemental_nanogpt_handwritten_vs_eager",
+  "source": "independent_measurement",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA L20",
+  "cuda": "12.8",
+  "inputs": "four seeded synthetic token prompts, 128 tokens each",
+  "dtype": "BF16",
+  "batch": 1,
+  "output_tokens_per_request": 16,
+  "warmup": 1,
+  "rows": [
+    {
+      "model": "NanoGPT41",
+      "seconds": {
+        "eager": [
+          0.3053695410490036,
+          0.303431274369359,
+          0.30437952280044556
+        ],
+        "handwritten": [
+          0.27413294836878777,
+          0.27190345898270607,
+          0.27291593328118324
+        ]
+      },
+      "first_token_equal": 4,
+      "sequence_equal": 1,
+      "eager_over_handwritten_median": 1.1152867446798924
+    },
+    {
+      "model": "NanoGPT85",
+      "seconds": {
+        "eager": [
+          0.37062767893075943,
+          0.37894430197775364,
+          0.37147609516978264
+        ],
+        "handwritten": [
+          0.32904728315770626,
+          0.3299269452691078,
+          0.33004619367420673
+        ]
+      },
+      "first_token_equal": 4,
+      "sequence_equal": 3,
+      "eager_over_handwritten_median": 1.1259343939513182
+    }
+  ],
+  "schema_version": 1,
+  "run_id": "l20-nanogpt-eager-handwritten-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "script_sha256": "eb62a1b2a5ba076e80482304f4493e368e5f9271d6f04b49bfc25758efa1e3c1",
+  "limits": "Different software and synthetic token prompts; neither torch.compile nor InferGen was timed. Do not use as Figure 7 evidence. BF16 sequence differences were observed and the two paths independently repeated their own outputs."
+}
