@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source": "independent_input_reconstruction",
+  "workloads": {
+    "sharegpt": {
+      "upstream_revision": "192ab2185289094fc556ec8ce5ce1e8e587154ca",
+      "original_sha256": "35f0e213ce091ed9b9af2a1f0755e9d39f9ccec34ab281cd4ca60d70f6479ba4",
+      "normalized_sha256": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+      "count": 512,
+      "three_turn_sessions": 64
+    },
+    "humaneval": {
+      "upstream_revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+      "original_sha256": "2f2871a15fbc95b6c683043359f4ed8e144c5a1c4f24f25f66bc51f598dfcfb6",
+      "normalized_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+      "count": 164
+    },
+    "govreport": {
+      "upstream_revision": "4e21184e01ae8017e2c036e180fe5e541fef60a0",
+      "original_sha256": "d4f4fa6f96f2cb43ffcdbf5e1d39d2ce1ebff5314d0a92413211103aae3d5957",
+      "normalized_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+      "count": 128
+    }
+  },
+  "limits": "Prompt data are not redistributed. This is input preparation, not model performance."
+}
