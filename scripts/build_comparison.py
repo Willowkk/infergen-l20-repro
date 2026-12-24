@@ -17,7 +17,7 @@ P11={'Qwen3-8B':{'vllm':(.99,1.01),'sglang':(1.01,1.00),'transformers':(.99,1.01
 WORKLOADS=('sharegpt','humaneval','govreport')
 REPORT='https://github.com/Sunt-ing/InferGen/blob/'+BASE+'/paper-repro/REPRO-REPORT.md'
 
-def build(row, receipts, cpu, legacy, retention, fig9):
+def build(row, receipts, cpu, legacy, retention, fig9, cpu_extended):
     fig,m,w=row['figure'],row['model'],row['workload']; used=[]
     def author(rel):
         path=receipts/rel
@@ -101,7 +101,11 @@ def build(row, receipts, cpu, legacy, retention, fig9):
     elif fig=='mechanism':
         entry=next((r for r in cpu['status'] if r['case']==w),None);n={'exit_code':entry['exit_code']} if entry else None
         if w=='paper_ablations_cpu': n['cases']=cpu['mechanism_cases']
-        if w=='cpu_regression': n['regression']=cpu['regression']
+        if w=='cpu_regression':
+            n['regression']=cpu['regression']
+            if cpu_extended:
+                n['suppl_regression']=cpu_extended
+                n['distinct_suite_rows_tested']=cpu['regression']['suites']+len(cpu_extended['suite_rows'])
         p={'kind':'fixture or functional invariant, not throughput'};note='Successful fixture tests support the corresponding semantics on their tested CPU configurations.' if n and n['exit_code']==0 else note
     return {'id':row['id'],'status':row['status'],'paper':{'reference':PAPER,'values':p},'author':{'references':used or [REPORT],'values':a},'independent':{'evidence':row['evidence'],'values':n},'interpretation':note}
 
@@ -114,7 +118,9 @@ def main():
     retention=json.loads((args.repo/'results/l20-lfm2-retention-01.json').read_text())
     path9=args.repo/'results/l20-lfm2-fig9-legacy-01.json'
     fig9=json.loads(path9.read_text()) if path9.is_file() else {}
-    assert legacy['upstream_sha']==retention['upstream_sha']==fig9.get('upstream_sha',BASE)==BASE
-    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy,retention,fig9) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
+    path_cpu=args.repo/'results/cpu-regression-extended-01.json'
+    cpu_extended=json.loads(path_cpu.read_text()) if path_cpu.is_file() else {}
+    assert legacy['upstream_sha']==retention['upstream_sha']==fig9.get('upstream_sha',BASE)==cpu_extended.get('upstream_sha',BASE)==BASE
+    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy,retention,fig9,cpu_extended) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
 
 if __name__=='__main__': main()

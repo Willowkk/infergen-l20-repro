@@ -106,7 +106,8 @@
       "params": {},
       "status": "Completed",
       "evidence": [
-        "results/cpu-03.json"
+        "results/cpu-03.json",
+        "results/cpu-regression-extended-01.json"
       ]
     },
     {

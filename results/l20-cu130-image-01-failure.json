@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-cu130-image-01",
+  "status": "Failed",
+  "completed_utc": "2026-12-24T11:41:11.170Z",
+  "pod_exit_code": 255,
+  "regional_image_build_passed": true,
+  "image_dependency_check_passed": true,
+  "worker_start_observed": true,
+  "trial_error_message_present": false,
+  "live_log_urls_present": false,
+  "terminal_archived_log_rows": {"std": 0, "plog_run": 0, "plog_debug": 0},
+  "startup_event_lookup": "Timed out on the first attempt; no event-based cause established.",
+  "root_cause": null,
+  "cuda_compute_verified": false,
+  "triton_kernel_verified": false,
+  "model_request_verified": false,
+  "benchmark_measured": false,
+  "next_test": "Use the same platform base that successfully launched this project's CUDA 12.8 jobs, but install the hash-locked CUDA 13 dependencies into a new, separate Python 3.12 environment during image build. This tests a different launch environment, not an attribution of this failure."
+}
