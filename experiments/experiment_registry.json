@@ -394,16 +394,18 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Blocked",
+      "status": "Partial",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
         "results/l20-lfm2-512-02-failure.json",
         "results/l20-lfm2-512-03-failure.json",
         "results/l20-lfm2-512-04-failure.json",
         "results/l20-lfm2-512-05-failure.json",
-        "results/l20-lfm2-512-06-failure.json"
+        "results/l20-lfm2-512-06-failure.json",
+        "results/l20-lfm2-native-legacy-01.json",
+        "results/l20-lfm2-pair-legacy-01-partial.json"
       ],
-      "reason": "Six attempts did not reach model timing. Attempt 06 verified CPython sources but hit SQLite TLS timeouts; a worker-readable artifact route is needed."
+      "reason": "Three upstream incremental rounds on a legacy CUDA 12.8 stack. A separate paired attempt timed out before finishing the third recompute round. No checked paired result or target stack result."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

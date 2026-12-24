@@ -807,7 +807,7 @@
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
-      "status": "Blocked",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -849,11 +849,28 @@
           "results/l20-lfm2-512-03-failure.json",
           "results/l20-lfm2-512-04-failure.json",
           "results/l20-lfm2-512-05-failure.json",
-          "results/l20-lfm2-512-06-failure.json"
+          "results/l20-lfm2-512-06-failure.json",
+          "results/l20-lfm2-native-legacy-01.json",
+          "results/l20-lfm2-pair-legacy-01-partial.json"
         ],
-        "values": null
+        "values": {
+          "compatibility_stack_only": true,
+          "recompute": null,
+          "incremental": {
+            "median_latency_s": 7.881,
+            "throughput_tok_s": 129.93,
+            "round_latency_s": [
+              7.881,
+              7.88,
+              7.881
+            ],
+            "speedup_over_recompute": null
+          },
+          "incremental_delta_vs_paper_pct": 87.64,
+          "incremental_delta_vs_author_pct": 94.54
+        }
       },
-      "interpretation": "Six attempts did not reach model timing. Attempt 06 verified CPython sources but hit SQLite TLS timeouts; a worker-readable artifact route is needed."
+      "interpretation": "Partial: the actual native arm ran, with three timed repeats. Hardware and software differ from reference, and their individual effects are not isolated. No paired speedup is asserted."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

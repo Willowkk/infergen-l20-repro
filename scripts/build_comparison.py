@@ -17,7 +17,7 @@ P11={'Qwen3-8B':{'vllm':(.99,1.01),'sglang':(1.01,1.00),'transformers':(.99,1.01
 WORKLOADS=('sharegpt','humaneval','govreport')
 REPORT='https://github.com/Sunt-ing/InferGen/blob/'+BASE+'/paper-repro/REPRO-REPORT.md'
 
-def build(row, receipts, cpu):
+def build(row, receipts, cpu, legacy):
     fig,m,w=row['figure'],row['model'],row['workload']; used=[]
     def author(rel):
         path=receipts/rel
@@ -46,6 +46,13 @@ def build(row, receipts, cpu):
         L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
         a={'recompute':y.get('recompute_torch_compile',{}).get(L),'incremental':z['table1_and_fig8ab']['infergen_incremental_native'].get(L)}
+        if m=='LFM2-2.6B' and L=='512':
+            inc=legacy['upstream_receipt']['infergen_incremental_native'][L]
+            measured=inc['median_latency_s']; archived=a['incremental']['median_latency_s']
+            n={'compatibility_stack_only':True, 'recompute':None, 'incremental':inc,
+               'incremental_delta_vs_paper_pct':round(100*(measured/p['incremental_s']-1),2),
+               'incremental_delta_vs_author_pct':round(100*(measured/archived-1),2)}
+            note='Partial: the actual native arm ran, with three timed repeats. Hardware and software differ from reference, and their individual effects are not isolated. No paired speedup is asserted.'
     elif fig=='fig8cd':
         b=w.rsplit('-b',1)[1]; k='bs'+b; p={'ratio':{('Qwen3-8B','1'):1.34,('Qwen3-8B','16'):7.52,('LFM2-2.6B','1'):1.35,('LFM2-2.6B','16'):9.17}[m,b]}
         y=author(f'table1_fig8/{m}-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')['fig8cd_kernel_ablation']
@@ -89,6 +96,8 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('upstream',type=Path);cli.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=cli.parse_args()
     registry=json.loads((args.repo/'experiments/experiment_registry.json').read_text());cpu=json.loads((args.repo/'results/cpu-03.json').read_text())
     assert registry['upstream_sha']==cpu['upstream_sha']==BASE
-    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
+    legacy=json.loads((args.repo/'results/l20-lfm2-native-legacy-01.json').read_text())
+    assert legacy['upstream_sha']==BASE
+    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
 
 if __name__=='__main__': main()

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-pair-legacy-01",
+  "status": "Partial",
+  "requested_rounds_per_arm": 3,
+  "recompute_seconds": [
+    32.594,
+    33.035
+  ],
+  "incremental_seconds": [],
+  "process_exit_code": 124,
+  "time_limit_s": 120,
+  "note": "Legacy GPU environment and process-local Python 3.11 compatibility shim. Timed out during recompute; do not combine these two rounds with the separately measured incremental arm."
+}
