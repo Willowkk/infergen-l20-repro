@@ -6,4 +6,5 @@
 - Archived designated-host CPU mechanism checks, a 12-family audit, and six cold-process timings per NanoGPT model across both paths.
 - Verified same-node four-L20 NCCL scalar all-reduce with peer-to-peer transport disabled; no TP=4 model timing.
 - Archived one same-L20 LFM2 512-token `torch.compile` vs InferGen paired result (4.20×) on the compatibility stack, separately from the target CUDA 13 stack and from supplementary experiments.
-- Hash-verified the 202-package CUDA 13 candidate lock; installed GPU runtime and full paper matrix are still pending.
+- Ran LFM2 Figure 9's three workloads and nine arms with verified Rust scheduling on L20 in the CUDA 12.8 compatibility environment; each arm has one timed run and remains Partial.
+- Added a separate digest-pinned CUDA 13 image route and explicit Triton kernel and multi-rank BF16 communication gates. The exact offline-lock runtime and full paper matrix remain pending.
