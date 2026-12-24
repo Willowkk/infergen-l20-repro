@@ -28,6 +28,11 @@ def main():
     y = x @ x
     torch.cuda.synchronize()
     assert bool((y == 256).all().item())
+    print(json.dumps({'check': 'bf16-local', 'rank': rank, 'gpu': prop.name,
+                      'cuda': torch.version.cuda, 'ok': True}), flush=True)
+    if rank == 0:
+        subprocess.run(['nvidia-smi', '--query-gpu=name,driver_version,memory.total,memory.free', '--format=csv'], check=True)
+        subprocess.run(['nvidia-smi', 'topo', '-m'], check=True)
     collective = None
     if n > 1:
         import torch.distributed as dist
@@ -41,9 +46,6 @@ def main():
                       'torch': torch.__version__, 'gpu': prop.name, 'visible': n,
                       'compute_capability': [prop.major, prop.minor], 'memory_bytes': prop.total_memory,
                       'nccl_sum': collective, 'ok': True}), flush=True)
-    if rank == 0:
-        subprocess.run(['nvidia-smi', '--query-gpu=name,driver_version,memory.total,memory.free', '--format=csv'], check=True)
-        subprocess.run(['nvidia-smi', 'topo', '-m'], check=True)
     if a.extensions or a.model:
         import triton
         import vllm

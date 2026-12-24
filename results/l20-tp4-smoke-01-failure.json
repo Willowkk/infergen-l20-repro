@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-tp4-smoke-01",
+  "kind": "same-host communication preflight",
+  "hardware_allocation": "one worker with four NVIDIA L20s",
+  "rank_count": 4,
+  "operation": "all-reduce one integer, expected sum 10",
+  "timeout_ms": 90000,
+  "rank_timeouts": [0,1,2,3],
+  "pod_exit_code": 1,
+  "status": "Failed",
+  "first_actionable_error": "ProcessGroupNCCL watchdog reported ALLREDUCE timeout before returning any valid rank receipt.",
+  "diagnostic_signals": ["NCCL reported no InfiniBand device", "NCCL fell back from cuMem host allocation to shared memory"],
+  "limits": "These two transport messages are observations, not a verified root cause. The Qwen3-30B-A3B model was not loaded and no Figure 6 data were measured."
+}

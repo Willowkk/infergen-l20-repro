@@ -397,9 +397,10 @@
       "status": "Failed",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
-        "results/l20-lfm2-512-02-failure.json"
+        "results/l20-lfm2-512-02-failure.json",
+        "results/l20-lfm2-512-03-failure.json"
       ],
-      "reason": "Second worker passed source retrieval and failed on the pinned interpreter download."
+      "reason": "Generated wrapper syntax failure reproduced locally after the third attempt."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
@@ -548,8 +549,11 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Blocked",
+      "evidence": [
+        "results/l20-tp4-smoke-01-failure.json"
+      ],
+      "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
     },
     {
       "id": "fig6-qwen3-30b-a3b-humaneval",
@@ -575,8 +579,11 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Blocked",
+      "evidence": [
+        "results/l20-tp4-smoke-01-failure.json"
+      ],
+      "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
     },
     {
       "id": "fig6-qwen3-30b-a3b-govreport",
@@ -602,8 +609,11 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Blocked",
+      "evidence": [
+        "results/l20-tp4-smoke-01-failure.json"
+      ],
+      "reason": "Same-host four-card NCCL preflight timed out; model not loaded."
     },
     {
       "id": "fig6-qwen3.5-4b-sharegpt",

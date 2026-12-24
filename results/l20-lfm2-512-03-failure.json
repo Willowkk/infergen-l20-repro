@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-512-03",
+  "kind": "table1_fig8ab",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "runner_commit": "ae6273459fdcfae7337b8866a92f9617ba52d6c1",
+  "status": "Failed",
+  "pod_exit_code": 2,
+  "first_actionable_error": "Unexpected EOF while looking for matching double quote in generated submission wrapper. Reproduced with bash -n on the persisted wrapper.",
+  "remediation": "Build the wrapper from scratch with fixed line boundaries and require local bash -n before platform preflight.",
+  "measured_rounds": 0
+}

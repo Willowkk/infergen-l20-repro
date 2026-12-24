@@ -10,7 +10,8 @@
 - With Python 3.12, CPU PyTorch, Triton and the built Rust extension: all structural checks passed and the selected 26 regression entries reported zero regressions (15 entries outside the slice). The source examples verified bounded state, cross-layer KV sharing, divergent COW branches, and looped state isolation. The §7.4 sample derived eight plans, used Replay for two, and rejected two non-causal fixtures. [CPU receipt](results/cpu-03.json).
 - Table 5: NanoGPT #41 Native 4.549 s / vLLM codegen 3.095 s; #85 Native 5.909 s / vLLM codegen 3.679 s, each median of three cold processes. These are CPU code generation times, not GPU throughput. The causes of the large differences relative to the author’s 8-thread vLLM codegen times are not isolated.
 - L20 retry 02 got past the previous Git failure. After the NVIDIA compatibility archive passed its checksum, the Python 3.12 download timed out at 17,793,855/31,010,528 bytes, then reset. The job exited 35 before model loading. [Failure receipt](results/l20-lfm2-512-02-failure.json). Next attempt adds resumable transport for the same verified artifact.
-- One TP=4 prerequisite job has been submitted for topology and NCCL on a single four-L20 worker. This is separate from the Qwen3-30B-A3B benchmark.
+- The single-worker, four-L20 prerequisite reached all four ranks, but NCCL's first all-reduce timed out on every rank (90 s). [Failure receipt](results/l20-tp4-smoke-01-failure.json). Investigate transport separately; Qwen3-30B-A3B performance remains unmeasured.
+- L20 attempt 03 failed in the generated job wrapper with an unmatched quote before any download resumed. This was independently reproduced with `bash -n`; syntax-check the whole generated wrapper before submitting again. [Failure receipt](results/l20-lfm2-512-03-failure.json).
 - Resume by checking for receipts and existing active jobs; do not treat a started container as a successful performance run.
 
 ## Kickoff
