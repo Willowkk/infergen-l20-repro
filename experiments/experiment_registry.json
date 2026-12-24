@@ -394,11 +394,12 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
+      "status": "Failed",
       "evidence": [
-        "results/l20-lfm2-512-01-failure.json"
+        "results/l20-lfm2-512-01-failure.json",
+        "results/l20-lfm2-512-02-failure.json"
       ],
-      "reason": "Retry started on an L20; entering isolated environment setup. No timed result yet."
+      "reason": "Second worker passed source retrieval and failed on the pinned interpreter download."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

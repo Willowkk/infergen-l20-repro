@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-512-02",
+  "kind": "table1_fig8ab",
+  "model": "LFM2-2.6B",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "runner_commit": "b67826cc58325589041e287cc370da15c30abd21",
+  "container_started_utc": "2026-12-24T08:57:29Z",
+  "completed_utc": "2026-12-24T09:01:05.056Z",
+  "status": "Failed",
+  "pod_exit_code": 35,
+  "observations": {"gpu":"NVIDIA L20","memory_mib":46068,"driver":"535.261.03","uncorrected_volatile_ecc":0,"cuda_compatibility_package_checksum_verified":true},
+  "last_confirmed_stage": "Isolated environment setup; Git clone was removed from entrypoint and the official source archive was fetched.",
+  "first_actionable_error": "Python 3.12 archive download timed out after 17,793,855 of 31,010,528 bytes, then the connection reset. No Python interpreter or CUDA 13 arithmetic was reached.",
+  "measured_rounds": 0
+}

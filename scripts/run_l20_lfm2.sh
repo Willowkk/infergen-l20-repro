@@ -30,7 +30,12 @@ if [[ ${INFERGEN_ENABLE_CUDA_COMPAT:-0} = 1 ]]; then
 fi
 printf '%s\n' 'INFERGEN_PHASE=isolated_environment'
 if [[ -z ${INFERGEN_PYTHON312:-} ]]; then
-    fetch 160 'https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz' python312.tar.gz
+    # The default resumable transfer is for a pinned GitHub release whose digest is verified below.
+    python_url=${INFERGEN_PYTHON_ARCHIVE_URL:-https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz}
+    for attempt in 1 2 3 4; do
+        curl -fLsS -C - --connect-timeout 20 --max-time 210 "$python_url" -o python312.tar.gz || true
+        if verify 482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad python312.tar.gz; then break; fi
+    done
     verify 482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad python312.tar.gz
     tar -xf python312.tar.gz
     INFERGEN_PYTHON312=$work/python/bin/python3.12
