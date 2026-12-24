@@ -1,0 +1,136 @@
+{
+  "source": "independent_measurement",
+  "scope": "synthetic CPU allocator mechanism only",
+  "run_id": "cpu-cow-copy-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "python": "3.12.16",
+  "torch": "2.14.0+cpu",
+  "architecture": "x86_64",
+  "logical_cpus": 8,
+  "dtype": "bfloat16",
+  "threads": 1,
+  "started_utc": "2026-12-24T12:42:27.031765+00:00",
+  "finished_utc": "2026-12-24T12:42:28.130328+00:00",
+  "measurements": [
+    {
+      "prefix_rows": 512,
+      "page_rows": 16,
+      "row_bytes": 2048,
+      "remaining_shared_pages": 30,
+      "fork_by_reference": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 0,
+        "history_copy_calls": 0,
+        "new_copy_calls": 0
+      },
+      "first_partial_write": {
+        "history_payload_bytes": 32768,
+        "new_payload_bytes": 2048,
+        "history_copy_calls": 1,
+        "new_copy_calls": 1
+      },
+      "second_partial_write": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 2048,
+        "history_copy_calls": 0,
+        "new_copy_calls": 1
+      },
+      "aligned_full_page_write": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 32768,
+        "history_copy_calls": 0,
+        "new_copy_calls": 1
+      },
+      "eager_dense_snapshot_copy": {
+        "history_payload_bytes": 1048576,
+        "new_payload_bytes": 0,
+        "history_copy_calls": 32,
+        "new_copy_calls": 0
+      },
+      "parent_unchanged": true
+    },
+    {
+      "prefix_rows": 2048,
+      "page_rows": 16,
+      "row_bytes": 2048,
+      "remaining_shared_pages": 126,
+      "fork_by_reference": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 0,
+        "history_copy_calls": 0,
+        "new_copy_calls": 0
+      },
+      "first_partial_write": {
+        "history_payload_bytes": 32768,
+        "new_payload_bytes": 2048,
+        "history_copy_calls": 1,
+        "new_copy_calls": 1
+      },
+      "second_partial_write": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 2048,
+        "history_copy_calls": 0,
+        "new_copy_calls": 1
+      },
+      "aligned_full_page_write": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 32768,
+        "history_copy_calls": 0,
+        "new_copy_calls": 1
+      },
+      "eager_dense_snapshot_copy": {
+        "history_payload_bytes": 4194304,
+        "new_payload_bytes": 0,
+        "history_copy_calls": 128,
+        "new_copy_calls": 0
+      },
+      "parent_unchanged": true
+    },
+    {
+      "prefix_rows": 8192,
+      "page_rows": 16,
+      "row_bytes": 2048,
+      "remaining_shared_pages": 510,
+      "fork_by_reference": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 0,
+        "history_copy_calls": 0,
+        "new_copy_calls": 0
+      },
+      "first_partial_write": {
+        "history_payload_bytes": 32768,
+        "new_payload_bytes": 2048,
+        "history_copy_calls": 1,
+        "new_copy_calls": 1
+      },
+      "second_partial_write": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 2048,
+        "history_copy_calls": 0,
+        "new_copy_calls": 1
+      },
+      "aligned_full_page_write": {
+        "history_payload_bytes": 0,
+        "new_payload_bytes": 32768,
+        "history_copy_calls": 0,
+        "new_copy_calls": 1
+      },
+      "eager_dense_snapshot_copy": {
+        "history_payload_bytes": 16777216,
+        "new_payload_bytes": 0,
+        "history_copy_calls": 512,
+        "new_copy_calls": 0
+      },
+      "parent_unchanged": true
+    }
+  ],
+  "unit": "payload bytes written by observed aten.copy_ calls, not memory-bus or storage traffic",
+  "probe_sha256": "aa58cf751541cb43908bedeb4c24796b4adcc9920899a81f8369b85f54b4b03d",
+  "upstream_allocator_sha256": "b19a5b06ce186e43bc6b25b9ea0cfb0dd6ecfc0f7e3139fb43eb9f0c853fdfd8",
+  "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=\"$UPSTREAM\" python scripts/cow_copy_probe.py --run-id cpu-cow-copy-02 --upstream-sha e2a69855bb0de3663abef45b182dbc20e01dac01 --out receipt.json",
+  "prior_attempt": {
+    "run_id": "cpu-cow-copy-01",
+    "exit_code": 1,
+    "error": "Probe omitted the operand argument to BlockAllocator.write_chunk; no final receipt. Upstream unchanged."
+  }
+}

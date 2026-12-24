@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Verified four-rank, same-host 32 MiB BF16 NCCL all-reduces on four L20s in the compatibility stack. No model inference is implied.
+- Observed the actual COW and dense-copy tensor payloads at three prefix lengths on the designated CPU, preserving the first probe's argument failure.
+
 - Resolved an independent Linux CPython 3.12 SGLang/CUDA 13 hash lock. Preserved the initial `timm` conflict and the explicit CUDA Vision/Audio pins in the environment notes; installation and inference are not yet verified.
 
 - Published the fixed-revision 84-case registry, a three-source comparison index, and a Chinese HTML report.

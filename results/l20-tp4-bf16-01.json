@@ -1,0 +1,138 @@
+{
+  "source": "independent_measurement",
+  "scope": "compatibility-stack collective, not model tensor parallelism",
+  "run_id": "l20-tp4-bf16-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "probe_sha256": "9045602a7df69b91e18e52c9ec16fb3127487d1a9a037374569feebd78f2c01d",
+  "platform_state": "done",
+  "pod_exit_code": 0,
+  "pod_started_utc": "2026-12-24T12:39:42.000Z",
+  "completed_utc": "2026-12-24T12:40:44.416Z",
+  "same_host": true,
+  "cuda_torch_build": "12.8",
+  "driver": "535.261.03",
+  "nccl": "2.28.9+cuda12.9",
+  "nccl_p2p_disabled": true,
+  "command": "NCCL_P2P_DISABLE=1 torchrun --standalone --nproc-per-node=4 scripts/gpu_smoke.py --gpus 4 --collective-mib 32",
+  "timed_repeats_per_rank": 3,
+  "untimed_warmups": 1,
+  "bf16_collectives": [
+    {
+      "check": "nccl-bf16",
+      "rank": 0,
+      "payload_mib": 32,
+      "timings_s": [
+        0.016680043190717697,
+        0.014562608674168587,
+        0.015963640064001083
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 1,
+      "payload_mib": 32,
+      "timings_s": [
+        0.01560899242758751,
+        0.015740027651190758,
+        0.015296578407287598
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 2,
+      "payload_mib": 32,
+      "timings_s": [
+        0.016491984948515892,
+        0.014740075916051865,
+        0.015981441363692284
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 3,
+      "payload_mib": 32,
+      "timings_s": [
+        0.015959959477186203,
+        0.015263626351952553,
+        0.01555241271853447
+      ],
+      "expected_sum": 10,
+      "ok": true
+    }
+  ],
+  "device_checks": [
+    {
+      "check": "bf16-gemm",
+      "rank": 0,
+      "cuda": "12.8",
+      "torch": "2.11.0+cu128",
+      "gpu": "NVIDIA L20",
+      "visible": 4,
+      "compute_capability": [
+        8,
+        9
+      ],
+      "memory_bytes": 47810936832,
+      "nccl_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "bf16-gemm",
+      "rank": 1,
+      "cuda": "12.8",
+      "torch": "2.11.0+cu128",
+      "gpu": "NVIDIA L20",
+      "visible": 4,
+      "compute_capability": [
+        8,
+        9
+      ],
+      "memory_bytes": 47810936832,
+      "nccl_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "bf16-gemm",
+      "rank": 2,
+      "cuda": "12.8",
+      "torch": "2.11.0+cu128",
+      "gpu": "NVIDIA L20",
+      "visible": 4,
+      "compute_capability": [
+        8,
+        9
+      ],
+      "memory_bytes": 47810936832,
+      "nccl_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "bf16-gemm",
+      "rank": 3,
+      "cuda": "12.8",
+      "torch": "2.11.0+cu128",
+      "gpu": "NVIDIA L20",
+      "visible": 4,
+      "compute_capability": [
+        8,
+        9
+      ],
+      "memory_bytes": 47810936832,
+      "nccl_sum": 10,
+      "ok": true
+    }
+  ],
+  "per_round_max_rank_time_s": [
+    0.016680043190717697,
+    0.015740027651190758,
+    0.015981441363692284
+  ],
+  "median_of_round_max_rank_time_s": 0.015981441363692284,
+  "limitations": "No vLLM inference, no 30B weights, no CUDA 13 stack. No isolated attribution of transport factors."
+}
