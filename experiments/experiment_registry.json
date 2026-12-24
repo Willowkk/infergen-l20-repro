@@ -394,14 +394,15 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
+      "status": "Failed",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
         "results/l20-lfm2-512-02-failure.json",
         "results/l20-lfm2-512-03-failure.json",
-        "results/l20-lfm2-512-04-failure.json"
+        "results/l20-lfm2-512-04-failure.json",
+        "results/l20-lfm2-512-05-failure.json"
       ],
-      "reason": "Official Python 3.12.12 source checksum passed on the worker; isolated interpreter build in progress."
+      "reason": "Python source built, but isolated binary missed _sqlite3; next build includes isolated SQLite."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

@@ -34,6 +34,14 @@ if [[ -z ${INFERGEN_PYTHON312:-} && ${INFERGEN_BUILD_PYTHON:-0} = 1 ]]; then
     fetch 360 https://www.python.org/ftp/python/3.12.12/Python-3.12.12.tar.xz python-src.tar.xz
     verify fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4 python-src.tar.xz
     tar -xf python-src.tar.xz
+    printf '%s\n' 'INFERGEN_PHASE=build_local_sqlite'
+    fetch 120 https://www.sqlite.org/2026/sqlite-autoconf-3510300.tar.gz sqlite-src.tar.gz
+    verify 81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a sqlite-src.tar.gz
+    tar -xf sqlite-src.tar.gz
+    sqlite="$work/sqlite-autoconf-3510300"
+    cc -O2 -fPIC -DSQLITE_ENABLE_COLUMN_METADATA -c "$sqlite/sqlite3.c" -o "$sqlite/sqlite3.o"
+    ar rcs "$sqlite/libsqlite3.a" "$sqlite/sqlite3.o"
+    export LIBSQLITE3_CFLAGS="-I$sqlite" LIBSQLITE3_LIBS="$sqlite/libsqlite3.a -ldl -lm -lpthread"
     (
         cd Python-3.12.12
         ./configure --prefix="$work/python-built" --with-ensurepip=install

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-512-05",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "runner_commit": "28bd997d419129bb02a2bd05b152b5b976aa1058",
+  "status": "Failed",
+  "container_started_utc": "2026-12-24T09:39:47Z",
+  "completed_utc": "2026-12-24T09:44:46.658Z",
+  "first_actionable_error": "ModuleNotFoundError: No module named '_sqlite3' during the post-build interpreter check.",
+  "last_confirmed_stage": "Official CPython 3.12.12 source SHA-256 verified; isolated Python executed its post-build import check. CUDA 13 package and model inference were not exercised.",
+  "remediation": "Build SQLite as a position-independent archive under the job scratch directory and explicitly link the Python extension. Do not modify host packages.",
+  "measured_rounds": 0
+}
