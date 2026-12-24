@@ -25,4 +25,6 @@ python scripts/gpu_smoke.py --gpus 1 --extensions --model "$LOCAL_QWEN3_SNAPSHOT
 torchrun --standalone --nproc-per-node=4 scripts/gpu_smoke.py --gpus 4 --extensions
 ```
 
+The [candidate main lock](l20-cu130-linux-x86_64.lock) covers CPython 3.12 on Linux x86-64 (glibc 2.35 or newer). A local wheel for each of its 202 pinned packages was verified against a locked SHA-256. This is not an installation or CUDA result. On Linux with the target interpreter, use `python -m pip download --require-hashes --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cu130 -r environments/l20-cu130-linux-x86_64.lock -d wheelhouse`, then install with `--no-index --find-links wheelhouse --require-hashes -r environments/l20-cu130-linux-x86_64.lock`. Keep the published lock and private wheel files separate.
+
 Before benchmarking, record hardware, CUDA and package versions; verify health including ECC; save package lock/list and check `pip check`; record HF weight/tokenizer revisions and dataset hashes. Supply model snapshots and dataset JSON via approved local caches; never commit either. Validate persistence from another process or after the job exits. Benchmarks run only after these checks.

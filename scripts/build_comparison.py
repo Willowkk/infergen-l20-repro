@@ -47,12 +47,12 @@ def build(row, receipts, cpu, legacy):
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
         a={'recompute':y.get('recompute_torch_compile',{}).get(L),'incremental':z['table1_and_fig8ab']['infergen_incremental_native'].get(L)}
         if m=='LFM2-2.6B' and L=='512':
-            inc=legacy['upstream_receipt']['infergen_incremental_native'][L]
-            measured=inc['median_latency_s']; archived=a['incremental']['median_latency_s']
-            n={'compatibility_stack_only':True, 'recompute':None, 'incremental':inc,
-               'incremental_delta_vs_paper_pct':round(100*(measured/p['incremental_s']-1),2),
-               'incremental_delta_vs_author_pct':round(100*(measured/archived-1),2)}
-            note='Partial: the actual native arm ran, with three timed repeats. Hardware and software differ from reference, and their individual effects are not isolated. No paired speedup is asserted.'
+            result=legacy['reference_result']; rec=result['recompute_torch_compile'][L]; inc=result['infergen_incremental_native'][L]
+            assert len(rec['round_latency_s'])==len(inc['round_latency_s'])==3
+            n={'compatibility_stack_only':True, 'recompute':rec, 'incremental':inc, 'paired_ratio':legacy['paired_ratio'],
+               'delta_vs_paper_pct':{k:round(100*(v['median_latency_s']/p[k+'_s']-1),2) for k,v in [('recompute',rec),('incremental',inc)]},
+               'delta_vs_author_pct':{k:round(100*(v['median_latency_s']/a[k]['median_latency_s']-1),2) for k,v in [('recompute',rec),('incremental',inc)]}}
+            note='Partial: the same L20 and inputs gave three measurements per arm; incremental was faster at this point. The software differs and generated token agreement was not recorded. Absolute latencies are higher in both arms; individual hardware and software effects are not isolated.'
     elif fig=='fig8cd':
         b=w.rsplit('-b',1)[1]; k='bs'+b; p={'ratio':{('Qwen3-8B','1'):1.34,('Qwen3-8B','16'):7.52,('LFM2-2.6B','1'):1.35,('LFM2-2.6B','16'):9.17}[m,b]}
         y=author(f'table1_fig8/{m}-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')['fig8cd_kernel_ablation']
@@ -96,7 +96,7 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('upstream',type=Path);cli.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=cli.parse_args()
     registry=json.loads((args.repo/'experiments/experiment_registry.json').read_text());cpu=json.loads((args.repo/'results/cpu-03.json').read_text())
     assert registry['upstream_sha']==cpu['upstream_sha']==BASE
-    legacy=json.loads((args.repo/'results/l20-lfm2-native-legacy-01.json').read_text())
+    legacy=json.loads((args.repo/'results/l20-lfm2-pair-legacy-02.json').read_text())
     assert legacy['upstream_sha']==BASE
     print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
 

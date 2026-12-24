@@ -851,26 +851,42 @@
           "results/l20-lfm2-512-05-failure.json",
           "results/l20-lfm2-512-06-failure.json",
           "results/l20-lfm2-native-legacy-01.json",
-          "results/l20-lfm2-pair-legacy-01-partial.json"
+          "results/l20-lfm2-pair-legacy-01-partial.json",
+          "results/l20-lfm2-pair-legacy-02.json"
         ],
         "values": {
           "compatibility_stack_only": true,
-          "recompute": null,
-          "incremental": {
-            "median_latency_s": 7.881,
-            "throughput_tok_s": 129.93,
+          "recompute": {
+            "median_latency_s": 33.124,
+            "throughput_tok_s": 30.91,
             "round_latency_s": [
-              7.881,
-              7.88,
-              7.881
-            ],
-            "speedup_over_recompute": null
+              32.58,
+              33.124,
+              33.411
+            ]
           },
-          "incremental_delta_vs_paper_pct": 87.64,
-          "incremental_delta_vs_author_pct": 94.54
+          "incremental": {
+            "median_latency_s": 7.882,
+            "throughput_tok_s": 129.92,
+            "round_latency_s": [
+              7.882,
+              7.882,
+              7.882
+            ],
+            "speedup_over_recompute": 4.2
+          },
+          "paired_ratio": 4.202486678507993,
+          "delta_vs_paper_pct": {
+            "recompute": 81.01,
+            "incremental": 87.67
+          },
+          "delta_vs_author_pct": {
+            "recompute": 83.18,
+            "incremental": 94.57
+          }
         }
       },
-      "interpretation": "Partial: the actual native arm ran, with three timed repeats. Hardware and software differ from reference, and their individual effects are not isolated. No paired speedup is asserted."
+      "interpretation": "Partial: the same L20 and inputs gave three measurements per arm; incremental was faster at this point. The software differs and generated token agreement was not recorded. Absolute latencies are higher in both arms; individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
