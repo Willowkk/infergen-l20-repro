@@ -227,8 +227,11 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Failed",
+      "evidence": [
+        "results/cpu-lfm2-fp32-guarded-01.json"
+      ],
+      "reason": "Full checkpoint verified; guarded native FP32 attempt failed at mmap before timing. No valid rounds and no uncapped measurement."
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",

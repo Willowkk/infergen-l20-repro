@@ -592,7 +592,7 @@
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",
-      "status": "Pending",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -610,10 +610,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-lfm2-fp32-guarded-01.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "The verified checkpoint failed to mmap under a 10.5 GiB address-space guard before timing. No valid repeats; physical RSS and uncapped feasibility were not measured."
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",

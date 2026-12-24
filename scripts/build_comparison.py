@@ -29,6 +29,8 @@ def build(row, receipts, cpu, legacy, retention, fig9, cpu_extended):
     if fig=='table5':
         p=dict(zip(('native_s','vllm_codegen_s'),P5[m])); y=author(f'table5/{m}.json')
         a={k:y.get(k,{}).get('median_total_s') for k in ('native','vllm')}
+        if m=='LFM2-2.6B' and row['status']=='Failed':
+            note='The verified checkpoint failed to mmap under a 10.5 GiB address-space guard before timing. No valid repeats; physical RSS and uncapped feasibility were not measured.'
         if m in cpu['table5']:
             rounds={k:[r['total_s'] for r in rr if r['ok']] for k,rr in cpu['table5'][m].items()}
             n={k:{'seconds':v,'median':median(v) if len(v)>=3 else None} for k,v in rounds.items()}
