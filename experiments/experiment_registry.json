@@ -1,0 +1,1679 @@
+{
+  "schema_version": 1,
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "statuses": [
+    "Pending",
+    "Preparing",
+    "Queued",
+    "Running",
+    "Completed",
+    "Failed",
+    "Blocked",
+    "Partial",
+    "Unmeasured"
+  ],
+  "experiments": [
+    {
+      "id": "mechanism-fixtures-running_example",
+      "stage": "P0",
+      "figure": "mechanism",
+      "model": "fixtures",
+      "workload": "running_example",
+      "backends": [
+        "native"
+      ],
+      "hardware": "Linux CPU",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "mechanism-fixtures-paper_ablations_cpu",
+      "stage": "P0",
+      "figure": "mechanism",
+      "model": "fixtures",
+      "workload": "paper_ablations_cpu",
+      "backends": [
+        "native"
+      ],
+      "hardware": "Linux CPU",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "mechanism-fixtures-state_table",
+      "stage": "P0",
+      "figure": "mechanism",
+      "model": "fixtures",
+      "workload": "state_table",
+      "backends": [
+        "native"
+      ],
+      "hardware": "Linux CPU",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "mechanism-fixtures-structural_gate",
+      "stage": "P0",
+      "figure": "mechanism",
+      "model": "fixtures",
+      "workload": "structural_gate",
+      "backends": [
+        "native"
+      ],
+      "hardware": "Linux CPU",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "mechanism-fixtures-no_arch_dispatch",
+      "stage": "P0",
+      "figure": "mechanism",
+      "model": "fixtures",
+      "workload": "no_arch_dispatch",
+      "backends": [
+        "native"
+      ],
+      "hardware": "Linux CPU",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "mechanism-fixtures-cpu_regression",
+      "stage": "P0",
+      "figure": "mechanism",
+      "model": "fixtures",
+      "workload": "cpu_regression",
+      "backends": [
+        "native"
+      ],
+      "hardware": "Linux CPU",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "sec74-12-small-configs-fp32-audit",
+      "stage": "P0",
+      "figure": "sec74",
+      "model": "12-small-configs",
+      "workload": "fp32-audit",
+      "backends": [
+        "native"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "max_rel": 0.0001
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-qwen3-8b-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "Qwen3-8B",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-qwen3-30b-a3b-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "Qwen3-30B-A3B",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-qwen3.5-4b-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "Qwen3.5-4B",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-zamba2-2.7b-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "Zamba2-2.7B",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-lfm2-2.6b-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "LFM2-2.6B",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-gemma3n-e2b-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "Gemma3n-E2B",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-ouro-2.6b-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "Ouro-2.6B",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-nanogpt41-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "NanoGPT41",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table5-nanogpt85-cold-compile",
+      "stage": "P0",
+      "figure": "table5",
+      "model": "NanoGPT85",
+      "workload": "cold-compile",
+      "backends": [
+        "native",
+        "vllm-codegen"
+      ],
+      "hardware": "Linux CPU",
+      "params": {
+        "threads": 8,
+        "batch": 1,
+        "prompt_tokens": 16,
+        "rounds": 3
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table1-fig8ab-qwen3-8b-govreport-512",
+      "stage": "P1",
+      "figure": "table1-fig8ab",
+      "model": "Qwen3-8B",
+      "workload": "govreport-512",
+      "backends": [
+        "torch.compile-recompute",
+        "native"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 512,
+        "requests": 8,
+        "output_tokens": 128,
+        "batch": 1,
+        "dtype": "BF16"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table1-fig8ab-qwen3-8b-govreport-2048",
+      "stage": "P1",
+      "figure": "table1-fig8ab",
+      "model": "Qwen3-8B",
+      "workload": "govreport-2048",
+      "backends": [
+        "torch.compile-recompute",
+        "native"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 2048,
+        "requests": 8,
+        "output_tokens": 128,
+        "batch": 1,
+        "dtype": "BF16"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table1-fig8ab-qwen3-8b-govreport-8192",
+      "stage": "P1",
+      "figure": "table1-fig8ab",
+      "model": "Qwen3-8B",
+      "workload": "govreport-8192",
+      "backends": [
+        "torch.compile-recompute",
+        "native"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 8192,
+        "requests": 8,
+        "output_tokens": 128,
+        "batch": 1,
+        "dtype": "BF16"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
+      "stage": "P1",
+      "figure": "table1-fig8ab",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-512",
+      "backends": [
+        "torch.compile-recompute",
+        "native"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 512,
+        "requests": 8,
+        "output_tokens": 128,
+        "batch": 1,
+        "dtype": "BF16"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
+      "stage": "P1",
+      "figure": "table1-fig8ab",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-2048",
+      "backends": [
+        "torch.compile-recompute",
+        "native"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 2048,
+        "requests": 8,
+        "output_tokens": 128,
+        "batch": 1,
+        "dtype": "BF16"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",
+      "stage": "P1",
+      "figure": "table1-fig8ab",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-8192",
+      "backends": [
+        "torch.compile-recompute",
+        "native"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 8192,
+        "requests": 8,
+        "output_tokens": 128,
+        "batch": 1,
+        "dtype": "BF16"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3-8b-sharegpt",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3-8B",
+      "workload": "sharegpt",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 256,
+        "max_output": 512,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3-8b-humaneval",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3-8B",
+      "workload": "humaneval",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 164,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3-8b-govreport",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3-8B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 64,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3-30b-a3b-sharegpt",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3-30B-A3B",
+      "workload": "sharegpt",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "4× L20 (same host)",
+      "params": {
+        "tp": 4,
+        "requests": 256,
+        "max_output": 512,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3-30b-a3b-humaneval",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3-30B-A3B",
+      "workload": "humaneval",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "4× L20 (same host)",
+      "params": {
+        "tp": 4,
+        "requests": 164,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3-30b-a3b-govreport",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3-30B-A3B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "4× L20 (same host)",
+      "params": {
+        "tp": 4,
+        "requests": 64,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3.5-4b-sharegpt",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3.5-4B",
+      "workload": "sharegpt",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 256,
+        "max_output": 512,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3.5-4b-humaneval",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3.5-4B",
+      "workload": "humaneval",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 164,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-qwen3.5-4b-govreport",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Qwen3.5-4B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 64,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-zamba2-2.7b-sharegpt",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Zamba2-2.7B",
+      "workload": "sharegpt",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 256,
+        "max_output": 512,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-zamba2-2.7b-humaneval",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Zamba2-2.7B",
+      "workload": "humaneval",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 164,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-zamba2-2.7b-govreport",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Zamba2-2.7B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 64,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-lfm2-2.6b-sharegpt",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "LFM2-2.6B",
+      "workload": "sharegpt",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 256,
+        "max_output": 512,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-lfm2-2.6b-humaneval",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "LFM2-2.6B",
+      "workload": "humaneval",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 164,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-lfm2-2.6b-govreport",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "LFM2-2.6B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 64,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-gemma3n-e2b-sharegpt",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Gemma3n-E2B",
+      "workload": "sharegpt",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 256,
+        "max_output": 512,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-gemma3n-e2b-humaneval",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Gemma3n-E2B",
+      "workload": "humaneval",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 164,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig6-gemma3n-e2b-govreport",
+      "stage": "P1",
+      "figure": "fig6",
+      "model": "Gemma3n-E2B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "requests": 64,
+        "max_output": 256,
+        "max_context": 16384,
+        "batched_tokens": 8192,
+        "max_seqs": 128,
+        "memory_fraction": 0.9,
+        "rounds": 3,
+        "prefix_cache": true,
+        "chunked_prefill": true,
+        "cuda_graph": true
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig9-qwen3-8b-sharegpt_3turn",
+      "stage": "P2",
+      "figure": "fig9",
+      "model": "Qwen3-8B",
+      "workload": "sharegpt_3turn",
+      "backends": [
+        "no-cache-paged",
+        "auto-cow",
+        "dense"
+      ],
+      "hardware": "L20",
+      "params": {
+        "output_tokens": 128,
+        "requests": 96,
+        "paper_kv_budget_gib": 8
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig9-qwen3-8b-overlap_50",
+      "stage": "P2",
+      "figure": "fig9",
+      "model": "Qwen3-8B",
+      "workload": "overlap_50",
+      "backends": [
+        "no-cache-paged",
+        "auto-cow",
+        "dense"
+      ],
+      "hardware": "L20",
+      "params": {
+        "output_tokens": 128,
+        "requests": 64,
+        "paper_kv_budget_gib": 8
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig9-qwen3-8b-overlap_75",
+      "stage": "P2",
+      "figure": "fig9",
+      "model": "Qwen3-8B",
+      "workload": "overlap_75",
+      "backends": [
+        "no-cache-paged",
+        "auto-cow",
+        "dense"
+      ],
+      "hardware": "L20",
+      "params": {
+        "output_tokens": 128,
+        "requests": 64,
+        "paper_kv_budget_gib": 8
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig9-lfm2-2.6b-sharegpt_3turn",
+      "stage": "P2",
+      "figure": "fig9",
+      "model": "LFM2-2.6B",
+      "workload": "sharegpt_3turn",
+      "backends": [
+        "no-cache-paged",
+        "auto-cow",
+        "dense"
+      ],
+      "hardware": "L20",
+      "params": {
+        "output_tokens": 128,
+        "requests": 96,
+        "paper_kv_budget_gib": 8
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig9-lfm2-2.6b-overlap_50",
+      "stage": "P2",
+      "figure": "fig9",
+      "model": "LFM2-2.6B",
+      "workload": "overlap_50",
+      "backends": [
+        "no-cache-paged",
+        "auto-cow",
+        "dense"
+      ],
+      "hardware": "L20",
+      "params": {
+        "output_tokens": 128,
+        "requests": 64,
+        "paper_kv_budget_gib": 8
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig9-lfm2-2.6b-overlap_75",
+      "stage": "P2",
+      "figure": "fig9",
+      "model": "LFM2-2.6B",
+      "workload": "overlap_75",
+      "backends": [
+        "no-cache-paged",
+        "auto-cow",
+        "dense"
+      ],
+      "hardware": "L20",
+      "params": {
+        "output_tokens": 128,
+        "requests": 64,
+        "paper_kv_budget_gib": 8
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig10ab-gemma3n-e2b-govreport-256mib",
+      "stage": "P2",
+      "figure": "fig10ab",
+      "model": "Gemma3n-E2B",
+      "workload": "govreport-256mib",
+      "backends": [
+        "independent-kv",
+        "shared-kv",
+        "vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "budget_mib": 256,
+        "requests": 32,
+        "prompt_tokens": 2048,
+        "output_tokens": 128
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
+      "stage": "P2",
+      "figure": "fig10ab",
+      "model": "Gemma3n-E2B",
+      "workload": "govreport-1024mib",
+      "backends": [
+        "independent-kv",
+        "shared-kv",
+        "vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "budget_mib": 1024,
+        "requests": 32,
+        "prompt_tokens": 2048,
+        "output_tokens": 128
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig10c-lfm2-2.6b-length-512",
+      "stage": "P2",
+      "figure": "fig10c",
+      "model": "LFM2-2.6B",
+      "workload": "length-512",
+      "backends": [
+        "native-actual-state",
+        "full-history-estimate"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 512
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig10c-lfm2-2.6b-length-2048",
+      "stage": "P2",
+      "figure": "fig10c",
+      "model": "LFM2-2.6B",
+      "workload": "length-2048",
+      "backends": [
+        "native-actual-state",
+        "full-history-estimate"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 2048
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig10c-lfm2-2.6b-length-8192",
+      "stage": "P2",
+      "figure": "fig10c",
+      "model": "LFM2-2.6B",
+      "workload": "length-8192",
+      "backends": [
+        "native-actual-state",
+        "full-history-estimate"
+      ],
+      "hardware": "L20",
+      "params": {
+        "prompt_tokens": 8192
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-ouro-2.6b-sharegpt",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "Ouro-2.6B",
+      "workload": "sharegpt",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-ouro-2.6b-humaneval",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "Ouro-2.6B",
+      "workload": "humaneval",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-ouro-2.6b-govreport",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "Ouro-2.6B",
+      "workload": "govreport",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-nanogpt41-sharegpt",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "NanoGPT41",
+      "workload": "sharegpt",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-nanogpt41-humaneval",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "NanoGPT41",
+      "workload": "humaneval",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-nanogpt41-govreport",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "NanoGPT41",
+      "workload": "govreport",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-nanogpt85-sharegpt",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "NanoGPT85",
+      "workload": "sharegpt",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-nanogpt85-humaneval",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "NanoGPT85",
+      "workload": "humaneval",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig7-nanogpt85-govreport",
+      "stage": "P3",
+      "figure": "fig7",
+      "model": "NanoGPT85",
+      "workload": "govreport",
+      "backends": [
+        "torch.compile-recompute",
+        "serial",
+        "native",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig8cd-qwen3-8b-govreport-b1",
+      "stage": "P3",
+      "figure": "fig8cd",
+      "model": "Qwen3-8B",
+      "workload": "govreport-b1",
+      "backends": [
+        "mapping-off",
+        "mapping-on"
+      ],
+      "hardware": "L20",
+      "params": {
+        "requests": 16,
+        "prompt_tokens": 2048,
+        "output_tokens": 128,
+        "batch": 1,
+        "public_off_path": "Transformers proxy only"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig8cd-qwen3-8b-govreport-b16",
+      "stage": "P3",
+      "figure": "fig8cd",
+      "model": "Qwen3-8B",
+      "workload": "govreport-b16",
+      "backends": [
+        "mapping-off",
+        "mapping-on"
+      ],
+      "hardware": "L20",
+      "params": {
+        "requests": 16,
+        "prompt_tokens": 2048,
+        "output_tokens": 128,
+        "batch": 16,
+        "public_off_path": "Transformers proxy only"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-l20-extension-qwen3-8b-govreport",
+      "stage": "P3",
+      "figure": "fig11ab-l20-extension",
+      "model": "Qwen3-8B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "budget_gib": 8,
+        "requests": 64
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-original-qwen3-8b-govreport-rtx-5090",
+      "stage": "P3",
+      "figure": "fig11ab-original",
+      "model": "Qwen3-8B",
+      "workload": "govreport-rtx-5090",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "RTX 5090",
+      "params": {
+        "scope": "out-of-scope hardware"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-original-qwen3-8b-govreport-a100-80-gb",
+      "stage": "P3",
+      "figure": "fig11ab-original",
+      "model": "Qwen3-8B",
+      "workload": "govreport-a100-80-gb",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "A100 80 GB",
+      "params": {
+        "scope": "out-of-scope hardware"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-original-qwen3-8b-govreport-h200",
+      "stage": "P3",
+      "figure": "fig11ab-original",
+      "model": "Qwen3-8B",
+      "workload": "govreport-h200",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "H200",
+      "params": {
+        "scope": "out-of-scope hardware"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-qwen3-8b-sharegpt-vllm",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "Qwen3-8B",
+      "workload": "sharegpt-vllm",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-qwen3-8b-govreport-vllm",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "Qwen3-8B",
+      "workload": "govreport-vllm",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-qwen3-8b-sharegpt-sglang",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "Qwen3-8B",
+      "workload": "sharegpt-sglang",
+      "backends": [
+        "sglang",
+        "infergen-sglang"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-qwen3-8b-govreport-sglang",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "Qwen3-8B",
+      "workload": "govreport-sglang",
+      "backends": [
+        "sglang",
+        "infergen-sglang"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-qwen3-8b-sharegpt-transformers",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "Qwen3-8B",
+      "workload": "sharegpt-transformers",
+      "backends": [
+        "transformers",
+        "infergen-transformers"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-qwen3-8b-govreport-transformers",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "Qwen3-8B",
+      "workload": "govreport-transformers",
+      "backends": [
+        "transformers",
+        "infergen-transformers"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig8cd-lfm2-2.6b-govreport-b1",
+      "stage": "P3",
+      "figure": "fig8cd",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-b1",
+      "backends": [
+        "mapping-off",
+        "mapping-on"
+      ],
+      "hardware": "L20",
+      "params": {
+        "requests": 16,
+        "prompt_tokens": 2048,
+        "output_tokens": 128,
+        "batch": 1,
+        "public_off_path": "Transformers proxy only"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig8cd-lfm2-2.6b-govreport-b16",
+      "stage": "P3",
+      "figure": "fig8cd",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-b16",
+      "backends": [
+        "mapping-off",
+        "mapping-on"
+      ],
+      "hardware": "L20",
+      "params": {
+        "requests": 16,
+        "prompt_tokens": 2048,
+        "output_tokens": 128,
+        "batch": 16,
+        "public_off_path": "Transformers proxy only"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-l20-extension-lfm2-2.6b-govreport",
+      "stage": "P3",
+      "figure": "fig11ab-l20-extension",
+      "model": "LFM2-2.6B",
+      "workload": "govreport",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {
+        "tp": 1,
+        "budget_gib": 8,
+        "requests": 64
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-original-lfm2-2.6b-govreport-rtx-5090",
+      "stage": "P3",
+      "figure": "fig11ab-original",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-rtx-5090",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "RTX 5090",
+      "params": {
+        "scope": "out-of-scope hardware"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-original-lfm2-2.6b-govreport-a100-80-gb",
+      "stage": "P3",
+      "figure": "fig11ab-original",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-a100-80-gb",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "A100 80 GB",
+      "params": {
+        "scope": "out-of-scope hardware"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11ab-original-lfm2-2.6b-govreport-h200",
+      "stage": "P3",
+      "figure": "fig11ab-original",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-h200",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "H200",
+      "params": {
+        "scope": "out-of-scope hardware"
+      },
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-lfm2-2.6b-sharegpt-vllm",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "LFM2-2.6B",
+      "workload": "sharegpt-vllm",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-lfm2-2.6b-govreport-vllm",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-vllm",
+      "backends": [
+        "vllm",
+        "infergen-vllm"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-lfm2-2.6b-sharegpt-sglang",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "LFM2-2.6B",
+      "workload": "sharegpt-sglang",
+      "backends": [
+        "sglang",
+        "infergen-sglang"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-lfm2-2.6b-govreport-sglang",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-sglang",
+      "backends": [
+        "sglang",
+        "infergen-sglang"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "LFM2-2.6B",
+      "workload": "sharegpt-transformers",
+      "backends": [
+        "transformers",
+        "infergen-transformers"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    },
+    {
+      "id": "fig11cd-lfm2-2.6b-govreport-transformers",
+      "stage": "P3",
+      "figure": "fig11cd",
+      "model": "LFM2-2.6B",
+      "workload": "govreport-transformers",
+      "backends": [
+        "transformers",
+        "infergen-transformers"
+      ],
+      "hardware": "L20",
+      "params": {},
+      "status": "Pending",
+      "evidence": []
+    }
+  ]
+}
