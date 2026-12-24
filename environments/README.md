@@ -1,0 +1,28 @@
+# Environment reconstruction
+
+Use separate venvs and a dedicated checkout at `e2a69855bb0de3663abef45b182dbc20e01dac01`. The original repository need not be modified. A Python 3.11 CPU run is explicitly a host-environment variation from the authors' Python 3.12. Treat it as a mechanism check and CPU compilation measurement, not direct parity with their GPU host.
+
+```sh
+# UPSTREAM must be the absolute path to the separate detached checkout.
+python3 -m venv .venv-cpu
+. .venv-cpu/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+    --extra-index-url https://pypi.org/simple 'torch==2.14.0+cpu' 'torchvision==0.29.0+cpu'
+python -m pip install -r environments/cpu.txt
+python -m pip install --no-deps -e "$UPSTREAM"
+# Cargo and rustc must be on PATH; use an isolated toolchain when sharing a server.
+maturin develop --release --manifest-path "$UPSTREAM/rust/infergen_rt/Cargo.toml"
+python -c 'import infergen.runtime._native_rt'
+mkdir -p run-records
+bash scripts/run_cpu.sh "$UPSTREAM" "$(command -v python)" run-records/cpu-01
+```
+
+GPU main candidate (unverified): Python 3.12, torch 2.14.0+cu130, Transformers 5.22.2, vLLM 0.34.0 and an ABI-compatible vLLM wheel built for that Torch/CUDA combination. Use separate SGLang environment (Python 3.12, torch 2.14.1+cu130, Transformers 5.19.0, SGLang 0.5.23). Verify the actual host driver and check native extensions in the exact environment used for inference. A CUDA smoke in a different environment tests provisioning only.
+
+```sh
+python scripts/gpu_smoke.py --gpus 1
+python scripts/gpu_smoke.py --gpus 1 --extensions --model "$LOCAL_QWEN3_SNAPSHOT"
+torchrun --standalone --nproc-per-node=4 scripts/gpu_smoke.py --gpus 4 --extensions
+```
+
+Before benchmarking, record hardware, CUDA and package versions; verify health including ECC; save package lock/list and check `pip check`; record HF weight/tokenizer revisions and dataset hashes. Supply model snapshots and dataset JSON via approved local caches; never commit either. Validate persistence from another process or after the job exits. Benchmarks run only after these checks.

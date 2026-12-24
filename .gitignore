@@ -1,0 +1,17 @@
+# Public archive policy
+# Allowlist paths explicitly on each git add; this file is only a backstop.
+.env*
+*.log
+*.key
+*.pem
+__pycache__/
+.venv*/
+/private/
+/artifacts/
+/run-records/
+/.cache/
+/models/
+/datasets/
+*.safetensors
+*.pt
+*.pth

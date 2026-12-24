@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "run_id": "cpu-static-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "patches": [],
+  "environment": {"os": "Linux x86_64", "python": "3.11.2", "logical_cpus": 8, "cpu": "Intel Xeon Platinum 8336C", "memory_mib": 15768, "swap_mib": 0},
+  "started_utc": "2026-12-24T08:30:36Z",
+  "finished_utc": "2026-12-24T08:30:50Z",
+  "checks": [
+    {"command": "python3 checks/layer_deps.py", "exit_code": 0},
+    {"command": "python3 checks/file_size.py", "exit_code": 0},
+    {"command": "python3 checks/func_size.py", "exit_code": 0},
+    {"command": "python3 checks/clean_code.py", "exit_code": 0},
+    {"command": "python3 checks/undefined_names.py", "exit_code": 0},
+    {"command": "python3 checks/typed_boundaries.py", "exit_code": 0},
+    {"command": "python3 tests/no_arch_dispatch.py", "exit_code": 0}
+  ],
+  "limits": "Only seven independent Python static commands. This is not a full checks/run_checks.py result and does not test numerical output, Rust, or GPU performance."
+}

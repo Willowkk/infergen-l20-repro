@@ -1,5 +1,12 @@
 # Progress
 
+## First CPU evidence and GPU preparation
+
+- Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).
+- Created the isolated CPU checkout and venv; package and Rust toolchain setup is in progress. Linux reported 8 logical CPUs, 15,768 MiB RAM and no swap. The FP32 weights alone of the two largest models exceed the host's RAM; do not attempt those full-model cold compilations here.
+- Verified L20 allocation shapes for 1, 2, 4 and 8 cards per worker. The resource view has no positive spare count for L20 in the examined queues; that is not a job status. Preparing a one-card provisioning probe, not a performance run.
+- Resume by checking for receipts and existing active jobs, then finish the CPU gate and check the GPU probe before queueing a performance job.
+
 ## Kickoff
 
 - Baseline: official `arxiv_repro` commit `e2a69855bb0de3663abef45b182dbc20e01dac01`; official default `main` remains separate.

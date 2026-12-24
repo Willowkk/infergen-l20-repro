@@ -66,8 +66,10 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/cpu-static-01.json"
+      ]
     },
     {
       "id": "mechanism-fixtures-no_arch_dispatch",
@@ -80,8 +82,10 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Pending",
-      "evidence": []
+      "status": "Completed",
+      "evidence": [
+        "results/cpu-static-01.json"
+      ]
     },
     {
       "id": "mechanism-fixtures-cpu_regression",
@@ -130,8 +134,9 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Blocked",
+      "evidence": [],
+      "reason": "FP32 weights alone exceed designated host physical RAM; no swap."
     },
     {
       "id": "table5-qwen3-30b-a3b-cold-compile",
@@ -150,8 +155,9 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Blocked",
+      "evidence": [],
+      "reason": "FP32 weights alone exceed designated host physical RAM; no swap."
     },
     {
       "id": "table5-qwen3.5-4b-cold-compile",
@@ -1346,7 +1352,7 @@
       "params": {
         "scope": "out-of-scope hardware"
       },
-      "status": "Pending",
+      "status": "Unmeasured",
       "evidence": []
     },
     {
@@ -1363,7 +1369,7 @@
       "params": {
         "scope": "out-of-scope hardware"
       },
-      "status": "Pending",
+      "status": "Unmeasured",
       "evidence": []
     },
     {
@@ -1380,7 +1386,7 @@
       "params": {
         "scope": "out-of-scope hardware"
       },
-      "status": "Pending",
+      "status": "Unmeasured",
       "evidence": []
     },
     {
@@ -1548,7 +1554,7 @@
       "params": {
         "scope": "out-of-scope hardware"
       },
-      "status": "Pending",
+      "status": "Unmeasured",
       "evidence": []
     },
     {
@@ -1565,7 +1571,7 @@
       "params": {
         "scope": "out-of-scope hardware"
       },
-      "status": "Pending",
+      "status": "Unmeasured",
       "evidence": []
     },
     {
@@ -1582,7 +1588,7 @@
       "params": {
         "scope": "out-of-scope hardware"
       },
-      "status": "Pending",
+      "status": "Unmeasured",
       "evidence": []
     },
     {
