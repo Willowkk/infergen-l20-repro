@@ -26,7 +26,7 @@
       "params": {},
       "status": "Completed",
       "evidence": [
-        "results/cpu-02-running-example.json"
+        "results/cpu-03.json"
       ]
     },
     {
@@ -40,11 +40,10 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Failed",
+      "status": "Completed",
       "evidence": [
-        "results/cpu-02-running-example.json"
-      ],
-      "reason": "Missing Triton-gated import; retry with Triton while CUDA stays disabled."
+        "results/cpu-03.json"
+      ]
     },
     {
       "id": "mechanism-fixtures-state_table",
@@ -57,11 +56,10 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Failed",
+      "status": "Completed",
       "evidence": [
-        "results/cpu-02-running-example.json"
-      ],
-      "reason": "Missing Triton-gated import; retry with Triton while CUDA stays disabled."
+        "results/cpu-03.json"
+      ]
     },
     {
       "id": "mechanism-fixtures-structural_gate",
@@ -74,9 +72,9 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
-        "results/cpu-static-01.json"
+        "results/cpu-03.json"
       ]
     },
     {
@@ -92,7 +90,7 @@
       "params": {},
       "status": "Completed",
       "evidence": [
-        "results/cpu-static-01.json"
+        "results/cpu-03.json"
       ]
     },
     {
@@ -106,8 +104,10 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Pending",
-      "evidence": []
+      "status": "Completed",
+      "evidence": [
+        "results/cpu-03.json"
+      ]
     },
     {
       "id": "sec74-12-small-configs-fp32-audit",
@@ -122,8 +122,10 @@
       "params": {
         "max_rel": 0.0001
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Completed",
+      "evidence": [
+        "results/cpu-03.json"
+      ]
     },
     {
       "id": "table5-qwen3-8b-cold-compile",
@@ -388,11 +390,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json"
       ],
-      "reason": "Public Git clone reset inside worker; retry changes transport, not benchmark settings."
+      "reason": "One independent retry queued; no GPU paper measurements yet."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
