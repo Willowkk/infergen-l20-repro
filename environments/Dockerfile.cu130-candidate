@@ -1,0 +1,9 @@
+# Target-stack candidate. The bytes of the public amd64 base are pinned.
+# GPU compute and vLLM inference still require run-time gates on the actual host.
+FROM docker.io/vllm/vllm-openai@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484
+RUN python3 -c 'import sys, importlib.metadata as m; print(sys.version, m.version("torch"), m.version("vllm")); assert sys.version_info[:2] == (3,12); assert m.version("torch") == "2.14.0+cu130"; assert m.version("vllm") == "0.34.0"'
+RUN python3 -m pip install --no-cache-dir --disable-pip-version-check --timeout 60 --retries 2 'torch==2.14.0+cu130' 'vllm==0.34.0' 'transformers==5.22.2' sympy timm pyarrow \
+    && python3 -m pip check \
+    && python3 -c 'import importlib.metadata as m; assert m.version("transformers") == "5.22.2"' \
+    && python3 -m pip freeze > /infergen-candidate-freeze.txt
+ENTRYPOINT []

@@ -19,6 +19,8 @@ bash scripts/run_cpu.sh "$UPSTREAM" "$(command -v python)" run-records/cpu-01
 
 GPU main candidate (unverified): Python 3.12, torch 2.14.0+cu130, Transformers 5.22.2, vLLM 0.34.0 and an ABI-compatible vLLM wheel built for that Torch/CUDA combination. Use separate SGLang environment (Python 3.12, torch 2.14.1+cu130, Transformers 5.19.0, SGLang 0.5.23). Verify the actual host driver and check native extensions in the exact environment used for inference. A CUDA smoke in a different environment tests provisioning only.
 
+`Dockerfile.cu130-candidate` pins the public amd64 vLLM base by digest and checks the three core package versions. It is a separate candidate from the 202-package offline lock. Its remaining packages are resolved at build time, so use its image digest and freeze output to record any run; do not claim byte-for-byte parity with the offline lock. A successful build does not prove driver compatibility, a working CUDA kernel, or a working model request.
+
 ```sh
 python scripts/gpu_smoke.py --gpus 1
 python scripts/gpu_smoke.py --gpus 1 --extensions --model "$LOCAL_QWEN3_SNAPSHOT"
