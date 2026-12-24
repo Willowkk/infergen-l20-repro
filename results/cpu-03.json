@@ -107,6 +107,18 @@
       "start_utc": "2026-12-24T08:54:54Z",
       "end_utc": "2026-12-24T08:55:52Z",
       "exit_code": 0
+    },
+    {
+      "case": "NanoGPT41",
+      "start_utc": "2026-12-24T08:55:52Z",
+      "end_utc": "2026-12-24T08:56:44Z",
+      "exit_code": 0
+    },
+    {
+      "case": "NanoGPT85",
+      "start_utc": "2026-12-24T08:56:44Z",
+      "end_utc": "2026-12-24T08:57:46Z",
+      "exit_code": 0
     }
   ],
   "mechanism_cases": [
@@ -288,7 +300,116 @@
       "s": 5.63
     }
   ],
-  "table5": {},
+  "table5": {
+    "NanoGPT41": {
+      "native": [
+        {
+          "run": 0,
+          "ok": true,
+          "total_s": 4.628,
+          "mode": "derived"
+        },
+        {
+          "run": 1,
+          "ok": true,
+          "total_s": 4.524,
+          "mode": "derived"
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "total_s": 4.549,
+          "mode": "derived"
+        }
+      ],
+      "vllm": [
+        {
+          "run": 0,
+          "ok": true,
+          "total_s": 2.912,
+          "cap_s": 0.0,
+          "plan_s": 2.688,
+          "lower_s": 2.688,
+          "emit_s": 0.225,
+          "render_validate_s": 0.113
+        },
+        {
+          "run": 1,
+          "ok": true,
+          "total_s": 3.095,
+          "cap_s": 0.0,
+          "plan_s": 2.85,
+          "lower_s": 2.85,
+          "emit_s": 0.245,
+          "render_validate_s": 0.114
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "total_s": 3.175,
+          "cap_s": 0.0,
+          "plan_s": 2.892,
+          "lower_s": 2.892,
+          "emit_s": 0.284,
+          "render_validate_s": 0.105
+        }
+      ]
+    },
+    "NanoGPT85": {
+      "native": [
+        {
+          "run": 0,
+          "ok": true,
+          "total_s": 5.911,
+          "mode": "derived"
+        },
+        {
+          "run": 1,
+          "ok": true,
+          "total_s": 5.87,
+          "mode": "derived"
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "total_s": 5.909,
+          "mode": "derived"
+        }
+      ],
+      "vllm": [
+        {
+          "run": 0,
+          "ok": true,
+          "total_s": 3.832,
+          "cap_s": 0.0,
+          "plan_s": 3.553,
+          "lower_s": 3.553,
+          "emit_s": 0.279,
+          "render_validate_s": 0.123
+        },
+        {
+          "run": 1,
+          "ok": true,
+          "total_s": 3.675,
+          "cap_s": 0.0,
+          "plan_s": 3.42,
+          "lower_s": 3.42,
+          "emit_s": 0.254,
+          "render_validate_s": 0.12
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "total_s": 3.679,
+          "cap_s": 0.0,
+          "plan_s": 3.418,
+          "lower_s": 3.418,
+          "emit_s": 0.261,
+          "render_validate_s": 0.127
+        }
+      ]
+    }
+  },
   "table5_protocol": {
     "threads": 8,
     "input_length": 16,

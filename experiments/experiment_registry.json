@@ -286,8 +286,10 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Completed",
+      "evidence": [
+        "results/cpu-03.json"
+      ]
     },
     {
       "id": "table5-nanogpt85-cold-compile",
@@ -306,8 +308,10 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Completed",
+      "evidence": [
+        "results/cpu-03.json"
+      ]
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-512",
@@ -390,11 +394,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json"
       ],
-      "reason": "One independent retry queued; no GPU paper measurements yet."
+      "reason": "Retry started on an L20; entering isolated environment setup. No timed result yet."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
