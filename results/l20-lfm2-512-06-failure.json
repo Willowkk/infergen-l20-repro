@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-512-06",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "runner_commit": "6af19a23b13c4438de257756c9913904206f3527",
+  "status": "Failed",
+  "completed_utc": "2026-12-24T09:54:29.221Z",
+  "first_actionable_error": "Three TLS connection timeouts fetching the separately pinned SQLite tarball. Entrypoint exit code 28.",
+  "last_confirmed_stage": "The CPython source and NVIDIA compatibility package checksums passed. SQLite source did not download; no inference environment or model was initialized.",
+  "measured_rounds": 0,
+  "recommended_next_step": "Use a project-controlled, job-readable artifact cache and verify one persistent write/readback before downloading full models. Stage the interpreter and CUDA-specific wheels rather than repeating in-job setup downloads."
+}

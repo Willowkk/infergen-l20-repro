@@ -394,15 +394,16 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
+      "status": "Blocked",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
         "results/l20-lfm2-512-02-failure.json",
         "results/l20-lfm2-512-03-failure.json",
         "results/l20-lfm2-512-04-failure.json",
-        "results/l20-lfm2-512-05-failure.json"
+        "results/l20-lfm2-512-05-failure.json",
+        "results/l20-lfm2-512-06-failure.json"
       ],
-      "reason": "L20 worker started; building isolated Python and SQLite. No paper performance measurement yet."
+      "reason": "Six attempts did not reach model timing. Attempt 06 verified CPython sources but hit SQLite TLS timeouts; a worker-readable artifact route is needed."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
