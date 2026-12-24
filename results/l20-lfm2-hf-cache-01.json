@@ -1,0 +1,39 @@
+{
+  "source": "independent_measurement",
+  "kind": "supplemental_lfm2_transformers_cache_only",
+  "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "gpu": "NVIDIA L20",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.9.0",
+  "attention": "sdpa",
+  "precision": "BF16",
+  "prompt_tokens": 512,
+  "requests": 1,
+  "output_tokens": 16,
+  "warmup_rounds": 1,
+  "rounds_s": {
+    "recompute": [
+      0.5179875530302525,
+      0.5188396126031876,
+      0.5203679874539375
+    ],
+    "cache": [
+      0.17962206713855267,
+      0.17853065952658653,
+      0.17825847677886486
+    ]
+  },
+  "first_token_equal": true,
+  "sequence_equal": true,
+  "relative_latency": 2.9061653274513484,
+  "limits": "One request; eager Transformers comparison in both arms, not torch.compile or InferGen.",
+  "schema_version": 1,
+  "run_id": "l20-lfm2-hf-cache-01",
+  "runner_commit": "a39defa067ded1a7bbf40872dc237390a304a41f",
+  "model_sha256": "15ee648709c5d878c254882ae9539ea8c7b2ea8b863a686b60a7feb76a117b5b",
+  "data_revision": "4e21184e01ae8017e2c036e180fe5e541fef60a0",
+  "data_sha256": "d4f4fa6f96f2cb43ffcdbf5e1d39d2ce1ebff5314d0a92413211103aae3d5957",
+  "driver": "535.161.08",
+  "script_sha256": "d12e8660f8c4c8d7d6837823defba7234c212003595b7d2b4b076d56070719a6"
+}
