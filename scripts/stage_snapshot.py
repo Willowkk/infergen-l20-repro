@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Resume downloading a public, SHA-256-pinned model snapshot; never publish the model files."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 from pathlib import Path
@@ -22,7 +22,11 @@ def main():
     cli.add_argument('--source', choices=('huggingface', 'modelscope'), default='huggingface')
     cli.add_argument('--jobs', type=int, choices=range(1, 5), default=2)
     cli.add_argument('--max-attempts', type=int, choices=range(1, 9), default=6)
+    cli.add_argument('--transfer-timeout-s', type=int, default=120,
+                     help='Total time budget for each curl attempt (default: 120 seconds)')
     a = cli.parse_args()
+    if not 20 <= a.transfer_timeout_s <= 1800:
+        cli.error('--transfer-timeout-s must be between 20 and 1800')
     doc = json.loads(a.manifest.read_text())
     model, rev = doc['model'], doc['revision']
     assert re.fullmatch(r'[\w.-]+/[\w.-]+', model) and re.fullmatch(r'[0-9a-f]{40}', rev)
@@ -50,7 +54,8 @@ def main():
             offset = part.stat().st_size if part.exists() else 0
             if r.get('bytes') is not None and offset >= r['bytes']:
                 break
-            status = subprocess.run(['curl', '-fLsS', '-C', '-', '--connect-timeout', '15', '--max-time', '120',
+            status = subprocess.run(['curl', '-fLsS', '-C', '-', '--connect-timeout', '15',
+                                     '--max-time', str(a.transfer_timeout_s),
                                      '-o', str(part), f'{base}/{quote(f.name)}?download=true&resume_at={offset}']).returncode
             if status == 0 or (r.get('bytes') is not None and part.exists() and part.stat().st_size == r['bytes']):
                 break
@@ -59,9 +64,20 @@ def main():
         part.rename(f)
         print(f'{f.name}: verified {f.stat().st_size} bytes', flush=True)
 
+    failures = []
+    count = 0
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
-        completed = list(pool.map(get, rows))
-    print(json.dumps({'model': model, 'revision': rev, 'files_verified': len(completed), 'source': a.source}), flush=True)
+        pending = {pool.submit(get, row): row['file'] for row in rows}
+        for future in as_completed(pending):
+            try:
+                future.result()
+                count += 1
+            except (OSError, RuntimeError) as exc:
+                failures.append(pending[future])
+                print(f'{pending[future]}: {exc}', flush=True)
+    print(json.dumps({'model': model, 'revision': rev, 'files_verified': count, 'files_total': len(rows),
+                      'incomplete': sorted(failures), 'source': a.source}), flush=True)
+    raise SystemExit(bool(failures))
 
 
 if __name__ == '__main__':
