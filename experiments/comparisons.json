@@ -1234,7 +1234,7 @@
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",
-      "status": "Pending",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1268,10 +1268,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-lfm2-8192-legacy-01-failure.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "CUDA 12.8 compatibility attempt terminated during staging, before either model arm; no timed inference at this point."
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",

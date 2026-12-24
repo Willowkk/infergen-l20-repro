@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-8192-legacy-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "status": "Failed",
+  "completed_utc": "2026-12-24T12:17:36.896Z",
+  "pod_exit_code": 2,
+  "hardware": {"gpu": "NVIDIA L20", "driver": "535.261.03", "memory_mib": 46068, "volatile_uncorrected_ecc": 0},
+  "protocol_requested": {"prompt_tokens": 8192, "requests": 8, "generation_tokens": 128, "batch": 1, "dtype": "BF16", "timed_rounds_per_arm": 3},
+  "last_observed_phase": "artifact_staging",
+  "termination_signal_observed": "SIGTERM",
+  "termination_cause": null,
+  "model_phase_started": false,
+  "valid_timed_rounds": {"recompute": 0, "incremental": 0},
+  "interpretation": "The worker reached staging but not the model phase. A wrapper exit print of zero is not success: the platform reported failure and the pod exited 2. No evidence establishes preemption, download failure, or GPU OOM. Separate this attempt from the measured 8192-token retention probe."
+}

@@ -455,8 +455,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Failed",
+      "evidence": [
+        "results/l20-lfm2-8192-legacy-01-failure.json"
+      ],
+      "reason": "CUDA 12.8 compatibility attempt terminated during staging, before either model arm; no timed inference at this point."
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",
