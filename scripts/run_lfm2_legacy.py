@@ -28,6 +28,7 @@ def main():
     for x in ('upstream', 'archive', 'weights', 'parquet', 'output'):
         cli.add_argument(x, type=Path)
     cli.add_argument('--incremental-only', action='store_true')
+    cli.add_argument('--length', type=int, choices=(512, 2048, 8192), default=512)
     a = cli.parse_args()
     assert sha(a.archive) == ARCHIVE
     assert sha(a.weights/'model.safetensors') == MODEL and sha(a.parquet) == DATA
@@ -65,13 +66,14 @@ def main():
     data.write_text(json.dumps(prompts, ensure_ascii=False)+'\n')
     start = datetime.now(timezone.utc).isoformat()
     torch.cuda.reset_peak_memory_stats()
-    r = bench_table1_and_fig8ab(str(a.weights.resolve()), 'LFM2-2.6B', [512], 3, skip_recompute=a.incremental_only)
-    counts = {k: len(r[k].get('512', {}).get('round_latency_s', [])) for k in ('recompute_torch_compile','infergen_incremental_native')}
-    ratio = None if not min(counts.values()) else statistics.median(r['recompute_torch_compile']['512']['round_latency_s'])/statistics.median(r['infergen_incremental_native']['512']['round_latency_s'])
+    length = str(a.length)
+    r = bench_table1_and_fig8ab(str(a.weights.resolve()), 'LFM2-2.6B', [a.length], 3, skip_recompute=a.incremental_only)
+    counts = {k: len(r[k].get(length, {}).get('round_latency_s', [])) for k in ('recompute_torch_compile','infergen_incremental_native')}
+    ratio = None if not min(counts.values()) else statistics.median(r['recompute_torch_compile'][length]['round_latency_s'])/statistics.median(r['infergen_incremental_native'][length]['round_latency_s'])
     p = dict(source='independent_measurement', kind='legacy_stack_table1_protocol', upstream_sha=BASE,
              model_sha256=MODEL, data_sha256=DATA, input_json_sha256=sha(data), torch=torch.__version__, cuda=torch.version.cuda,
              transformers=transformers.__version__, python=sys.version.split()[0], gpu=torch.cuda.get_device_name(),
-             inputs={'requests':8,'prompt_tokens':512,'output_tokens':128,'batch':1,'dtype':'BF16'},
+             inputs={'requests':8,'prompt_tokens':a.length,'output_tokens':128,'batch':1,'dtype':'BF16'},
              rounds=counts, paired_ratio=ratio, reference_result=r, started_utc=start, finished_utc=datetime.now(timezone.utc).isoformat(),
              allocator_peak_bytes=torch.cuda.max_memory_allocated(), upstream_allows_unverified_numerics=True)
     with (a.output/'receipt.json').open('x') as f:
