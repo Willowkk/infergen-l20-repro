@@ -394,13 +394,13 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Failed",
+      "status": "Running",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
         "results/l20-lfm2-512-02-failure.json",
         "results/l20-lfm2-512-03-failure.json"
       ],
-      "reason": "Generated wrapper syntax failure reproduced locally after the third attempt."
+      "reason": "Fourth attempt reached isolated environment setup; no model measurement yet."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

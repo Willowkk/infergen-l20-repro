@@ -12,6 +12,8 @@
 - L20 retry 02 got past the previous Git failure. After the NVIDIA compatibility archive passed its checksum, the Python 3.12 download timed out at 17,793,855/31,010,528 bytes, then reset. The job exited 35 before model loading. [Failure receipt](results/l20-lfm2-512-02-failure.json). Next attempt adds resumable transport for the same verified artifact.
 - The single-worker, four-L20 prerequisite reached all four ranks, but NCCL's first all-reduce timed out on every rank (90 s). [Failure receipt](results/l20-tp4-smoke-01-failure.json). Investigate transport separately; Qwen3-30B-A3B performance remains unmeasured.
 - L20 attempt 03 failed in the generated job wrapper with an unmatched quote before any download resumed. This was independently reproduced with `bash -n`; syntax-check the whole generated wrapper before submitting again. [Failure receipt](results/l20-lfm2-512-03-failure.json).
+- Handoff checkpoint: a fourth LFM2 attempt is running on one L20 and reached isolated environment setup; a distinct four-L20 loopback/NCCL diagnostic is queued. Neither has published a model performance receipt. Observe those exact attempts, not a new submission.
+- CPU full-checkpoint readiness: FP32 weight-only estimates from BF16 file sizes are 9.57 GiB (LFM2), 9.92 GiB (Zamba2), and 9.94 GiB (Ouro), versus about 11.26 GiB available at a separate readback and no swap. The remaining 1.3–1.7 GiB is not a verified loader/capture peak budget; no full weights were loaded on that host. Recheck available memory and an enforceable process limit before trying; do not count the fixture as a full-model result.
 - Resume by checking for receipts and existing active jobs; do not treat a started container as a successful performance run.
 
 ## Kickoff
