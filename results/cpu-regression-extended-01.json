@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "run_id": "cpu-regression-extended-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "source_provenance": "Fresh archive from verified pinned checkout; no Git metadata in the execution tree.",
+  "hardware": "Designated Linux x86-64 CPU, 8 logical CPUs",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2"
+  },
+  "command": [
+    "python",
+    "tests/regression.py",
+    "--only",
+    "comprehensive_suite.py",
+    "edge_cases.py",
+    "paged_batch.py",
+    "block_table.py",
+    "--jobs",
+    "1",
+    "--receipt",
+    "receipt.json"
+  ],
+  "environment_switches": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4"
+  },
+  "started_utc": "2026-12-24T11:36:08.521317+00:00",
+  "finished_utc": "2026-12-24T11:36:50.070000+00:00",
+  "elapsed_s": 41.5,
+  "suite_rows": [
+    {
+      "script": "comprehensive_suite.py",
+      "status": "passed",
+      "passed": 17,
+      "total": 17,
+      "expected": "17/17",
+      "seconds": 14.1,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "edge_cases.py",
+      "status": "passed",
+      "passed": 9,
+      "total": 9,
+      "expected": "9/9",
+      "seconds": 8.0,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "block_table.py",
+      "status": "passed",
+      "passed": 296,
+      "total": 296,
+      "expected": "296/296",
+      "seconds": 9.4,
+      "exit_code": 0,
+      "fresh_artifact": true
+    },
+    {
+      "script": "paged_batch.py",
+      "status": "passed",
+      "passed": 28,
+      "total": 28,
+      "expected": "28/28",
+      "seconds": 10.1,
+      "exit_code": 0,
+      "fresh_artifact": true
+    }
+  ],
+  "regressions": 0,
+  "not_measured": 0,
+  "checks_passed": 350,
+  "raw_sha256": "6dcdab46486b271b80dab5966221cdec15a8422f29308657627ae5ac5d09273f",
+  "unselected_suite_rows": 37
+}
