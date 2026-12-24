@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "scope": "compatibility-stack single request; not a paired Figure 6 benchmark",
+  "run_id": "l20-lfm2-vllm-smoke-03",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "checkpoint_sha256": "15ee648709c5d878c254882ae9539ea8c7b2ea8b863a686b60a7feb76a117b5b",
+  "probe": "scripts/vllm_model_smoke.py",
+  "settings": {"tp": 1, "dtype": "bfloat16", "max_model_len": 256, "max_num_seqs": 1, "enforce_eager": true, "temperature": 0, "generation_limit": 1},
+  "gpu": ["NVIDIA L20"],
+  "torch": "2.11.0+cu128",
+  "cuda_torch_build": "12.8",
+  "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+  "flashinfer_python_and_cubin": "0.6.6",
+  "native_request_output_tokens": 1,
+  "model_weight_load_reported_seconds": 1.118589,
+  "model_weight_load_reported_gib": 4.81,
+  "platform_run_at_receipt": "running",
+  "limits": "The one-token result is a completed native-engine smoke inside a separate in-flight experiment. No throughput, generated-engine comparison, target CUDA 13 validation, or TP=4 model evidence is implied."
+}
