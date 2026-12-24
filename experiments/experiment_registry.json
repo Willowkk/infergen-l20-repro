@@ -394,7 +394,7 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
         "results/l20-lfm2-512-02-failure.json",
@@ -402,7 +402,7 @@
         "results/l20-lfm2-512-04-failure.json",
         "results/l20-lfm2-512-05-failure.json"
       ],
-      "reason": "New attempts use the official source build with self-contained SQLite; no performance receipt."
+      "reason": "L20 worker started; building isolated Python and SQLite. No paper performance measurement yet."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

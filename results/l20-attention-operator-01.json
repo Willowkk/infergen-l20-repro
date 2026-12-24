@@ -1,0 +1,75 @@
+{
+  "source": "independent_measurement",
+  "kind": "supplemental_attention_operator_only",
+  "dtype": "BF16",
+  "seed": 2026,
+  "heads": 8,
+  "head_dim": 64,
+  "steps": 24,
+  "warmup_rounds": 1,
+  "device": "NVIDIA L20",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "points": [
+    {
+      "prompt_tokens": 512,
+      "round_seconds": {
+        "full": [
+          0.000662337988615036,
+          0.0006554983556270599,
+          0.0006401948630809784
+        ],
+        "inc": [
+          0.0006107613444328308,
+          0.0006073527038097382,
+          0.000608101487159729
+        ]
+      },
+      "max_abs_error": 0.0009765625,
+      "attention_only_ratio": 1.077942365654635,
+      "logical_kv_bytes_at_last_step": 1097728
+    },
+    {
+      "prompt_tokens": 2048,
+      "round_seconds": {
+        "full": [
+          0.002541888505220413,
+          0.0025367923080921173,
+          0.0025374852120876312
+        ],
+        "inc": [
+          0.000604681670665741,
+          0.0006123371422290802,
+          0.000662580132484436
+        ]
+      },
+      "max_abs_error": 0.00048828125,
+      "attention_only_ratio": 4.143934831146234,
+      "logical_kv_bytes_at_last_step": 4243456
+    },
+    {
+      "prompt_tokens": 8192,
+      "round_seconds": {
+        "full": [
+          0.021244574338197708,
+          0.021141942590475082,
+          0.021510180085897446
+        ],
+        "inc": [
+          0.0006465278565883636,
+          0.0006402619183063507,
+          0.0006465092301368713
+        ]
+      },
+      "max_abs_error": 0.000244140625,
+      "attention_only_ratio": 32.86043469742892,
+      "logical_kv_bytes_at_last_step": 16826368
+    }
+  ],
+  "limits": "No model, inference engine, projections, storage I/O, or dataset. Both arms read pre-created Q/K/V views; only attention work is compared.",
+  "schema_version": 1,
+  "run_id": "l20-attention-operator-01",
+  "runner_commit": "4ed5f766db6a6becb653271118bb34a9e62a9f37",
+  "container_started_utc": "2026-12-24T09:50:41.000Z",
+  "completed_utc": "2026-12-24T09:51:38.523Z"
+}

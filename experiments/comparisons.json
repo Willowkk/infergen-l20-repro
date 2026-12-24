@@ -807,7 +807,7 @@
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -852,7 +852,7 @@
         ],
         "values": null
       },
-      "interpretation": "New attempts use the official source build with self-contained SQLite; no performance receipt."
+      "interpretation": "L20 worker started; building isolated Python and SQLite. No paper performance measurement yet."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
