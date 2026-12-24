@@ -29,6 +29,20 @@ if [[ ${INFERGEN_ENABLE_CUDA_COMPAT:-0} = 1 ]]; then
     export LD_LIBRARY_PATH="$compat_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
 printf '%s\n' 'INFERGEN_PHASE=isolated_environment'
+if [[ -z ${INFERGEN_PYTHON312:-} && ${INFERGEN_BUILD_PYTHON:-0} = 1 ]]; then
+    printf '%s\n' 'INFERGEN_PHASE=build_python_3_12_12'
+    fetch 360 https://www.python.org/ftp/python/3.12.12/Python-3.12.12.tar.xz python-src.tar.xz
+    verify fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4 python-src.tar.xz
+    tar -xf python-src.tar.xz
+    (
+        cd Python-3.12.12
+        ./configure --prefix="$work/python-built" --with-ensurepip=install
+        make -j 8
+        make install
+    ) > python-build.log 2>&1 || { tail -30 python-build.log; exit 1; }
+    INFERGEN_PYTHON312=$work/python-built/bin/python3.12
+    "$INFERGEN_PYTHON312" -c 'import ssl, sqlite3, lzma, zlib, ctypes, ensurepip'
+fi
 if [[ -z ${INFERGEN_PYTHON312:-} ]]; then
     # The default resumable transfer is for a pinned GitHub release whose digest is verified below.
     python_url=${INFERGEN_PYTHON_ARCHIVE_URL:-https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz}

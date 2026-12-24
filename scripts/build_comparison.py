@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Join the local registry and independent CPU receipts with separately labeled reference data."""
+import argparse
+import json
+from pathlib import Path
+from statistics import median
+
+BASE='e2a69855bb0de3663abef45b182dbc20e01dac01'
+PAPER='https://arxiv.org/html/2612.18018v1'
+UPSTREAM=f'https://github.com/Sunt-ing/InferGen/blob/{BASE}/paper-repro/results/'
+P5=dict(zip(('Qwen3-8B','Qwen3-30B-A3B','Qwen3.5-4B','Zamba2-2.7B','LFM2-2.6B','Gemma3n-E2B','Ouro-2.6B','NanoGPT41','NanoGPT85'),
+            ((6.7,7.5),(40.8,15.1),(12.7,14.4),(6.3,12.9),(4.6,5.4),(13.7,10.6),(21.4,26.2),(3.0,3.8),(4.8,4.5))))
+P6=dict(zip(tuple(P5)[:6],((.99,1.,1.01),(1.05,1.,1.),(1.03,.97,.98),(1.04,1.,.97),(.97,.99,.98),(1.03,.98,1.03))))
+P1={'Qwen3-8B':((50.9,10.8),(194.0,11.9),(1136.9,17.4)), 'LFM2-2.6B':((18.3,4.2),(62.5,4.5),(274.8,6.1))}
+P11={'Qwen3-8B':{'vllm':(.99,1.01),'sglang':(1.01,1.00),'transformers':(.99,1.01),'original':(1.01,1.,1.)},
+     'LFM2-2.6B':{'vllm':(.97,.98),'sglang':(1.18,1.09),'transformers':(.93,.97),'original':(.98,1.04,1.01)}}
+WORKLOADS=('sharegpt','humaneval','govreport')
+REPORT='https://github.com/Sunt-ing/InferGen/blob/'+BASE+'/paper-repro/REPRO-REPORT.md'
+
+def build(row, receipts, cpu):
+    fig,m,w=row['figure'],row['model'],row['workload']; used=[]
+    def author(rel):
+        path=receipts/rel
+        if path.is_file():
+            used.append(UPSTREAM+rel)
+            return json.loads(path.read_text())
+        return {}
+    a=p=n=None; note=row.get('reason') or 'No independent matched measurement; deviation and replication verdict are not estimable.'
+    if fig=='table5':
+        p=dict(zip(('native_s','vllm_codegen_s'),P5[m])); y=author(f'table5/{m}.json')
+        a={k:y.get(k,{}).get('median_total_s') for k in ('native','vllm')}
+        if m in cpu['table5']:
+            rounds={k:[r['total_s'] for r in rr if r['ok']] for k,rr in cpu['table5'][m].items()}
+            n={k:{'seconds':v,'median':median(v) if len(v)>=3 else None} for k,v in rounds.items()}
+            note='Both code-generation paths ran with three cold processes. The author’s archived vLLM render/validation segment differs; no controlled attribution.'
+    elif fig=='fig6':
+        p={'ratio':P6[m][WORKLOADS.index(w)]}; y=author(f'fig6/{m}.json')
+        a={k:y.get(k,{}).get('workloads',{}).get(w,{}).get('median_tok_s') for k in ('native_vllm','infergen_vllm')}
+        a['ratio']=y.get('ratio_infergen_vs_native',{}).get(w)
+    elif fig=='table1-fig8ab':
+        L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
+        y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
+        a={'recompute':y.get('recompute_torch_compile',{}).get(L),'incremental':z['table1_and_fig8ab']['infergen_incremental_native'].get(L)}
+    elif fig=='fig8cd':
+        b=w.rsplit('-b',1)[1]; k='bs'+b; p={'ratio':{('Qwen3-8B','1'):1.34,('Qwen3-8B','16'):7.52,('LFM2-2.6B','1'):1.35,('LFM2-2.6B','16'):9.17}[m,b]}
+        y=author(f'table1_fig8/{m}-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')['fig8cd_kernel_ablation']
+        a={'off_hf':y['off_hf_dynamic_cache_eager'][k], 'on_vllm':y['on_infergen_vllm_eager'][k]};note='Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.'
+    elif fig=='fig7':
+        y=author(f'fig7/{m}.json'); a={k:v.get(w) for k,v in y.get('systems',{}).items() if isinstance(v,dict)}
+        if m.startswith('Ouro'): author(f'fig7/{m}-native.json')
+        note='Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.'
+    elif fig=='fig9':
+        if m=='Qwen3-8B' and w=='sharegpt_3turn': p={'auto_hits':92,'requests':96,'exact_hits':0,'prefill_speedup':1.70}
+        y=author(f'fig9/{m}.json')['workloads'][w]
+        a={'requests':y['num_requests'],'exact_hits':y['exact_match_hits'],'auto_stats':y['auto_cow_paged']['prefix_stats'],'auto_e2e_s':y['auto_cow_paged']['wall_s'],'no_cache_e2e_s':y['none_paged']['wall_s']}
+        note='Author endpoint wall time is not paper prefill time. CPU mechanism only; no independent full-model timing or storage I/O.'
+    elif fig=='fig10ab':
+        b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'estimated_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
+    elif fig=='fig10c':
+        L=w.rsplit('-',1)[1]; y=author('table1_fig8/LFM2-2.6B-inc-and-fig8d.json'); a=y['table1_and_fig8ab']['retention_by_length'][L];p={'constant_conv_state_mib':.34,'cache_reduction_range':[6.4,6.5]}; note='Author raw receipt contains a full-history estimate before the report’s window correction. Recompute from real tensor shapes; no full-model independent result.'
+    elif fig=='fig11ab-original':
+        hw=row['hardware']; suffix={'RTX 5090':'5090','A100 80 GB':'A100','H200':'H200'}[hw];p={'ratio':P11[m]['original'][('RTX 5090','A100 80 GB','H200').index(hw)]}
+        y=author(f'fig11/{m}-{suffix}.json'); a={'ratio':y.get('ratio_infergen_vs_native',{}).get(w)} if y else None
+    elif fig=='fig11ab-l20-extension':
+        note='New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.'
+    elif fig=='fig11cd':
+        w,e=w.split('-',1);p={'ratio':P11[m][e][('sharegpt','govreport').index(w)]}
+        if e=='vllm':
+            y=author(f'fig6/{m}.json'); a={'ratio':y['ratio_infergen_vs_native'][w]}
+        else:
+            labels=('sglang-native','sglang-infergen') if e=='sglang' else ('hf-native','hf-infergen-sdpa')
+            values=[author(f'fig11/{m}-{n}.json')['workloads'][w]['median_tok_s'] for n in labels]; a={'native_tok_s':values[0],'infergen_tok_s':values[1]}
+    elif fig=='sec74':
+        p={'model_families':186,'derived':149,'relative_tolerance':1e-4}; a=author('sec74_sample_audit.json'); n=cpu['section74'];note='Only the 12 fixtures were rerun. Two Replay rows are not derived plans; rejected non-causal fixtures have no comparable numeric results.'
+    elif fig=='mechanism':
+        entry=next((r for r in cpu['status'] if r['case']==w),None);n={'exit_code':entry['exit_code']} if entry else None
+        if w=='paper_ablations_cpu': n['cases']=cpu['mechanism_cases']
+        if w=='cpu_regression': n['regression']=cpu['regression']
+        p={'kind':'fixture or functional invariant, not throughput'};note='Successful fixture tests support the corresponding semantics on their tested CPU configurations.' if n and n['exit_code']==0 else note
+    return {'id':row['id'],'status':row['status'],'paper':{'reference':PAPER,'values':p},'author':{'references':used or [REPORT],'values':a},'independent':{'evidence':row['evidence'],'values':n},'interpretation':note}
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('upstream',type=Path);cli.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=cli.parse_args()
+    registry=json.loads((args.repo/'experiments/experiment_registry.json').read_text());cpu=json.loads((args.repo/'results/cpu-03.json').read_text())
+    assert registry['upstream_sha']==cpu['upstream_sha']==BASE
+    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
+
+if __name__=='__main__': main()

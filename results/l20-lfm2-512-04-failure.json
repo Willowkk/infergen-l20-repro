@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-512-04",
+  "kind": "table1_fig8ab",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "runner_commit": "65c8794085ffc0e882694a0cc0a9c94c69339f5c",
+  "container_started_utc": "2026-12-24T09:25:32Z",
+  "completed_utc": "2026-12-24T09:30:04.626Z",
+  "status": "Failed",
+  "pod_exit_code": 1,
+  "first_actionable_error": "The alternate source-code transport and wrapper worked, but the pinned interpreter archive could not be downloaded completely even with resumable requests. One timeout left 18,562,567 of 31,010,528 bytes; other attempts saw connection resets. The final checksum rejected the file.",
+  "last_confirmed_stage": "GPU visible and CUDA compatibility package verified; no model or interpreter initialized",
+  "measured_rounds": 0
+}
