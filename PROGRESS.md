@@ -1,6 +1,13 @@
 # Progress
 
-## First CPU evidence and GPU preparation
+## Current checkpoint
+
+- **Not a complete reproduction.** Figure 6 is 0/18, and no Qwen3-30B-A3B TP=4 model request has been measured. The experiment registry does not count infrastructure checks as benchmark results.
+- In flight at the last readback: a same-host four-L20 communication diagnostic (32 MiB BF16, three requested timed collectives) was queued; a CUDA 13 image build on the previously runnable base was still downloading locked dependencies. Recover both existing attempts before submitting a replacement. Neither is a completed experiment.
+- The Qwen3-8B fetch retained resumable partial files after repeated timeouts. No shard was yet verified at the checkpoint. The 30B manifest is ready, not the weights. Continue from the existing files with `scripts/stage_snapshot.py`, not from a clean download.
+- Resume order: read the queued diagnostic and image build back; run real CUDA, Triton and vLLM model checks in the target stack; run LFM2 Figure 6 first, then approach the four-card run with a verified 30B snapshot and same-host collective evidence. Use [the recovery guide](docs/RESUME.md) and keep compatibility-stack data separate.
+
+## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).
 - Created the isolated CPU checkout and venv. The first functional attempt exposed an upstream Python 3.11 incompatibility (`make_dataclass(module=...)`); a Python 3.12 environment is being prepared with the same Torch/Transformers versions and an isolated Rust toolchain. [Attempt receipt](results/cpu-01-init-failure.json). Linux reported 8 logical CPUs, 15,768 MiB RAM and no swap. The FP32 weights alone of the two largest models exceed the host's RAM; do not attempt those full-model cold compilations here.
