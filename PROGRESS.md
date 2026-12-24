@@ -28,6 +28,7 @@
 - Legacy vLLM loaded its stable native extension, but the real LFM2 request did not complete because the bundled FlashInfer Python and cubin versions differed (0.6.14 vs 0.6.6). The version guard was not bypassed.
 - All three workload files were independently rebuilt from checksum-pinned originals; only [input provenance](results/workload-input-provenance.json), not prompts, is published.
 - The CUDA 13 staging worker terminated while receiving the offline bundle, before starting installation. [Failure receipt](results/l20-cu130-offline-01-failure.json). The platform and worker verified termination, not its root cause. Resume from approved persistent storage or an approved image rather than holding another GPU while pushing the same multi-GB bundle. No target CUDA 13 compute or vLLM model request passed.
+- The designated CPU host built a separate CPython 3.11 Rust scheduler wheel from the pinned source, using the locked Cargo dependencies offline. The LFM2 Figure 9 compatibility runner checks the normalized workloads and requires runtime Rust evidence in each accepted arm; the build and submission precheck do not count as inference.
 - The comparison index keeps all 84 planned or referenced cases, separating partial legacy GPU data from strict matches. References without a directly mapped metric are null, not zero.
 
 ## Kickoff
