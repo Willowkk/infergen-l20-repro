@@ -5,6 +5,7 @@
 - **Not a complete reproduction.** Figure 6 is 0/18, and no Qwen3-30B-A3B TP=4 model request has been measured. The experiment registry does not count infrastructure checks as benchmark results.
 - In flight at the last readback: a same-host four-L20 communication diagnostic (32 MiB BF16, three requested timed collectives) was queued; a CUDA 13 image build on the previously runnable base was still downloading locked dependencies. Recover both existing attempts before submitting a replacement. Neither is a completed experiment.
 - The Qwen3-8B fetch retained resumable partial files after repeated timeouts. No shard was yet verified at the checkpoint. The 30B manifest is ready, not the weights. Continue from the existing files with `scripts/stage_snapshot.py`, not from a clean download.
+- Figure 11 SGLang: the independent CPython 3.12/CUDA 13 resolver produced a 207-package hash lock after correcting the `timm` conflict and explicitly selecting CUDA 13 Vision and Audio wheels. The lock is a candidate, not an installed environment or an inference result. See [environment reconstruction](environments/README.md).
 - Resume order: read the queued diagnostic and image build back; run real CUDA, Triton and vLLM model checks in the target stack; run LFM2 Figure 6 first, then approach the four-card run with a verified 30B snapshot and same-host collective evidence. Use [the recovery guide](docs/RESUME.md) and keep compatibility-stack data separate.
 
 ## CPU and GPU execution log

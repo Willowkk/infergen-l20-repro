@@ -29,4 +29,18 @@ torchrun --standalone --nproc-per-node=4 scripts/gpu_smoke.py --gpus 4 --extensi
 
 The [candidate main lock](l20-cu130-linux-x86_64.lock) covers CPython 3.12 on Linux x86-64 (glibc 2.35 or newer). A local wheel for each of its 202 pinned packages was verified against a locked SHA-256. This is not an installation or CUDA result. On Linux with the target interpreter, use `python -m pip download --require-hashes --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cu130 -r environments/l20-cu130-linux-x86_64.lock -d wheelhouse`, then install with `--no-index --find-links wheelhouse --require-hashes -r environments/l20-cu130-linux-x86_64.lock`. Keep the published lock and private wheel files separate.
 
-Before benchmarking, record hardware, CUDA and package versions; verify health including ECC; save package lock/list and check `pip check`; record HF weight/tokenizer revisions and dataset hashes. Supply model snapshots and dataset JSON via approved local caches; never commit either. Validate persistence from another process or after the job exits. Benchmarks run only after these checks.
+For Figure 11, use the separate [SGLang input](l20-sglang-cu130.in) and [207-package candidate lock](l20-sglang-cu130-linux-x86_64.lock). These resolved for CPython 3.12 and Linux x86-64/glibc 2.35. The first resolver attempt inherited `timm==1.0.32` from the other stack and failed: SGLang 0.5.23 pins 1.0.25. The next resolved an unqualified `torchvision` from PyPI; the final input explicitly pins the CUDA 13 Torch, Vision, and Audio wheels. Do not install this into the vLLM environment. Resolution and expected hashes are not evidence of a full install or SGLang generation.
+
+```sh
+uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_35 \
+  --only-binary :all: --generate-hashes --index-strategy unsafe-best-match \
+  --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu130 \
+  environments/l20-sglang-cu130.in -o /tmp/sglang-recomputed.lock
+python3.12 -m venv .venv-sglang
+.venv-sglang/bin/python -m pip install --require-hashes --only-binary=:all: \
+  --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu130 \
+  -r environments/l20-sglang-cu130-linux-x86_64.lock
+.venv-sglang/bin/python -m pip check
+```
+
+Recomputing can choose newer transitive packages; use the checked-in lock to reconstruct this candidate. Before benchmarking, record hardware, CUDA and package versions; verify health including ECC; save package lock/list and check `pip check`; record HF weight/tokenizer revisions and dataset hashes. Supply model snapshots and dataset JSON via approved local caches; never commit either. Validate persistence from another process or after the job exits. Benchmarks run only after these checks.
