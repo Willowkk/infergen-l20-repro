@@ -24,8 +24,10 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Pending",
-      "evidence": []
+      "status": "Completed",
+      "evidence": [
+        "results/cpu-02-running-example.json"
+      ]
     },
     {
       "id": "mechanism-fixtures-paper_ablations_cpu",
@@ -38,8 +40,11 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Pending",
-      "evidence": []
+      "status": "Failed",
+      "evidence": [
+        "results/cpu-02-running-example.json"
+      ],
+      "reason": "Missing Triton-gated import; retry with Triton while CUDA stays disabled."
     },
     {
       "id": "mechanism-fixtures-state_table",
@@ -52,8 +57,11 @@
       ],
       "hardware": "Linux CPU",
       "params": {},
-      "status": "Pending",
-      "evidence": []
+      "status": "Failed",
+      "evidence": [
+        "results/cpu-02-running-example.json"
+      ],
+      "reason": "Missing Triton-gated import; retry with Triton while CUDA stays disabled."
     },
     {
       "id": "mechanism-fixtures-structural_gate",
@@ -380,8 +388,9 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Running",
+      "evidence": [],
+      "reason": "Unique worker started; no benchmark receipt yet."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "run_id": "cpu-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "patches": [],
+  "environment": {"os":"Linux x86_64","cpu":"Intel Xeon Platinum 8336C","python":"3.12.16","torch":"2.14.0+cpu","transformers":"5.22.2","rust":"1.100.1","maturin":"1.17.0"},
+  "command": "python examples/running_example.py",
+  "started_utc": "2026-12-24T08:43:34Z",
+  "finished_utc": "2026-12-24T08:43:39Z",
+  "exit_code": 0,
+  "native_extension_import": "pass",
+  "cases": [
+    {"fixture":"window + full + cumsum","recoverability":"length_bound","bounded":false,"bytes_T8":1152,"bytes_T20":2688,"shared_slots":3,"incremental_error":1.19e-7,"restoration_error":5.96e-8,"action":"truncate rejected; restore(4)+append passed"},
+    {"fixture":"window + cumsum","recoverability":"length_bound","bounded":true,"bytes_T8":640,"bytes_T20":640,"shared_slots":0,"incremental_error":1.19e-7,"restoration_error":5.96e-8,"action":"truncate rejected; restore(4)+append passed"},
+    {"fixture":"window + full, no carry","recoverability":"truncatable","bounded":false,"bytes_T8":1088,"bytes_T20":2624,"shared_slots":3,"incremental_error":8.94e-8,"restoration_error":8.94e-8,"action":"truncate(6) passed"}
+  ],
+  "related_failures": [{"checks":["paper_ablations_cpu","state_table"],"exit_code":1,"error":"ImportError: cannot import name '_sdpa_online_softmax_step' from infergen.kernels.kv_decode","note":"The first Python 3.12 environment did not contain Triton. That kernel symbol is defined only when Triton imports successfully. A separate retry will install Triton, still with CUDA devices hidden."}],
+  "limits": "Small CPU fixtures; not full-model GPU throughput or storage-device traffic. Values are reported at the precision printed by the upstream example."
+}
