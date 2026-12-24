@@ -17,7 +17,7 @@ P11={'Qwen3-8B':{'vllm':(.99,1.01),'sglang':(1.01,1.00),'transformers':(.99,1.01
 WORKLOADS=('sharegpt','humaneval','govreport')
 REPORT='https://github.com/Sunt-ing/InferGen/blob/'+BASE+'/paper-repro/REPRO-REPORT.md'
 
-def build(row, receipts, cpu, legacy):
+def build(row, receipts, cpu, legacy, retention):
     fig,m,w=row['figure'],row['model'],row['workload']; used=[]
     def author(rel):
         path=receipts/rel
@@ -69,7 +69,14 @@ def build(row, receipts, cpu, legacy):
     elif fig=='fig10ab':
         b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
     elif fig=='fig10c':
-        L=w.rsplit('-',1)[1]; y=author('table1_fig8/LFM2-2.6B-inc-and-fig8d.json'); a=y['table1_and_fig8ab']['retention_by_length'][L];p={'constant_conv_state_mib':.34,'cache_reduction_range':[6.4,6.5]}; note='Author raw receipt contains a full-history estimate before the report’s window correction. Recompute from real tensor shapes; no full-model independent result.'
+        L=w.rsplit('-',1)[1]; y=author('table1_fig8/LFM2-2.6B-inc-and-fig8d.json'); raw=y['table1_and_fig8ab']['retention_by_length'][L]
+        corrected={'512':(52.031,6.28),'2048':(208.031,6.44),'8192':(832.031,6.49)}[L]
+        a={'raw':raw,'corrected_report':REPORT,'corrected_full_mib':corrected[0],'corrected_reduction':corrected[1]}
+        p={'constant_conv_state_mib':.34,'cache_reduction_range':[6.4,6.5]}
+        point=next(x for x in retention['rows'] if x['input_tokens']==int(L)); n={k:point[k] for k in ('bounded_state_bytes','growing_state_bytes','estimated_full_history_bytes','retained_unique_storage_bytes','allocator_peak_bytes')}
+        n['estimated_logical_reduction']=n['estimated_full_history_bytes']/(n['bounded_state_bytes']+n['growing_state_bytes'])
+        n['bounded_mib_delta_vs_author_rounded']=round(n['bounded_state_bytes']/2**20-raw['bounded_mib'],6)
+        note='L20 compatibility-stack prefill. Shape-derived logical retention and corrected counterfactual match the author’s audited BF16 values to rounding. Paper nominal convolution state differs; software/precision/accounting contributions are not isolated. Physical backing storage and allocator peaks are separate, not I/O.'
     elif fig=='fig11ab-original':
         hw=row['hardware']; suffix={'RTX 5090':'5090','A100 80 GB':'A100','H200':'H200'}[hw];p={'ratio':P11[m]['original'][('RTX 5090','A100 80 GB','H200').index(hw)]}
         y=author(f'fig11/{m}-{suffix}.json'); a={'ratio':y.get('ratio_infergen_vs_native',{}).get(w)} if y else None
@@ -97,7 +104,8 @@ def main():
     registry=json.loads((args.repo/'experiments/experiment_registry.json').read_text());cpu=json.loads((args.repo/'results/cpu-03.json').read_text())
     assert registry['upstream_sha']==cpu['upstream_sha']==BASE
     legacy=json.loads((args.repo/'results/l20-lfm2-pair-legacy-02.json').read_text())
-    assert legacy['upstream_sha']==BASE
-    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
+    retention=json.loads((args.repo/'results/l20-lfm2-retention-01.json').read_text())
+    assert legacy['upstream_sha']==retention['upstream_sha']==BASE
+    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy,retention) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
 
 if __name__=='__main__': main()

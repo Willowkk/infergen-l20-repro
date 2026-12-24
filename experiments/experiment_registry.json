@@ -1127,8 +1127,11 @@
       "params": {
         "prompt_tokens": 512
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-retention-01.json"
+      ],
+      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-2048",
@@ -1144,8 +1147,11 @@
       "params": {
         "prompt_tokens": 2048
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-retention-01.json"
+      ],
+      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-8192",
@@ -1161,8 +1167,11 @@
       "params": {
         "prompt_tokens": 8192
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-retention-01.json"
+      ],
+      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13."
     },
     {
       "id": "fig7-ouro-2.6b-sharegpt",

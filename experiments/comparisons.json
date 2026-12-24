@@ -1857,7 +1857,7 @@
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1873,24 +1873,39 @@
           "https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/LFM2-2.6B-inc-and-fig8d.json"
         ],
         "values": {
-          "recoverability": "length_bound",
-          "length_bound_count": 22,
-          "bounded_mib": 0.2578,
-          "unbounded_mib": 8.0312,
-          "total_auto_mib": 8.2891,
-          "full_history_bounded_mib": 132.0,
-          "total_full_mib": 140.0312
+          "raw": {
+            "recoverability": "length_bound",
+            "length_bound_count": 22,
+            "bounded_mib": 0.2578,
+            "unbounded_mib": 8.0312,
+            "total_auto_mib": 8.2891,
+            "full_history_bounded_mib": 132.0,
+            "total_full_mib": 140.0312
+          },
+          "corrected_report": "https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md",
+          "corrected_full_mib": 52.031,
+          "corrected_reduction": 6.28
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-retention-01.json"
+        ],
+        "values": {
+          "bounded_state_bytes": 270336,
+          "growing_state_bytes": 8421376,
+          "estimated_full_history_bytes": 54558720,
+          "retained_unique_storage_bytes": 134520832,
+          "allocator_peak_bytes": 7510914048,
+          "estimated_logical_reduction": 6.277097078228087,
+          "bounded_mib_delta_vs_author_rounded": 1.3e-05
+        }
       },
-      "interpretation": "Author raw receipt contains a full-history estimate before the report’s window correction. Recompute from real tensor shapes; no full-model independent result."
+      "interpretation": "L20 compatibility-stack prefill. Shape-derived logical retention and corrected counterfactual match the author’s audited BF16 values to rounding. Paper nominal convolution state differs; software/precision/accounting contributions are not isolated. Physical backing storage and allocator peaks are separate, not I/O."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-2048",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1906,24 +1921,39 @@
           "https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/LFM2-2.6B-inc-and-fig8d.json"
         ],
         "values": {
-          "recoverability": "length_bound",
-          "length_bound_count": 22,
-          "bounded_mib": 0.2578,
-          "unbounded_mib": 32.0312,
-          "total_auto_mib": 32.2891,
-          "full_history_bounded_mib": 528.0,
-          "total_full_mib": 560.0312
+          "raw": {
+            "recoverability": "length_bound",
+            "length_bound_count": 22,
+            "bounded_mib": 0.2578,
+            "unbounded_mib": 32.0312,
+            "total_auto_mib": 32.2891,
+            "full_history_bounded_mib": 528.0,
+            "total_full_mib": 560.0312
+          },
+          "corrected_report": "https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md",
+          "corrected_full_mib": 208.031,
+          "corrected_reduction": 6.44
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-retention-01.json"
+        ],
+        "values": {
+          "bounded_state_bytes": 270336,
+          "growing_state_bytes": 33587200,
+          "estimated_full_history_bytes": 218136576,
+          "retained_unique_storage_bytes": 134520832,
+          "allocator_peak_bytes": 7788971008,
+          "estimated_logical_reduction": 6.442777643358335,
+          "bounded_mib_delta_vs_author_rounded": 1.3e-05
+        }
       },
-      "interpretation": "Author raw receipt contains a full-history estimate before the report’s window correction. Recompute from real tensor shapes; no full-model independent result."
+      "interpretation": "L20 compatibility-stack prefill. Shape-derived logical retention and corrected counterfactual match the author’s audited BF16 values to rounding. Paper nominal convolution state differs; software/precision/accounting contributions are not isolated. Physical backing storage and allocator peaks are separate, not I/O."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-8192",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1939,20 +1969,35 @@
           "https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/LFM2-2.6B-inc-and-fig8d.json"
         ],
         "values": {
-          "recoverability": "length_bound",
-          "length_bound_count": 22,
-          "bounded_mib": 0.2578,
-          "unbounded_mib": 128.0312,
-          "total_auto_mib": 128.2891,
-          "full_history_bounded_mib": 2112.0,
-          "total_full_mib": 2240.0312
+          "raw": {
+            "recoverability": "length_bound",
+            "length_bound_count": 22,
+            "bounded_mib": 0.2578,
+            "unbounded_mib": 128.0312,
+            "total_auto_mib": 128.2891,
+            "full_history_bounded_mib": 2112.0,
+            "total_full_mib": 2240.0312
+          },
+          "corrected_report": "https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md",
+          "corrected_full_mib": 832.031,
+          "corrected_reduction": 6.49
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-retention-01.json"
+        ],
+        "values": {
+          "bounded_state_bytes": 270336,
+          "growing_state_bytes": 134250496,
+          "estimated_full_history_bytes": 872448000,
+          "retained_unique_storage_bytes": 134520832,
+          "allocator_peak_bytes": 7822853120,
+          "estimated_logical_reduction": 6.485597710249071,
+          "bounded_mib_delta_vs_author_rounded": 1.3e-05
+        }
       },
-      "interpretation": "Author raw receipt contains a full-history estimate before the report’s window correction. Recompute from real tensor shapes; no full-model independent result."
+      "interpretation": "L20 compatibility-stack prefill. Shape-derived logical retention and corrected counterfactual match the author’s audited BF16 values to rounding. Paper nominal convolution state differs; software/precision/accounting contributions are not isolated. Physical backing storage and allocator peaks are separate, not I/O."
     },
     {
       "id": "fig7-ouro-2.6b-sharegpt",
