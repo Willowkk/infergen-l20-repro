@@ -2,7 +2,7 @@
 
 Independent reproduction of [No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference](https://arxiv.org/abs/2612.18018), [v1](https://arxiv.org/html/2612.18018v1). The [authors' InferGen repository](https://github.com/Sunt-ing/InferGen) remains separate. The baseline is [`arxiv_repro` at `e2a69855bb0de3663abef45b182dbc20e01dac01`](https://github.com/Sunt-ing/InferGen/tree/e2a69855bb0de3663abef45b182dbc20e01dac01); the upstream default `main` was `f2d4425e281bc47df5dddf2a15b561d9238e87db` at kickoff. No upstream files are changed here.
 
-**Status: kickoff.** No experiment has produced an independent result. See [progress](PROGRESS.md) and the [machine-readable experiment registry](experiments/experiment_registry.json). Paper measurements, upstream receipts, and new measurements are distinct sources.
+**Status:** CPU static checks and an L20 BF16 compute smoke are recorded. The Python 3.11 functional attempt exposed a reproducible compatibility error. No paper GPU performance result is available yet. See [progress](PROGRESS.md) and the [machine-readable experiment registry](experiments/experiment_registry.json). Paper measurements, author receipts, and new measurements are distinct sources.
 
 | Stage | Scope | Hardware |
 | --- | --- | --- |

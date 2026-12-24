@@ -1,6 +1,6 @@
 # Environment reconstruction
 
-Use separate venvs and a dedicated checkout at `e2a69855bb0de3663abef45b182dbc20e01dac01`. The original repository need not be modified. A Python 3.11 CPU run is explicitly a host-environment variation from the authors' Python 3.12. Treat it as a mechanism check and CPU compilation measurement, not direct parity with their GPU host.
+Use separate venvs and a dedicated checkout at `e2a69855bb0de3663abef45b182dbc20e01dac01`. The original repository need not be modified. Use Python 3.12 for CPU functional checks: [the Python 3.11 attempt](../results/cpu-01-init-failure.json) reached `dataclasses.make_dataclass` and failed on `module=`. Use a separately installed, verified interpreter rather than changing the system Python.
 
 ```sh
 # UPSTREAM must be the absolute path to the separate detached checkout.

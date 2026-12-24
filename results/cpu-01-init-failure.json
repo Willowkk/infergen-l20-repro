@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "cpu-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": {"os": "Linux x86_64", "python": "3.11.2", "torch": "2.14.0+cpu", "transformers": "5.22.2"},
+  "observed": [
+    {"checks": ["examples/running_example.py", "examples/paper_ablations_cpu.py", "tests/state_table.py --check"], "exit_code": 1, "error": "TypeError: make_dataclass() got an unexpected keyword argument 'module'"},
+    {"checks": ["import infergen.runtime._native_rt"], "exit_code": 1, "error": "ModuleNotFoundError: No module named 'infergen.runtime._native_rt'"}
+  ],
+  "diagnosis": "Upstream infergen/ir.py passes module= to dataclasses.make_dataclass, which the host Python 3.11 does not accept. The author setup is Python 3.12. The Rust extension had not been installed in this test environment.",
+  "remediation": "Retry using an independent Python 3.12 interpreter, identical primary library pins, and a source-built Rust extension. No source changes to upstream."
+}
