@@ -1,0 +1,17 @@
+--- a/infergen/ir.py
++++ b/infergen/ir.py
+@@ -129,7 +129,13 @@
+     @abstractmethod
+     def retained_tensors(self) -> Sequence[Any]: ...
+ 
+-def _region(name, fields, namespace=None): return make_dataclass(name, fields, frozen=True, namespace=namespace, module=__name__)
++def _region(name, fields, namespace=None):
++    import sys
++    if sys.version_info[:2] == (3, 11):
++        item = make_dataclass(name, fields, frozen=True, namespace=namespace)
++        item.__module__ = __name__
++        return item
++    return make_dataclass(name, fields, frozen=True, namespace=namespace, module=__name__)
+ 
+ AttentionRegion = _region('AttentionRegion', [('source', str), ('head_dim', int), ('projection_paths', tuple[tuple[str, str], ...]), ('members', tuple[str, ...], ()), ('input_rank', int, 3)])
+ DelayRegion = _region('DelayRegion', [('node', object), ('source', object), ('axis', int), ('offset', int), ('fill', int | float, 0), ('prefix', object, None), ('layout', tuple, ())])
