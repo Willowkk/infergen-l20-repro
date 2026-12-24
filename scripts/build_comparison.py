@@ -48,10 +48,11 @@ def build(row, receipts, cpu, legacy, retention, fig9, cpu_extended, cpu_remaini
         L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
         a={'recompute':y.get('recompute_torch_compile',{}).get(L),'incremental':z['table1_and_fig8ab']['infergen_incremental_native'].get(L)}
-        if m=='LFM2-2.6B' and L=='512':
-            result=legacy['reference_result']; rec=result['recompute_torch_compile'][L]; inc=result['infergen_incremental_native'][L]
+        if m=='LFM2-2.6B' and L in legacy:
+            paired=legacy[L]
+            result=paired['reference_result']; rec=result['recompute_torch_compile'][L]; inc=result['infergen_incremental_native'][L]
             assert len(rec['round_latency_s'])==len(inc['round_latency_s'])==3
-            n={'compatibility_stack_only':True, 'recompute':rec, 'incremental':inc, 'paired_ratio':legacy['paired_ratio'],
+            n={'compatibility_stack_only':True, 'recompute':rec, 'incremental':inc, 'paired_ratio':paired['paired_ratio'],
                'delta_vs_paper_pct':{k:round(100*(v['median_latency_s']/p[k+'_s']-1),2) for k,v in [('recompute',rec),('incremental',inc)]},
                'delta_vs_author_pct':{k:round(100*(v['median_latency_s']/a[k]['median_latency_s']-1),2) for k,v in [('recompute',rec),('incremental',inc)]}}
             note='Partial: the same L20 and inputs gave three measurements per arm; incremental was faster at this point. The software differs and generated token agreement was not recorded. Absolute latencies are higher in both arms; individual hardware and software effects are not isolated.'
@@ -120,7 +121,11 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('upstream',type=Path);cli.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=cli.parse_args()
     registry=json.loads((args.repo/'experiments/experiment_registry.json').read_text());cpu=json.loads((args.repo/'results/cpu-03.json').read_text())
     assert registry['upstream_sha']==cpu['upstream_sha']==BASE
-    legacy=json.loads((args.repo/'results/l20-lfm2-pair-legacy-02.json').read_text())
+    paths=('l20-lfm2-pair-legacy-02.json','l20-lfm2-pair-legacy-2048-01.json')
+    pairs=[json.loads(p.read_text()) for n in paths if (p:=args.repo/'results'/n).is_file()]
+    assert all(x['upstream_sha']==BASE for x in pairs)
+    legacy={str(x['inputs']['prompt_tokens']):x for x in pairs}
+    assert len(legacy)==len(pairs)
     retention=json.loads((args.repo/'results/l20-lfm2-retention-01.json').read_text())
     path9=args.repo/'results/l20-lfm2-fig9-legacy-01.json'
     fig9=json.loads(path9.read_text()) if path9.is_file() else {}
@@ -128,7 +133,7 @@ def main():
     cpu_extended=json.loads(path_cpu.read_text()) if path_cpu.is_file() else {}
     path_remaining=args.repo/'results/cpu-regression-remaining-01.json'
     cpu_remaining=json.loads(path_remaining.read_text()) if path_remaining.is_file() else {}
-    assert legacy['upstream_sha']==retention['upstream_sha']==fig9.get('upstream_sha',BASE)==cpu_extended.get('upstream_sha',BASE)==cpu_remaining.get('upstream_sha',BASE)==BASE
+    assert retention['upstream_sha']==fig9.get('upstream_sha',BASE)==cpu_extended.get('upstream_sha',BASE)==cpu_remaining.get('upstream_sha',BASE)==BASE
     print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy,retention,fig9,cpu_extended,cpu_remaining) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
 
 if __name__=='__main__': main()

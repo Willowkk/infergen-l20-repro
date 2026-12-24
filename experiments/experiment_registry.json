@@ -431,8 +431,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-pair-legacy-2048-01.json"
+      ],
+      "reason": "Three valid paired rounds per arm on CUDA 12.8; target stack and token agreement unverified."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",

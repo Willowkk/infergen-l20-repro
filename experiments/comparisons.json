@@ -1159,7 +1159,7 @@
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1195,10 +1195,42 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-pair-legacy-2048-01.json"
+        ],
+        "values": {
+          "compatibility_stack_only": true,
+          "recompute": {
+            "median_latency_s": 115.152,
+            "throughput_tok_s": 8.89,
+            "round_latency_s": [
+              113.653,
+              115.152,
+              115.194
+            ]
+          },
+          "incremental": {
+            "median_latency_s": 8.564,
+            "throughput_tok_s": 119.57,
+            "round_latency_s": [
+              8.563,
+              8.564,
+              8.566
+            ],
+            "speedup_over_recompute": 13.45
+          },
+          "paired_ratio": 13.446053246146661,
+          "delta_vs_paper_pct": {
+            "recompute": 84.24,
+            "incremental": 90.31
+          },
+          "delta_vs_author_pct": {
+            "recompute": 85.01,
+            "incremental": 94.55
+          }
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Partial: the same L20 and inputs gave three measurements per arm; incremental was faster at this point. The software differs and generated token agreement was not recorded. Absolute latencies are higher in both arms; individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",
