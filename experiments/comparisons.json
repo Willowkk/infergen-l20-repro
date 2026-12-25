@@ -3567,7 +3567,8 @@
         "evidence": [
           "results/l20-fig10ab-gemma3n-compat-01-failure.json",
           "results/l20-fig10ab-gemma3n-compat-02-failure.json",
-          "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json"
+          "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
+          "results/cpu-structured-getitem-guard-01.json"
         ],
         "values": null
       },
@@ -3653,7 +3654,8 @@
         "evidence": [
           "results/l20-fig10ab-gemma3n-compat-01-failure.json",
           "results/l20-fig10ab-gemma3n-compat-02-failure.json",
-          "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json"
+          "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
+          "results/cpu-structured-getitem-guard-01.json"
         ],
         "values": null
       },

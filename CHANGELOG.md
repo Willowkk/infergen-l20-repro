@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Accepted the second compatibility Figure 6 pair, LFM2/ShareGPT (0.9927×, 45/256 exact outputs); kept the post-benchmark HumanEval interruption outside accepted coverage. Added Qwen3-8B partial measurements and a locally verified Gemma3n FX guard. Follow-up jobs retain the original benchmark parameters.
+
 - LFM2 8192-token Table 1/Figure 8 completed in the CUDA 12.8 compatibility stack, with median 503.601 vs 11.625 s over three rounds per arm (43.32×) and Pod exit 0.
 
 - Figure 10(a–b): archived the first Gemma3n compatibility attempt's missing `timm` before model initialization. The next attempt installs the exact wheel into an isolated overlay and verifies it before downloading model weights.
