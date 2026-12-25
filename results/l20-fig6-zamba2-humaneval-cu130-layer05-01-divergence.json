@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "target",
+  "model": "Zamba2-2.7B",
+  "workload": "humaneval",
+  "pair_run_id": "l20-fig6-zamba2-humaneval-cu130-layer05-01",
+  "accepted_pair_sha256": "4c9e0e6e9255363eba081f6c22f9b7754fdb2482325ed0d66fd1ac5127062656",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 164,
+    "first_token_matches": 160,
+    "exact_sequence_matches": 41,
+    "mean_prefix_match_ratio": 0.5263195503048781,
+    "token_round": 1,
+    "overlapping_token_divergences": 123,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 0,
+    "generated_output_longer": 0,
+    "same_output_length": 164,
+    "both_reach_output_cap": 164,
+    "overlap_divergence_prefix_tokens_median": 83
+  }
+}

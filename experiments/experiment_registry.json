@@ -850,18 +850,21 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Completed",
       "evidence": [
-        "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json"
+        "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json",
+        "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-pair.json",
+        "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-zamba2-humaneval-compat-01",
         "status": "Failed"
       },
       "active_target_attempt": {
-        "status": "Running",
+        "status": "Completed",
         "run_id": "l20-fig6-zamba2-humaneval-cu130-layer05-01"
-      }
+      },
+      "reason": "Target core software pair verified on one L20, using the authors’ 4096 context; compatibility diagnostics are separate."
     },
     {
       "id": "fig6-zamba2-2.7b-govreport",

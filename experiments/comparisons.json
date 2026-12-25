@@ -2160,7 +2160,7 @@
     },
     {
       "id": "fig6-zamba2-2.7b-humaneval",
-      "status": "Pending",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -2179,11 +2179,136 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json"
+          "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json",
+          "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-pair.json",
+          "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-divergence.json"
         ],
         "values": {
-          "target_stack_pairs": [],
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "Zamba2-2.7B",
+              "workload": "humaneval",
+              "environment": "target",
+              "matched_pair_ratio": 0.9895279404677303,
+              "greedy_agreement": {
+                "requests": 164,
+                "first_token_matches": 160,
+                "exact_sequence_matches": 41,
+                "mean_prefix_match_ratio": 0.52632,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 4096,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false
+              },
+              "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cu130",
+                "cuda_build": "13.0",
+                "transformers": "5.22.2",
+                "vllm": "0.34.0",
+                "driver": "535.261.03"
+              },
+              "run_id": "l20-fig6-zamba2-humaneval-cu130-layer05-01",
+              "model_revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+              "project_sha": "0ca89a69d724cea8e05ff9a8720e81c0b1d46c97",
+              "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+              "checkpoint_manifest_sha256": "1462c3f81a5a56ea971e03c37e6b70020705183ea0dc758601984675122bcbf7",
+              "patches": {
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 1,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  17.1865,
+                  17.1305,
+                  17.1474
+                ],
+                "round_out_tokens": [
+                  41984,
+                  41984,
+                  41984
+                ],
+                "round_tok_s": [
+                  2442.84,
+                  2450.84,
+                  2448.42
+                ],
+                "median_tok_s": 2448.42,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "769afbfa80432ce5479e142ec5f8eea40ad60f9a2835d0f55e6e4ce66cf4a2a9",
+                "input_tokens": 25836,
+                "load_s": 89.757
+              },
+              "infergen_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  17.3071,
+                  17.3289,
+                  17.3345
+                ],
+                "round_out_tokens": [
+                  41984,
+                  41984,
+                  41984
+                ],
+                "round_tok_s": [
+                  2425.83,
+                  2422.78,
+                  2421.99
+                ],
+                "median_tok_s": 2422.78,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "769afbfa80432ce5479e142ec5f8eea40ad60f9a2835d0f55e6e4ce66cf4a2a9",
+                "input_tokens": 25836,
+                "load_s": 122.784,
+                "emit_s": 15.207,
+                "required_declared_fp32_agreement": false,
+                "required_unused_checkpoint_keys_count": 0
+              },
+              "started_utc": "2026-12-25T07:03:55.000Z",
+              "finished_utc": "2026-12-25T07:19:22.000Z",
+              "private_evidence_sha256": {
+                "summary": "09c967b20e659e1a4b1aa61ac616c75abb782950ffb57938a75ca324efae4dfc",
+                "native": "05f0c5c10e0b5f1ffd6f0538e0dd3a338703911deab57a36c3dd2ae0a4d3f49d",
+                "infergen": "c3b82b0a80b973511200a1194dff08cd05efcab3157b3a496cde58ca3fdb0e07",
+                "native_toks": "ff165078ecd812d1f8c893cb212afff7b34a4eecfe089d0f970417e7e73b2960",
+                "infergen_toks": "8c6248c41e3f0e664e7bc29944f94d9903253a4f78e0377380a738af42ef597e"
+              },
+              "driver_user_mode_compatibility": {
+                "driver_api": 13000,
+                "package_sha256": "a5be2f03bd67550f7264e6b44863c5252d3e9be82bbfefe504a73ee389990aa2",
+                "host_driver_changed": false
+              },
+              "cutlass_dsl": "4.8.0",
+              "triton": "3.8.0",
+              "classification_note": "Paper core software on L20 with isolated NVIDIA user-mode driver and explicit CUTLASS lookup. Zamba2 uses the author 4096-token context.",
+              "ratio_delta_vs_paper_pct": -1.05,
+              "ratio_delta_vs_author_pct": -3.77
+            }
+          ],
           "compatibility_stack_pairs": [],
+          "compatibility_attempts": [],
           "interrupted_compatibility_attempts": [
             {
               "evidence": "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json",
@@ -2195,7 +2320,7 @@
           ]
         }
       },
-      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
+      "interpretation": "Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated."
     },
     {
       "id": "fig6-zamba2-2.7b-govreport",
