@@ -1,0 +1,20 @@
+--- a/paper-repro/scripts/bench_fig10ab_gemma3n.py
++++ b/paper-repro/scripts/bench_fig10ab_gemma3n.py
+@@ -134,6 +134,8 @@
+     p.add_argument("--label", default="shared")
+     p.add_argument("--arch-override", default=None)
+     p.add_argument("--expected-shared-layers", type=int, default=0, help=argparse.SUPPRESS)
++    p.add_argument("--budget-mib", type=int, choices=(256, 1024),
++                   help="Run all three arms for just this cache budget; default runs both budgets")
+     p.add_argument("--out-json", required=True)
+     args = p.parse_args()
+ 
+@@ -236,7 +238,7 @@
+ _disable_kv_sharing_hook()
+ """)
+ 
+-        for budget_mib in (256, 1024):
++        for budget_mib in ((args.budget_mib,) if args.budget_mib is not None else (256, 1024)):
+             kv_bytes = budget_mib * 1024 * 1024
+             b_res = {}
+             for label, d, arch in [
