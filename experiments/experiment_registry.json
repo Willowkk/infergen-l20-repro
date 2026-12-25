@@ -503,7 +503,7 @@
       "evidence": [],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -534,7 +534,7 @@
       "evidence": [],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -565,7 +565,7 @@
       "evidence": [],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -601,7 +601,7 @@
       "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -637,7 +637,7 @@
       "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -673,7 +673,7 @@
       "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -866,7 +866,7 @@
       "evidence": [],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -897,7 +897,7 @@
       "evidence": [],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1180,7 +1180,11 @@
         "output_tokens": 128
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig10ab-gemma3n-compat-01",
+        "status": "Running"
+      }
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -1201,7 +1205,11 @@
         "output_tokens": 128
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig10ab-gemma3n-compat-01",
+        "status": "Running"
+      }
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
