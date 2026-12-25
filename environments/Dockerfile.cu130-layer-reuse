@@ -1,0 +1,30 @@
+# syntax=docker/dockerfile:1
+# Reuse the already built Python dependency layer, without inheriting the donor's entrypoint.
+# Supply immutable, authorized OCI references for both build arguments.
+ARG GPU_BASE
+ARG TARGET_DONOR
+FROM ${TARGET_DONOR} AS donor
+RUN python3 - <<'PY'
+import importlib.metadata as md
+from pathlib import Path
+import shutil, sys, sysconfig
+assert sys.version_info[:2] == (3, 12)
+assert md.version('vllm') == '0.34.0'
+assert md.version('transformers') == '5.22.2'
+dest = Path('/infergen-export/site')
+for path in sorted({sysconfig.get_path(k) for k in ('purelib', 'platlib')}):
+    if Path(path).is_dir():
+        shutil.copytree(path, dest, dirs_exist_ok=True, symlinks=True)
+assert list(dest.glob('vllm-0.34.0*.dist-info'))
+assert (dest / 'torch').is_dir()
+PY
+FROM ${GPU_BASE}
+# Keep the known-runnable base's system entrypoint, Python and launcher unchanged.
+RUN mkdir /opt/infergen-target && cd /opt/infergen-target \
+    && curl -fLsS --retry 3 --connect-timeout 15 --max-time 240 'https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz' -o python.tar.gz \
+    && printf '%s  python.tar.gz\n' 482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad | sha256sum -c \
+    && tar -xf python.tar.gz && rm python.tar.gz
+COPY --from=donor /infergen-export/site /opt/infergen-target/site
+RUN PYTHONPATH=/opt/infergen-target/site /opt/infergen-target/python/bin/python3.12 -m pip check \
+    && PYTHONPATH=/opt/infergen-target/site /opt/infergen-target/python/bin/python3.12 -c 'import ssl,sqlite3,torch,transformers,vllm; assert (torch.__version__,torch.version.cuda,transformers.__version__,vllm.__version__)==("2.14.0+cu130","13.0","5.22.2","0.34.0")' \
+    && PYTHONPATH=/opt/infergen-target/site /opt/infergen-target/python/bin/python3.12 -m pip freeze > /opt/infergen-target/freeze.txt
