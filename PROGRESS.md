@@ -61,6 +61,8 @@
 
 - Accepted LFM2 target Table 1 at 2048 tokens after staging and verifying the exact archive and canonical GovReport JSON. Same L20, 8 requests × 128 output tokens, three repeats per arm; median 115.097 vs 8.615 s (13.3601×), Pod 0. [Six timed rounds](results/l20-lfm2-table1-2048-cu130-layer05-04-pair.json). Output equivalence was not measured.
 
+- Accepted Qwen3.5-4B / HumanEval on the target stack following the authors' asymmetric model paths. Native / emitted: 2348.13 / 2960.67 tok/s (1.2609×), each three rounds on the same L20, Pod 0; 164/164 first and 94/164 full sequences matched. The generated arm removed MRoPE, excluded 312 vision/MTP keys, and needed the declared FP32 agreement retry. This is not an isolated InferGen speedup. Figure 6 coverage now 4/18 target, 5/18 compatibility, seven unique points. [Audited pair](results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-pair.json).
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).

@@ -803,12 +803,16 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
-      "evidence": [],
+      "status": "Completed",
+      "evidence": [
+        "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-pair.json",
+        "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-divergence.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01",
-        "status": "Running"
-      }
+        "status": "Completed"
+      },
+      "reason": "Author-path comparison accepted on target software: multimodal native versus emitted text-only, 312 excluded checkpoint keys, generated MRoPE disabled, declared FP32 agreement retry; not a matched architecture ablation."
     },
     {
       "id": "fig6-qwen3.5-4b-govreport",

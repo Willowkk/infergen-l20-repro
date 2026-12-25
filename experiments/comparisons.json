@@ -3,14 +3,15 @@
   "null_means": "No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.",
   "figure6_coverage": {
     "registered_points": 18,
-    "distinct_accepted_points": 6,
+    "distinct_accepted_points": 7,
     "target": {
-      "accepted_points": 3,
-      "geomean_denominator": 3,
-      "geomean_ratio": 1.0009611099730582,
+      "accepted_points": 4,
+      "geomean_denominator": 4,
+      "geomean_ratio": 1.060424784713499,
       "point_ids": [
         "fig6-lfm2-2.6b-humaneval",
         "fig6-qwen3-8b-humaneval",
+        "fig6-qwen3.5-4b-humaneval",
         "fig6-zamba2-2.7b-humaneval"
       ]
     },
@@ -2455,7 +2456,7 @@
     },
     {
       "id": "fig6-qwen3.5-4b-humaneval",
-      "status": "Pending",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -2473,10 +2474,130 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-pair.json",
+          "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-divergence.json"
+        ],
+        "values": {
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "Qwen3.5-4B",
+              "workload": "humaneval",
+              "environment": "target",
+              "matched_pair_ratio": 1.260862899413576,
+              "greedy_agreement": {
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 94,
+                "mean_prefix_match_ratio": 0.690115,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 16384,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false,
+                "qwen35_author_path_asymmetry": true
+              },
+              "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cu130",
+                "cuda_build": "13.0",
+                "transformers": "5.22.2",
+                "vllm": "0.34.0",
+                "driver": "535.261.03"
+              },
+              "run_id": "l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01",
+              "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "project_sha": "00ad44d40bbf5952d5bc86340e3176820c3e66f0",
+              "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+              "checkpoint_manifest_sha256": "c58a093cb347c535495043a9e3a57801f88942d4ebda63f76fcfccda1cd9ef94",
+              "patches": {
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 1,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  15.7287,
+                  15.7389,
+                  15.742
+                ],
+                "round_out_tokens": [
+                  36957,
+                  36957,
+                  36957
+                ],
+                "round_tok_s": [
+                  2349.65,
+                  2348.13,
+                  2347.67
+                ],
+                "median_tok_s": 2348.13,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "192acdde012f24c0d5cc0f32bf8c6885c06c68eefd604f119ce9ba959c2848c6",
+                "input_tokens": 23266,
+                "load_s": 46.898
+              },
+              "infergen_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  12.6967,
+                  12.7083,
+                  12.7187
+                ],
+                "round_out_tokens": [
+                  37625,
+                  37625,
+                  37625
+                ],
+                "round_tok_s": [
+                  2963.37,
+                  2960.67,
+                  2958.24
+                ],
+                "median_tok_s": 2960.67,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "192acdde012f24c0d5cc0f32bf8c6885c06c68eefd604f119ce9ba959c2848c6",
+                "input_tokens": 23266,
+                "load_s": 132.557,
+                "emit_s": 30.649,
+                "required_declared_fp32_agreement": true,
+                "required_unused_checkpoint_keys_count": 312
+              },
+              "private_evidence_sha256": {
+                "summary": "92654c7904dfedbecedc15f0acc22c9c1d35653d43c2f8883b261f0689829de6",
+                "native": "5df38ebd41acfc7772c967e9b0ee99dbbc3b1db8e48092fac08f612d0482e367",
+                "infergen": "c3933fdcd4b5b784c836a466d8efc9d7bf39416057a5b4a965f20f9b7570939b",
+                "native_toks": "1934fb2628e6c7527f723fba615c0adb9bee501371067ccc1f1ceb7e6a8412db",
+                "infergen_toks": "fc0131090071a5283f55692d08b51442c3604a1b878d5fbabd09f66f938f42c5"
+              },
+              "ratio_delta_vs_paper_pct": 29.99,
+              "ratio_delta_vs_author_pct": 5.6
+            }
+          ],
+          "compatibility_stack_pairs": [],
+          "compatibility_attempts": []
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The published protocol compares a multimodal native path with a text-only generated path (312 excluded keys); not a like-for-like performance ablation."
     },
     {
       "id": "fig6-qwen3.5-4b-govreport",
