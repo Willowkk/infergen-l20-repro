@@ -1,0 +1,34 @@
+{
+  "source": "observed_checkpoint",
+  "status": "Running",
+  "run_id": "l20-lfm2-table1-8192-compat-03",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "gpu": "NVIDIA L20",
+  "environment": "compatibility",
+  "inputs": {
+    "requests": 8,
+    "prompt_tokens": 8192,
+    "output_tokens": 128,
+    "batch": 1,
+    "dtype": "BF16"
+  },
+  "upstream_early_stop_disabled": true,
+  "requested_rounds_per_arm": 3,
+  "recompute_rounds": [
+    {
+      "round": 1,
+      "wall_s": 501.372,
+      "tok_s": 2.04
+    },
+    {
+      "round": 2,
+      "wall_s": 504.012,
+      "tok_s": 2.03
+    }
+  ],
+  "incremental_rounds": [],
+  "paired_ratio": null,
+  "private_log_sha256": "08a184b18e67e48721eb7beac51b5372e74e87fc1418a9d984f328e60d16f164",
+  "scope": "Checkpoint of observed rounds only. No terminal or incremental result was observed at this snapshot. Do not use as a paired performance result."
+}

@@ -350,7 +350,11 @@
         "dtype": "BF16"
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-qwen3-8b-table1-512-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-2048",
@@ -471,7 +475,8 @@
       "status": "Failed",
       "evidence": [
         "results/l20-lfm2-8192-legacy-01-failure.json",
-        "results/l20-lfm2-8192-legacy-02-failure.json"
+        "results/l20-lfm2-8192-legacy-02-failure.json",
+        "results/l20-lfm2-table1-8192-compat-03-checkpoint.json"
       ],
       "reason": "The first CUDA 12.8 attempt was terminated during staging. The second verified inputs and loaded the model, then the worker was preempted in the recompute arm with no completed timing. No paired result.",
       "active_compatibility_attempt": {
@@ -1057,7 +1062,11 @@
         "paper_kv_budget_gib": 8
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig9-qwen3-8b-overlap_50",
@@ -1077,7 +1086,11 @@
         "paper_kv_budget_gib": 8
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig9-qwen3-8b-overlap_75",
@@ -1097,7 +1110,11 @@
         "paper_kv_budget_gib": 8
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig9-lfm2-2.6b-sharegpt_3turn",

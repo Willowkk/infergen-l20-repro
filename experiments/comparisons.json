@@ -1293,7 +1293,8 @@
       "independent": {
         "evidence": [
           "results/l20-lfm2-8192-legacy-01-failure.json",
-          "results/l20-lfm2-8192-legacy-02-failure.json"
+          "results/l20-lfm2-8192-legacy-02-failure.json",
+          "results/l20-lfm2-table1-8192-compat-03-checkpoint.json"
         ],
         "values": null
       },
