@@ -1,0 +1,59 @@
+--- a/paper-repro/scripts/bench_fig6_vllm.py
++++ b/paper-repro/scripts/bench_fig6_vllm.py
+@@ -72,10 +72,10 @@
+         sp = SamplingParams(temperature=0.0, max_tokens=max_out, ignore_eos=args.ignore_eos)
+ 
+         # Warmup pass (first min(16, N) prompts to warm CUDA graphs / kernels)
+-        try:
+-            llm.reset_prefix_cache()
+-        except Exception:
+-            pass
++        reset = llm.reset_prefix_cache()
++        if reset is not True:
++            raise RuntimeError(f"Prefix cache reset not acknowledged: {reset!r}")
++        print(f"INFERGEN_PREFIX_RESET_OK {args.mode} {wl}", flush=True)
+         _ = llm.generate(prompts[: min(16, len(prompts))], sp, use_tqdm=False)
+         torch.cuda.synchronize()
+ 
+@@ -84,10 +84,10 @@
+         round_out_tokens = []
+         last_token_ids = None
+         for r in range(args.rounds):
+-            try:
+-                llm.reset_prefix_cache()
+-            except Exception:
+-                pass
++            reset = llm.reset_prefix_cache()
++            if reset is not True:
++                raise RuntimeError(f"Prefix cache reset not acknowledged: {reset!r}")
++            print(f"INFERGEN_PREFIX_RESET_OK {args.mode} {wl}", flush=True)
+             torch.cuda.synchronize()
+             t0 = time.perf_counter()
+             outs = llm.generate(prompts, sp, use_tqdm=False)
+@@ -114,6 +114,10 @@
+             "round_wall_s": round_wall_s,
+             "round_out_tokens": round_out_tokens,
+         }
++        results["workloads"][wl]["prefix_reset_acknowledged"] = args.rounds + 1
++        results["workloads"][wl]["input_tokens"] = sum(map(len, prompt_ids_list))
++        import hashlib
++        results["workloads"][wl]["prompt_token_sha256"] = hashlib.sha256(json.dumps(prompt_ids_list, separators=(",", ":")).encode()).hexdigest()
+         saved_outputs[wl] = last_token_ids
+ 
+     out_path = Path(args.out_json)
+@@ -262,7 +266,14 @@
+         "kv_cache_memory_bytes": args.kv_cache_memory_bytes,
+     }
+ 
+-    with tempfile.TemporaryDirectory(prefix=f"ig_fig6_{args.model_label}_") as tmp:
++    if os.environ.get("INFERGEN_KEEP_FIG6_ARMS") == "1":
++        from contextlib import nullcontext
++        work = out_path.with_suffix(".arms")
++        work.mkdir(mode=0o700, exist_ok=False)
++        directory = nullcontext(work)
++    else:
++        directory = tempfile.TemporaryDirectory(prefix=f"ig_fig6_{args.model_label}_")
++    with directory as tmp:
+         tmp_dir = Path(tmp)
+         native_json = tmp_dir / "native.json"
+         native_toks = tmp_dir / "native_toks.json"
