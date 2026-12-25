@@ -40,4 +40,5 @@ printf 'INFERGEN_PHASE=target_native_vllm_request\n'
 printf 'INFERGEN_PHASE=target_table1\n'
 "$py" "$root/scripts/run_table1.py" --upstream "$out/upstream" --ckpt "$ckpt" \
     --revision 36ed799f7024ef169ba92ffe184821835e15cc66 --model LFM2-2.6B \
+    --snapshot-manifest "$root/configs/lfm2-2.6b-snapshot.json" \
     --datasets "$data" --length "$length" --out "$out/table1.json"

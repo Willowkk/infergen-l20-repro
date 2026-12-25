@@ -134,4 +134,5 @@ printf '%s\n' 'INFERGEN_PHASE=minimal_native_request'
 "$PY" "$project/scripts/gpu_smoke.py" --gpus 1 --model "$work/weights"
 printf '%s\n' 'INFERGEN_PHASE=table1_fig8ab_lfm2_512'
 "$PY" "$project/scripts/run_table1.py" --upstream "$work/upstream" --ckpt "$work/weights" --revision "$model_rev" \
+    --snapshot-manifest "$project/configs/lfm2-2.6b-snapshot.json" \
     --model LFM2-2.6B --datasets "$work/datasets" --length 512 --out "$work/table1-lfm2-512.json"

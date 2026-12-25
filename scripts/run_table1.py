@@ -25,11 +25,28 @@ def main():
     p.add_argument('--upstream', required=True, type=Path)
     p.add_argument('--ckpt', required=True, type=Path)
     p.add_argument('--revision', required=True)
+    p.add_argument('--snapshot-manifest', required=True, type=Path)
     p.add_argument('--model', choices=['Qwen3-8B', 'LFM2-2.6B'], required=True)
     p.add_argument('--datasets', required=True, type=Path)
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--length', type=int, choices=[512, 2048, 8192], required=True)
+    p.add_argument('--compatibility-python311', action='store_true', help='Enable the process-local Python 3.11 dataclass shim')
     a = p.parse_args()
+    if a.compatibility_python311:
+        if sys.version_info[:2] != (3, 11):
+            p.error('the compatibility shim is only for Python 3.11')
+        import dataclasses
+        from functools import wraps
+        original = dataclasses.make_dataclass
+
+        @wraps(original)
+        def make_dataclass(*args, module=None, **kwargs):
+            item = original(*args, **kwargs)
+            if module is not None:
+                item.__module__ = module
+            return item
+
+        dataclasses.make_dataclass = make_dataclass
     upstream = a.upstream.resolve(strict=True)
     out = a.out.resolve()
     assert upstream not in out.parents and not out.exists(), out
@@ -47,26 +64,43 @@ def main():
         assert subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], text=True).strip() == BASE
         assert not subprocess.check_output(['git', '-C', str(upstream), 'status', '--porcelain', '--untracked-files=no'])
     ds = a.datasets.resolve(strict=True)
+    govreport_sha = digest(ds / 'govreport.json')
+    if govreport_sha != '359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70':
+        raise ValueError('GovReport tokenization input failed its pinned digest')
     os.environ['INFERGEN_DATASETS_DIR'] = str(ds)
-    sys.path.insert(0, str(upstream / 'paper-repro/scripts'))
+    os.environ['HF_HUB_OFFLINE'] = '1'
+    os.environ['TRANSFORMERS_OFFLINE'] = '1'
+    sys.path[:0] = [str(upstream), str(upstream / 'paper-repro/scripts')]
     from bench_table1_fig8 import bench_table1_and_fig8ab
     import torch
     import transformers
+    if not a.compatibility_python311 and (sys.version_info[:2] != (3,12) or torch.__version__ != '2.14.0+cu130'
+            or torch.version.cuda != '13.0' or transformers.__version__ != '5.22.2'):
+        raise ValueError('target Table 1 software did not match the pinned Python, Torch, CUDA and Transformers')
     assert torch.cuda.device_count() == 1 and 'L20' in torch.cuda.get_device_name(0)
     ckpt = str(a.ckpt.resolve(strict=True))
-    assert Path(ckpt, 'config.json').is_file()
+    from verify_snapshot import verify
+    snapshot = verify(a.snapshot_manifest, Path(ckpt))
+    if snapshot['revision'] != a.revision or snapshot['model'].split('/')[-1].casefold() != a.model.casefold():
+        raise ValueError('checkpoint revision or model differs from requested experiment')
     torch.cuda.reset_peak_memory_stats()
     started = datetime.now(timezone.utc).isoformat()
     measured = bench_table1_and_fig8ab(ckpt, a.model, [a.length], 3)
     key = str(a.length)
-    counts = {k: len(measured[k][key]['round_latency_s']) for k in ('recompute_torch_compile', 'infergen_incremental_native')}
+    arms = ('recompute_torch_compile', 'infergen_incremental_native')
+    counts = {k: len(measured[k][key]['round_latency_s']) for k in arms}
+    med = [measured[k][key]['median_latency_s'] for k in arms]
     receipt = dict(source='independent_measurement', schema_version=1, upstream_sha=BASE, model=a.model,
-                   revision=a.revision, gpu=torch.cuda.get_device_name(0), torch=torch.__version__,
+                   revision=a.revision, gpu=torch.cuda.get_device_name(0), torch=torch.__version__, python=sys.version.split()[0],
                    cuda=torch.version.cuda, transformers=transformers.__version__, input_tokens=a.length,
                    output_tokens_per_request=128, requests=8, batch=1, dtype='BF16',
+                   kind='legacy_stack_table1_protocol' if a.compatibility_python311 else 'target_stack_table1_protocol',
+                   inputs={'requests':8,'prompt_tokens':a.length,'output_tokens':128,'batch':1,'dtype':'BF16'},
+                   rounds=counts, paired_ratio=med[0]/med[1] if min(counts.values())==3 else None,
+                   checkpoint_manifest_sha256=digest(a.snapshot_manifest), reference_result=measured,
                    upstream_native_allows_unverified_numerics=True,
                    recompute_attention='sdpa', synthesis_input_attention='eager',
-                   govreport_sha256=digest(ds / 'govreport.json'), started_at=started,
+                   govreport_sha256=govreport_sha, started_at=started,
                    finished_at=datetime.now(timezone.utc).isoformat(), status='Completed' if min(counts.values()) >= 3 else 'Partial',
                    round_counts=counts, peak_allocator_allocated_bytes=torch.cuda.max_memory_allocated(),
                    peak_allocator_reserved_bytes=torch.cuda.max_memory_reserved(), upstream_result=measured)
