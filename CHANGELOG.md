@@ -1,5 +1,7 @@
 # Changelog
 
+- Archive the first L20 Transformers Figure 11 compatibility pair and record the regional CUDA 13 candidate build success separately from its GPU gate.
+
 ## Unreleased
 
 - Accepted LFM2/HumanEval attempt 09 with agreed input hashes, six measured rounds, result acknowledgement and clean exit. Figure 6 compatibility coverage 3/18, geometric mean 0.9983×; also archived exact-vs-overlap output divergence and the Zamba2 compatibility failure.

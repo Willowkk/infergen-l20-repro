@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "environment": "compatibility",
+  "figure": "fig11cd",
+  "model": "LFM2-2.6B",
+  "workload": "govreport",
+  "engine": "transformers",
+  "run_id": "l20-fig11cd-lfm2-hf-govreport-compat-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "pod_exit_code": 0,
+  "same_worker_verified": true,
+  "started_utc": "2026-12-25T06:07:55.000Z",
+  "finished_utc": "2026-12-25T06:14:54.000Z",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.9.0",
+  "sample_count": 16,
+  "input_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "requested_sdpa_for_both": true,
+  "sdpa_kernel_dispatch_measured": false,
+  "sequence_agreement": null,
+  "matched_pair_ratio": 0.9709080638327919,
+  "private_stdout_sha256": "36dc5f39b7bacaad27fcefda1be584fc310d0e8219c97580eacd25863c1b9f07",
+  "native_hf": {
+    "num_prompts": 16,
+    "median_tok_s": 70.81,
+    "round_tok_s": [
+      71.29,
+      70.78,
+      70.81
+    ],
+    "round_wall_s": [
+      45.323,
+      45.647,
+      45.632
+    ],
+    "round_out_tokens": [
+      3231,
+      3231,
+      3231
+    ],
+    "load_s": 2.187
+  },
+  "infergen_hf": {
+    "num_prompts": 16,
+    "median_tok_s": 68.75,
+    "round_tok_s": [
+      68.75,
+      68.03,
+      68.9
+    ],
+    "round_wall_s": [
+      46.997,
+      47.492,
+      46.896
+    ],
+    "round_out_tokens": [
+      3231,
+      3231,
+      3231
+    ],
+    "load_s": 7.16
+  }
+}

@@ -942,7 +942,11 @@
         "run_id": "l20-fig6-lfm2-humaneval-compat-09",
         "status": "Completed"
       },
-      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates."
+      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
+      "active_target_attempt": {
+        "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-lfm2-2.6b-govreport",
@@ -1908,12 +1912,15 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
-      "evidence": [],
+      "status": "Partial",
+      "evidence": [
+        "results/l20-fig11cd-lfm2-hf-govreport-compat-01-pair.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig11cd-lfm2-hf-govreport-compat-01",
-        "status": "Queued"
-      }
+        "status": "Completed"
+      },
+      "reason": "A same-worker CUDA 12.8 compatibility pair exists; the requested target stack and output agreement are not verified."
     }
   ]
 }
