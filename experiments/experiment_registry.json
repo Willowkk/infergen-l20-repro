@@ -839,7 +839,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-lfm2-2.6b-humaneval",
@@ -866,7 +870,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-lfm2-2.6b-govreport",

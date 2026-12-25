@@ -1789,6 +1789,17 @@
                 "Per-arm peak GPU memory and peak host RSS were not measured.",
                 "Generated output token count differs under EOS stopping; report throughput and wall time together."
               ],
+              "first_round_divergence": {
+                "nonidentical_requests": 37,
+                "median_matching_leading_tokens_on_mismatches": 30,
+                "only_length_differs": 0,
+                "generated_length_relative_to_native": {
+                  "same": 54,
+                  "shorter": 7,
+                  "longer": 3
+                },
+                "both_at_max_output": 37
+              },
               "ratio_delta_vs_paper_pct": 0.65,
               "ratio_delta_vs_author_pct": -3.5
             }
