@@ -600,19 +600,20 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
-        "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json"
+        "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json",
+        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-govreport-compat-04",
         "status": "Failed"
       },
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
+      "reason": "Target stack ran native and generated smoke, then 3 native and 1 generated GovReport rounds before interruption; no accepted pair.",
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {
@@ -1323,13 +1324,14 @@
         "results/cpu-structured-getitem-guard-01.json",
         "results/l20-fig10ab-gemma3n-compat-04-failure.json",
         "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
-        "results/l20-fig10ab-gemma3n-compat-06-partial.json"
+        "results/l20-fig10ab-gemma3n-compat-06-partial.json",
+        "results/l20-fig10ab-gemma3n-compat-07-partial.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-07",
-        "status": "Running"
+        "status": "Failed"
       },
-      "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
+      "reason": "Two same-worker compatibility attempts quantified shared vs independent KV but ended before native timing and the final receipt."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",

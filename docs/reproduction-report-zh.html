@@ -44,7 +44,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 12 · 部分完成 20 · 待运行 37 · 有失败回执 5 · 已证实阻塞 4 · 本次未测 6</p>
+<p>完成 12 · 部分完成 21 · 待运行 36 · 有失败回执 5 · 已证实阻塞 4 · 本次未测 6</p>
 <h3>P0</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
 <tr><td>mechanism-fixtures-running_example<br><b>完成</b></td><td>kind：fixture or functional invariant, not throughput<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>exit_code：0</td><td>Successful fixture tests support the corresponding semantics on their tested CPU configurations.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a></td></tr>
@@ -1152,7 +1152,7 @@
     }
   ]
 }</pre></details></td><td>Same-worker compatibility measurements only; the target software has not been measured.<br>Compatibility same-worker pair accepted; target stack remains unmeasured.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-compat-01-interrupted.json">l20-fig6-qwen3-8b-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json">l20-fig6-qwen3-8b-humaneval-compat-02-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-humaneval-compat-03-pair.json">l20-fig6-qwen3-8b-humaneval-compat-03-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json">l20-fig6-qwen3-8b-humaneval-compat-03-divergence</a></td></tr>
-<tr><td>fig6-qwen3-8b-govreport<br><b>待运行</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：177.8<br>infergen_vllm：177.79<br>ratio：0.9999<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-8B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>fig6-qwen3-8b-govreport<br><b>部分完成</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：177.8<br>infergen_vllm：177.79<br>ratio：0.9999<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-8B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [],
   &quot;compatibility_stack_pairs&quot;: [],
   &quot;interrupted_compatibility_attempts&quot;: [
@@ -1174,8 +1174,40 @@
         }
       }
     }
+  ],
+  &quot;interrupted_target_attempts&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json&quot;,
+      &quot;run_id&quot;: &quot;l20-fig6-qwen3-8b-govreport-cu130-layer05-01&quot;,
+      &quot;rounds&quot;: {
+        &quot;native_vllm&quot;: [
+          {
+            &quot;output_tokens&quot;: 16384,
+            &quot;seconds&quot;: 161.527,
+            &quot;tok_s&quot;: 101.43
+          },
+          {
+            &quot;output_tokens&quot;: 16384,
+            &quot;seconds&quot;: 162.034,
+            &quot;tok_s&quot;: 101.11
+          },
+          {
+            &quot;output_tokens&quot;: 16384,
+            &quot;seconds&quot;: 162.063,
+            &quot;tok_s&quot;: 101.1
+          }
+        ],
+        &quot;infergen_vllm&quot;: [
+          {
+            &quot;output_tokens&quot;: 16384,
+            &quot;seconds&quot;: 161.716,
+            &quot;tok_s&quot;: 101.31
+          }
+        ]
+      }
+    }
   ]
-}</pre></details></td><td>A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.<br>Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.<br>目标栈尝试：排队<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-compat-01-interrupted.json">l20-fig6-qwen3-8b-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json">l20-fig6-qwen3-8b-govreport-compat-04-diagnostic</a></td></tr>
+}</pre></details></td><td>Target-stack GPU rounds were observed before interruption, but do not form an accepted same-trial matched pair. No throughput ratio or token agreement is inferred.<br>Target stack ran native and generated smoke, then 3 native and 1 generated GovReport rounds before interruption; no accepted pair.<br>目标栈尝试：有失败回执<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-compat-01-interrupted.json">l20-fig6-qwen3-8b-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json">l20-fig6-qwen3-8b-govreport-compat-04-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json">l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic</a></td></tr>
 <tr><td>fig6-qwen3-30b-a3b-sharegpt<br><b>待运行</b></td><td>ratio：1.05<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：5386.38<br>infergen_vllm：5388.74<br>ratio：1.0004<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-30B-A3B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [],
   &quot;compatibility_stack_pairs&quot;: [],
@@ -1415,8 +1447,94 @@
         }
       }
     }
+  ],
+  &quot;interrupted_target_attempts&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json&quot;,
+      &quot;run_id&quot;: &quot;l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02&quot;,
+      &quot;trials&quot;: [
+        {
+          &quot;trial&quot;: 1,
+          &quot;native_rounds&quot;: [
+            {
+              &quot;tokens&quot;: 16384,
+              &quot;seconds&quot;: 101.841,
+              &quot;tok_s&quot;: 160.88
+            },
+            {
+              &quot;tokens&quot;: 16384,
+              &quot;seconds&quot;: 101.738,
+              &quot;tok_s&quot;: 161.04
+            }
+          ],
+          &quot;generated_rounds&quot;: 0,
+          &quot;shards_verified&quot;: 16,
+          &quot;nccl_bf16&quot;: [
+            {
+              &quot;check&quot;: &quot;nccl-bf16&quot;,
+              &quot;rank&quot;: 0,
+              &quot;payload_mib&quot;: 32,
+              &quot;timings_s&quot;: [
+                0.008446073159575462,
+                0.00892912782728672,
+                0.009286213666200638
+              ],
+              &quot;expected_sum&quot;: 10,
+              &quot;ok&quot;: true
+            },
+            {
+              &quot;check&quot;: &quot;nccl-bf16&quot;,
+              &quot;rank&quot;: 3,
+              &quot;payload_mib&quot;: 32,
+              &quot;timings_s&quot;: [
+                0.008836686611175537,
+                0.009223690256476402,
+                0.009220410138368607
+              ],
+              &quot;expected_sum&quot;: 10,
+              &quot;ok&quot;: true
+            },
+            {
+              &quot;check&quot;: &quot;nccl-bf16&quot;,
+              &quot;rank&quot;: 1,
+              &quot;payload_mib&quot;: 32,
+              &quot;timings_s&quot;: [
+                0.008632557466626167,
+                0.009062368422746658,
+                0.00917222909629345
+              ],
+              &quot;expected_sum&quot;: 10,
+              &quot;ok&quot;: true
+            },
+            {
+              &quot;check&quot;: &quot;nccl-bf16&quot;,
+              &quot;rank&quot;: 2,
+              &quot;payload_mib&quot;: 32,
+              &quot;timings_s&quot;: [
+                0.008778590708971024,
+                0.009235439822077751,
+                0.009377220645546913
+              ],
+              &quot;expected_sum&quot;: 10,
+              &quot;ok&quot;: true
+            }
+          ],
+          &quot;native_one_token_smoke&quot;: true,
+          &quot;private_stdout_sha256&quot;: &quot;05a2b52166cedd348de5d928ddfe23f7196800a2efb55a733d10a84bdb585c0a&quot;
+        },
+        {
+          &quot;trial&quot;: 2,
+          &quot;native_rounds&quot;: [],
+          &quot;generated_rounds&quot;: 0,
+          &quot;shards_verified&quot;: 16,
+          &quot;nccl_bf16&quot;: [],
+          &quot;native_one_token_smoke&quot;: false,
+          &quot;private_stdout_sha256&quot;: &quot;2aa878a76a865af8ecb117c9ec015375dbe31b51a3da4e5599cafeb57aaa7fc9&quot;
+        }
+      ]
+    }
   ]
-}</pre></details></td><td>A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.<br>Target TP=4 inference verified; two trials interrupted without a paired result.<br>目标栈尝试：有失败回执<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-01-failure.json">l20-tp4-smoke-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-02-failure.json">l20-tp4-smoke-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-03.json">l20-tp4-smoke-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json">l20-fig6-qwen3-30b-a3b-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic</a></td></tr>
+}</pre></details></td><td>Target-stack GPU rounds were observed before interruption, but do not form an accepted same-trial matched pair. No throughput ratio or token agreement is inferred.<br>Target TP=4 inference verified; two trials interrupted without a paired result.<br>目标栈尝试：有失败回执<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-01-failure.json">l20-tp4-smoke-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-02-failure.json">l20-tp4-smoke-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-03.json">l20-tp4-smoke-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json">l20-fig6-qwen3-30b-a3b-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic</a></td></tr>
 <tr><td>fig6-qwen3.5-4b-sharegpt<br><b>待运行</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：5452.86<br>infergen_vllm：6660.32<br>ratio：1.2214<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3.5-4B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig6-qwen3.5-4b-humaneval<br><b>待运行</b></td><td>ratio：0.97<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：5012.01<br>infergen_vllm：5984.56<br>ratio：1.194<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3.5-4B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig6-qwen3.5-4b-govreport<br><b>待运行</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：432.06<br>infergen_vllm：441.14<br>ratio：1.021<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3.5-4B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
@@ -3223,6 +3341,7 @@
   &quot;interrupted_same_worker_observations&quot;: [
     {
       &quot;evidence&quot;: &quot;results/l20-fig10ab-gemma3n-compat-06-partial.json&quot;,
+      &quot;run_id&quot;: &quot;l20-fig10ab-gemma3n-compat-06&quot;,
       &quot;arms&quot;: {
         &quot;shared_kv&quot;: {
           &quot;num_gpu_blocks&quot;: 2048,
@@ -3285,9 +3404,75 @@
         &quot;clean exit&quot;
       ],
       &quot;provisional_shared_vs_independent_ratio&quot;: 1.547894553680181
+    },
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig10ab-gemma3n-compat-07-partial.json&quot;,
+      &quot;run_id&quot;: &quot;l20-fig10ab-gemma3n-compat-07&quot;,
+      &quot;arms&quot;: {
+        &quot;shared_kv&quot;: {
+          &quot;num_gpu_blocks&quot;: 2048,
+          &quot;attention_modules_observed&quot;: 30,
+          &quot;sharing_targets_observed&quot;: 10,
+          &quot;kv_banks_from_attention_targets&quot;: 20,
+          &quot;prompt_token_sha256&quot;: &quot;09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429&quot;,
+          &quot;warmup_requests&quot;: 2,
+          &quot;round_out_tokens&quot;: [
+            4096,
+            4096,
+            4096
+          ],
+          &quot;round_tok_s&quot;: [
+            366.11,
+            365.88,
+            365.82
+          ],
+          &quot;round_wall_s&quot;: [
+            11.188,
+            11.195,
+            11.197
+          ],
+          &quot;median_tok_s&quot;: 365.88,
+          &quot;gpu_kv_cache_tokens&quot;: 6520,
+          &quot;max_concurrency_for_tokens&quot;: 2560,
+          &quot;max_concurrency_x&quot;: 2.55
+        },
+        &quot;independent_kv&quot;: {
+          &quot;num_gpu_blocks&quot;: 1365,
+          &quot;attention_modules_observed&quot;: 30,
+          &quot;sharing_targets_observed&quot;: 0,
+          &quot;kv_banks_from_attention_targets&quot;: 30,
+          &quot;prompt_token_sha256&quot;: &quot;09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429&quot;,
+          &quot;warmup_requests&quot;: 2,
+          &quot;round_out_tokens&quot;: [
+            4096,
+            4096,
+            4096
+          ],
+          &quot;round_tok_s&quot;: [
+            230.33,
+            230.27,
+            230.05
+          ],
+          &quot;round_wall_s&quot;: [
+            17.783,
+            17.788,
+            17.805
+          ],
+          &quot;median_tok_s&quot;: 230.27,
+          &quot;gpu_kv_cache_tokens&quot;: 4346,
+          &quot;max_concurrency_for_tokens&quot;: 2560,
+          &quot;max_concurrency_x&quot;: 1.7
+        }
+      },
+      &quot;missing&quot;: [
+        &quot;native vLLM timed rounds&quot;,
+        &quot;three-arm token agreement&quot;,
+        &quot;clean exit&quot;
+      ],
+      &quot;provisional_shared_vs_independent_ratio&quot;: 1.5889173578842228
     }
   ]
-}</pre></details></td><td>Compatibility attempt timed the two generated arms; the native arm and the clean-exit gate did not complete. No strict three-arm conclusion.<br>First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&amp;B telemetry protobuf bindings during import, before any inference. No GPU model result.<br>兼容栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-01-failure.json">l20-fig10ab-gemma3n-compat-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-02-failure.json">l20-fig10ab-gemma3n-compat-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-03-diagnostic.json">l20-fig10ab-gemma3n-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-structured-getitem-guard-01.json">cpu-structured-getitem-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-04-failure.json">l20-fig10ab-gemma3n-compat-04-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-05-diagnostic.json">l20-fig10ab-gemma3n-compat-05-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-06-partial.json">l20-fig10ab-gemma3n-compat-06-partial</a></td></tr>
+}</pre></details></td><td>Compatibility attempt timed the two generated arms; the native arm and the clean-exit gate did not complete. No strict three-arm conclusion.<br>Two same-worker compatibility attempts quantified shared vs independent KV but ended before native timing and the final receipt.<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-01-failure.json">l20-fig10ab-gemma3n-compat-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-02-failure.json">l20-fig10ab-gemma3n-compat-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-03-diagnostic.json">l20-fig10ab-gemma3n-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-structured-getitem-guard-01.json">cpu-structured-getitem-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-04-failure.json">l20-fig10ab-gemma3n-compat-04-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-05-diagnostic.json">l20-fig10ab-gemma3n-compat-05-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-06-partial.json">l20-fig10ab-gemma3n-compat-06-partial</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-07-partial.json">l20-fig10ab-gemma3n-compat-07-partial</a></td></tr>
 <tr><td>fig10ab-gemma3n-e2b-govreport-1024mib<br><b>待运行</b></td><td>shared_vs_independent_throughput：1.01<br>paper_peak_concurrency_ratio：1.53<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;shared_kv&quot;: {
     &quot;label&quot;: &quot;shared_kv&quot;,

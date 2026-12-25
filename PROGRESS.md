@@ -47,6 +47,12 @@
 - The second target Qwen3-30B-A3B / GovReport run reached real native inference on four co-located L20s. All 16 shards and four BF16 NCCL ranks passed in its first trial; native timing was 101.841 / 101.738 s for 16,384 output tokens per round. SIGTERM prevented the third round and the generated arm. A platform retry under the same Run verified all 16 shards again but terminated before inference. [Separate trial observations](results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json).
 - SGLang independent CUDA 13 image attempt 01 took HTTP 429 at external Dockerfile frontend resolution; pip did not start. The next regional build uses the built-in frontend with the same hash-locked wheel dependencies. Build status is not model inference. [Diagnostic](results/sglang-cu130-image-01-diagnostic.json).
 
+## Latest evidence and follow-up
+
+- Figure 6 has **2/18 target-stack** and **5/18 compatibility-stack** accepted pairs (six distinct points). Qwen3-8B / GovReport on the target stack passed both model smoke tests and reported three native rounds (161.527 / 162.034 / 162.063 s) and one generated round (161.716 s); each produced 16,384 tokens. The Run failed and the Pod exited 2. [Timing and termination](results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json). No ratio or token agreement is inferred.
+- Gemma3n at 256 MiB independently repeated the two generated arms: shared 365.88 vs independent 230.27 tok/s (1.5889×), 10 vs 0 observed sharing targets. The native arm had no timed rounds. It and Qwen3-8B stopped in the same second on different hosts; the initiating cause is unknown. [Second incomplete three-arm run](results/l20-fig10ab-gemma3n-compat-07-partial.json).
+- Next independent points: Qwen3-8B HumanEval on the target stack and Gemma3n Figure 10 at 1024 MiB on the compatibility stack. Use a different L20 queue, the corresponding hash-verified inputs, and the unchanged three-repetition acceptance gates. A passed precheck is not a launch or a result.
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).

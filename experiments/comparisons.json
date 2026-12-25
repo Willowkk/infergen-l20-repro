@@ -1715,7 +1715,7 @@
     },
     {
       "id": "fig6-qwen3-8b-govreport",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1735,7 +1735,8 @@
       "independent": {
         "evidence": [
           "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
-          "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json"
+          "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json",
+          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],
@@ -1759,10 +1760,42 @@
                 }
               }
             }
+          ],
+          "interrupted_target_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json",
+              "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-01",
+              "rounds": {
+                "native_vllm": [
+                  {
+                    "output_tokens": 16384,
+                    "seconds": 161.527,
+                    "tok_s": 101.43
+                  },
+                  {
+                    "output_tokens": 16384,
+                    "seconds": 162.034,
+                    "tok_s": 101.11
+                  },
+                  {
+                    "output_tokens": 16384,
+                    "seconds": 162.063,
+                    "tok_s": 101.1
+                  }
+                ],
+                "infergen_vllm": [
+                  {
+                    "output_tokens": 16384,
+                    "seconds": 161.716,
+                    "tok_s": 101.31
+                  }
+                ]
+              }
+            }
           ]
         }
       },
-      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
+      "interpretation": "Target-stack GPU rounds were observed before interruption, but do not form an accepted same-trial matched pair. No throughput ratio or token agreement is inferred."
     },
     {
       "id": "fig6-qwen3-30b-a3b-sharegpt",
@@ -2091,10 +2124,96 @@
                 }
               }
             }
+          ],
+          "interrupted_target_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json",
+              "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02",
+              "trials": [
+                {
+                  "trial": 1,
+                  "native_rounds": [
+                    {
+                      "tokens": 16384,
+                      "seconds": 101.841,
+                      "tok_s": 160.88
+                    },
+                    {
+                      "tokens": 16384,
+                      "seconds": 101.738,
+                      "tok_s": 161.04
+                    }
+                  ],
+                  "generated_rounds": 0,
+                  "shards_verified": 16,
+                  "nccl_bf16": [
+                    {
+                      "check": "nccl-bf16",
+                      "rank": 0,
+                      "payload_mib": 32,
+                      "timings_s": [
+                        0.008446073159575462,
+                        0.00892912782728672,
+                        0.009286213666200638
+                      ],
+                      "expected_sum": 10,
+                      "ok": true
+                    },
+                    {
+                      "check": "nccl-bf16",
+                      "rank": 3,
+                      "payload_mib": 32,
+                      "timings_s": [
+                        0.008836686611175537,
+                        0.009223690256476402,
+                        0.009220410138368607
+                      ],
+                      "expected_sum": 10,
+                      "ok": true
+                    },
+                    {
+                      "check": "nccl-bf16",
+                      "rank": 1,
+                      "payload_mib": 32,
+                      "timings_s": [
+                        0.008632557466626167,
+                        0.009062368422746658,
+                        0.00917222909629345
+                      ],
+                      "expected_sum": 10,
+                      "ok": true
+                    },
+                    {
+                      "check": "nccl-bf16",
+                      "rank": 2,
+                      "payload_mib": 32,
+                      "timings_s": [
+                        0.008778590708971024,
+                        0.009235439822077751,
+                        0.009377220645546913
+                      ],
+                      "expected_sum": 10,
+                      "ok": true
+                    }
+                  ],
+                  "native_one_token_smoke": true,
+                  "private_stdout_sha256": "05a2b52166cedd348de5d928ddfe23f7196800a2efb55a733d10a84bdb585c0a"
+                },
+                {
+                  "trial": 2,
+                  "native_rounds": [],
+                  "generated_rounds": 0,
+                  "shards_verified": 16,
+                  "nccl_bf16": [],
+                  "native_one_token_smoke": false,
+                  "private_stdout_sha256": "2aa878a76a865af8ecb117c9ec015375dbe31b51a3da4e5599cafeb57aaa7fc9"
+                }
+              ]
+            }
           ]
         }
       },
-      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
+      "interpretation": "Target-stack GPU rounds were observed before interruption, but do not form an accepted same-trial matched pair. No throughput ratio or token agreement is inferred."
     },
     {
       "id": "fig6-qwen3.5-4b-sharegpt",
@@ -4368,12 +4487,14 @@
           "results/cpu-structured-getitem-guard-01.json",
           "results/l20-fig10ab-gemma3n-compat-04-failure.json",
           "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
-          "results/l20-fig10ab-gemma3n-compat-06-partial.json"
+          "results/l20-fig10ab-gemma3n-compat-06-partial.json",
+          "results/l20-fig10ab-gemma3n-compat-07-partial.json"
         ],
         "values": {
           "interrupted_same_worker_observations": [
             {
               "evidence": "results/l20-fig10ab-gemma3n-compat-06-partial.json",
+              "run_id": "l20-fig10ab-gemma3n-compat-06",
               "arms": {
                 "shared_kv": {
                   "num_gpu_blocks": 2048,
@@ -4436,6 +4557,72 @@
                 "clean exit"
               ],
               "provisional_shared_vs_independent_ratio": 1.547894553680181
+            },
+            {
+              "evidence": "results/l20-fig10ab-gemma3n-compat-07-partial.json",
+              "run_id": "l20-fig10ab-gemma3n-compat-07",
+              "arms": {
+                "shared_kv": {
+                  "num_gpu_blocks": 2048,
+                  "attention_modules_observed": 30,
+                  "sharing_targets_observed": 10,
+                  "kv_banks_from_attention_targets": 20,
+                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+                  "warmup_requests": 2,
+                  "round_out_tokens": [
+                    4096,
+                    4096,
+                    4096
+                  ],
+                  "round_tok_s": [
+                    366.11,
+                    365.88,
+                    365.82
+                  ],
+                  "round_wall_s": [
+                    11.188,
+                    11.195,
+                    11.197
+                  ],
+                  "median_tok_s": 365.88,
+                  "gpu_kv_cache_tokens": 6520,
+                  "max_concurrency_for_tokens": 2560,
+                  "max_concurrency_x": 2.55
+                },
+                "independent_kv": {
+                  "num_gpu_blocks": 1365,
+                  "attention_modules_observed": 30,
+                  "sharing_targets_observed": 0,
+                  "kv_banks_from_attention_targets": 30,
+                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+                  "warmup_requests": 2,
+                  "round_out_tokens": [
+                    4096,
+                    4096,
+                    4096
+                  ],
+                  "round_tok_s": [
+                    230.33,
+                    230.27,
+                    230.05
+                  ],
+                  "round_wall_s": [
+                    17.783,
+                    17.788,
+                    17.805
+                  ],
+                  "median_tok_s": 230.27,
+                  "gpu_kv_cache_tokens": 4346,
+                  "max_concurrency_for_tokens": 2560,
+                  "max_concurrency_x": 1.7
+                }
+              },
+              "missing": [
+                "native vLLM timed rounds",
+                "three-arm token agreement",
+                "clean exit"
+              ],
+              "provisional_shared_vs_independent_ratio": 1.5889173578842228
             }
           ]
         }

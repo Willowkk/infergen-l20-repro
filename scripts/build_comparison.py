@@ -111,6 +111,26 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             n['interrupted_compatibility_attempts']=interrupted
             if not any(pairs.values()):
                 note='A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.'
+        target_diagnostics=[]
+        for rel in row['evidence']:
+            if not rel.endswith('-diagnostic.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (x.get('source'),x.get('environment'))!=('independent_attempt','target'):
+                continue
+            payload={k:x[k] for k in ('rounds','trials') if k in x}
+            if payload:
+                if (x.get('upstream_sha'),x.get('model'),x.get('workload'))!=(BASE,m,w):
+                    raise ValueError(f'Invalid target Figure 6 diagnostic identity: {rel}')
+                if not x.get('pod_exit_code',x.get('pod_exit_final')) or x.get('matched_pair_ratio') is not None:
+                    raise ValueError(f'Invalid target Figure 6 interrupted rounds: {rel}')
+                target_diagnostics.append({'evidence':rel,'run_id':x['run_id'],**payload})
+        if target_diagnostics:
+            if n is None:
+                n={'target_stack_pairs':[],'compatibility_stack_pairs':[]}
+            n['interrupted_target_attempts']=target_diagnostics
+            if not any(pairs.values()):
+                note='Target-stack GPU rounds were observed before interruption, but do not form an accepted same-trial matched pair. No throughput ratio or token agreement is inferred.'
     elif fig=='table1-fig8ab':
         L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
@@ -197,11 +217,17 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             if not rel.endswith('-partial.json'):
                 continue
             x=json.loads((project/rel).read_text())
-            if x.get('run_id')!='l20-fig10ab-gemma3n-compat-06':
+            if (x.get('source'),x.get('environment'))!=('independent_attempt','compatibility'):
                 continue
-            if (x['upstream_sha'],x['model'],x['budget_mib'],x['pod_exit_code'])!=(BASE,m,int(b),2):
+            arms=x['arms']
+            if ((x['upstream_sha'],x['model'],x['budget_mib'])!=(BASE,m,int(b)) or not x['pod_exit_code']
+                or set(arms)!={'shared_kv','independent_kv'}
+                or len({v['prompt_token_sha256'] for v in arms.values()})!=1
+                or any(len(v['round_tok_s'])!=3 or v['round_out_tokens']!=[4096]*3
+                       or median(v['round_tok_s'])!=v['median_tok_s'] for v in arms.values())
+                or abs(x['shared_vs_independent_tok_s']-arms['shared_kv']['median_tok_s']/arms['independent_kv']['median_tok_s'])>1e-8):
                 raise ValueError(f'Figure 10 partial does not match registry: {rel}')
-            partial.append({'evidence':rel,'arms':x['arms'],'missing':x['missing'],'provisional_shared_vs_independent_ratio':x['shared_vs_independent_tok_s']})
+            partial.append({'evidence':rel,'run_id':x['run_id'],'arms':arms,'missing':x['missing'],'provisional_shared_vs_independent_ratio':x['shared_vs_independent_tok_s']})
         if partial:
             n={'interrupted_same_worker_observations':partial}
             note='Compatibility attempt timed the two generated arms; the native arm and the clean-exit gate did not complete. No strict three-arm conclusion.'

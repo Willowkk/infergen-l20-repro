@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Archive the interrupted Qwen3-8B target Figure 6 GovReport run and the second incomplete 256 MiB Gemma3n Figure 10 run. Render both receipts without treating them as completed comparisons.
+
 - Accept the first Figure 6 pair on the target core software (LFM2/HumanEval), with NVIDIA user-mode driver and CUTLASS lookup disclosed. Archive the LFM2 Figure 8(d) cross-framework proxy and Qwen3 Figure 9 two-round/OOM diagnostic.
 
 - Accepted LFM2/HumanEval attempt 09 with agreed input hashes, six measured rounds, result acknowledgement and clean exit. Figure 6 compatibility coverage 3/18, geometric mean 0.9983×; also archived exact-vs-overlap output divergence and the Zamba2 compatibility failure.

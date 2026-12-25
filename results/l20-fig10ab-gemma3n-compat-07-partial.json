@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig10ab-gemma3n-compat-07",
+  "model": "Gemma3n-E2B",
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": -1818,
+  "finished_utc": "2026-12-25T08:17:05.000Z",
+  "run_status": "failed",
+  "termination": "SIGTERM; initiating cause not established",
+  "private_stdout_sha256": "8f1f38b8caa048097be00c12b6fe4801e2e8d4634919a7f6179783acdd3098f7",
+  "budget_mib": 256,
+  "arms": {
+    "shared_kv": {
+      "num_gpu_blocks": 2048,
+      "attention_modules_observed": 30,
+      "sharing_targets_observed": 10,
+      "kv_banks_from_attention_targets": 20,
+      "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+      "warmup_requests": 2,
+      "round_out_tokens": [
+        4096,
+        4096,
+        4096
+      ],
+      "round_tok_s": [
+        366.11,
+        365.88,
+        365.82
+      ],
+      "round_wall_s": [
+        11.188,
+        11.195,
+        11.197
+      ],
+      "median_tok_s": 365.88,
+      "gpu_kv_cache_tokens": 6520,
+      "max_concurrency_for_tokens": 2560,
+      "max_concurrency_x": 2.55
+    },
+    "independent_kv": {
+      "num_gpu_blocks": 1365,
+      "attention_modules_observed": 30,
+      "sharing_targets_observed": 0,
+      "kv_banks_from_attention_targets": 30,
+      "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+      "warmup_requests": 2,
+      "round_out_tokens": [
+        4096,
+        4096,
+        4096
+      ],
+      "round_tok_s": [
+        230.33,
+        230.27,
+        230.05
+      ],
+      "round_wall_s": [
+        17.783,
+        17.788,
+        17.805
+      ],
+      "median_tok_s": 230.27,
+      "gpu_kv_cache_tokens": 4346,
+      "max_concurrency_for_tokens": 2560,
+      "max_concurrency_x": 1.7
+    }
+  },
+  "shared_vs_independent_tok_s": 1.5889173578842228,
+  "missing": [
+    "native vLLM timed rounds",
+    "three-arm token agreement",
+    "clean exit"
+  ],
+  "limitations": "Provisional two-arm comparison only. Engine concurrency estimates are not scheduler measurements."
+}

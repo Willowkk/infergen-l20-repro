@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-01",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 2,
+  "finished_utc": "2026-12-25T08:17:05.000Z",
+  "run_status": "failed",
+  "termination": "SIGTERM; initiating cause not established",
+  "private_stdout_sha256": "e749e44b52fcb755bb02b0e7ea4bbe4d977f31045cbcd46ea24bf472f80f7023",
+  "workload": "govreport",
+  "native_and_generated_smoke_tokens": [
+    1,
+    1
+  ],
+  "rounds": {
+    "native_vllm": [
+      {
+        "output_tokens": 16384,
+        "seconds": 161.527,
+        "tok_s": 101.43
+      },
+      {
+        "output_tokens": 16384,
+        "seconds": 162.034,
+        "tok_s": 101.11
+      },
+      {
+        "output_tokens": 16384,
+        "seconds": 162.063,
+        "tok_s": 101.1
+      }
+    ],
+    "infergen_vllm": [
+      {
+        "output_tokens": 16384,
+        "seconds": 161.716,
+        "tok_s": 101.31
+      }
+    ]
+  },
+  "matched_pair_ratio": null,
+  "token_agreement": null
+}
