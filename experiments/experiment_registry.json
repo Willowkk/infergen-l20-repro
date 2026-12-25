@@ -473,7 +473,11 @@
         "results/l20-lfm2-8192-legacy-01-failure.json",
         "results/l20-lfm2-8192-legacy-02-failure.json"
       ],
-      "reason": "The first CUDA 12.8 attempt was terminated during staging. The second verified inputs and loaded the model, then the worker was preempted in the recompute arm with no completed timing. No paired result."
+      "reason": "The first CUDA 12.8 attempt was terminated during staging. The second verified inputs and loaded the model, then the worker was preempted in the recompute arm with no completed timing. No paired result.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-table1-8192-compat-03",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",
@@ -1180,11 +1184,14 @@
         "output_tokens": 128
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-01",
-        "status": "Running"
-      }
+        "status": "Failed"
+      },
+      "reason": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -1205,11 +1212,14 @@
         "output_tokens": 128
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-01",
-        "status": "Running"
-      }
+        "status": "Failed"
+      },
+      "reason": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",

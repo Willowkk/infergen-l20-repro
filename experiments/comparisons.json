@@ -3035,10 +3035,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -3117,10 +3119,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",

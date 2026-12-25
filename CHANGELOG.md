@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Figure 10(a–b): archived the first Gemma3n compatibility attempt's missing `timm` before model initialization. The next attempt installs the exact wheel into an isolated overlay and verifies it before downloading model weights.
+- Table 1: an opt-in compatibility rerun disables only the 200-second early stop and requires three actual rounds per arm at 8192 tokens.
+
 - Registered read-back queued compatibility submissions for the remaining LFM2 workloads, Qwen3-8B, and same-host four-L20 Qwen3-30B-A3B; no new timings claimed.
 
 - Completed the first same-worker Figure 6 compatibility pair (LFM2/GovReport, three repeats per arm): 288.62 vs 284.69 tok/s and 27/64 exact output sequences. Keep the target-stack count at 0/18.

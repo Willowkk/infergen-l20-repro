@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-fig10ab-gemma3n-compat-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Gemma3n-E2B",
+  "revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+  "environment": "compatibility",
+  "gpu": "NVIDIA L20",
+  "driver": "535.183.06",
+  "torch": "2.11.0+cu128",
+  "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+  "started_utc": "2026-12-25T05:06:18.000Z",
+  "finished_utc": "2026-12-25T05:10:06.000Z",
+  "pod_exit_code": 1,
+  "status": "Failed",
+  "passed_before_exit": {
+    "bf16_compute": true,
+    "verified_snapshot_files": 13,
+    "verified_weight_shards": 3,
+    "verified_weight_bytes": 10879085840,
+    "govreport_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+    "kv_sharing_patch_sha256": "7cfd128d8d7ba1dda9b1b5c76d7f1d5b7c4dcd04a58f2057f6b6540f1e1d512c"
+  },
+  "failure_stage": "environment dependency gate before model initialization",
+  "exception": "ModuleNotFoundError: No module named 'timm'",
+  "model_requests": 0,
+  "valid_timed_rounds": 0,
+  "private_log_sha256": {
+    "stdout": "de2501621d8e255ee8112c51ac8bc9d7b158bf1437367e517e982a27ab0b8a71",
+    "stderr": "cde87196071c7fe087b2e136aa2e65f728296606a7e77d5c3bda333650bcec75"
+  },
+  "next_attempt": {
+    "change": "Install timm 1.0.32 in a job-local overlay with no dependency replacement; require successful import before downloading model weights.",
+    "wheel_sha256": "62ed7f30d6826e4eef86d47e9d3f922282547343924dfd0e3d39467572a6d123",
+    "scope": "Wheel download and bytes verified independently. GPU installation and model behavior not yet established by this receipt."
+  }
+}
