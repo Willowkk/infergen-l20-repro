@@ -1,0 +1,27 @@
+{
+  "checks_passed": 72,
+  "call_sites_checked": 2,
+  "layouts": [
+    "SD",
+    "DS"
+  ],
+  "tp_values": [
+    1,
+    2,
+    4
+  ],
+  "conv_widths": [
+    3,
+    4,
+    6
+  ],
+  "scope": "CPU shape/API only",
+  "schema_version": 1,
+  "source": "independent_cpu_check",
+  "run_id": "cpu-short-conv-abi-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform": "Linux x86_64 designated CPU host",
+  "python": "3.12.16",
+  "patch_sha256": "f738a76b2ee08acefc1d09ac28a3722afb33074712812bcb267e6b84b480626f",
+  "method": "Execute the two calculator methods extracted from hash-pinned upstream vLLM source, with layout flag and exact-division helper injected. No full vLLM runtime is imported."
+}

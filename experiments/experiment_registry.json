@@ -459,7 +459,11 @@
       "evidence": [
         "results/l20-lfm2-8192-legacy-01-failure.json"
       ],
-      "reason": "CUDA 12.8 compatibility attempt terminated during staging, before either model arm; no timed inference at this point."
+      "reason": "CUDA 12.8 compatibility attempt terminated during staging, before either model arm; no timed inference at this point.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-8192-legacy-02",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",
@@ -883,7 +887,11 @@
       "evidence": [
         "results/l20-lfm2-fig6-compat-03-partial.json",
         "results/l20-lfm2-fig6-compat-04-partial.json"
-      ]
+      ],
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-fig6-compat-05",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-gemma3n-e2b-sharegpt",
@@ -1263,7 +1271,12 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-nanogpt41-fig7-compat-03",
+        "status": "Queued",
+        "scope": "Only the two InferGen arms"
+      }
     },
     {
       "id": "fig7-nanogpt41-humaneval",
@@ -1280,7 +1293,12 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-nanogpt41-fig7-compat-03",
+        "status": "Queued",
+        "scope": "Only the two InferGen arms"
+      }
     },
     {
       "id": "fig7-nanogpt41-govreport",
@@ -1297,7 +1315,12 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-nanogpt41-fig7-compat-03",
+        "status": "Queued",
+        "scope": "Only the two InferGen arms"
+      }
     },
     {
       "id": "fig7-nanogpt85-sharegpt",
