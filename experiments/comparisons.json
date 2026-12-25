@@ -1269,11 +1269,12 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-lfm2-8192-legacy-01-failure.json"
+          "results/l20-lfm2-8192-legacy-01-failure.json",
+          "results/l20-lfm2-8192-legacy-02-failure.json"
         ],
         "values": null
       },
-      "interpretation": "CUDA 12.8 compatibility attempt terminated during staging, before either model arm; no timed inference at this point."
+      "interpretation": "The first CUDA 12.8 attempt was terminated during staging. The second verified inputs and loaded the model, then the worker was preempted in the recompute arm with no completed timing. No paired result."
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",

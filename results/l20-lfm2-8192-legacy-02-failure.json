@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "l20-lfm2-8192-legacy-02",
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "status": "Failed",
+  "scope": "L20 CUDA 12.8 compatibility run of Table 1 / Figure 8(a–b)",
+  "model": "LFM2-2.6B",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "model_sha256": "15ee648709c5d878c254882ae9539ea8c7b2ea8b863a686b60a7feb76a117b5b",
+  "dataset_sha256": "d4f4fa6f96f2cb43ffcdbf5e1d39d2ce1ebff5314d0a92413211103aae3d5957",
+  "configuration": {"gpu": "NVIDIA L20", "gpus": 1, "requests": 8, "prompt_tokens": 8192, "output_tokens": 128, "batch": 1, "dtype": "BF16", "parent_timeout_seconds": 1800},
+  "started_utc": "2026-12-25T03:34:49.000Z",
+  "completed_utc": "2026-12-25T03:43:24.412Z",
+  "pod_exit_code": 1,
+  "wrapper_exit_print": 0,
+  "observations": ["The complete checkpoint and exact original GovReport Parquet passed their hashes in the worker.", "The benchmark entered its torch.compile recompute arm and loaded all 266 model tensors; no timed round was observed.", "SIGTERM arrived before the 1800 s parent timeout. Platform state and exit code show failure even though the wrapper printed zero."],
+  "timed_rounds": {"recompute": 0, "incremental": 0},
+  "termination_cause": "Worker preempted by the scheduler. The same worker's lifecycle records show Preempted at 03:43:23.619 UTC and container Killing; the application log shows SIGTERM at 03:43:23.632 UTC.",
+  "paired_ratio": null,
+  "next_attempt": "Use resources not subject to the observed preemption if available. Measure startup and early round boundaries; the upstream >200-second repeat cutoff was not reached or observed in this run."
+}
