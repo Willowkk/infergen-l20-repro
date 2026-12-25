@@ -460,17 +460,18 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-lfm2-pair-legacy-2048-01.json",
         "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json",
         "results/l20-lfm2-table1-2048-cu130-layer05-02-diagnostic.json",
-        "results/l20-lfm2-table1-2048-cu130-layer05-03-diagnostic.json"
+        "results/l20-lfm2-table1-2048-cu130-layer05-03-diagnostic.json",
+        "results/l20-lfm2-table1-2048-cu130-layer05-04-pair.json"
       ],
-      "reason": "Target attempt 02 received the wrong dataset format; 03 failed at the fixed upstream archive download, before the CUDA gate. Earlier compatible timing remains separately accepted.",
+      "reason": "Same-L20, three rounds per arm on the target stack, separate compatibility receipt; no output token equivalence or per-arm memory measurement.",
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-2048-cu130-layer05-04",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {

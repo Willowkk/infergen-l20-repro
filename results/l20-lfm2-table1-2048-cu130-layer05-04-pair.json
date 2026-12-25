@@ -1,0 +1,126 @@
+{
+  "source": "independent_measurement",
+  "schema_version": 1,
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "gpu": "NVIDIA L20",
+  "torch": "2.14.0+cu130",
+  "python": "3.12.16",
+  "cuda": "13.0",
+  "transformers": "5.22.2",
+  "input_tokens": 2048,
+  "output_tokens_per_request": 128,
+  "requests": 8,
+  "batch": 1,
+  "dtype": "BF16",
+  "kind": "target_stack_table1_protocol",
+  "inputs": {
+    "requests": 8,
+    "prompt_tokens": 2048,
+    "output_tokens": 128,
+    "batch": 1,
+    "dtype": "BF16"
+  },
+  "rounds": {
+    "recompute_torch_compile": 3,
+    "infergen_incremental_native": 3
+  },
+  "paired_ratio": 13.360069645966338,
+  "checkpoint_manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+  "reference_result": {
+    "recompute_torch_compile": {
+      "2048": {
+        "median_latency_s": 115.097,
+        "throughput_tok_s": 8.9,
+        "round_latency_s": [
+          113.312,
+          115.097,
+          115.286
+        ]
+      }
+    },
+    "infergen_incremental_native": {
+      "2048": {
+        "median_latency_s": 8.615,
+        "throughput_tok_s": 118.86,
+        "round_latency_s": [
+          8.615,
+          8.616,
+          8.614
+        ],
+        "speedup_over_recompute": 13.36
+      }
+    },
+    "retention_by_length": {
+      "2048": {
+        "recoverability": "length_bound",
+        "length_bound_count": 22,
+        "bounded_mib": 0.2578,
+        "unbounded_mib": 32.0312,
+        "total_auto_mib": 32.2891,
+        "full_history_bounded_mib": 528.0,
+        "total_full_mib": 560.0312
+      }
+    }
+  },
+  "upstream_native_allows_unverified_numerics": true,
+  "recompute_attention": "sdpa",
+  "synthesis_input_attention": "eager",
+  "govreport_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "started_at": "2026-12-25T09:05:41.900735+00:00",
+  "finished_at": "2026-12-25T09:12:54.259108+00:00",
+  "status": "Completed",
+  "round_counts": {
+    "recompute_torch_compile": 3,
+    "infergen_incremental_native": 3
+  },
+  "peak_allocator_allocated_bytes": 7691188224,
+  "peak_allocator_reserved_bytes": 7813988352,
+  "upstream_result": {
+    "recompute_torch_compile": {
+      "2048": {
+        "median_latency_s": 115.097,
+        "throughput_tok_s": 8.9,
+        "round_latency_s": [
+          113.312,
+          115.097,
+          115.286
+        ]
+      }
+    },
+    "infergen_incremental_native": {
+      "2048": {
+        "median_latency_s": 8.615,
+        "throughput_tok_s": 118.86,
+        "round_latency_s": [
+          8.615,
+          8.616,
+          8.614
+        ],
+        "speedup_over_recompute": 13.36
+      }
+    },
+    "retention_by_length": {
+      "2048": {
+        "recoverability": "length_bound",
+        "length_bound_count": 22,
+        "bounded_mib": 0.2578,
+        "unbounded_mib": 32.0312,
+        "total_auto_mib": 32.2891,
+        "full_history_bounded_mib": 528.0,
+        "total_full_mib": 560.0312
+      }
+    }
+  },
+  "run_id": "l20-lfm2-table1-2048-cu130-layer05-04",
+  "pod_exit_code": 0,
+  "project_sha": "2670d11375cf97f2915a929c0a561a07739a120f",
+  "runner_sha256": "bf777da5df24799fecf7adab43f9f95a5d39d43cef6c03ea00cc69b6a1dc1f14",
+  "private_stdout_sha256": "4b8e36c64c6fe4d0f9cf0c4b5c4d53aca36e83e63c422fb6f857ab9988c3af28",
+  "driver_user_mode_compatibility": {
+    "driver_api": 13000,
+    "host_driver_changed": false
+  },
+  "token_equivalence_measured": false
+}

@@ -3,7 +3,7 @@
 <style>
 :root{color-scheme:light;--ink:#15223a;--muted:#50627b;--line:#dbe3ee;--blue:#1553a3;--ice:#eaf3ff;--paper:#f6f8fc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:1080px;margin:auto;padding:28px 24px 56px}header{padding:27px 30px;background:#102a4c;color:#fff;border-radius:14px}h1{font-size:clamp(24px,4vw,42px);line-height:1.2;margin:5px 0 12px}header p{margin:3px 0}header small{color:#d6e5fa}section{margin:20px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:18px 24px}h2{margin:0 0 9px;font-size:22px}h3{margin:12px 0 5px}p,ul{margin:8px 0}nav{display:flex;gap:15px;flex-wrap:wrap;margin:16px 0}a{color:var(--blue)}.stats,.flow{display:grid;gap:10px;align-items:stretch}.stats{grid-template-columns:repeat(3,1fr);margin:18px 0}.flow{grid-template-columns:1fr auto 1fr auto 1fr;margin:14px 0}.card,.node{background:var(--ice);border-radius:8px;padding:9px 12px}.stats b{display:block;font-size:25px;color:#133c74}.arrow{align-self:center;color:var(--blue);font-size:23px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#edf2f9}td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.scroll{overflow:auto}.foot{font-size:14px;color:var(--muted)}.chart{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;align-items:center;font-size:13px}.bars span{display:inline-block;background:#1553a3;color:white;white-space:nowrap;padding:1px 5px;min-width:38px;border-radius:3px}.bars{background:#eef2f7;border-radius:3px}code{font-size:.88em;overflow-wrap:anywhere}.badge{display:inline-block;background:#fff2d9;color:#6d4400;border-radius:4px;padding:0 7px;font-size:13px}@media(max-width:635px){main{padding:14px 10px}.flow{grid-template-columns:1fr}.arrow{justify-self:center;transform:rotate(90deg)}section,header{padding:16px}.stats{grid-template-columns:1fr}.chart{grid-template-columns:102px 1fr}}
 </style></head><body><main>
-<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 3/18，兼容栈验收 5/18，去重覆盖 6 组。</strong> 新通过的 Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 token 增量快 4.19×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p></header>
+<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 3/18，兼容栈验收 5/18，去重覆盖 6 组。</strong> 新通过的 Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 / 2048 token 增量快 4.19× / 13.36×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p></header>
 <nav aria-label="报告目录"><a href="#mechanism">原理与 CPU</a><a href="#compile">冷编译</a><a href="#map">逐图逐表</a><a href="#fig9">前缀复用</a><a href="#retention-chart">显存与状态</a><a href="#recover">恢复</a></nav>
 <div class="stats"><div class="card"><b>41 / 41</b>必需 CPU 回归条目（三批去重，均通过）</div><div class="card"><b>8 / 2 / 2</b>抽查派生 / Replay / 非因果拒绝</div><div class="card"><b>12 轮</b>NanoGPT 冷编译有效计时</div></div>
 <section id="mechanism"><h2>InferGen 在做什么</h2>
@@ -44,7 +44,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 13 · 部分完成 20 · 待运行 34 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 14 · 部分完成 19 · 待运行 34 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 3/18，吞吐比几何平均 1.0010×（分母 3）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 6/18。两栈不合并计算。</p>
 <h3>P0</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
@@ -858,7 +858,7 @@
     }
   ]
 }</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Target core software, unchanged upstream Table 1 and same L20 three rounds per arm; no token-equivalence measurement.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-512-01-failure.json">l20-lfm2-512-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-512-02-failure.json">l20-lfm2-512-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-512-03-failure.json">l20-lfm2-512-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-512-04-failure.json">l20-lfm2-512-04-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-512-05-failure.json">l20-lfm2-512-05-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-512-06-failure.json">l20-lfm2-512-06-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-native-legacy-01.json">l20-lfm2-native-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-pair-legacy-01-partial.json">l20-lfm2-pair-legacy-01-partial</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-pair-legacy-02.json">l20-lfm2-pair-legacy-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-512-cu130-layer05-01-pair.json">l20-lfm2-table1-512-cu130-layer05-01-pair</a></td></tr>
-<tr><td>table1-fig8ab-lfm2-2.6b-govreport-2048<br><b>部分完成</b></td><td>recompute_s：62.5<br>incremental_s：4.5<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>table1-fig8ab-lfm2-2.6b-govreport-2048<br><b>完成</b></td><td>recompute_s：62.5<br>incremental_s：4.5<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute&quot;: {
     &quot;median_latency_s&quot;: 62.24,
     &quot;throughput_tok_s&quot;: 16.45,
@@ -879,7 +879,7 @@
     &quot;speedup_over_recompute&quot;: null
   }
 }</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/LFM2-2.6B-recompute.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/LFM2-2.6B-inc-and-fig8d.json">作者来源 2</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
-  &quot;compatibility_stack_only&quot;: true,
+  &quot;compatibility_stack_only&quot;: false,
   &quot;compatibility_stack_pairs&quot;: [
     {
       &quot;evidence&quot;: &quot;results/l20-lfm2-pair-legacy-2048-01.json&quot;,
@@ -915,8 +915,42 @@
       }
     }
   ],
-  &quot;target_stack_pairs&quot;: []
-}</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Target attempt 02 received the wrong dataset format; 03 failed at the fixed upstream archive download, before the CUDA gate. Earlier compatible timing remains separately accepted.<br>目标栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-pair-legacy-2048-01.json">l20-lfm2-pair-legacy-2048-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json">l20-lfm2-table1-2048-cu130-layer05-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-2048-cu130-layer05-02-diagnostic.json">l20-lfm2-table1-2048-cu130-layer05-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-2048-cu130-layer05-03-diagnostic.json">l20-lfm2-table1-2048-cu130-layer05-03-diagnostic</a></td></tr>
+  &quot;target_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-lfm2-table1-2048-cu130-layer05-04-pair.json&quot;,
+      &quot;run_id&quot;: &quot;l20-lfm2-table1-2048-cu130-layer05-04&quot;,
+      &quot;recompute&quot;: {
+        &quot;median_latency_s&quot;: 115.097,
+        &quot;throughput_tok_s&quot;: 8.9,
+        &quot;round_latency_s&quot;: [
+          113.312,
+          115.097,
+          115.286
+        ]
+      },
+      &quot;incremental&quot;: {
+        &quot;median_latency_s&quot;: 8.615,
+        &quot;throughput_tok_s&quot;: 118.86,
+        &quot;round_latency_s&quot;: [
+          8.615,
+          8.616,
+          8.614
+        ],
+        &quot;speedup_over_recompute&quot;: 13.36
+      },
+      &quot;paired_ratio&quot;: 13.360069645966338,
+      &quot;upstream_early_stop_disabled&quot;: false,
+      &quot;delta_vs_paper_pct&quot;: {
+        &quot;recompute&quot;: 84.16,
+        &quot;incremental&quot;: 91.44
+      },
+      &quot;delta_vs_author_pct&quot;: {
+        &quot;recompute&quot;: 84.92,
+        &quot;incremental&quot;: 95.71
+      }
+    }
+  ]
+}</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Same-L20, three rounds per arm on the target stack, separate compatibility receipt; no output token equivalence or per-arm memory measurement.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-pair-legacy-2048-01.json">l20-lfm2-pair-legacy-2048-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json">l20-lfm2-table1-2048-cu130-layer05-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-2048-cu130-layer05-02-diagnostic.json">l20-lfm2-table1-2048-cu130-layer05-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-2048-cu130-layer05-03-diagnostic.json">l20-lfm2-table1-2048-cu130-layer05-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-2048-cu130-layer05-04-pair.json">l20-lfm2-table1-2048-cu130-layer05-04-pair</a></td></tr>
 <tr><td>table1-fig8ab-lfm2-2.6b-govreport-8192<br><b>部分完成</b></td><td>recompute_s：274.8<br>incremental_s：6.1<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute&quot;: {
     &quot;median_latency_s&quot;: 272.385,

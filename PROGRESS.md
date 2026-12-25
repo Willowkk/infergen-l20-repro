@@ -59,6 +59,8 @@
 - Accepted Gemma3n Figure 10(a–b) at 256 MiB on CUDA 12.8: shared / independent / native vLLM **364.67 / 229.89 / 365.30 tok/s**, each three repeats on one L20, Pod 0. Single-worker IPv4 loopback rendezvous was observed for all three arms. Shared was 1.5863× independent; all first tokens matched, but only 5/32 and 6/32 full sequences matched independent and native respectively. [Three-arm evidence](results/l20-fig10ab-gemma3n-compat-08-three-arm.json). Do not reuse this result for 1024 MiB or for measured concurrency.
 - LFM2 target Table 1 2048 attempt 02 received the wrong workload format (raw Parquet rather than normalized JSON); it recorded zero timed rounds. The retry must validate the JSON before opening the benchmark. The target TP=4 HumanEval attempt stopped with SIGTERM during verified weight staging (8/16 shards), before any model token. Its compatible TP=4 result and the earlier target GovReport native rounds remain independent.
 
+- Accepted LFM2 target Table 1 at 2048 tokens after staging and verifying the exact archive and canonical GovReport JSON. Same L20, 8 requests × 128 output tokens, three repeats per arm; median 115.097 vs 8.615 s (13.3601×), Pod 0. [Six timed rounds](results/l20-lfm2-table1-2048-cu130-layer05-04-pair.json). Output equivalence was not measured.
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).
