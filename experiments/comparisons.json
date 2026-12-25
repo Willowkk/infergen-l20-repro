@@ -2378,7 +2378,8 @@
           "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json",
           "results/l20-fig6-lfm2-humaneval-compat-09-pair.json",
           "results/l20-fig6-lfm2-humaneval-compat-09-divergence.json",
-          "results/l20-cu130-layer05-runtime-01-failure.json"
+          "results/l20-cu130-layer05-runtime-01-failure.json",
+          "results/l20-cu130-layer05-runtime-02-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],

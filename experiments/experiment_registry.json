@@ -941,7 +941,8 @@
         "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json",
         "results/l20-fig6-lfm2-humaneval-compat-09-pair.json",
         "results/l20-fig6-lfm2-humaneval-compat-09-divergence.json",
-        "results/l20-cu130-layer05-runtime-01-failure.json"
+        "results/l20-cu130-layer05-runtime-01-failure.json",
+        "results/l20-cu130-layer05-runtime-02-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-humaneval-compat-09",
@@ -949,8 +950,8 @@
       },
       "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
       "active_target_attempt": {
-        "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-02",
-        "status": "Running"
+        "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-03",
+        "status": "Queued"
       }
     },
     {
@@ -1093,7 +1094,7 @@
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1119,7 +1120,7 @@
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1145,7 +1146,7 @@
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {

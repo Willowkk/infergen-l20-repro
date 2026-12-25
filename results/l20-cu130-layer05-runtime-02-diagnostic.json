@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target_stack_with_user_mode_driver",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-02",
+  "pod_exit_code": 1,
+  "started_utc": "2026-12-25T06:28:22.000Z",
+  "finished_utc": "2026-12-25T06:30:50.000Z",
+  "gpu_driver": "535.183.06",
+  "driver_api": {
+    "driver_api": 13000,
+    "result": 0
+  },
+  "gemm": {
+    "check": "bf16-gemm",
+    "rank": 0,
+    "cuda": "13.0",
+    "torch": "2.14.0+cu130",
+    "gpu": "NVIDIA L20",
+    "visible": 1,
+    "compute_capability": [
+      8,
+      9
+    ],
+    "memory_bytes": 47810936832,
+    "nccl_sum": null,
+    "ok": true
+  },
+  "runtime_extensions": {
+    "triton": "3.8.0",
+    "triton_cuda_kernel_ok": true,
+    "vllm": "0.34.0",
+    "extensions": [
+      "vllm._C_stable_libtorch"
+    ]
+  },
+  "model_tokens": 0,
+  "valid_benchmark_rounds": 0,
+  "first_failing_stage": "native vLLM kernel warmup after model load",
+  "error": "ModuleNotFoundError: No module named 'cutlass'",
+  "next_check": "Use the bundled NVIDIA CUTLASS DSL package directory explicitly. In the verified Linux CPU environment plain PYTHONPATH failed to see cutlass with automatic .pth processing disabled; including the installed DSL package path imported CUTLASS 4.8.0.",
+  "private_log_hashes": {
+    "stdout": "d4d324781760f84f9e34f274509e808019e619704af189431e2f535ca21ce8d2",
+    "stderr": "c74eb9afd672c5711f8b95bb902b9d6c638b69633063515062ff3fb0b57f646d"
+  }
+}
