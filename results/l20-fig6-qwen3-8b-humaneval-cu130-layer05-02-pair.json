@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-8B",
+  "workload": "humaneval",
+  "environment": "target",
+  "matched_pair_ratio": 0.9997971264082808,
+  "greedy_agreement": {
+    "requests": 164,
+    "first_token_matches": 164,
+    "exact_sequence_matches": 55,
+    "mean_prefix_match_ratio": 0.596608,
+    "token_round": 1
+  },
+  "configuration": {
+    "dtype": "bfloat16",
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 128,
+    "gpu_memory_utilization": 0.9,
+    "greedy": true,
+    "eos_stopping": true,
+    "cuda_graph": true,
+    "chunked_prefill": true,
+    "prefix_caching": true,
+    "allow_unverified_numerics": false
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "driver": "535.261.03"
+  },
+  "run_id": "l20-fig6-qwen3-8b-humaneval-cu130-layer05-02",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "project_sha": "62e09412bfd785d48fdc8f24c30e746b52c16696",
+  "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+  "checkpoint_manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+  "patches": {
+    "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+  },
+  "gpus": 1,
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 0,
+  "same_worker_verified": true,
+  "generated_smoke_tokens": 1,
+  "native_vllm": {
+    "num_prompts": 164,
+    "max_out": 256,
+    "round_wall_s": [
+      18.9005,
+      18.9277,
+      18.9542
+    ],
+    "round_out_tokens": [
+      41984,
+      41984,
+      41984
+    ],
+    "round_tok_s": [
+      2221.32,
+      2218.13,
+      2215.02
+    ],
+    "median_tok_s": 2218.13,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+    "input_tokens": 21991,
+    "load_s": 50.73
+  },
+  "infergen_vllm": {
+    "num_prompts": 164,
+    "max_out": 256,
+    "round_wall_s": [
+      18.9008,
+      18.9315,
+      18.9508
+    ],
+    "round_out_tokens": [
+      41984,
+      41984,
+      41984
+    ],
+    "round_tok_s": [
+      2221.28,
+      2217.68,
+      2215.42
+    ],
+    "median_tok_s": 2217.68,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+    "input_tokens": 21991,
+    "load_s": 81.199,
+    "emit_s": 12.382,
+    "required_declared_fp32_agreement": false,
+    "required_unused_checkpoint_keys_count": 0
+  },
+  "private_evidence_sha256": {
+    "summary": "93bd59d144e9142c18757309eefadc29f0a8f457486f51b12de1f24a962314eb",
+    "native": "ff4e02c55c6ccc34c2599fc511c7ac1851e343390da2226dc5847a6360dc5399",
+    "infergen": "45f0dd5d1418035c50504a3b1b5fbe0389aa58b5e6ea2dfb33f5e1e7755c8e0c",
+    "native_toks": "5873ce897ddddfafe83decca70d947cc50bf7fb7c3b79a461815170647802b0f",
+    "infergen_toks": "7dfdef7f868337a63c3c0f51dde146cd92f2a86b039f7dedeedef6966d559d88"
+  }
+}

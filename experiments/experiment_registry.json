@@ -468,7 +468,7 @@
       "reason": "Three valid paired rounds per arm on CUDA 12.8; target stack and token agreement unverified.",
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-2048-cu130-layer05-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -565,22 +565,24 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json",
         "results/l20-fig6-qwen3-8b-humaneval-compat-03-pair.json",
         "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json",
-        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-01-diagnostic.json"
+        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-01-diagnostic.json",
+        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-pair.json",
+        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-humaneval-compat-03",
         "status": "Completed"
       },
-      "reason": "Alternative queue accepted the request but the Run failed before any observed application start. No readable application log or matching lifecycle trace; exact cause is unknown. Not a permanent blocker.",
+      "reason": "Accepted target and compatibility pairs independently; throughput is near parity, but only 55 of 164 first-round output sequences match on the target stack.",
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-8b-humaneval-cu130-layer05-02",
-        "status": "Queued"
+        "status": "Completed"
       }
     },
     {
@@ -700,7 +702,7 @@
       },
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -798,7 +800,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3.5-4b-govreport",

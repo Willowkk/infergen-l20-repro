@@ -159,6 +159,7 @@ def main():
     workers = dict(zip(ARMS, (files['native'],files['infergen'])))
     tokens = dict(zip(ARMS, (files['native_toks'],files['infergen_toks'])))
     out = capture(files['summary'], workers, tokens, meta, a.workload)
+    out['private_evidence_sha256'] = {k:file_sha(v) for k,v in receipt_paths.items()}
     with a.output.open('x') as stream:
         json.dump(out, stream, indent=2, allow_nan=False)
         stream.write('\n')
