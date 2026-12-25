@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "run_id": "sglang-linux-offline-install-01",
+  "source": "independent_environment_check",
+  "scope": "isolated installation on specified Linux CPU host; no SGLang CUDA runtime or inference",
+  "lock": "environments/l20-sglang-cu130-linux-x86_64.lock",
+  "lock_sha256": "b425539d75abd807038733ce6f86e3de2be246f1715b8b42e7eeea49b3578a46",
+  "verified_wheels": 207,
+  "reuse_from_main_wheelhouse": 131,
+  "total_wheel_bytes": 4381121220,
+  "offline_pip_require_hashes": "passed",
+  "pip_check": "No broken requirements found.",
+  "versions_from_installed_metadata": {"torch": "2.14.1+cu130", "transformers": "5.19.0", "sglang": "0.5.23"},
+  "interpretation": "The independent lock can be installed without a network on this Linux x86-64 host. A fresh L20 worker still needs verified wheel availability, actual imports, CUDA and a representative model request."
+}

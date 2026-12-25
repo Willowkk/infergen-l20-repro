@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "cpu-nanogpt-capture-diagnostic-01",
+  "source": "independent_cpu_check",
+  "scope": "diagnostic CPU FP32 on the designated Linux host, not Figure 7 benchmark",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "models": [
+    {
+      "model": "NanoGPT41",
+      "torch": "2.14.0+cpu",
+      "python": "3.12.16",
+      "scope": "CPU FP32; no GPU inference",
+      "seed": 42,
+      "max_length": 16384,
+      "native": {
+        "mode": "derived",
+        "batch_eligible": true
+      },
+      "vllm_emission": {
+        "emitted_package": true
+      }
+    },
+    {
+      "model": "NanoGPT85",
+      "torch": "2.14.0+cpu",
+      "python": "3.12.16",
+      "scope": "CPU FP32; no GPU inference",
+      "seed": 42,
+      "max_length": 16384,
+      "native": {
+        "mode": "derived",
+        "batch_eligible": true
+      },
+      "vllm_emission": {
+        "emitted_package": true
+      }
+    }
+  ],
+  "limits": "CUDA, BF16, and older Torch were not controlled separately; no attribution to one of those changes. No timed or generated model request."
+}
