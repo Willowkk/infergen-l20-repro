@@ -661,7 +661,7 @@
       "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-compat-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -834,10 +834,12 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-zamba2-humaneval-compat-01",
-        "status": "Running"
+        "status": "Failed"
       }
     },
     {
@@ -894,7 +896,8 @@
       "status": "Partial",
       "evidence": [
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
-        "results/l20-fig6-lfm2-sharegpt-compat-08-pair.json"
+        "results/l20-fig6-lfm2-sharegpt-compat-08-pair.json",
+        "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
@@ -929,11 +932,13 @@
       "status": "Partial",
       "evidence": [
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
-        "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json"
+        "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json",
+        "results/l20-fig6-lfm2-humaneval-compat-09-pair.json",
+        "results/l20-fig6-lfm2-humaneval-compat-09-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-humaneval-compat-09",
-        "status": "Running"
+        "status": "Completed"
       },
       "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates."
     },
@@ -1902,7 +1907,11 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig11cd-lfm2-hf-govreport-compat-01",
+        "status": "Queued"
+      }
     }
   ]
 }

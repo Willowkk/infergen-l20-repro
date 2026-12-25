@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "compatibility",
+  "model": "LFM2-2.6B",
+  "workload": "humaneval",
+  "pair_run_id": "l20-fig6-lfm2-humaneval-compat-09",
+  "accepted_pair_sha256": "cd002e7e456a4b2f3b2ff9750648057eda1d1fe4213312538caf72c2eb7e1964",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 164,
+    "first_token_matches": 164,
+    "exact_sequence_matches": 74,
+    "mean_prefix_match_ratio": 0.677710556402439,
+    "token_round": 1,
+    "overlapping_token_divergences": 90,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 0,
+    "generated_output_longer": 0,
+    "same_output_length": 164,
+    "both_reach_output_cap": 164,
+    "overlap_divergence_prefix_tokens_median": 89.0
+  }
+}

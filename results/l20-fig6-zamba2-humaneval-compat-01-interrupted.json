@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "model": "Zamba2-2.7B",
+  "run_id": "l20-fig6-zamba2-humaneval-compat-01",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model_revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+  "started_utc": "2026-12-25T05:59:39.000Z",
+  "finished_utc": "2026-12-25T06:06:51.000Z",
+  "pod_exit_code": 1,
+  "matched_pair_ratio": null,
+  "greedy_agreement": null,
+  "native_smoke_tokens": 1,
+  "generated_smoke_tokens": 0,
+  "valid_timed_rounds": 0,
+  "failure_stage": "Generated package emission, Transformers model constructor",
+  "failure": "Transformers 5.9.0 rejected the expanded Zamba2 shared-transformer tie_weights_keys mapping. No timed arm ran; native smoke does not imply generated success.",
+  "private_evidence_sha256": {
+    "stdout": "b7e53e9b9b9afc08c50c67c1073c6b8079255ee957f8b065208ea8dfbb087daa",
+    "stderr": "fe019c1883a415a982b2bb6d80ba13781829b6a031f87b21e29f32caa531f48e"
+  }
+}
