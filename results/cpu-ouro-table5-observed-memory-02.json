@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "cpu-ouro-table5-observed-memory-02",
+  "model": "Ouro-2.6B",
+  "environment": "CPU FP32, author Figure 7 Ouro loader compatibility only",
+  "timed_body": "unchanged Table 5 worker",
+  "valid_timed_rounds": 0,
+  "worker_runs": [
+    {
+      "model": "Ouro-2.6B",
+      "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+      "target": "native",
+      "round": 1,
+      "returncode": -15,
+      "accepted": false,
+      "memory_guard_stopped": true,
+      "preflight_available_kib": 12085924,
+      "sampled_min_available_kib": 1552620,
+      "sampled_peak_rss_kib": 11871916,
+      "reserve_kib": 1572864,
+      "timing": null
+    },
+    {
+      "model": "Ouro-2.6B",
+      "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+      "target": "vllm",
+      "round": 1,
+      "returncode": -15,
+      "accepted": false,
+      "memory_guard_stopped": true,
+      "preflight_available_kib": 12114176,
+      "sampled_min_available_kib": 1531008,
+      "sampled_peak_rss_kib": 11869252,
+      "reserve_kib": 1572864,
+      "timing": null
+    }
+  ],
+  "guard_source_sha256": "3642ca387e24a342964a4ba48d5f95d6f9eb77c51354554858d7fcbffbfa6f3e",
+  "private_bundle_sha256": "cb6ae0c16f2b61b7a0b5b826cdee3c78510db2570cafb7fcf626af1644c653b9",
+  "conclusion": "Both FP32 workers using the published Ouro loader crossed the designated host safety reserve before any valid timing. SIGTERM was emitted by our guard, not an observed kernel OOM."
+}

@@ -901,7 +901,7 @@
     },
     {
       "id": "table5-ouro-2.6b-cold-compile",
-      "status": "Pending",
+      "status": "Blocked",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -920,11 +920,45 @@
       },
       "independent": {
         "evidence": [
-          "results/cpu-ouro-load-probes-01.json"
+          "results/cpu-ouro-load-probes-01.json",
+          "results/cpu-ouro-table5-unmodified-01.json",
+          "results/cpu-ouro-table5-observed-memory-02.json"
         ],
-        "values": null
+        "values": {
+          "valid_timed_rounds": 0,
+          "memory_observations": [
+            {
+              "model": "Ouro-2.6B",
+              "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+              "target": "native",
+              "round": 1,
+              "returncode": -15,
+              "accepted": false,
+              "memory_guard_stopped": true,
+              "preflight_available_kib": 12085924,
+              "sampled_min_available_kib": 1552620,
+              "sampled_peak_rss_kib": 11871916,
+              "reserve_kib": 1572864,
+              "timing": null
+            },
+            {
+              "model": "Ouro-2.6B",
+              "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+              "target": "vllm",
+              "round": 1,
+              "returncode": -15,
+              "accepted": false,
+              "memory_guard_stopped": true,
+              "preflight_available_kib": 12114176,
+              "sampled_min_available_kib": 1531008,
+              "sampled_peak_rss_kib": 11869252,
+              "reserve_kib": 1572864,
+              "timing": null
+            }
+          ]
+        }
       },
-      "interpretation": "Standalone readiness only: the pinned checkpoint and upstream Figure 7 shims passed verification, but FP32 could not map the checkpoint within the safe host address-space guard; the Table 5 arms were not timed."
+      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed."
     },
     {
       "id": "table5-nanogpt41-cold-compile",
@@ -1534,7 +1568,8 @@
           "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
           "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json",
           "results/l20-fig6-qwen3-8b-humaneval-compat-03-pair.json",
-          "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json"
+          "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json",
+          "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-01-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],
@@ -4631,7 +4666,7 @@
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
-      "status": "Pending",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -4712,11 +4747,12 @@
           "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
           "results/cpu-structured-getitem-guard-01.json",
           "results/l20-fig10ab-gemma3n-compat-04-failure.json",
-          "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json"
+          "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
+          "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json"
         ],
         "values": null
       },
-      "interpretation": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
+      "interpretation": "Alternative queue accepted the request but the Run failed before any observed application start. No readable application log or matching lifecycle trace; exact cause is unknown. Not a permanent blocker."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",

@@ -283,11 +283,13 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
+      "status": "Blocked",
       "evidence": [
-        "results/cpu-ouro-load-probes-01.json"
+        "results/cpu-ouro-load-probes-01.json",
+        "results/cpu-ouro-table5-unmodified-01.json",
+        "results/cpu-ouro-table5-observed-memory-02.json"
       ],
-      "reason": "Standalone readiness only: the pinned checkpoint and upstream Figure 7 shims passed verification, but FP32 could not map the checkpoint within the safe host address-space guard; the Table 5 arms were not timed."
+      "reason": "Unmodified loader fails on missing pad_token_id; with the author compatibility loader both FP32 arms crossed the designated CPU host physical-memory safety reserve before timing. No uncapped kernel OOM is claimed."
     },
     {
       "id": "table5-nanogpt41-cold-compile",
@@ -568,13 +570,18 @@
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json",
         "results/l20-fig6-qwen3-8b-humaneval-compat-03-pair.json",
-        "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json"
+        "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json",
+        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-01-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-humaneval-compat-03",
         "status": "Completed"
       },
-      "reason": "Compatibility same-worker pair accepted; target stack remains unmeasured."
+      "reason": "Alternative queue accepted the request but the Run failed before any observed application start. No readable application log or matching lifecycle trace; exact cause is unknown. Not a permanent blocker.",
+      "active_target_attempt": {
+        "status": "Failed",
+        "run_id": "l20-fig6-qwen3-8b-humaneval-cu130-layer05-01"
+      }
     },
     {
       "id": "fig6-qwen3-8b-govreport",
@@ -1351,20 +1358,21 @@
         "prompt_tokens": 2048,
         "output_tokens": 128
       },
-      "status": "Pending",
+      "status": "Failed",
       "evidence": [
         "results/l20-fig10ab-gemma3n-compat-01-failure.json",
         "results/l20-fig10ab-gemma3n-compat-02-failure.json",
         "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
         "results/cpu-structured-getitem-guard-01.json",
         "results/l20-fig10ab-gemma3n-compat-04-failure.json",
-        "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json"
+        "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
+        "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-05",
-        "status": "Failed"
+        "status": "Failed",
+        "run_id": "l20-fig10ab-gemma3n-compat-1024-01"
       },
-      "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
+      "reason": "Alternative queue accepted the request but the Run failed before any observed application start. No readable application log or matching lifecycle trace; exact cause is unknown. Not a permanent blocker."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "source": "independent_attempt",
+  "environment": "target",
+  "run_id": "l20-fig6-qwen3-8b-humaneval-cu130-layer05-01",
+  "model": "Qwen3-8B",
+  "gpu_requested": "NVIDIA L20",
+  "run_status": "failed",
+  "pod_exit_code": -25535,
+  "precheck_passed": true,
+  "runtime_start_event_seen": false,
+  "application_log_available": false,
+  "tls_topic_found": false,
+  "lifecycle_trace_count": 0,
+  "valid_timed_rounds": 0,
+  "conclusion": "Alternative queue accepted the request but the Run failed before any observed application start. No readable application log or matching lifecycle trace; exact cause is unknown. Not a permanent blocker.",
+  "workload": "humaneval"
+}

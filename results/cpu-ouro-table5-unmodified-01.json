@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "source": "independent_attempt",
+  "run_id": "cpu-ouro-table5-unmodified-01",
+  "model": "Ouro-2.6B",
+  "precision": "FP32",
+  "threads": 8,
+  "valid_timed_rounds": 0,
+  "worker_runs": [
+    {
+      "model": "Ouro-2.6B",
+      "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+      "target": "native",
+      "round": 1,
+      "returncode": 1,
+      "accepted": false,
+      "memory_guard_stopped": false,
+      "preflight_available_kib": 12130248,
+      "sampled_min_available_kib": 11834924,
+      "sampled_peak_rss_kib": 411772,
+      "reserve_kib": 1572864,
+      "timing": null
+    },
+    {
+      "model": "Ouro-2.6B",
+      "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+      "target": "vllm",
+      "round": 1,
+      "returncode": 1,
+      "accepted": false,
+      "memory_guard_stopped": false,
+      "preflight_available_kib": 12095780,
+      "sampled_min_available_kib": 11826840,
+      "sampled_peak_rss_kib": 413996,
+      "reserve_kib": 1572864,
+      "timing": null
+    }
+  ],
+  "private_bundle_sha256": "29c49a4b10e0459f0c55e5e4b896cc0ec59ac9c7154b19629b4cb2cb0071c4bb",
+  "conclusion": "Unmodified Table 5 workers both failed in Transformers model construction: OuroConfig has no pad_token_id. Memory reserve did not trigger; no cold compile was timed."
+}

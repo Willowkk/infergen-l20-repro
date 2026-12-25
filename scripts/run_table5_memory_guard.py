@@ -30,6 +30,7 @@ def main():
     p.add_argument('--manifest', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--available-floor-mib', type=int, default=1536)
+    p.add_argument('--ouro-author-loader', action='store_true', help='Separate compatibility probe using the published Figure 7 loader')
     args = p.parse_args()
     if sys.platform != 'linux' or args.available_floor_mib < 1024:
         p.error('Linux and a safety reserve of at least 1024 MiB required')
@@ -41,8 +42,13 @@ def main():
     from verify_snapshot import verify
     snap = verify(args.manifest, args.checkpoint)
     model = snap['model'].rsplit('/', 1)[1]
-    if model not in ('LFM2-2.6B', 'Zamba2-2.7B'):
-        p.error('this guarded recipe covers the two verified local checkpoints only')
+    if args.ouro_author_loader and model != 'Ouro-2.6B':
+        p.error('the author loader is an Ouro-only compatibility probe')
+    if model not in ('LFM2-2.6B', 'Zamba2-2.7B', 'Ouro-2.6B'):
+        p.error('this recipe covers only the verified LFM2, Zamba2, and Ouro checkpoints')
+    if model == 'Ouro-2.6B' and (snap['model'], snap['revision']) != (
+            'ByteDance/Ouro-2.6B', '1ed04250da1a9936042725d302e81c8fa2ab5abd'):
+        p.error('Ouro executes custom model code: use the audited pinned snapshot')
     output = args.output.resolve()
     if output == upstream or upstream in output.parents:
         p.error('place output outside the upstream tree')
@@ -62,6 +68,25 @@ def main():
             command = [sys.executable, str(script), '--worker', '--model', model, '--ckpt',
                        str(args.checkpoint.resolve()), '--target', arm, '--rounds', '3',
                        '--run-idx', str(idx), '--threads', '8', '--max-length', '16384']
+            if model == 'Ouro-2.6B':
+                command.append('--trust-remote-code')  # Hash-pinned local module files only; no loader shim.
+            if args.ouro_author_loader:
+                # The author loader adapts Transformers configuration/masks only. Keep the
+                # original Table 5 capture/plan/emit code and its timed sections untouched.
+                loader = '''import sys
+from pathlib import Path
+s = Path(sys.argv[1]); sys.path.insert(0, str(s.parent)); sys.argv = sys.argv[1:]
+import torch
+import bench_table5_compile as bench
+from bench_fig7_ouro import _load_ouro_shimmed
+def load(model_key, ckpt, trust_remote_code):
+    assert model_key == 'Ouro-2.6B' and trust_remote_code
+    m, cfg = _load_ouro_shimmed(ckpt, dtype=torch.float32, attn_implementation='eager')
+    return m, int(cfg.vocab_size), False
+bench._load_model = load
+bench.main()
+'''
+                command[1:1] = ['-c', loader]
             floor, peak, stopped = available, 0, False
             with tempfile.TemporaryDirectory(dir=output) as cache, stem.with_suffix('.stdout').open('x') as stdout, stem.with_suffix('.stderr').open('x') as stderr:
                 env = dict(os.environ, CUDA_VISIBLE_DEVICES='', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',

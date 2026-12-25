@@ -10,6 +10,12 @@
   "finished_utc": "2026-12-25T08:17:05.000Z",
   "run_status": "failed",
   "termination": "SIGTERM; initiating cause not established",
+  "earliest_native_arm_failure": {
+    "stage": "single-rank c10d TCPStore initialization before model loading",
+    "observed_client_timeout_ms": 600000,
+    "client_retried": true,
+    "relationship_to_platform_sigterm": "not established"
+  },
   "private_stdout_sha256": "8f1f38b8caa048097be00c12b6fe4801e2e8d4634919a7f6179783acdd3098f7",
   "budget_mib": 256,
   "arms": {
