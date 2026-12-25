@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "cpu-zamba2-table5-guarded-01",
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "snapshot_readback": {
+    "verified_files": 8,
+    "weights_bytes": 5324488440,
+    "model": "Zyphra/Zamba2-2.7B",
+    "revision": "31afeeac4c66b4851a54290ba57c995a68c87861"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2",
+    "hardware": "designated Linux x86-64 CPU, no swap"
+  },
+  "started_utc": "2026-12-25T04:28:21Z",
+  "ended_utc": "2026-12-25T04:28:36Z",
+  "available_memory_kib": 12071024,
+  "virtual_address_cap_bytes": 11274289152,
+  "input_tokens": 16,
+  "batch_size": 1,
+  "threads": 8,
+  "requested_rounds_per_arm": 3,
+  "parent_exit_code": 0,
+  "worker_runs": {
+    "native": [
+      {
+        "ok": false,
+        "returncode": 1,
+        "error": "RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 104857600 bytes. Error code 12 (Cannot allocate memory)"
+      }
+    ],
+    "vllm": [
+      {
+        "ok": false,
+        "returncode": 1,
+        "error": "RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 104857600 bytes. Error code 12 (Cannot allocate memory)"
+      }
+    ]
+  },
+  "valid_timed_rounds": 0,
+  "phase": "model load before compilation timer",
+  "separate_bf16_forward_probe": {
+    "model": "Zamba2-2.7B",
+    "scope": "full-weight CPU BF16 readiness only; not Table 5, no compile",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2",
+    "shape": [
+      1,
+      16,
+      32000
+    ],
+    "parameter_dtype": "torch.bfloat16",
+    "rss_kib": 5823184,
+    "elapsed_s": 13.842749398201704,
+    "fallback_kernels": [
+      "causal_conv1d reference PyTorch",
+      "mamba_chunk_scan_combined reference PyTorch"
+    ]
+  },
+  "conclusion": "Both FP32 workers stopped before timing under RLIMIT_AS. Parent exit zero does not mean success. Scope is not uncapped OOM or a measured FP32 RSS. Separately, the complete verified checkpoint produced finite BF16 CPU logits; BF16 does not substitute for Table 5."
+}

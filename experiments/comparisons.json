@@ -753,7 +753,7 @@
     },
     {
       "id": "table5-zamba2-2.7b-cold-compile",
-      "status": "Pending",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -772,11 +772,12 @@
       },
       "independent": {
         "evidence": [
-          "results/cpu-table5-parameter-guard-01.json"
+          "results/cpu-table5-parameter-guard-01.json",
+          "results/cpu-zamba2-table5-guarded-01.json"
         ],
         "values": null
       },
-      "interpretation": "FP32 parameter estimate fits physical RAM in isolation. Full-weight load/capture peaks unmeasured; stage and reverify the snapshot and use an enforceable memory guard."
+      "interpretation": "Both verified full-checkpoint FP32 workers failed under the 10.5 GiB virtual-address guard before timing, despite parent exit 0. Full-weight BF16 CPU forward passed separately using reference kernels; not Table 5. No safe uncapped RSS result."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",

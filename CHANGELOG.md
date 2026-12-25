@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verified full Zamba2, Gemma3n and Qwen3.5 snapshots and model indexes. Recorded Zamba2 CPU FP32 guarded failures and independent full-weight BF16 CPU forward separately. The target Figure 6 entrypoint now verifies checkpoint and dataset manifests, tests real single-token requests in both arms and retains private arm receipts.
+
 - Verified the main 202-package CUDA 13 vLLM lock offline on the designated Linux CPU host; its native extension still needs a GPU-worker import and real inference. Archived the separate SGLang CPU-host installation as well.
 - Added same-run Figure 6 evidence validation and fixed snapshot manifests for Qwen3.5-4B, Zamba2-2.7B, Gemma3n-E2B and Ouro-2.6B. Pinning manifests does not indicate downloaded or measured models.
 - Submitted an independent one-L20 Figure 9 repeated supplement, passing 8 GiB to the KV planner and measuring a subset of explicit snapshot copy payloads. The prior single-round evidence remains Partial.

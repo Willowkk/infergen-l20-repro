@@ -10,25 +10,59 @@ out=$(cd "$(dirname "$6")" && pwd -P)/$(basename "$6")
 case "$out/" in "$up/"*) exit 2;; esac
 [[ $(git -C "$up" rev-parse HEAD) = e2a69855bb0de3663abef45b182dbc20e01dac01 ]]
 [[ -z $(git -C "$up" status --porcelain --untracked-files=no) && -s "$ckpt/config.json" ]]
+context=16384
 case "$model" in
-    Qwen3-30B-A3B) tp=4;;
-    Qwen3-8B|Qwen3.5-4B|Zamba2-2.7B|LFM2-2.6B|Gemma3n-E2B) tp=1;;
+    Qwen3-30B-A3B) tp=4; manifest=qwen3-30b-a3b;;
+    Qwen3-8B) tp=1; manifest=qwen3-8b;;
+    Qwen3.5-4B) tp=1; manifest=qwen3.5-4b;;
+    Zamba2-2.7B) tp=1; manifest=zamba2-2.7b; context=4096;;
+    LFM2-2.6B) tp=1; manifest=lfm2-2.6b;;
+    Gemma3n-E2B) tp=1; manifest=gemma3n-e2b;;
     *) printf 'Model is not in the six-model Fig. 6 set\n' >&2; exit 2;;
 esac
 mkdir "$out"
+"$py" "$root/scripts/verify_snapshot.py" "$root/configs/$manifest-snapshot.json" "$ckpt" > "$out/snapshot.json"
+(
+    cd "$INFERGEN_DATASETS_DIR"
+    sha256sum -c <<'HASHES'
+1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76  sharegpt.json
+139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62  humaneval.json
+359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70  govreport.json
+HASHES
+) > "$out/input-sha256.txt"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+# Keep program exits distinct from scheduler exits and make local inputs auditable.
+date -u +%FT%TZ > "$out/started-utc.txt"
+trap 'rc=$?; date -u +%FT%TZ > "$out/finished-utc.txt"; printf "%s\n" "$rc" > "$out/exit-code.txt"' EXIT
 if [[ $tp = 4 ]]; then
-    "$py" -m torch.distributed.run --standalone --nproc_per_node=4 "$root/scripts/gpu_smoke.py" --gpus 4 --extensions > "$out/health.log" 2>&1
+    "$py" -m torch.distributed.run --standalone --nproc_per_node=4 "$root/scripts/gpu_smoke.py" --gpus 4 --target-stack --extensions --collective-mib 32 > "$out/health.log" 2>&1
 else
-    "$py" "$root/scripts/gpu_smoke.py" --gpus 1 --extensions > "$out/health.log" 2>&1
+    "$py" "$root/scripts/gpu_smoke.py" --gpus 1 --target-stack --extensions > "$out/health.log" 2>&1
 fi
-sha256sum "$INFERGEN_DATASETS_DIR"/sharegpt.json "$INFERGEN_DATASETS_DIR"/humaneval.json "$INFERGEN_DATASETS_DIR"/govreport.json > "$out/input-sha256.txt"
 "$py" -m pip freeze > "$out/pip-freeze.txt"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv > "$out/hardware.csv"
+"$py" "$root/scripts/vllm_model_smoke.py" "$ckpt" --tp "$tp" > "$out/native-smoke.log" 2>&1
+source_tree="$out/source"
+mkdir "$source_tree"
+git -C "$up" archive HEAD | tar -xf - -C "$source_tree"
+patch -d "$source_tree" -p1 < "$root/patches/fig6-keep-arms-and-check-reset.patch" > "$out/patch.log"
+export PYTHONPATH="$source_tree:$source_tree/paper-repro/scripts${PYTHONPATH:+:$PYTHONPATH}"
+export INFERGEN_KEEP_FIG6_ARMS=1
+arch="InferGen${model//[^[:alnum:]]/}"
+"$py" - "$ckpt" "$out/smoke-emitted" "$arch" "$context" > "$out/generated-emission.log" 2>&1 <<'PY'
+from pathlib import Path
+import sys
+from bench_fig6_vllm import _emit_infergen_model
+ckpt, output, arch, context = sys.argv[1:]
+print(_emit_infergen_model(ckpt, Path(output), arch, int(context), True, False), flush=True)
+PY
+PYTHONPATH="$out/smoke-emitted:$PYTHONPATH" "$py" "$root/scripts/vllm_model_smoke.py" "$ckpt" --tp "$tp" --generated-arch "$arch" > "$out/generated-smoke.log" 2>&1
+bench="$source_tree/paper-repro/scripts/bench_fig6_vllm.py"
 opts=(--mode both --model-label "$model" --ckpt "$ckpt" --tp "$tp" --workloads sharegpt,humaneval,govreport
-    --max-model-len 16384 --max-num-batched-tokens 8192 --max-num-seqs 128 --gpu-memory-utilization 0.90
+    --max-model-len "$context" --max-num-batched-tokens 8192 --max-num-seqs 128 --gpu-memory-utilization 0.90
     --rounds 3 --out-json "$out/fig6.json" --emit-dir "$out/emitted")
-printf '%q ' "$py" "$up/paper-repro/scripts/bench_fig6_vllm.py" "${opts[@]}" > "$out/command.txt"
-if ! "$py" "$up/paper-repro/scripts/bench_fig6_vllm.py" "${opts[@]}" > "$out/fig6.log" 2>&1; then
+printf '%q ' "$py" "$bench" "${opts[@]}" > "$out/command.txt"
+if ! "$py" "$bench" "${opts[@]}" > "$out/fig6.log" 2>&1; then
     printf 'Benchmark failed; review the first actionable error in the private log.\n' >&2
     exit 1
 fi
