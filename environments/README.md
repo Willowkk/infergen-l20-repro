@@ -17,7 +17,7 @@ mkdir -p run-records
 bash scripts/run_cpu.sh "$UPSTREAM" "$(command -v python)" run-records/cpu-01
 ```
 
-GPU main candidate (unverified): Python 3.12, torch 2.14.0+cu130, Transformers 5.22.2, vLLM 0.34.0 and an ABI-compatible vLLM wheel built for that Torch/CUDA combination. Use separate SGLang environment (Python 3.12, torch 2.14.1+cu130, Transformers 5.19.0, SGLang 0.5.23). Verify the actual host driver and check native extensions in the exact environment used for inference. A CUDA smoke in a different environment tests provisioning only.
+GPU main candidate (L20 BF16, Triton and extension and LFM2/HumanEval verified): Python 3.12, torch 2.14.0+cu130, Transformers 5.22.2, vLLM 0.34.0 and an ABI-compatible vLLM wheel built for that Torch/CUDA combination. Use separate SGLang environment (Python 3.12, torch 2.14.1+cu130, Transformers 5.19.0, SGLang 0.5.23). Verify the actual host driver and check native extensions in the exact environment used for inference. A CUDA smoke in a different environment tests provisioning only.
 
 `Dockerfile.cu130-candidate` pins the public amd64 vLLM base by digest and checks the three core package versions. It is a separate candidate from the 202-package offline lock. Its remaining packages are resolved at build time, so use its image digest and freeze output to record any run; do not claim byte-for-byte parity with the offline lock. A successful build does not prove driver compatibility, a working CUDA kernel, or a working model request.
 
@@ -26,6 +26,22 @@ python scripts/gpu_smoke.py --gpus 1
 python scripts/gpu_smoke.py --gpus 1 --extensions --model "$LOCAL_QWEN3_SNAPSHOT"
 torchrun --standalone --nproc-per-node=4 scripts/gpu_smoke.py --gpus 4 --extensions
 ```
+
+### Layer-reuse candidate: CUDA loader and CUTLASS
+
+The CUDA 13 layer-reuse image booted on L20, but with the platform's default user library the actual CUDA driver API reported 12080 and the PyTorch CUDA initialization failed. The [next real run](../results/l20-cu130-layer05-runtime-02-diagnostic.json) used the hash-pinned manufacturer compatibility package extracted into job scratch (see `scripts/run_l20_lfm2.sh`). It reported CUDA driver API 13000 and passed BF16 GEMM, Triton and the vLLM native extension without a host driver change. LFM2 then loaded weights but failed at `import cutlass` during native vLLM warmup; it returned no model tokens.
+
+A package layer supplied only through `PYTHONPATH` does not process `.pth` entries the way an installed Python `site-packages` directory does. CUTLASS stores its top-level `cutlass` package beneath `nvidia_cutlass_dsl/dsl_packages`. For this specific extracted image use the existing directory explicitly, only in the job environment:
+
+```sh
+site=/opt/infergen-target/site
+cutlass_dir="$site/nvidia_cutlass_dsl/dsl_packages"
+test -f "$cutlass_dir/cutlass/__init__.py"
+export PYTHONPATH="$cutlass_dir:$site${PYTHONPATH:+:$PYTHONPATH}"
+/opt/infergen-target/python/bin/python3.12 -c 'import cutlass; from importlib.metadata import version; print(version("nvidia-cutlass-dsl"))'
+```
+
+This path change has been verified in an isolated Linux environment against CUTLASS DSL 4.8.0; it subsequently passed LFM2 native and generated one-token requests plus the HumanEval benchmark on one L20. The original image recipe remains unchanged as provenance of the built image.
 
 The [candidate main lock](l20-cu130-linux-x86_64.lock) covers CPython 3.12 on Linux x86-64 (glibc 2.35 or newer). A local wheel for each of its 202 pinned packages was verified against a locked SHA-256. The same 202 packages installed offline on the designated Linux CPU host with a clean `pip check`; Python imported Torch 2.14.0+cu130, Transformers 5.22.2 and vLLM 0.34.0 with CUDA disabled. [Installation receipt](../results/vllm-linux-offline-install-01.json). This is not CUDA device execution. On Linux with the target interpreter, use `python -m pip download --require-hashes --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cu130 -r environments/l20-cu130-linux-x86_64.lock -d wheelhouse`, then install with `--no-index --find-links wheelhouse --require-hashes -r environments/l20-cu130-linux-x86_64.lock`. Keep the published lock and private wheel files separate.
 

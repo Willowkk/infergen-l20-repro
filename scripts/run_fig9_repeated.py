@@ -50,6 +50,8 @@ def main():
     p.add_argument('--model', required=True, choices=('LFM2-2.6B', 'Qwen3-8B'))
     p.add_argument('--verified-archive', type=Path, required=True,
                    help='Original SHA-pinned upstream tarball; its extracted tree may differ only by the Python 3.11 patch')
+    p.add_argument('--isolated-round', type=int, choices=(1, 2, 3),
+                   help='Run one numbered round in this process. Start three independent child processes on the same GPU to avoid retaining previous-round GPU allocations.')
     a = p.parse_args()
     base = a.upstream.resolve(strict=True)
     import tarfile
@@ -94,7 +96,8 @@ def main():
     out.mkdir(mode=0o700)
     ctor = NativeBatchEngine.__init__
     copy = prefix_pool._d2d_copy_tensor
-    for round_idx in range(1,4):
+    rounds = (a.isolated_round,) if a.isolated_round else range(1, 4)
+    for round_idx in rounds:
         pools = []
         counter = 0
         generate = NativeBatchEngine.generate

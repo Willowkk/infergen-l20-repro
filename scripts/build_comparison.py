@@ -134,7 +134,16 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
     elif fig=='fig8cd':
         b=w.rsplit('-b',1)[1]; k='bs'+b; p={'ratio':{('Qwen3-8B','1'):1.34,('Qwen3-8B','16'):7.52,('LFM2-2.6B','1'):1.35,('LFM2-2.6B','16'):9.17}[m,b]}
         y=author(f'table1_fig8/{m}-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')['fig8cd_kernel_ablation']
-        a={'off_hf':y['off_hf_dynamic_cache_eager'][k], 'on_vllm':y['on_infergen_vllm_eager'][k]};note='Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.'
+        a={'off_hf':y['off_hf_dynamic_cache_eager'][k], 'on_vllm':y['on_infergen_vllm_eager'][k],
+           'proxy_speedup': y.get('speedup_'+k)};note='Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.'
+        for rel in row['evidence']:
+            if '-fig8cd-proxy-' not in rel or not rel.endswith('-pair.json'):
+                continue
+            x=json.loads((project/rel).read_text()); z=x['batch'][b]
+            if (x['upstream_sha'],x['model'],x['pod_exit_code'],x['comparison'],x['same_worker']) != (BASE,m,0,'cross_framework_proxy',True):
+                raise ValueError(f'Invalid Figure 8 proxy: {rel}')
+            n={'compatibility_proxy_only':True,'evidence':rel,**z}
+            note='Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.'
     elif fig=='fig7':
         y=author(f'fig7/{m}.json'); a={k:v.get(w) for k,v in y.get('systems',{}).items() if isinstance(v,dict)}
         if m.startswith('Ouro'): author(f'fig7/{m}-native.json')

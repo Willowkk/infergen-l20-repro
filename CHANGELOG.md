@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Accept the first Figure 6 pair on the target core software (LFM2/HumanEval), with NVIDIA user-mode driver and CUTLASS lookup disclosed. Archive the LFM2 Figure 8(d) cross-framework proxy and Qwen3 Figure 9 two-round/OOM diagnostic.
+
 - Accepted LFM2/HumanEval attempt 09 with agreed input hashes, six measured rounds, result acknowledgement and clean exit. Figure 6 compatibility coverage 3/18, geometric mean 0.9983×; also archived exact-vs-overlap output divergence and the Zamba2 compatibility failure.
 
 - Accepted the second compatibility Figure 6 pair, LFM2/ShareGPT (0.9927×, 45/256 exact outputs); kept the post-benchmark HumanEval interruption outside accepted coverage. Added Qwen3-8B partial measurements and a locally verified Gemma3n FX guard. Follow-up jobs retain the original benchmark parameters.

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-8B",
+  "run_id": "l20-qwen3-8b-fig9-8gib-compat-02",
+  "pod_exit_code": 1,
+  "started_utc": "2026-12-25T06:29:43.000Z",
+  "finished_utc": "2026-12-25T06:43:56.000Z",
+  "complete_rounds": 2,
+  "workloads": {
+    "sharegpt_3turn": [
+      {
+        "none_paged": {
+          "wall_s": 28.459,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 12288
+        },
+        "auto_cow_paged": {
+          "wall_s": 27.474,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 12288
+        },
+        "none_dense_copy": {
+          "wall_s": 31.067,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 12288
+        }
+      },
+      {
+        "none_paged": {
+          "wall_s": 26.727,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 12288
+        },
+        "auto_cow_paged": {
+          "wall_s": 24.742,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 12288
+        },
+        "none_dense_copy": {
+          "wall_s": 29.946,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 12288
+        }
+      }
+    ],
+    "overlap_50": [
+      {
+        "none_paged": {
+          "wall_s": 34.855,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "auto_cow_paged": {
+          "wall_s": 36.219,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "none_dense_copy": {
+          "wall_s": 40.285,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        }
+      },
+      {
+        "none_paged": {
+          "wall_s": 34.942,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "auto_cow_paged": {
+          "wall_s": 36.404,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "none_dense_copy": {
+          "wall_s": 38.834,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        }
+      }
+    ],
+    "overlap_75": [
+      {
+        "none_paged": {
+          "wall_s": 35.108,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "auto_cow_paged": {
+          "wall_s": 26.481,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "none_dense_copy": {
+          "wall_s": 38.773,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        }
+      },
+      {
+        "none_paged": {
+          "wall_s": 35.055,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "auto_cow_paged": {
+          "wall_s": 26.822,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        },
+        "none_dense_copy": {
+          "wall_s": 38.751,
+          "scheduler_backend": "rust",
+          "total_out_tokens": 8192
+        }
+      }
+    ]
+  },
+  "third_round_error": "CUDA out of memory on moving model parameters to CUDA, attempted 96 MiB with 63.94 MiB free. Two rounds were completed within one Python process; measured retained allocations, not yet a confirmed Python reference leak.",
+  "private_stdout_sha256": "e77f6d011dbf06b5e0b9117acf66fadfe6f7e7eaa6f5f0cf79c98efb27fefad0",
+  "private_stderr_sha256": "9f445e02fa15f1a1fcfa9057e466e9512e56748e87b70dcf1567b73d8629e7fc"
+}

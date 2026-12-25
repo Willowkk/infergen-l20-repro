@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "workload": "humaneval",
+  "environment": "target",
+  "matched_pair_ratio": 1.01370518342356,
+  "greedy_agreement": {
+    "requests": 164,
+    "first_token_matches": 164,
+    "exact_sequence_matches": 81,
+    "mean_prefix_match_ratio": 0.714105,
+    "token_round": 1
+  },
+  "configuration": {
+    "dtype": "bfloat16",
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 128,
+    "gpu_memory_utilization": 0.9,
+    "greedy": true,
+    "eos_stopping": true,
+    "cuda_graph": true,
+    "chunked_prefill": true,
+    "prefix_caching": true,
+    "allow_unverified_numerics": false
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "driver": "535.261.03"
+  },
+  "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-03",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "project_sha": "72858fb9588775943b41d160d74262237e814af3",
+  "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+  "checkpoint_manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+  "patches": {
+    "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+  },
+  "gpus": 1,
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 0,
+  "same_worker_verified": true,
+  "generated_smoke_tokens": 1,
+  "native_vllm": {
+    "num_prompts": 164,
+    "max_out": 256,
+    "round_wall_s": [
+      6.4099,
+      6.4218,
+      6.4168
+    ],
+    "round_out_tokens": [
+      41984,
+      41984,
+      41984
+    ],
+    "round_tok_s": [
+      6549.84,
+      6537.76,
+      6542.78
+    ],
+    "median_tok_s": 6542.78,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "f7771aa4a0ca71d404eef3ae2eb4578b675712adea4b27ca389f1946bd7f84fd",
+    "input_tokens": 23090,
+    "load_s": 32.702
+  },
+  "infergen_vllm": {
+    "num_prompts": 164,
+    "max_out": 256,
+    "round_wall_s": [
+      6.823,
+      6.3239,
+      6.3301
+    ],
+    "round_out_tokens": [
+      41984,
+      41984,
+      41984
+    ],
+    "round_tok_s": [
+      6153.28,
+      6638.93,
+      6632.45
+    ],
+    "median_tok_s": 6632.45,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "f7771aa4a0ca71d404eef3ae2eb4578b675712adea4b27ca389f1946bd7f84fd",
+    "input_tokens": 23090,
+    "load_s": 48.08,
+    "emit_s": 8.766,
+    "required_declared_fp32_agreement": false,
+    "required_unused_checkpoint_keys_count": 0
+  },
+  "started_utc": "2026-12-25T06:34:05.000Z",
+  "finished_utc": "2026-12-25T06:45:12.000Z",
+  "private_evidence_sha256": {
+    "summary": "8f024a6536de8d74688a0fdca727b9f06e06ca960e1a509e40be8469299962bd",
+    "native": "fd3675c7b7dcee012e948910d53e1b64ede82aea48ba89136b27a327894e27e0",
+    "infergen": "ae47519de9b5d4d74502eace986c3cbe97094ee51fe88a0f98934f9ac47fcced",
+    "native_toks": "90bf48001a8206337109eb9ebe7c9ef3f47f01dfc31ec928f7c8f1cadf1ffbb9",
+    "infergen_toks": "cb6f45d50263f86cc526e1a6ab0d68f2793af100faf8be179b2365366e4e04ac"
+  },
+  "driver_user_mode_compatibility": {
+    "driver_api": 13000,
+    "package_sha256": "a5be2f03bd67550f7264e6b44863c5252d3e9be82bbfefe504a73ee389990aa2",
+    "host_driver_changed": false
+  },
+  "cutlass_dsl": "4.8.0",
+  "triton": "3.8.0",
+  "classification_note": "Paper core software versions; L20 hardware, isolated NVIDIA user-mode driver compatibility and explicit CUTLASS lookup differ from the authors runtime."
+}

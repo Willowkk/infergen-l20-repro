@@ -935,23 +935,25 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
         "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json",
         "results/l20-fig6-lfm2-humaneval-compat-09-pair.json",
         "results/l20-fig6-lfm2-humaneval-compat-09-divergence.json",
         "results/l20-cu130-layer05-runtime-01-failure.json",
-        "results/l20-cu130-layer05-runtime-02-diagnostic.json"
+        "results/l20-cu130-layer05-runtime-02-diagnostic.json",
+        "results/l20-fig6-lfm2-humaneval-cu130-layer05-03-pair.json",
+        "results/l20-fig6-lfm2-humaneval-cu130-layer05-03-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-humaneval-compat-09",
         "status": "Completed"
       },
-      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
+      "reason": "Target core software pair accepted on one L20, with the isolated NVIDIA CUDA user-mode compatibility layer disclosed.",
       "active_target_attempt": {
         "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-03",
-        "status": "Queued"
+        "status": "Completed"
       }
     },
     {
@@ -1088,13 +1090,14 @@
         "requests": 96,
         "paper_kv_budget_gib": 8
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
-        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-qwen3-8b-fig9-8gib-compat-02",
-        "status": "Running"
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
+        "status": "Queued"
       }
     },
     {
@@ -1114,13 +1117,14 @@
         "requests": 64,
         "paper_kv_budget_gib": 8
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
-        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-qwen3-8b-fig9-8gib-compat-02",
-        "status": "Running"
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
+        "status": "Queued"
       }
     },
     {
@@ -1140,13 +1144,14 @@
         "requests": 64,
         "paper_kv_budget_gib": 8
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
-        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-qwen3-8b-fig9-8gib-compat-02",
-        "status": "Running"
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
+        "status": "Queued"
       }
     },
     {
@@ -1741,8 +1746,15 @@
         "batch": 1,
         "public_off_path": "Transformers proxy only"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json"
+      ],
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-fig8cd-proxy-compat-01",
+        "status": "Completed"
+      },
+      "reason": "Author cross-framework proxy measured; strict within-engine ablation not measured."
     },
     {
       "id": "fig8cd-lfm2-2.6b-govreport-b16",
@@ -1762,8 +1774,15 @@
         "batch": 16,
         "public_off_path": "Transformers proxy only"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json"
+      ],
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-fig8cd-proxy-compat-01",
+        "status": "Completed"
+      },
+      "reason": "Author cross-framework proxy measured; strict within-engine ablation not measured."
     },
     {
       "id": "fig11ab-l20-extension-lfm2-2.6b-govreport",
