@@ -1,0 +1,83 @@
+{
+  "source": "independent_measurement",
+  "kind": "legacy_stack_table1_protocol",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "requested_rounds_per_arm": 3,
+  "upstream_early_stop_disabled": true,
+  "strict_three_rounds_passed": true,
+  "model_sha256": "15ee648709c5d878c254882ae9539ea8c7b2ea8b863a686b60a7feb76a117b5b",
+  "data_sha256": "d4f4fa6f96f2cb43ffcdbf5e1d39d2ce1ebff5314d0a92413211103aae3d5957",
+  "input_json_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.9.0",
+  "python": "3.11.2",
+  "gpu": "NVIDIA L20",
+  "inputs": {
+    "requests": 8,
+    "prompt_tokens": 8192,
+    "output_tokens": 128,
+    "batch": 1,
+    "dtype": "BF16"
+  },
+  "rounds": {
+    "recompute_torch_compile": 3,
+    "infergen_incremental_native": 3
+  },
+  "paired_ratio": 43.32051612903226,
+  "reference_result": {
+    "recompute_torch_compile": {
+      "8192": {
+        "median_latency_s": 503.601,
+        "throughput_tok_s": 2.03,
+        "round_latency_s": [
+          501.372,
+          504.012,
+          503.601
+        ]
+      }
+    },
+    "infergen_incremental_native": {
+      "8192": {
+        "median_latency_s": 11.625,
+        "throughput_tok_s": 88.09,
+        "round_latency_s": [
+          12.118,
+          11.625,
+          11.621
+        ],
+        "speedup_over_recompute": 43.32
+      }
+    },
+    "retention_by_length": {
+      "8192": {
+        "recoverability": "length_bound",
+        "length_bound_count": 22,
+        "bounded_mib": 0.2578,
+        "unbounded_mib": 128.0312,
+        "total_auto_mib": 128.2891,
+        "full_history_bounded_mib": 2112.0,
+        "total_full_mib": 2240.0312
+      }
+    }
+  },
+  "started_utc": "2026-12-25T05:17:57.369933+00:00",
+  "finished_utc": "2026-12-25T05:44:46.681678+00:00",
+  "allocator_peak_bytes": 7834353152,
+  "upstream_allows_unverified_numerics": true,
+  "schema_version": 1,
+  "run_id": "l20-lfm2-table1-8192-compat-03",
+  "model": "LFM2-2.6B",
+  "status": "Partial",
+  "compatibility_pair_complete": true,
+  "driver": "535.261.03",
+  "pod_exit_code": 0,
+  "completed_utc": "2026-12-25T05:44:59.000Z",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "data_revision": "4e21184e01ae8017e2c036e180fe5e541fef60a0",
+  "script_sha256": "bea0b45091b6dfb4d71936ab1c8c8439724b1e98753158fc8c7ecba20f4e3735",
+  "private_stdout_sha256": "54d656920370f63d911d1290a52eb8fe2a0458a1c301cf0536a75d5d02a19357",
+  "synthesis_seconds": 16.76,
+  "synthesis_mode": "derived",
+  "comparison_limits": "Three same-worker timed rounds per arm on CUDA 12.8. Disabled only the upstream 200-second early stop. No token equality or per-arm peak memory measurement. The legacy retention extrapolation is not a Figure 10 measurement."
+}

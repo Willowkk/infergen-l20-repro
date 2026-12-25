@@ -472,16 +472,17 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Failed",
+      "status": "Partial",
       "evidence": [
         "results/l20-lfm2-8192-legacy-01-failure.json",
         "results/l20-lfm2-8192-legacy-02-failure.json",
-        "results/l20-lfm2-table1-8192-compat-03-checkpoint.json"
+        "results/l20-lfm2-table1-8192-compat-03-checkpoint.json",
+        "results/l20-lfm2-table1-8192-compat-03-pair.json"
       ],
-      "reason": "The first CUDA 12.8 attempt was terminated during staging. The second verified inputs and loaded the model, then the worker was preempted in the recompute arm with no completed timing. No paired result.",
+      "reason": "Three same-L20 rounds per arm in CUDA 12.8 (43.32x). Only the first-round >200 s cutoff was removed. Target software and token agreement remain unverified.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-table1-8192-compat-03",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {

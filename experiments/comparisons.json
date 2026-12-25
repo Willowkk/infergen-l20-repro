@@ -1257,7 +1257,7 @@
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",
-      "status": "Failed",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1294,11 +1294,49 @@
         "evidence": [
           "results/l20-lfm2-8192-legacy-01-failure.json",
           "results/l20-lfm2-8192-legacy-02-failure.json",
-          "results/l20-lfm2-table1-8192-compat-03-checkpoint.json"
+          "results/l20-lfm2-table1-8192-compat-03-checkpoint.json",
+          "results/l20-lfm2-table1-8192-compat-03-pair.json"
         ],
-        "values": null
+        "values": {
+          "compatibility_stack_only": true,
+          "compatibility_stack_pairs": [
+            {
+              "evidence": "results/l20-lfm2-table1-8192-compat-03-pair.json",
+              "run_id": "l20-lfm2-table1-8192-compat-03",
+              "recompute": {
+                "median_latency_s": 503.601,
+                "throughput_tok_s": 2.03,
+                "round_latency_s": [
+                  501.372,
+                  504.012,
+                  503.601
+                ]
+              },
+              "incremental": {
+                "median_latency_s": 11.625,
+                "throughput_tok_s": 88.09,
+                "round_latency_s": [
+                  12.118,
+                  11.625,
+                  11.621
+                ],
+                "speedup_over_recompute": 43.32
+              },
+              "paired_ratio": 43.32051612903226,
+              "upstream_early_stop_disabled": true,
+              "delta_vs_paper_pct": {
+                "recompute": 83.26,
+                "incremental": 90.57
+              },
+              "delta_vs_author_pct": {
+                "recompute": 84.89,
+                "incremental": 89.12
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "The first CUDA 12.8 attempt was terminated during staging. The second verified inputs and loaded the model, then the worker was preempted in the recompute arm with no completed timing. No paired result."
+      "interpretation": "Three same-worker L20 rounds per arm. The software differs and generated token agreement was not recorded. Individual hardware and software effects are not isolated."
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",

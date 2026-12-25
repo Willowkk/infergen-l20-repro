@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- LFM2 8192-token Table 1/Figure 8 completed in the CUDA 12.8 compatibility stack, with median 503.601 vs 11.625 s over three rounds per arm (43.32×) and Pod exit 0.
+
 - Figure 10(a–b): archived the first Gemma3n compatibility attempt's missing `timm` before model initialization. The next attempt installs the exact wheel into an isolated overlay and verifies it before downloading model weights.
 - Table 1: an opt-in compatibility rerun disables only the 200-second early stop and requires three actual rounds per arm at 8192 tokens.
 
