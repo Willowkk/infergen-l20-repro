@@ -1405,7 +1405,7 @@
     },
     {
       "id": "fig6-qwen3-8b-humaneval",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1425,11 +1425,130 @@
       "independent": {
         "evidence": [
           "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
-          "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json"
+          "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json",
+          "results/l20-fig6-qwen3-8b-humaneval-compat-03-pair.json",
+          "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json"
         ],
         "values": {
           "target_stack_pairs": [],
-          "compatibility_stack_pairs": [],
+          "compatibility_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-qwen3-8b-humaneval-compat-03-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "Qwen3-8B",
+              "workload": "humaneval",
+              "environment": "compatibility",
+              "matched_pair_ratio": 1.0003680429656083,
+              "greedy_agreement": {
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 60,
+                "mean_prefix_match_ratio": 0.622642,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 16384,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false
+              },
+              "versions": {
+                "python": "3.11.2",
+                "torch": "2.11.0+cu128",
+                "cuda_build": "12.8",
+                "transformers": "5.9.0",
+                "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+                "driver": "535.261.03"
+              },
+              "run_id": "l20-fig6-qwen3-8b-humaneval-compat-03",
+              "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+              "project_sha": "bd84b8177717254ac73e462137af4fde4c1abc69",
+              "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+              "checkpoint_manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+              "patches": {
+                "py311-region-dataclass.patch": "b3b65561529a80ff9d63b66ba9f7b39d113651f2cf4447d200486e564a32f27a",
+                "vllm-short-conv-shape-abi.patch": "f738a76b2ee08acefc1d09ac28a3722afb33074712812bcb267e6b84b480626f",
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 1,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  18.9963,
+                  19.0432,
+                  19.0764
+                ],
+                "round_out_tokens": [
+                  41779,
+                  41984,
+                  41984
+                ],
+                "round_tok_s": [
+                  2199.32,
+                  2204.67,
+                  2200.83
+                ],
+                "median_tok_s": 2200.83,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+                "input_tokens": 21991,
+                "load_s": 51.842
+              },
+              "infergen_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  19.0135,
+                  19.0694,
+                  19.0825
+                ],
+                "round_out_tokens": [
+                  41984,
+                  41984,
+                  41984
+                ],
+                "round_tok_s": [
+                  2208.11,
+                  2201.64,
+                  2200.14
+                ],
+                "median_tok_s": 2201.64,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+                "input_tokens": 21991,
+                "load_s": 71.899,
+                "emit_s": 19.135,
+                "required_declared_fp32_agreement": false,
+                "required_unused_checkpoint_keys_count": 0
+              },
+              "started_utc": "2026-12-25T05:59:23.000Z",
+              "finished_utc": "2026-12-25T06:10:00.000Z",
+              "private_evidence_sha256": {
+                "summary": "262aabc10198c6612db3e49d04b1fe98f197d2fd8a28f9a2e5c12989cf5497cd",
+                "native": "853cc758d388eef722423223b58a259b264eee664c68bc5c4586a4bfd5eeb750",
+                "infergen": "996857de81f8ef588440f7dde8b7a9f0adbe650cdfcddf3790d384fcf80c6ee1",
+                "native_toks": "27a43f31d3901d33b7b21e46bc2412ca92052fc686ff15073e79bce55c40ffba",
+                "infergen_toks": "7fa27077df8a06dec985626b8a343156039e45d774edece40426a1add144b77f"
+              },
+              "ratio_delta_vs_paper_pct": 0.04,
+              "ratio_delta_vs_author_pct": 0.22
+            }
+          ],
+          "compatibility_attempts": [],
           "interrupted_compatibility_attempts": [
             {
               "evidence": "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
@@ -1485,7 +1604,7 @@
           ]
         }
       },
-      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
+      "interpretation": "Same-worker compatibility measurements only; the target software has not been measured."
     },
     {
       "id": "fig6-qwen3-8b-govreport",

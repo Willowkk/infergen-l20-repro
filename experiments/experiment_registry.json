@@ -545,16 +545,18 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
-        "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json"
+        "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json",
+        "results/l20-fig6-qwen3-8b-humaneval-compat-03-pair.json",
+        "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-humaneval-compat-03",
-        "status": "Running"
+        "status": "Completed"
       },
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
+      "reason": "Compatibility same-worker pair accepted; target stack remains unmeasured."
     },
     {
       "id": "fig6-qwen3-8b-govreport",
