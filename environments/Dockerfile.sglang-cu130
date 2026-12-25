@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# Use the built-in Dockerfile frontend; no modern syntax extensions are required.
 # Create an isolated SGLang distribution on a job-compatible image with the
 # pinned standalone CPython already under /opt/infergen-target/python.
 # The argument should be an immutable, authorized OCI reference.
