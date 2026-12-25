@@ -467,8 +467,8 @@
       ],
       "reason": "Three valid paired rounds per arm on CUDA 12.8; target stack and token agreement unverified.",
       "active_target_attempt": {
-        "run_id": "l20-lfm2-table1-2048-cu130-layer05-01",
-        "status": "Failed"
+        "run_id": "l20-lfm2-table1-2048-cu130-layer05-02",
+        "status": "Queued"
       }
     },
     {
@@ -579,8 +579,8 @@
       },
       "reason": "Alternative queue accepted the request but the Run failed before any observed application start. No readable application log or matching lifecycle trace; exact cause is unknown. Not a permanent blocker.",
       "active_target_attempt": {
-        "status": "Failed",
-        "run_id": "l20-fig6-qwen3-8b-humaneval-cu130-layer05-01"
+        "run_id": "l20-fig6-qwen3-8b-humaneval-cu130-layer05-02",
+        "status": "Queued"
       }
     },
     {
@@ -697,6 +697,10 @@
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-compat-02",
         "status": "Completed"
+      },
+      "active_target_attempt": {
+        "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01",
+        "status": "Queued"
       }
     },
     {
@@ -1335,8 +1339,8 @@
         "results/l20-fig10ab-gemma3n-compat-07-partial.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-07",
-        "status": "Failed"
+        "run_id": "l20-fig10ab-gemma3n-compat-08",
+        "status": "Running"
       },
       "reason": "Two same-worker compatibility attempts quantified shared vs independent KV but ended before native timing and the final receipt."
     },

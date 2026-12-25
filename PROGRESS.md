@@ -54,6 +54,8 @@
 - The alternate queue accepted both requests, but neither produced an observed application start. The Run timelines never reached `start_run`, live log URLs were empty, TLS reported a missing log topic, and no matching Kubernetes lifecycle trace was returned. Do not infer a specific cause or a permanent blocker. Back on the established queue, stage a different Figure 6 workload; for Gemma3n, test loopback rendezvous because attempt 07 showed a 600-second c10d TCPStore timeout during native single-rank initialization before SIGTERM.
 - The unmodified Ouro FP32 Table 5 workers both failed during model construction because the pinned `OuroConfig` has no `pad_token_id`; neither hit the memory guard nor recorded a timing. Separately probe the authors' Figure 7 loader under the same FP32 and physical-memory guard.
 
+- The original queue has accepted four follow-up runs: target Qwen3-8B HumanEval (1 L20), target Qwen3-30B-A3B HumanEval (4 L20s on one worker), target LFM2 Table 1 at 2048 tokens (1 L20), and Gemma3n 256 MiB with loopback rendezvous (1 L20). The Gemma3n worker started and verified its input stream. Treat the others as pending actual inference and recover the exact Run/Pod receipts before any retry.
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).
