@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-01",
+  "pod_exit_code": 137,
+  "timed_rounds": 0,
+  "conclusion": "No application log or standard TLS rows; lifecycle query timed out. Exit field 137 alone does not establish OOM.",
+  "private_evidence_sha256": "4c9ba5416986a03647dcb1c1fc92d2dab33eca03659c6cf8b88e03b8cd86740c"
+}

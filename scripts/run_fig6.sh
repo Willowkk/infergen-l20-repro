@@ -2,7 +2,9 @@
 # Run one Figure 6 model comparison in one GPU allocation; outputs are private until reviewed.
 set -euo pipefail
 umask 077
-[[ $# == 6 ]] || { printf 'usage: %s UPSTREAM PYTHON MODEL_LABEL SNAPSHOT DATASETS NEW_RUN_DIRECTORY\n' "$0" >&2; exit 2; }
+[[ $# == 6 || $# == 7 ]] || { printf 'usage: %s UPSTREAM PYTHON MODEL_LABEL SNAPSHOT DATASETS NEW_RUN_DIRECTORY [WORKLOAD]\n' "$0" >&2; exit 2; }
+workloads=${7:-sharegpt,humaneval,govreport}
+case "$workloads" in sharegpt,humaneval,govreport|sharegpt|humaneval|govreport) ;; *) printf 'Unknown Figure 6 workload\n' >&2; exit 2;; esac
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 up=$(cd "$1" && pwd -P); py=$2; model=$3; ckpt=$(cd "$4" && pwd -P)
 export INFERGEN_DATASETS_DIR; INFERGEN_DATASETS_DIR=$(cd "$5" && pwd -P)
@@ -24,11 +26,11 @@ mkdir "$out"
 "$py" "$root/scripts/verify_snapshot.py" "$root/configs/$manifest-snapshot.json" "$ckpt" > "$out/snapshot.json"
 (
     cd "$INFERGEN_DATASETS_DIR"
-    sha256sum -c <<'HASHES'
-1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76  sharegpt.json
-139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62  humaneval.json
-359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70  govreport.json
-HASHES
+    sha256sum -c <(printf '%s\n' \
+      '1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76  sharegpt.json' \
+      '139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62  humaneval.json' \
+      '359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70  govreport.json' | \
+      awk -v chosen=",$workloads," ' { split($2, fields, /[.]/); if (index(chosen, "," fields[1] ",")) print } ')
 ) > "$out/input-sha256.txt"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 # Keep program exits distinct from scheduler exits and make local inputs auditable.
@@ -58,7 +60,7 @@ print(_emit_infergen_model(ckpt, Path(output), arch, int(context), True, False),
 PY
 PYTHONPATH="$out/smoke-emitted:$PYTHONPATH" "$py" "$root/scripts/vllm_model_smoke.py" "$ckpt" --tp "$tp" --generated-arch "$arch" > "$out/generated-smoke.log" 2>&1
 bench="$source_tree/paper-repro/scripts/bench_fig6_vllm.py"
-opts=(--mode both --model-label "$model" --ckpt "$ckpt" --tp "$tp" --workloads sharegpt,humaneval,govreport
+opts=(--mode both --model-label "$model" --ckpt "$ckpt" --tp "$tp" --workloads "$workloads"
     --max-model-len "$context" --max-num-batched-tokens 8192 --max-num-seqs 128 --gpu-memory-utilization 0.90
     --rounds 3 --out-json "$out/fig6.json" --emit-dir "$out/emitted")
 printf '%q ' "$py" "$bench" "${opts[@]}" > "$out/command.txt"
@@ -66,10 +68,10 @@ if ! "$py" "$bench" "${opts[@]}" > "$out/fig6.log" 2>&1; then
     printf 'Benchmark failed; review the first actionable error in the private log.\n' >&2
     exit 1
 fi
-"$py" - "$out/fig6.json" <<'PY'
+"$py" - "$out/fig6.json" "$workloads" <<'PY'
 import json,sys
 from pathlib import Path
-p=json.loads(Path(sys.argv[1]).read_text()); names={'sharegpt','humaneval','govreport'}
+p=json.loads(Path(sys.argv[1]).read_text()); names=set(sys.argv[2].split(','))
 for side in ('native_vllm','infergen_vllm'):
     assert set(p[side]['workloads']) == names
     for val in p[side]['workloads'].values():

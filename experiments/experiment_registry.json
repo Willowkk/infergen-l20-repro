@@ -460,12 +460,13 @@
       },
       "status": "Partial",
       "evidence": [
-        "results/l20-lfm2-pair-legacy-2048-01.json"
+        "results/l20-lfm2-pair-legacy-2048-01.json",
+        "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json"
       ],
       "reason": "Three valid paired rounds per arm on CUDA 12.8; target stack and token agreement unverified.",
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-2048-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {
@@ -724,8 +725,8 @@
         "status": "Failed"
       },
       "active_target_attempt": {
-        "status": "Failed",
-        "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01"
+        "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02",
+        "status": "Queued"
       }
     },
     {
@@ -834,10 +835,12 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {
@@ -905,10 +908,12 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {
@@ -1316,8 +1321,8 @@
         "results/l20-fig10ab-gemma3n-compat-06-partial.json"
       ],
       "active_compatibility_attempt": {
-        "status": "Partial",
-        "run_id": "l20-fig10ab-gemma3n-compat-06"
+        "run_id": "l20-fig10ab-gemma3n-compat-07",
+        "status": "Running"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },

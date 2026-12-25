@@ -1317,7 +1317,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-lfm2-pair-legacy-2048-01.json"
+          "results/l20-lfm2-pair-legacy-2048-01.json",
+          "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json"
         ],
         "values": {
           "compatibility_stack_only": true,
@@ -2189,7 +2190,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json"
+        ],
         "values": null
       },
       "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
@@ -2378,7 +2381,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json"
+        ],
         "values": null
       },
       "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."

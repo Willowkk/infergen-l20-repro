@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-lfm2-table1-2048-cu130-layer05-01",
+  "pod_exit_code": 2,
+  "timed_rounds": 0,
+  "conclusion": "SIGTERM during initial staging, before the CUDA gate or benchmark; initiator not established.",
+  "private_evidence_sha256": "8c34fe30aaa02dd91af8a7772b57b1983c786b47018bfaf30c61484c69c8aacb"
+}
