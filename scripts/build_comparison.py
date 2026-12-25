@@ -105,6 +105,10 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                'compatibility_attempts':attempts}
             note=('Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.'
                   if pairs['target'] else 'Same-worker compatibility measurements only; the target software has not been measured.')
+            if m=='Qwen3.5-4B':
+                if any(v['configuration'].get('qwen35_author_path_asymmetry') is not True for pset in pairs.values() for v in pset):
+                    raise ValueError('Qwen3.5 architecture-path asymmetry must be disclosed')
+                note+=' The published protocol compares a multimodal native path with a text-only generated path (312 excluded keys); not a like-for-like performance ablation.'
         if interrupted:
             if n is None:
                 n={'target_stack_pairs':[],'compatibility_stack_pairs':[]}

@@ -115,6 +115,11 @@ def capture(summary, workers, tokens, meta, workload):
     g = summary['infergen_vllm']
     need(math.isfinite(g['emit_s']) and g['emit_s'] >= 0 and type(g['required_declared_fp32_agreement']) is bool and
          type(g['required_unused_checkpoint_keys_count']) is int and g['required_unused_checkpoint_keys_count'] >= 0, 'invalid emission evidence')
+    model_path_scope={}
+    if model=='Qwen3.5-4B':
+        need(g['required_unused_checkpoint_keys_count']==312 and meta.get('qwen35_author_path_asymmetry') is True,
+             'Qwen3.5 requires explicitly disclosed multimodal/text-only author-path comparison')
+        model_path_scope={'qwen35_author_path_asymmetry':True}
     for key in ('emit_s','required_declared_fp32_agreement','required_unused_checkpoint_keys_count'):
         ig[key] = g[key]
     ratio = ig['median_tok_s'] / na['median_tok_s']
@@ -127,7 +132,7 @@ def capture(summary, workers, tokens, meta, workload):
     counts['mean_prefix_match_ratio'] = round(counts['mean_prefix_match_ratio'], 6)
     return {'schema_version':1, 'source':'independent_measurement', 'upstream_sha':BASE, 'model':model, 'workload':workload,
             'environment':scope, 'matched_pair_ratio':ratio, 'greedy_agreement':counts,
-            'configuration':config, 'versions':versions,
+            'configuration':{**config,**model_path_scope}, 'versions':versions,
             **{k:meta[k] for k in ('run_id','model_revision','project_sha','workload_sha256','checkpoint_manifest_sha256',
                'patches','gpus','gpu','pod_exit_code','same_worker_verified','generated_smoke_tokens')}, **result}
 
