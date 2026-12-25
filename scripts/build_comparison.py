@@ -113,6 +113,21 @@ def build(row, project, receipts, cpu, legacy, retention, fig9, cpu_extended, cp
                'auto_vs_author_e2e_delta_pct':round((auto['wall_s']/a['auto_e2e_s']-1)*100,2),
                'auto_vs_author_hit_delta':auto['prefix_stats']['hits']-a['auto_stats']['hits']}
             note='Partial: one timed run per arm on L20 with confirmed Rust scheduling. Count and endpoint wall time are comparable to the author archive as reported, not a matched paper prefill comparison. ShareGPT token counts differ; hardware and software effects are not isolated. The dense arm changes both cache and layout.'
+        repeats=[]
+        for rel in row['evidence']:
+            if not rel.endswith('-repeated.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['model'],x['source'],x['timed_repeats_per_arm'],x['pod_exit_code']) != (BASE,m,'independent_measurement',3,0):
+                raise ValueError(f'Figure 9 repeated receipt does not match registry: {rel}')
+            v=x['workloads'][w]
+            if set(v['arms']) != {'none_paged','auto_cow_paged','none_dense_copy'} or any(len(z)!=3 for z in v['arms'].values()):
+                raise ValueError(f'Figure 9 incomplete repeats: {rel}')
+            repeats.append({'evidence':rel,'run_id':x['run_id'],'kv_planner_budget_bytes':x['kv_planner_budget_bytes'],
+                            'torch':x['torch'],'transformers':x['transformers'],**v})
+        if repeats:
+            n={'prior_single_round_compatibility':n,'instrumented_repeated_attempts':repeats}
+            note='The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.'
     elif fig=='fig10ab':
         b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
     elif fig=='fig10c':

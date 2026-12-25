@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Completed the first same-worker Figure 6 compatibility pair (LFM2/GovReport, three repeats per arm): 288.62 vs 284.69 tok/s and 27/64 exact output sequences. Keep the target-stack count at 0/18.
+- Completed the three-round LFM2 Figure 9 compatibility supplement, preserving negative ShareGPT endpoint results and reporting instrumented snapshot copy bytes separately from physical I/O.
+
 - Verified full Zamba2, Gemma3n and Qwen3.5 snapshots and model indexes. Recorded Zamba2 CPU FP32 guarded failures and independent full-weight BF16 CPU forward separately. The target Figure 6 entrypoint now verifies checkpoint and dataset manifests, tests real single-token requests in both arms and retains private arm receipts.
 
 - Verified the main 202-package CUDA 13 vLLM lock offline on the designated Linux CPU host; its native extension still needs a GPU-worker import and real inference. Archived the separate SGLang CPU-host installation as well.

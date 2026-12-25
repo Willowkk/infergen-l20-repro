@@ -893,14 +893,15 @@
         "cuda_graph": true
       },
       "status": "Partial",
-      "reason": "Two compatibility attempts timed the native arm only; neither produced a generated-arm timing or a matched pair. The target-stack experiment remains unmeasured.",
+      "reason": "First complete same-worker pair in the CUDA 12.8 compatibility stack, three valid rounds per arm with matching inputs. Token equivalence was not achieved. Target CUDA 13 pair remains unmeasured.",
       "evidence": [
         "results/l20-lfm2-fig6-compat-03-partial.json",
-        "results/l20-lfm2-fig6-compat-04-partial.json"
+        "results/l20-lfm2-fig6-compat-04-partial.json",
+        "results/l20-fig6-lfm2-govreport-compat-05-pair.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig6-compat-05",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1063,12 +1064,13 @@
       },
       "status": "Partial",
       "evidence": [
-        "results/l20-lfm2-fig9-legacy-01.json"
+        "results/l20-lfm2-fig9-legacy-01.json",
+        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
       ],
-      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
+      "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1090,12 +1092,13 @@
       },
       "status": "Partial",
       "evidence": [
-        "results/l20-lfm2-fig9-legacy-01.json"
+        "results/l20-lfm2-fig9-legacy-01.json",
+        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
       ],
-      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
+      "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1117,12 +1120,13 @@
       },
       "status": "Partial",
       "evidence": [
-        "results/l20-lfm2-fig9-legacy-01.json"
+        "results/l20-lfm2-fig9-legacy-01.json",
+        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
       ],
-      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
+      "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {

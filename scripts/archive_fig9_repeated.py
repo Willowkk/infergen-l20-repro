@@ -35,8 +35,8 @@ def extract(text, run_id, pod_exit):
         signature = sig
         pools = iter(meta['pools_in_upstream_order'])
         require(len(meta['pools_in_upstream_order'])==9 and set(result['workloads'])==set(WORKLOADS), 'workload or pool coverage')
-        for name, n in WORKLOADS.items():
-            wl = result['workloads'][name]
+        for name, wl in result['workloads'].items():
+            n = WORKLOADS[name]
             require(wl['num_requests']==n and type(wl['exact_match_hits']) is int and 0<=wl['exact_match_hits']<=n, 'invalid request counts')
             bucket = out[name]
             require(bucket.setdefault('exact_input_repeats',wl['exact_match_hits'])==wl['exact_match_hits'], 'inconsistent request repeats')
