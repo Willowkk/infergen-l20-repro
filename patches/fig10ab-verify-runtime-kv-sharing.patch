@@ -1,0 +1,133 @@
+--- a/paper-repro/scripts/bench_fig10ab_gemma3n.py
++++ b/paper-repro/scripts/bench_fig10ab_gemma3n.py
+@@ -26,6 +26,14 @@
+ from vllm_helper import load_govreport_fixed_len, public_ckpt_id, resolve_hf_checkpoint, write_vllm_sitecustomize
+ 
+ 
++def _inspect_attention_targets(model):
++    targets = {}
++    for name, layer in model.named_modules():
++        if hasattr(layer, "kv_sharing_target_layer_name"):
++            targets[name] = layer.kv_sharing_target_layer_name
++    return targets
++
++
+ def _worker(args):
+     import torch
+     from transformers import AutoTokenizer
+@@ -34,6 +42,10 @@
+ 
+     tok = AutoTokenizer.from_pretrained(args.ckpt)
+     prompts_ids = load_govreport_fixed_len(tok, prompt_len=2048, num_prompts=32)
++    if len(prompts_ids) != 32 or any(len(ids) != 2048 for ids in prompts_ids):
++        raise ValueError("expected exactly 32 GovReport inputs of 2048 tokens")
++    import hashlib
++    prompt_sha256 = hashlib.sha256(json.dumps(prompts_ids, separators=(",", ":")).encode()).hexdigest()
+     prompts = [TokensPrompt(prompt_token_ids=ids) for ids in prompts_ids]
+     sp = SamplingParams(temperature=0.0, max_tokens=128, ignore_eos=True)
+ 
+@@ -52,6 +64,17 @@
+         llm_kwargs["hf_overrides"] = {"architectures": [args.arch_override]}
+ 
+     llm = LLM(**llm_kwargs)
++    maps = llm.apply_model(_inspect_attention_targets)
++    if len(maps) != 1 or not maps[0]:
++        raise RuntimeError("cannot verify KV sharing targets in the single active worker")
++    targets = maps[0]
++    shared = sum(target is not None for target in targets.values())
++    if args.label == "independent_kv" and shared:
++        raise RuntimeError("independent-KV arm still contains cross-layer physical sharing targets")
++    if args.label == "shared_kv" and shared != args.expected_shared_layers:
++        raise RuntimeError(f"runtime shared layers={shared}, expected {args.expected_shared_layers}")
++    if args.label == "shared_kv" and shared <= 0:
++        raise RuntimeError("shared-KV arm has no cross-layer physical sharing targets")
+     # Inspect KV cache blocks / max concurrency from engine stats if available
+     kv_blocks = None
+     try:
+@@ -66,6 +89,7 @@
+ 
+     round_tps = []
+     round_wall = []
++    round_tokens = []
+     saved_tokens = None
+     for r in range(args.rounds):
+         torch.cuda.synchronize()
+@@ -74,6 +98,9 @@
+         torch.cuda.synchronize()
+         wall = time.perf_counter() - t0
+         tot = sum(len(o.outputs[0].token_ids) for o in outs)
++        if len(outs) != 32 or any(len(o.outputs[0].token_ids) != 128 for o in outs):
++            raise RuntimeError("expected exactly 32 requests with 128 generated tokens each")
++        round_tokens.append(tot)
+         tps = tot / wall if wall > 0 else 0.0
+         round_wall.append(round(wall, 3))
+         round_tps.append(round(tps, 2))
+@@ -85,10 +112,17 @@
+         "label": args.label,
+         "kv_mib": args.kv_bytes // (1024 ** 2),
+         "num_gpu_blocks": kv_blocks,
++        "attention_modules_observed": len(targets),
++        "sharing_targets_observed": shared,
++        "kv_banks_from_attention_targets": len(targets) - shared,
++        "prompt_token_sha256": prompt_sha256,
++        "warmup_requests": 2,
++        "round_out_tokens": round_tokens,
+         "median_tok_s": round(statistics.median(round_tps), 2),
+         "round_tok_s": round_tps,
+         "round_wall_s": round_wall,
+         "first_tokens": [t[0] if t else None for t in (saved_tokens or [])],
++        "private_first_round_tokens": saved_tokens,
+     }, indent=2))
+ 
+ 
+@@ -100,6 +134,7 @@
+     p.add_argument("--kv-bytes", type=int, default=256 * 1024 * 1024)
+     p.add_argument("--label", default="shared")
+     p.add_argument("--arch-override", default=None)
++    p.add_argument("--expected-shared-layers", type=int, default=0, help=argparse.SUPPRESS)
+     p.add_argument("--out-json", required=True)
+     args = p.parse_args()
+ 
+@@ -215,7 +250,7 @@
+                     sys.executable, __file__, "--worker",
+                     "--ckpt", ckpt, "--rounds", str(args.rounds),
+                     "--kv-bytes", str(kv_bytes), "--label", label,
+-                    "--out-json", str(out_j),
++                    "--out-json", str(out_j), "--expected-shared-layers", str(shared_count),
+                 ]
+                 if arch:
+                     cmd += ["--arch-override", arch]
+@@ -242,6 +277,17 @@
+                     b_res[label] = rec
+                 else:
+                     b_res[label] = {"error": f"worker exited with returncode={proc.returncode}"}
++                public_arm = {k: v for k, v in b_res[label].items()
++                              if k not in ("first_tokens", "private_first_round_tokens")}
++                print("INFERGEN_FIG10AB_ARM=" + json.dumps(public_arm | {"label": label, "kv_mib": budget_mib}), flush=True)
++            digest = {record["prompt_token_sha256"] for record in b_res.values() if "prompt_token_sha256" in record}
++            if len(digest) > 1:
++                raise RuntimeError("different tokenized inputs across Figure 10 arms")
++            for other in ("independent_kv", "native_vllm"):
++                a = b_res["shared_kv"].get("private_first_round_tokens")
++                b = b_res[other].get("private_first_round_tokens")
++                if a and b and len(a) == len(b):
++                    b_res[f"shared_vs_{other}_exact_match"] = f"{sum(x == y for x, y in zip(a, b))}/{len(a)}"
+             # Check greedy first-token agreement across variants
+             if "shared_kv" in b_res and "independent_kv" in b_res:
+                 ft_s = b_res["shared_kv"].get("first_tokens")
+@@ -256,10 +302,14 @@
+             for k in ("shared_kv", "independent_kv", "native_vllm"):
+                 if isinstance(b_res.get(k), dict):
+                     b_res[k].pop("first_tokens", None)
++                    b_res[k].pop("private_first_round_tokens", None)
+             summary["budgets"][f"{budget_mib}MiB"] = b_res
+ 
+     out_path.write_text(json.dumps(summary, indent=2) + "\n")
+-    print(f"=== FIG 10(a-b) SUMMARY ===\n{json.dumps(summary, indent=2)}", flush=True)
++    print("INFERGEN_FIG10AB_SUMMARY=" + json.dumps(summary), flush=True)
++    if any("error" in entry.get(arm, {}) for entry in summary["budgets"].values()
++           for arm in ("shared_kv", "independent_kv", "native_vllm")):
++        raise SystemExit(1)
+ 
+ 
+ if __name__ == "__main__":
