@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Archived the second single-arm LFM2 Figure 6 run, including successful emission and the generated worker's short-convolution ABI failure. The comparison index preserves both compatibility attempts independently and leaves the paired ratio empty.
+- Archived the CUDA 13 regional build timeout during dependency downloads; no runtime result.
 - Verified four-rank, same-host 32 MiB BF16 NCCL all-reduces on four L20s in the compatibility stack. No model inference is implied.
 - Observed the actual COW and dense-copy tensor payloads at three prefix lengths on the designated CPU, preserving the first probe's argument failure.
 

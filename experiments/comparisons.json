@@ -1639,7 +1639,7 @@
     },
     {
       "id": "fig6-lfm2-2.6b-govreport",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1657,10 +1657,79 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-lfm2-fig6-compat-03-partial.json",
+          "results/l20-lfm2-fig6-compat-04-partial.json"
+        ],
+        "values": {
+          "target_stack_pair": null,
+          "compatibility_attempts": [
+            {
+              "run_id": "l20-lfm2-fig6-compat-03",
+              "evidence": "results/l20-lfm2-fig6-compat-03-partial.json",
+              "native_vllm": {
+                "warmup_passes": 1,
+                "round_s": [
+                  39.584,
+                  40.013,
+                  40.208
+                ],
+                "round_output_tokens": [
+                  11468,
+                  11468,
+                  11468
+                ],
+                "round_tok_s": [
+                  289.72,
+                  286.61,
+                  285.22
+                ],
+                "median_tok_s": 286.61,
+                "scope": "Native performance in one L20 compatibility allocation only. Timing precision is that of stdout."
+              },
+              "infergen_vllm": {
+                "valid_timed_rounds": 0,
+                "failure_phase": "code emission",
+                "error": "TypeError: make_dataclass() got an unexpected keyword argument 'module'"
+              }
+            },
+            {
+              "run_id": "l20-lfm2-fig6-compat-04",
+              "evidence": "results/l20-lfm2-fig6-compat-04-partial.json",
+              "native_vllm": {
+                "warmup_passes": 1,
+                "round_s": [
+                  39.236,
+                  39.612,
+                  39.751
+                ],
+                "round_output_tokens": [
+                  11468,
+                  11468,
+                  11468
+                ],
+                "round_tok_s": [
+                  292.28,
+                  289.51,
+                  288.49
+                ],
+                "median_tok_s": 289.51
+              },
+              "infergen_vllm": {
+                "emit_wall_s_reported": 11.11,
+                "required_declared_fp32_agreement": false,
+                "unused_checkpoint_keys_reported": 0,
+                "valid_timed_rounds": 0,
+                "failure_phase": "engine initialization after successful code emission",
+                "error": "TypeError: MambaStateShapeCalculator.short_conv_state_shape() got an unexpected keyword argument 'num_spec'"
+              }
+            }
+          ],
+          "matched_pair_ratio": null,
+          "greedy_agreement": null
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Single-arm compatibility data only. The paper and author paired ratios cannot be compared to it. No across-run pairing or strict Figure 6 result."
     },
     {
       "id": "fig6-gemma3n-e2b-sharegpt",

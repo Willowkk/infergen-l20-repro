@@ -17,7 +17,7 @@ P11={'Qwen3-8B':{'vllm':(.99,1.01),'sglang':(1.01,1.00),'transformers':(.99,1.01
 WORKLOADS=('sharegpt','humaneval','govreport')
 REPORT='https://github.com/Sunt-ing/InferGen/blob/'+BASE+'/paper-repro/REPRO-REPORT.md'
 
-def build(row, receipts, cpu, legacy, retention, fig9, cpu_extended, cpu_remaining):
+def build(row, project, receipts, cpu, legacy, retention, fig9, cpu_extended, cpu_remaining):
     fig,m,w=row['figure'],row['model'],row['workload']; used=[]
     def author(rel):
         path=receipts/rel
@@ -44,6 +44,20 @@ def build(row, receipts, cpu, legacy, retention, fig9, cpu_extended, cpu_remaini
         p={'ratio':P6[m][WORKLOADS.index(w)]}; y=author(f'fig6/{m}.json')
         a={k:y.get(k,{}).get('workloads',{}).get(w,{}).get('median_tok_s') for k in ('native_vllm','infergen_vllm')}
         a['ratio']=y.get('ratio_infergen_vs_native',{}).get(w)
+        attempts=[]
+        for rel in row['evidence']:
+            if not rel.endswith('-partial.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if x.get('upstream_sha')!=BASE or x.get('model')!=m or x.get('workload')!=w:
+                raise ValueError(f'Figure 6 receipt does not match registry: {rel}')
+            native=x['native_vllm']; generated=x['infergen_vllm']; ts=native['round_s']; counts=native['round_output_tokens']; rates=native['round_tok_s']
+            if not (len(ts)==len(counts)==len(rates)>=3 and all(t>0 for t in ts) and all(c>0 for c in counts) and median(rates)==native['median_tok_s'] and all(abs(c/t-r)<.02 for t,c,r in zip(ts,counts,rates)) and generated['valid_timed_rounds']==0 and x['matched_pair_ratio'] is None and x['greedy_agreement'] is None):
+                raise ValueError(f'Invalid single-arm receipt: {rel}')
+            attempts.append({'run_id':x['run_id'],'evidence':rel,'native_vllm':native,'infergen_vllm':generated})
+        if attempts:
+            n={'target_stack_pair':None,'compatibility_attempts':attempts,'matched_pair_ratio':None,'greedy_agreement':None}
+            note='Single-arm compatibility data only. The paper and author paired ratios cannot be compared to it. No across-run pairing or strict Figure 6 result.'
     elif fig=='table1-fig8ab':
         L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
@@ -134,6 +148,6 @@ def main():
     path_remaining=args.repo/'results/cpu-regression-remaining-01.json'
     cpu_remaining=json.loads(path_remaining.read_text()) if path_remaining.is_file() else {}
     assert retention['upstream_sha']==fig9.get('upstream_sha',BASE)==cpu_extended.get('upstream_sha',BASE)==cpu_remaining.get('upstream_sha',BASE)==BASE
-    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.upstream/'paper-repro/results',cpu,legacy,retention,fig9,cpu_extended,cpu_remaining) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
+    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.repo,args.upstream/'paper-repro/results',cpu,legacy,retention,fig9,cpu_extended,cpu_remaining) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
 
 if __name__=='__main__': main()

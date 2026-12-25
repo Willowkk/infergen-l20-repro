@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "run_id": "l20-cu130-image-candidate-04",
+  "source": "observed_build_attempt",
+  "status": "Failed",
+  "scope": "CPU-side regional container build; no scheduled GPU measurement",
+  "target": {"python": "3.12", "torch": "2.14.0+cu130", "cuda": "13.0", "transformers": "5.22.2", "vllm": "0.34.0", "locked_packages": 202},
+  "regional_result": "FAIL",
+  "builder_result": "build timeout",
+  "pipeline_wall_seconds": 9001,
+  "build_and_push_step_wall_seconds": 8995,
+  "last_observed_downloads": {"cufft": "214.1 MB", "curand": "59.5 MB", "cusolver": "200.9 MB"},
+  "observations": ["The preparation and Dockerfile generation steps reported success.", "The build step was downloading pinned CUDA wheels, with repeated connection interruptions; the final visible wheel line started the cuSOLVER download.", "The build timed out at the platform time limit. There is no evidence that pip completed or that the new container was pushed. No CUDA runtime, driver compatibility, or model check was run for this candidate."],
+  "next_attempt": "Change artifact delivery rather than retrying the same pip network install: get the existing hash-verified wheelhouse into a builder-readable authorized location, or reuse the version-pinned base that already includes CUDA 13 dependencies and debug container startup independently."
+}

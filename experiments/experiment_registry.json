@@ -878,8 +878,12 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "reason": "Two compatibility attempts timed the native arm only; neither produced a generated-arm timing or a matched pair. The target-stack experiment remains unmeasured.",
+      "evidence": [
+        "results/l20-lfm2-fig6-compat-03-partial.json",
+        "results/l20-lfm2-fig6-compat-04-partial.json"
+      ]
     },
     {
       "id": "fig6-gemma3n-e2b-sharegpt",
