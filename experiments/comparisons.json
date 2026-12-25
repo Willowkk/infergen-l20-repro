@@ -1,6 +1,32 @@
 {
   "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
   "null_means": "No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.",
+  "figure6_coverage": {
+    "registered_points": 18,
+    "distinct_accepted_points": 6,
+    "target": {
+      "accepted_points": 3,
+      "geomean_denominator": 3,
+      "geomean_ratio": 1.0009611099730582,
+      "point_ids": [
+        "fig6-lfm2-2.6b-humaneval",
+        "fig6-qwen3-8b-humaneval",
+        "fig6-zamba2-2.7b-humaneval"
+      ]
+    },
+    "compatibility": {
+      "accepted_points": 5,
+      "geomean_denominator": 5,
+      "geomean_ratio": 1.000407966766362,
+      "point_ids": [
+        "fig6-lfm2-2.6b-govreport",
+        "fig6-lfm2-2.6b-humaneval",
+        "fig6-lfm2-2.6b-sharegpt",
+        "fig6-qwen3-30b-a3b-humaneval",
+        "fig6-qwen3-8b-humaneval"
+      ]
+    }
+  },
   "comparisons": [
     {
       "id": "mechanism-fixtures-running_example",

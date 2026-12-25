@@ -32,6 +32,14 @@ def matrix(registry, index, project):
     output = [TOP, '<section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>',
               '<p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>',
               '<p>' + ' · '.join(f'{STATES[k]} {counts[k]}' for k in STATES if counts[k]) + '</p>']
+    c = index['figure6_coverage']
+    n6 = c['registered_points']
+    coverage = []
+    for key, label in (('target', '目标栈'), ('compatibility', '兼容栈')):
+        stats = c[key]; mu = stats['geomean_ratio']
+        coverage.append(f'{label} {stats["accepted_points"]}/{n6}' +
+                        (f'，吞吐比几何平均 {mu:.4f}×（分母 {stats["geomean_denominator"]}）' if mu is not None else ''))
+    output.append('<p>图 6：' + '；'.join(coverage) + f'；去重覆盖 {c["distinct_accepted_points"]}/{n6}。两栈不合并计算。</p>')
     for stage in dict.fromkeys(row['stage'] for row in rows):
         output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])
         for row in (x for x in rows if x['stage']==stage):

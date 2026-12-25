@@ -469,8 +469,8 @@
       ],
       "reason": "Target attempt 02 received the wrong dataset format; 03 failed at the fixed upstream archive download, before the CUDA gate. Earlier compatible timing remains separately accepted.",
       "active_target_attempt": {
-        "status": "Failed",
-        "run_id": "l20-lfm2-table1-2048-cu130-layer05-03"
+        "run_id": "l20-lfm2-table1-2048-cu130-layer05-04",
+        "status": "Running"
       }
     },
     {
@@ -806,7 +806,7 @@
       "evidence": [],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {

@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from math import exp, log
 from statistics import median
 
 BASE='e2a69855bb0de3663abef45b182dbc20e01dac01'
@@ -299,6 +300,27 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
     return {'id':row['id'],'status':row['status'],'paper':{'reference':PAPER,'values':p},'author':{'references':used or [REPORT],'values':a},'independent':{'evidence':row['evidence'],'values':n},'interpretation':note}
 
 
+def figure6_coverage(comparisons):
+    ids = {row['id'] for row in comparisons if row['id'].startswith('fig6-')}
+    unions = set()
+    coverage = {}
+    for scope in ('target', 'compatibility'):
+        # Prefer the latest registered clean pair per model/workload so a rerun
+        # does not silently increase the denominator or double-weight a model.
+        ratios = {}
+        for row in comparisons:
+            if row['id'] not in ids:
+                continue
+            paired = (row['independent']['values'] or {}).get(scope+'_stack_pairs', [])
+            if paired:
+                ratios[row['id']] = paired[-1]['matched_pair_ratio']
+        unions.update(ratios)
+        coverage[scope] = {'accepted_points':len(ratios), 'geomean_denominator':len(ratios),
+                           'geomean_ratio':exp(sum(log(r) for r in ratios.values())/len(ratios)) if ratios else None,
+                           'point_ids':sorted(ratios)}
+    return {'registered_points':len(ids), 'distinct_accepted_points':len(unions), **coverage}
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('upstream',type=Path);cli.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=cli.parse_args()
     registry=json.loads((args.repo/'experiments/experiment_registry.json').read_text());cpu=json.loads((args.repo/'results/cpu-03.json').read_text())
@@ -311,6 +333,8 @@ def main():
     path_remaining=args.repo/'results/cpu-regression-remaining-01.json'
     cpu_remaining=json.loads(path_remaining.read_text()) if path_remaining.is_file() else {}
     assert retention['upstream_sha']==fig9.get('upstream_sha',BASE)==cpu_extended.get('upstream_sha',BASE)==cpu_remaining.get('upstream_sha',BASE)==BASE
-    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.','comparisons':[build(r,args.repo,args.upstream/'paper-repro/results',cpu,retention,fig9,cpu_extended,cpu_remaining) for r in registry['experiments']]},ensure_ascii=False,indent=2,allow_nan=False))
+    comparisons=[build(r,args.repo,args.upstream/'paper-repro/results',cpu,retention,fig9,cpu_extended,cpu_remaining) for r in registry['experiments']]
+    print(json.dumps({'upstream_sha':BASE,'null_means':'No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.',
+                      'figure6_coverage':figure6_coverage(comparisons),'comparisons':comparisons},ensure_ascii=False,indent=2,allow_nan=False))
 
 if __name__=='__main__': main()
