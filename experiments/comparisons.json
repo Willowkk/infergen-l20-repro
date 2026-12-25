@@ -1134,37 +1134,44 @@
         ],
         "values": {
           "compatibility_stack_only": true,
-          "recompute": {
-            "median_latency_s": 33.124,
-            "throughput_tok_s": 30.91,
-            "round_latency_s": [
-              32.58,
-              33.124,
-              33.411
-            ]
-          },
-          "incremental": {
-            "median_latency_s": 7.882,
-            "throughput_tok_s": 129.92,
-            "round_latency_s": [
-              7.882,
-              7.882,
-              7.882
-            ],
-            "speedup_over_recompute": 4.2
-          },
-          "paired_ratio": 4.202486678507993,
-          "delta_vs_paper_pct": {
-            "recompute": 81.01,
-            "incremental": 87.67
-          },
-          "delta_vs_author_pct": {
-            "recompute": 83.18,
-            "incremental": 94.57
-          }
+          "compatibility_stack_pairs": [
+            {
+              "evidence": "results/l20-lfm2-pair-legacy-02.json",
+              "run_id": "l20-lfm2-pair-legacy-02",
+              "recompute": {
+                "median_latency_s": 33.124,
+                "throughput_tok_s": 30.91,
+                "round_latency_s": [
+                  32.58,
+                  33.124,
+                  33.411
+                ]
+              },
+              "incremental": {
+                "median_latency_s": 7.882,
+                "throughput_tok_s": 129.92,
+                "round_latency_s": [
+                  7.882,
+                  7.882,
+                  7.882
+                ],
+                "speedup_over_recompute": 4.2
+              },
+              "paired_ratio": 4.202486678507993,
+              "upstream_early_stop_disabled": false,
+              "delta_vs_paper_pct": {
+                "recompute": 81.01,
+                "incremental": 87.67
+              },
+              "delta_vs_author_pct": {
+                "recompute": 83.18,
+                "incremental": 94.57
+              }
+            }
+          ]
         }
       },
-      "interpretation": "Partial: the same L20 and inputs gave three measurements per arm; incremental was faster at this point. The software differs and generated token agreement was not recorded. Absolute latencies are higher in both arms; individual hardware and software effects are not isolated."
+      "interpretation": "Three same-worker L20 rounds per arm. The software differs and generated token agreement was not recorded. Individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
@@ -1209,37 +1216,44 @@
         ],
         "values": {
           "compatibility_stack_only": true,
-          "recompute": {
-            "median_latency_s": 115.152,
-            "throughput_tok_s": 8.89,
-            "round_latency_s": [
-              113.653,
-              115.152,
-              115.194
-            ]
-          },
-          "incremental": {
-            "median_latency_s": 8.564,
-            "throughput_tok_s": 119.57,
-            "round_latency_s": [
-              8.563,
-              8.564,
-              8.566
-            ],
-            "speedup_over_recompute": 13.45
-          },
-          "paired_ratio": 13.446053246146661,
-          "delta_vs_paper_pct": {
-            "recompute": 84.24,
-            "incremental": 90.31
-          },
-          "delta_vs_author_pct": {
-            "recompute": 85.01,
-            "incremental": 94.55
-          }
+          "compatibility_stack_pairs": [
+            {
+              "evidence": "results/l20-lfm2-pair-legacy-2048-01.json",
+              "run_id": "l20-lfm2-pair-legacy-2048-01",
+              "recompute": {
+                "median_latency_s": 115.152,
+                "throughput_tok_s": 8.89,
+                "round_latency_s": [
+                  113.653,
+                  115.152,
+                  115.194
+                ]
+              },
+              "incremental": {
+                "median_latency_s": 8.564,
+                "throughput_tok_s": 119.57,
+                "round_latency_s": [
+                  8.563,
+                  8.564,
+                  8.566
+                ],
+                "speedup_over_recompute": 13.45
+              },
+              "paired_ratio": 13.446053246146661,
+              "upstream_early_stop_disabled": false,
+              "delta_vs_paper_pct": {
+                "recompute": 84.24,
+                "incremental": 90.31
+              },
+              "delta_vs_author_pct": {
+                "recompute": 85.01,
+                "incremental": 94.55
+              }
+            }
+          ]
         }
       },
-      "interpretation": "Partial: the same L20 and inputs gave three measurements per arm; incremental was faster at this point. The software differs and generated token agreement was not recorded. Absolute latencies are higher in both arms; individual hardware and software effects are not isolated."
+      "interpretation": "Three same-worker L20 rounds per arm. The software differs and generated token agreement was not recorded. Individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",

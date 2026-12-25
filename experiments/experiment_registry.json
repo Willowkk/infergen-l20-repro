@@ -1207,8 +1207,8 @@
         "results/l20-fig10ab-gemma3n-compat-02-failure.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-02",
-        "status": "Failed"
+        "run_id": "l20-fig10ab-gemma3n-compat-03",
+        "status": "Queued"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
@@ -1236,8 +1236,8 @@
         "results/l20-fig10ab-gemma3n-compat-02-failure.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-02",
-        "status": "Failed"
+        "run_id": "l20-fig10ab-gemma3n-compat-03",
+        "status": "Queued"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
