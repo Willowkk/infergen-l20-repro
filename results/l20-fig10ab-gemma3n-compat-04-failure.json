@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Gemma3n-E2B",
+  "gpu": "NVIDIA L20",
+  "started_utc": "2026-12-25T05:59:38.000Z",
+  "finished_utc": "2026-12-25T06:21:06.000Z",
+  "pod_exit_code": 1,
+  "platform_status": "failed",
+  "application_exit_marker": 1,
+  "private_logs_sha256": {
+    "stdout": "7abf0b3b81135af53d990ac91be357dab170e40eae88dca876a5418489fd2ab4",
+    "stderr": "3491a2618d9b7008bc10e3933092dd9dcac515d3616c88c0aab8e0e5ffa920c3"
+  },
+  "valid_timed_rounds": 0,
+  "environment": "compatibility",
+  "failure_stage": "Read-only sharing inspection after model startup, before timing",
+  "failure": "The callable passed to apply_model could not be serialized; no pickle opt-in was used.",
+  "arm_failures": [
+    {
+      "error": "worker exited with returncode=1",
+      "label": "shared_kv",
+      "kv_mib": 256
+    },
+    {
+      "error": "worker exited with returncode=1",
+      "label": "independent_kv",
+      "kv_mib": 256
+    },
+    {
+      "error": "worker exited with returncode=1",
+      "label": "native_vllm",
+      "kv_mib": 256
+    },
+    {
+      "error": "worker exited with returncode=1",
+      "label": "shared_kv",
+      "kv_mib": 1024
+    },
+    {
+      "error": "worker exited with returncode=1",
+      "label": "independent_kv",
+      "kv_mib": 1024
+    },
+    {
+      "error": "worker exited with returncode=1",
+      "label": "native_vllm",
+      "kv_mib": 1024
+    }
+  ],
+  "fix_patch": "patches/fig10ab-named-worker-inspection.patch"
+}

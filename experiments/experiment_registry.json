@@ -354,8 +354,8 @@
         "results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-qwen3-8b-table1-512-compat-01",
-        "status": "Partial"
+        "run_id": "l20-qwen3-8b-table1-512-compat-02",
+        "status": "Running"
       }
     },
     {
@@ -587,8 +587,8 @@
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Failed"
+        "run_id": "l20-fig6-qwen3-8b-govreport-compat-04",
+        "status": "Running"
       },
       "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
@@ -653,17 +653,19 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json",
-        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
+        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json",
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json"
       ],
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
+      "reason": "Four-L20 same-node compatibility pair accepted; target stack and two other workloads remain unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-compat-02",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -936,7 +938,8 @@
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
         "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json",
         "results/l20-fig6-lfm2-humaneval-compat-09-pair.json",
-        "results/l20-fig6-lfm2-humaneval-compat-09-divergence.json"
+        "results/l20-fig6-lfm2-humaneval-compat-09-divergence.json",
+        "results/l20-cu130-layer05-runtime-01-failure.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-humaneval-compat-09",
@@ -944,7 +947,7 @@
       },
       "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
       "active_target_attempt": {
-        "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-01",
+        "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-02",
         "status": "Queued"
       }
     },
@@ -1250,11 +1253,12 @@
         "results/l20-fig10ab-gemma3n-compat-01-failure.json",
         "results/l20-fig10ab-gemma3n-compat-02-failure.json",
         "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
-        "results/cpu-structured-getitem-guard-01.json"
+        "results/cpu-structured-getitem-guard-01.json",
+        "results/l20-fig10ab-gemma3n-compat-04-failure.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-04",
-        "status": "Running"
+        "run_id": "l20-fig10ab-gemma3n-compat-05",
+        "status": "Queued"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
@@ -1281,11 +1285,12 @@
         "results/l20-fig10ab-gemma3n-compat-01-failure.json",
         "results/l20-fig10ab-gemma3n-compat-02-failure.json",
         "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
-        "results/cpu-structured-getitem-guard-01.json"
+        "results/cpu-structured-getitem-guard-01.json",
+        "results/l20-fig10ab-gemma3n-compat-04-failure.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-04",
-        "status": "Running"
+        "run_id": "l20-fig10ab-gemma3n-compat-05",
+        "status": "Queued"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },

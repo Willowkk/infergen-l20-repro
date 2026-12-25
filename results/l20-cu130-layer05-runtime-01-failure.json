@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "gpu": "NVIDIA L20",
+  "started_utc": "2026-12-25T06:14:56.000Z",
+  "finished_utc": "2026-12-25T06:21:30.000Z",
+  "pod_exit_code": 0,
+  "platform_status": "failed",
+  "application_exit_marker": 1,
+  "private_logs_sha256": {
+    "stdout": "d66f913b537d77c4b95d90478ca546b4f21d8827161ef1bd555df04202c39efa",
+    "stderr": "a4a7e1713b0b9bea4f8f77ed69a9dbed11d0fea68907e07e8a414bc9e9e5318f"
+  },
+  "valid_timed_rounds": 0,
+  "environment": "target_candidate",
+  "gpu_driver": "535.261.03",
+  "seen_driver_api": 12080,
+  "driver_init": "failed before real BF16",
+  "requested_cuda": "13.0",
+  "failure": "CUDA initialization rejected the loaded driver API; no Triton, extension or model gate passed.",
+  "planned_fix": "Use the manufacturer hash-pinned CUDA 13 user-mode compatibility package scoped to the job, then revalidate. No host driver change."
+}

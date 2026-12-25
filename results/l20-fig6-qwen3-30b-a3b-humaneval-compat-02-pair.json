@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-30B-A3B",
+  "workload": "humaneval",
+  "environment": "compatibility",
+  "matched_pair_ratio": 1.0068643901588616,
+  "greedy_agreement": {
+    "requests": 164,
+    "first_token_matches": 164,
+    "exact_sequence_matches": 26,
+    "mean_prefix_match_ratio": 0.455626,
+    "token_round": 1
+  },
+  "configuration": {
+    "dtype": "bfloat16",
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 128,
+    "gpu_memory_utilization": 0.9,
+    "greedy": true,
+    "eos_stopping": true,
+    "cuda_graph": true,
+    "chunked_prefill": true,
+    "prefix_caching": true,
+    "allow_unverified_numerics": false
+  },
+  "versions": {
+    "python": "3.11.2",
+    "torch": "2.11.0+cu128",
+    "cuda_build": "12.8",
+    "transformers": "5.9.0",
+    "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+    "driver": "535.183.06"
+  },
+  "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-compat-02",
+  "model_revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+  "project_sha": "bd84b8177717254ac73e462137af4fde4c1abc69",
+  "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+  "checkpoint_manifest_sha256": "b22c52e993b01e8cab764c674cf12a65339bbc61e7beac3f03df83bc62e8696d",
+  "patches": {
+    "py311-region-dataclass.patch": "b3b65561529a80ff9d63b66ba9f7b39d113651f2cf4447d200486e564a32f27a",
+    "vllm-short-conv-shape-abi.patch": "f738a76b2ee08acefc1d09ac28a3722afb33074712812bcb267e6b84b480626f",
+    "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+  },
+  "gpus": 4,
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 0,
+  "same_worker_verified": true,
+  "generated_smoke_tokens": 1,
+  "native_vllm": {
+    "num_prompts": 164,
+    "max_out": 256,
+    "round_wall_s": [
+      23.2443,
+      22.8044,
+      22.5509
+    ],
+    "round_out_tokens": [
+      41859,
+      41859,
+      41818
+    ],
+    "round_tok_s": [
+      1800.83,
+      1835.56,
+      1854.38
+    ],
+    "median_tok_s": 1835.56,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+    "input_tokens": 21991,
+    "load_s": 86.964
+  },
+  "infergen_vllm": {
+    "num_prompts": 164,
+    "max_out": 256,
+    "round_wall_s": [
+      23.5027,
+      22.6268,
+      22.5697
+    ],
+    "round_out_tokens": [
+      41793,
+      41818,
+      41818
+    ],
+    "round_tok_s": [
+      1778.22,
+      1848.16,
+      1852.84
+    ],
+    "median_tok_s": 1848.16,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+    "input_tokens": 21991,
+    "load_s": 115.128,
+    "emit_s": 59.974,
+    "required_declared_fp32_agreement": false,
+    "required_unused_checkpoint_keys_count": 0
+  },
+  "started_utc": "2026-12-25T06:04:38.000Z",
+  "finished_utc": "2026-12-25T06:21:58.000Z",
+  "private_evidence_sha256": {
+    "summary": "556a938fa86abf30fe8f6601b84ec09304997f2c284a88f5166a021561e7fd9f",
+    "native": "7690adfcc70b8175155a95f000bd675144abdc225d4a6b44a1771262baa90121",
+    "infergen": "34be30dcfaafdd74fbdfc90b7742e5300cfc027c6b82ec4ec164f89fac4c0f4d",
+    "native_toks": "fe91b59ad9274ebf308edab6f1b9b704e4cffcd5e28eb7645775830884f4f07d",
+    "infergen_toks": "212c87c0fc18e916457b3f5b536f570194034d2e2fcc15190ecc1e4ea5677660"
+  },
+  "same_host_four_rank_bf16": [
+    {
+      "check": "nccl-bf16",
+      "rank": 1,
+      "payload_mib": 32,
+      "timings_s": [
+        0.013581693172454834,
+        0.013654671609401703,
+        0.013617042452096939
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 0,
+      "payload_mib": 32,
+      "timings_s": [
+        0.01344987004995346,
+        0.013529427349567413,
+        0.013563483953475952
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 2,
+      "payload_mib": 32,
+      "timings_s": [
+        0.013606086373329163,
+        0.013727646321058273,
+        0.01377355307340622
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 3,
+      "payload_mib": 32,
+      "timings_s": [
+        0.013470325618982315,
+        0.01365387812256813,
+        0.013746853917837143
+      ],
+      "expected_sum": 10,
+      "ok": true
+    }
+  ],
+  "checkpoint_weight_shards_verified": 16,
+  "nccl_p2p_disabled": true
+}

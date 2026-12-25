@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "compatibility",
+  "model": "Qwen3-30B-A3B",
+  "workload": "humaneval",
+  "pair_run_id": "l20-fig6-qwen3-30b-a3b-humaneval-compat-02",
+  "accepted_pair_sha256": "5ac5c992b3081756a8df0dff313685a2fc4b7e1fb03218a18030f8e6ff788433",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 164,
+    "first_token_matches": 164,
+    "exact_sequence_matches": 26,
+    "mean_prefix_match_ratio": 0.45562595274390244,
+    "token_round": 1,
+    "overlapping_token_divergences": 138,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 1,
+    "generated_output_longer": 0,
+    "same_output_length": 163,
+    "both_reach_output_cap": 162,
+    "overlap_divergence_prefix_tokens_median": 70.5
+  }
+}
