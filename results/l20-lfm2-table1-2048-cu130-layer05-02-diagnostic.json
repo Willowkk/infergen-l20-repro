@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-lfm2-table1-2048-cu130-layer05-02",
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 1,
+  "valid_timed_rounds": 0,
+  "private_stdout_sha256": "834b8e2200aff2d53271a69be4345aac649423748586a2688c9c6f645d8b7897",
+  "private_stderr_sha256": "80bcc4c962097142725ce13b234d73b051f26a7461c5a844996f16162f7600dc",
+  "model": "LFM2-2.6B",
+  "length": 2048,
+  "conclusion": "Normalized GovReport JSON was required by the target runner; the real watcher had delivered the raw Parquet expected only by the compatibility runner. Stage the canonical JSON before retrying. No model timing."
+}

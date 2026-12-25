@@ -463,12 +463,13 @@
       "status": "Partial",
       "evidence": [
         "results/l20-lfm2-pair-legacy-2048-01.json",
-        "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json"
+        "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json",
+        "results/l20-lfm2-table1-2048-cu130-layer05-02-diagnostic.json"
       ],
-      "reason": "Three valid paired rounds per arm on CUDA 12.8; target stack and token agreement unverified.",
+      "reason": "Normalized GovReport JSON was required by the target runner; the real watcher had delivered the raw Parquet expected only by the compatibility runner. Stage the canonical JSON before retrying. No model timing. Prior accepted compatibility evidence remains valid.",
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-2048-cu130-layer05-02",
-        "status": "Running"
+        "status": "Failed"
       }
     },
     {
@@ -693,16 +694,17 @@
         "results/l20-tp4-smoke-03.json",
         "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json",
-        "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json"
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json",
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json"
       ],
-      "reason": "Four-L20 same-node compatibility pair accepted; target stack and two other workloads remain unmeasured.",
+      "reason": "Four-L20 target attempt stopped with SIGTERM during model staging, after verifying 8 of 16 shards; no model request or benchmark round. Initiator not established. Prior accepted compatibility evidence remains valid.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-compat-02",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01",
-        "status": "Running"
+        "status": "Failed"
       }
     },
     {
@@ -1342,13 +1344,14 @@
         "results/l20-fig10ab-gemma3n-compat-04-failure.json",
         "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
         "results/l20-fig10ab-gemma3n-compat-06-partial.json",
-        "results/l20-fig10ab-gemma3n-compat-07-partial.json"
+        "results/l20-fig10ab-gemma3n-compat-07-partial.json",
+        "results/l20-fig10ab-gemma3n-compat-08-three-arm.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-08",
-        "status": "Running"
+        "status": "Completed"
       },
-      "reason": "Two same-worker compatibility attempts quantified shared vs independent KV but ended before native timing and the final receipt."
+      "reason": "Three same-worker CUDA 12.8 compatibility arms and token agreement accepted at 256 MiB. No target software or measured scheduler concurrency."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",

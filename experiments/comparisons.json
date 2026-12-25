@@ -1352,7 +1352,8 @@
       "independent": {
         "evidence": [
           "results/l20-lfm2-pair-legacy-2048-01.json",
-          "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json"
+          "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json",
+          "results/l20-lfm2-table1-2048-cu130-layer05-02-diagnostic.json"
         ],
         "values": {
           "compatibility_stack_only": true,
@@ -2025,7 +2026,8 @@
           "results/l20-tp4-smoke-03.json",
           "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
           "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json",
-          "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json"
+          "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json",
+          "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],
@@ -4637,146 +4639,127 @@
           "results/l20-fig10ab-gemma3n-compat-04-failure.json",
           "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
           "results/l20-fig10ab-gemma3n-compat-06-partial.json",
-          "results/l20-fig10ab-gemma3n-compat-07-partial.json"
+          "results/l20-fig10ab-gemma3n-compat-07-partial.json",
+          "results/l20-fig10ab-gemma3n-compat-08-three-arm.json"
         ],
         "values": {
-          "interrupted_same_worker_observations": [
-            {
-              "evidence": "results/l20-fig10ab-gemma3n-compat-06-partial.json",
-              "run_id": "l20-fig10ab-gemma3n-compat-06",
-              "arms": {
-                "shared_kv": {
-                  "num_gpu_blocks": 2048,
-                  "attention_modules_observed": 30,
-                  "sharing_targets_observed": 10,
-                  "kv_banks_from_attention_targets": 20,
-                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
-                  "warmup_requests": 2,
-                  "round_out_tokens": [
-                    4096,
-                    4096,
-                    4096
-                  ],
-                  "round_tok_s": [
-                    355.83,
-                    355.9,
-                    355.05
-                  ],
-                  "round_wall_s": [
-                    11.511,
-                    11.509,
-                    11.536
-                  ],
-                  "median_tok_s": 355.83,
-                  "gpu_kv_cache_tokens": 6520,
-                  "max_concurrency_for_tokens": 2560,
-                  "max_concurrency_x": 2.55
-                },
-                "independent_kv": {
-                  "num_gpu_blocks": 1365,
-                  "attention_modules_observed": 30,
-                  "sharing_targets_observed": 0,
-                  "kv_banks_from_attention_targets": 30,
-                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
-                  "warmup_requests": 2,
-                  "round_out_tokens": [
-                    4096,
-                    4096,
-                    4096
-                  ],
-                  "round_tok_s": [
-                    229.84,
-                    229.99,
-                    229.88
-                  ],
-                  "round_wall_s": [
-                    17.821,
-                    17.809,
-                    17.818
-                  ],
-                  "median_tok_s": 229.88,
-                  "gpu_kv_cache_tokens": 4346,
-                  "max_concurrency_for_tokens": 2560,
-                  "max_concurrency_x": 1.7
-                }
-              },
-              "missing": [
-                "native_vllm final receipt",
-                "cross-arm token agreement",
-                "clean exit"
+          "schema_version": 1,
+          "source": "independent_measurement",
+          "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+          "run_id": "l20-fig10ab-gemma3n-compat-08",
+          "model": "Gemma3n-E2B",
+          "gpu": "NVIDIA L20",
+          "gpus": 1,
+          "pod_exit_code": 0,
+          "same_worker": true,
+          "budget_mib": 256,
+          "input_requests": 32,
+          "input_tokens_per_request": 2048,
+          "output_tokens_per_request": 128,
+          "arms": {
+            "shared_kv": {
+              "num_gpu_blocks": 2048,
+              "attention_modules_observed": 30,
+              "sharing_targets_observed": 10,
+              "kv_banks_from_attention_targets": 20,
+              "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+              "warmup_requests": 2,
+              "round_out_tokens": [
+                4096,
+                4096,
+                4096
               ],
-              "provisional_shared_vs_independent_ratio": 1.547894553680181
+              "round_tok_s": [
+                365.05,
+                364.67,
+                364.25
+              ],
+              "round_wall_s": [
+                11.22,
+                11.232,
+                11.245
+              ],
+              "median_tok_s": 364.67,
+              "gpu_kv_cache_tokens": 6520,
+              "max_concurrency_for_tokens": 2560,
+              "max_concurrency_x": 2.55
             },
-            {
-              "evidence": "results/l20-fig10ab-gemma3n-compat-07-partial.json",
-              "run_id": "l20-fig10ab-gemma3n-compat-07",
-              "arms": {
-                "shared_kv": {
-                  "num_gpu_blocks": 2048,
-                  "attention_modules_observed": 30,
-                  "sharing_targets_observed": 10,
-                  "kv_banks_from_attention_targets": 20,
-                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
-                  "warmup_requests": 2,
-                  "round_out_tokens": [
-                    4096,
-                    4096,
-                    4096
-                  ],
-                  "round_tok_s": [
-                    366.11,
-                    365.88,
-                    365.82
-                  ],
-                  "round_wall_s": [
-                    11.188,
-                    11.195,
-                    11.197
-                  ],
-                  "median_tok_s": 365.88,
-                  "gpu_kv_cache_tokens": 6520,
-                  "max_concurrency_for_tokens": 2560,
-                  "max_concurrency_x": 2.55
-                },
-                "independent_kv": {
-                  "num_gpu_blocks": 1365,
-                  "attention_modules_observed": 30,
-                  "sharing_targets_observed": 0,
-                  "kv_banks_from_attention_targets": 30,
-                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
-                  "warmup_requests": 2,
-                  "round_out_tokens": [
-                    4096,
-                    4096,
-                    4096
-                  ],
-                  "round_tok_s": [
-                    230.33,
-                    230.27,
-                    230.05
-                  ],
-                  "round_wall_s": [
-                    17.783,
-                    17.788,
-                    17.805
-                  ],
-                  "median_tok_s": 230.27,
-                  "gpu_kv_cache_tokens": 4346,
-                  "max_concurrency_for_tokens": 2560,
-                  "max_concurrency_x": 1.7
-                }
-              },
-              "missing": [
-                "native vLLM timed rounds",
-                "three-arm token agreement",
-                "clean exit"
+            "independent_kv": {
+              "num_gpu_blocks": 1365,
+              "attention_modules_observed": 30,
+              "sharing_targets_observed": 0,
+              "kv_banks_from_attention_targets": 30,
+              "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+              "warmup_requests": 2,
+              "round_out_tokens": [
+                4096,
+                4096,
+                4096
               ],
-              "provisional_shared_vs_independent_ratio": 1.5889173578842228
+              "round_tok_s": [
+                230.15,
+                229.66,
+                229.89
+              ],
+              "round_wall_s": [
+                17.797,
+                17.835,
+                17.817
+              ],
+              "median_tok_s": 229.89,
+              "gpu_kv_cache_tokens": 4346,
+              "max_concurrency_for_tokens": 2560,
+              "max_concurrency_x": 1.7
+            },
+            "native_vllm": {
+              "num_gpu_blocks": 2048,
+              "attention_modules_observed": 30,
+              "sharing_targets_observed": 10,
+              "kv_banks_from_attention_targets": 20,
+              "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+              "warmup_requests": 2,
+              "round_out_tokens": [
+                4096,
+                4096,
+                4096
+              ],
+              "round_tok_s": [
+                365.59,
+                365.3,
+                365.01
+              ],
+              "round_wall_s": [
+                11.204,
+                11.213,
+                11.222
+              ],
+              "median_tok_s": 365.3,
+              "gpu_kv_cache_tokens": 6520,
+              "max_concurrency_for_tokens": 2560,
+              "max_concurrency_x": 2.55
             }
-          ]
+          },
+          "correctness": {
+            "independent_kv": {
+              "first_token_matches": 32,
+              "exact_sequences": 5
+            },
+            "native_vllm": {
+              "first_token_matches": 32,
+              "exact_sequences": 6
+            }
+          },
+          "shared_vs_independent_tok_s": 1.5862803949715083,
+          "private_stdout_sha256": "d122960bb9a8aa5d9831fdcc7b017914b8b86bfbc9ca07f34ad6fe9edcec9156",
+          "limits": "Sharing targets are runtime model metadata, not pointer identity. Capacity and maximum concurrency are engine estimates, not observed peak concurrency or physical I/O.",
+          "environment": "compatibility",
+          "worker_rendezvous": "single worker IPv4 loopback",
+          "rendezvous_verified_arms": 3,
+          "evidence": "results/l20-fig10ab-gemma3n-compat-08-three-arm.json",
+          "delta_vs_paper_throughput_pct": -2.08
         }
       },
-      "interpretation": "Compatibility attempt timed the two generated arms; the native arm and the clean-exit gate did not complete. No strict three-arm conclusion."
+      "interpretation": "Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. Reported maximum concurrency is an engine estimate, not measured peak concurrency."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",

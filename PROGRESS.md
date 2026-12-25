@@ -56,6 +56,9 @@
 
 - The original queue has accepted four follow-up runs: target Qwen3-8B HumanEval (1 L20), target Qwen3-30B-A3B HumanEval (4 L20s on one worker), target LFM2 Table 1 at 2048 tokens (1 L20), and Gemma3n 256 MiB with loopback rendezvous (1 L20). The Gemma3n worker started and verified its input stream. Treat the others as pending actual inference and recover the exact Run/Pod receipts before any retry.
 
+- Accepted Gemma3n Figure 10(a–b) at 256 MiB on CUDA 12.8: shared / independent / native vLLM **364.67 / 229.89 / 365.30 tok/s**, each three repeats on one L20, Pod 0. Single-worker IPv4 loopback rendezvous was observed for all three arms. Shared was 1.5863× independent; all first tokens matched, but only 5/32 and 6/32 full sequences matched independent and native respectively. [Three-arm evidence](results/l20-fig10ab-gemma3n-compat-08-three-arm.json). Do not reuse this result for 1024 MiB or for measured concurrency.
+- LFM2 target Table 1 2048 attempt 02 received the wrong workload format (raw Parquet rather than normalized JSON); it recorded zero timed rounds. The retry must validate the JSON before opening the benchmark. The target TP=4 HumanEval attempt stopped with SIGTERM during verified weight staging (8/16 shards), before any model token. Its compatible TP=4 result and the earlier target GovReport native rounds remain independent.
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).

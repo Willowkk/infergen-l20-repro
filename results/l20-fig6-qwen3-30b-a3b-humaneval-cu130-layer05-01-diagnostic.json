@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01",
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 2,
+  "valid_timed_rounds": 0,
+  "private_stdout_sha256": "bc669f7a98c6373c986de9fe5edb3bc5e3ce040f94e35e24a17be0e7b7ee202f",
+  "private_stderr_sha256": "a7865d03b8a90cffb18ad6fb8a4b169d7b15977841389e51819890ebb0c263eb",
+  "model": "Qwen3-30B-A3B",
+  "workload": "humaneval",
+  "same_worker_gpus": 4,
+  "tp": 4,
+  "verified_weight_shards": 8,
+  "required_weight_shards": 16,
+  "conclusion": "Four-L20 target attempt stopped with SIGTERM during model staging, after verifying 8 of 16 shards; no model request or benchmark round. Initiator not established."
+}

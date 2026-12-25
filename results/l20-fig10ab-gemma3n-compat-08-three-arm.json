@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig10ab-gemma3n-compat-08",
+  "model": "Gemma3n-E2B",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "pod_exit_code": 0,
+  "same_worker": true,
+  "budget_mib": 256,
+  "input_requests": 32,
+  "input_tokens_per_request": 2048,
+  "output_tokens_per_request": 128,
+  "arms": {
+    "shared_kv": {
+      "num_gpu_blocks": 2048,
+      "attention_modules_observed": 30,
+      "sharing_targets_observed": 10,
+      "kv_banks_from_attention_targets": 20,
+      "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+      "warmup_requests": 2,
+      "round_out_tokens": [
+        4096,
+        4096,
+        4096
+      ],
+      "round_tok_s": [
+        365.05,
+        364.67,
+        364.25
+      ],
+      "round_wall_s": [
+        11.22,
+        11.232,
+        11.245
+      ],
+      "median_tok_s": 364.67,
+      "gpu_kv_cache_tokens": 6520,
+      "max_concurrency_for_tokens": 2560,
+      "max_concurrency_x": 2.55
+    },
+    "independent_kv": {
+      "num_gpu_blocks": 1365,
+      "attention_modules_observed": 30,
+      "sharing_targets_observed": 0,
+      "kv_banks_from_attention_targets": 30,
+      "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+      "warmup_requests": 2,
+      "round_out_tokens": [
+        4096,
+        4096,
+        4096
+      ],
+      "round_tok_s": [
+        230.15,
+        229.66,
+        229.89
+      ],
+      "round_wall_s": [
+        17.797,
+        17.835,
+        17.817
+      ],
+      "median_tok_s": 229.89,
+      "gpu_kv_cache_tokens": 4346,
+      "max_concurrency_for_tokens": 2560,
+      "max_concurrency_x": 1.7
+    },
+    "native_vllm": {
+      "num_gpu_blocks": 2048,
+      "attention_modules_observed": 30,
+      "sharing_targets_observed": 10,
+      "kv_banks_from_attention_targets": 20,
+      "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+      "warmup_requests": 2,
+      "round_out_tokens": [
+        4096,
+        4096,
+        4096
+      ],
+      "round_tok_s": [
+        365.59,
+        365.3,
+        365.01
+      ],
+      "round_wall_s": [
+        11.204,
+        11.213,
+        11.222
+      ],
+      "median_tok_s": 365.3,
+      "gpu_kv_cache_tokens": 6520,
+      "max_concurrency_for_tokens": 2560,
+      "max_concurrency_x": 2.55
+    }
+  },
+  "correctness": {
+    "independent_kv": {
+      "first_token_matches": 32,
+      "exact_sequences": 5
+    },
+    "native_vllm": {
+      "first_token_matches": 32,
+      "exact_sequences": 6
+    }
+  },
+  "shared_vs_independent_tok_s": 1.5862803949715083,
+  "private_stdout_sha256": "d122960bb9a8aa5d9831fdcc7b017914b8b86bfbc9ca07f34ad6fe9edcec9156",
+  "limits": "Sharing targets are runtime model metadata, not pointer identity. Capacity and maximum concurrency are engine estimates, not observed peak concurrency or physical I/O.",
+  "environment": "compatibility",
+  "worker_rendezvous": "single worker IPv4 loopback",
+  "rendezvous_verified_arms": 3
+}
