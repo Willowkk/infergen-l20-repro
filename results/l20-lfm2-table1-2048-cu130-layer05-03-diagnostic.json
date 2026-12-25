@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "run_id": "l20-lfm2-table1-2048-cu130-layer05-03",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "length": 2048,
+  "pod_exit_code": 28,
+  "valid_timed_rounds": 0,
+  "failed_stage": "fixed upstream archive download",
+  "transfer_attempts": [
+    {
+      "elapsed_ms": 75000,
+      "received_bytes": 347017
+    },
+    {
+      "elapsed_ms": 75001,
+      "received_bytes": 0
+    },
+    {
+      "elapsed_ms": 75000,
+      "received_bytes": 0
+    }
+  ],
+  "known_good_archive_sha256": "2d1cc7f12c913c7e93d958e808f4ead2588bd3a6dc3ea92dc11e1792477218e0",
+  "fix": "Stage the already verified upstream archive through the same authorized worker channel as the normalized dataset; verify it inside the worker before extraction.",
+  "private_stderr_sha256": "4d8c09e8d5cb522021d7c8d5a7f5f682190fffe1cd8c9ce68b5a7206793a78af"
+}

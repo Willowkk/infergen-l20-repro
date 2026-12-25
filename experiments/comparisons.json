@@ -1353,7 +1353,8 @@
         "evidence": [
           "results/l20-lfm2-pair-legacy-2048-01.json",
           "results/l20-lfm2-table1-2048-cu130-layer05-01-diagnostic.json",
-          "results/l20-lfm2-table1-2048-cu130-layer05-02-diagnostic.json"
+          "results/l20-lfm2-table1-2048-cu130-layer05-02-diagnostic.json",
+          "results/l20-lfm2-table1-2048-cu130-layer05-03-diagnostic.json"
         ],
         "values": {
           "compatibility_stack_only": true,
