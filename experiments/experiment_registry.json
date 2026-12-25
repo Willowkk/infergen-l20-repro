@@ -909,7 +909,11 @@
         "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
         "status": "Completed"
       },
-      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates."
+      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
+      "active_target_attempt": {
+        "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-05",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-lfm2-2.6b-humaneval",
@@ -990,6 +994,10 @@
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig6-compat-05",
         "status": "Completed"
+      },
+      "active_target_attempt": {
+        "run_id": "l20-fig6-lfm2-govreport-cu130-layer05-04",
+        "status": "Queued"
       }
     },
     {
@@ -1093,11 +1101,12 @@
       "status": "Partial",
       "evidence": [
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {
@@ -1120,11 +1129,12 @@
       "status": "Partial",
       "evidence": [
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {
@@ -1147,11 +1157,12 @@
       "status": "Partial",
       "evidence": [
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {

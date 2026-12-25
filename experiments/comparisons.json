@@ -1171,10 +1171,11 @@
                 "incremental": 94.57
               }
             }
-          ]
+          ],
+          "target_stack_pairs": []
         }
       },
-      "interpretation": "Three same-worker L20 rounds per arm. The software differs and generated token agreement was not recorded. Individual hardware and software effects are not isolated."
+      "interpretation": "Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
@@ -1253,10 +1254,11 @@
                 "incremental": 94.55
               }
             }
-          ]
+          ],
+          "target_stack_pairs": []
         }
       },
-      "interpretation": "Three same-worker L20 rounds per arm. The software differs and generated token agreement was not recorded. Individual hardware and software effects are not isolated."
+      "interpretation": "Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",
@@ -1336,10 +1338,11 @@
                 "incremental": 89.12
               }
             }
-          ]
+          ],
+          "target_stack_pairs": []
         }
       },
-      "interpretation": "Three same-worker L20 rounds per arm. The software differs and generated token agreement was not recorded. Individual hardware and software effects are not isolated."
+      "interpretation": "Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated."
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",
@@ -3064,7 +3067,8 @@
       "independent": {
         "evidence": [
           "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
-          "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
+          "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
+          "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
         ],
         "values": null
       },
@@ -3109,7 +3113,8 @@
       "independent": {
         "evidence": [
           "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
-          "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
+          "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
+          "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
         ],
         "values": null
       },
@@ -3154,7 +3159,8 @@
       "independent": {
         "evidence": [
           "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
-          "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json"
+          "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
+          "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
         ],
         "values": null
       },

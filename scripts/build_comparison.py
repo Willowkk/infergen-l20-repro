@@ -107,30 +107,37 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
         a={'recompute':y.get('recompute_torch_compile',{}).get(L),'incremental':z['table1_and_fig8ab']['infergen_incremental_native'].get(L)}
-        pairs=[]
+        pairs={'compatibility_stack_pairs': [], 'target_stack_pairs': []}
         for rel in row['evidence']:
             x=json.loads((project/rel).read_text())
-            if (x.get('kind')!='legacy_stack_table1_protocol' or
+            kind=x.get('kind')
+            if (kind not in ('legacy_stack_table1_protocol', 'target_stack_table1_protocol') or
                     x.get('paired_ratio') is None or not all(x.get('rounds',{}).get(k)==3 for k in
                         ('recompute_torch_compile','infergen_incremental_native'))):
                 continue
             if (x['upstream_sha'], x.get('model','LFM2-2.6B'), x['inputs'], x['gpu']) != (
                     BASE, m, {'requests':8, 'prompt_tokens':int(L), 'output_tokens':128, 'batch':1, 'dtype':'BF16'}, 'NVIDIA L20'):
-                raise ValueError(f'Table 1 compatibility receipt does not match registry: {rel}')
+                raise ValueError(f'Table 1 receipt does not match registry: {rel}')
+            target=kind=='target_stack_table1_protocol'
+            if target and (x.get('pod_exit_code') != 0 or x.get('torch') != '2.14.0+cu130'
+                           or x.get('transformers') != '5.22.2' or x.get('cuda') != '13.0'
+                           or not x.get('python','').startswith('3.12.')):
+                raise ValueError(f'Table 1 target software or exit mismatch: {rel}')
             result=x['reference_result']; rec=result['recompute_torch_compile'][L]; inc=result['infergen_incremental_native'][L]
             if not all(len(q['round_latency_s'])==3 and all(t>0 for t in q['round_latency_s'])
                        and abs(median(q['round_latency_s'])-q['median_latency_s'])<1e-8 for q in (rec,inc)):
                 raise ValueError(f'Invalid Table 1 rounds: {rel}')
             if abs(rec['median_latency_s']/inc['median_latency_s']-x['paired_ratio'])>1e-8:
                 raise ValueError(f'Invalid Table 1 pair ratio: {rel}')
-            pairs.append({'evidence':rel,'run_id':x.get('run_id'),'recompute':rec,'incremental':inc,'paired_ratio':x['paired_ratio'],
+            bucket='target_stack_pairs' if target else 'compatibility_stack_pairs'
+            pairs[bucket].append({'evidence':rel,'run_id':x.get('run_id'),'recompute':rec,'incremental':inc,'paired_ratio':x['paired_ratio'],
                           'upstream_early_stop_disabled':x.get('upstream_early_stop_disabled',False),
                           'delta_vs_paper_pct':{k:round(100*(v['median_latency_s']/p[k+'_s']-1),2) for k,v in [('recompute',rec),('incremental',inc)]},
                           'delta_vs_author_pct':{k:round(100*(v['median_latency_s']/a[k]['median_latency_s']-1),2) if a[k] else None
                                                  for k,v in [('recompute',rec),('incremental',inc)]}})
-        if pairs:
-            n={'compatibility_stack_only':True, 'compatibility_stack_pairs':pairs}
-            note='Three same-worker L20 rounds per arm. The software differs and generated token agreement was not recorded. Individual hardware and software effects are not isolated.'
+        if any(pairs.values()):
+            n={'compatibility_stack_only':not bool(pairs['target_stack_pairs']), **pairs}
+            note='Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.'
     elif fig=='fig8cd':
         b=w.rsplit('-b',1)[1]; k='bs'+b; p={'ratio':{('Qwen3-8B','1'):1.34,('Qwen3-8B','16'):7.52,('LFM2-2.6B','1'):1.35,('LFM2-2.6B','16'):9.17}[m,b]}
         y=author(f'table1_fig8/{m}-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')['fig8cd_kernel_ablation']
