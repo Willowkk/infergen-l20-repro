@@ -609,7 +609,11 @@
         "run_id": "l20-fig6-qwen3-8b-govreport-compat-04",
         "status": "Failed"
       },
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-30b-a3b-sharegpt",
@@ -726,7 +730,7 @@
       },
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
