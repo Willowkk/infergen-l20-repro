@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen3-30b-a3b-staging-resume-03",
+  "source": "independent_artifact_verification",
+  "scope": "local snapshot verification only; no remote model load or GPU inference",
+  "model": "Qwen/Qwen3-30B-A3B",
+  "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+  "manifest": "configs/qwen3-30b-a3b-snapshot.json",
+  "verified_weight_shards": 16,
+  "verified_metadata_files": 5,
+  "verified_total": 21,
+  "weight_bytes": 61066575648,
+  "incomplete_files": [],
+  "source_mirror": "ModelScope",
+  "acceptance": "The final single-writer attempt rehashed already-complete files and accepted new files only after matching the pinned SHA-256 manifest. Float references from the mirror were not accepted without a content match. No weights or document examples are redistributed."
+}
