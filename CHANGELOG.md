@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Registered read-back queued compatibility submissions for the remaining LFM2 workloads, Qwen3-8B, and same-host four-L20 Qwen3-30B-A3B; no new timings claimed.
+
 - Completed the first same-worker Figure 6 compatibility pair (LFM2/GovReport, three repeats per arm): 288.62 vs 284.69 tok/s and 27/64 exact output sequences. Keep the target-stack count at 0/18.
 - Completed the three-round LFM2 Figure 9 compatibility supplement, preserving negative ShareGPT endpoint results and reporting instrumented snapshot copy bytes separately from physical I/O.
 

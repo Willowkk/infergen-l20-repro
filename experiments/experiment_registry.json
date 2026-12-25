@@ -500,7 +500,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-qwen3-8b-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-8b-humaneval",
@@ -527,7 +531,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-qwen3-8b-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-8b-govreport",
@@ -554,7 +562,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-qwen3-8b-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-30b-a3b-sharegpt",
@@ -586,7 +598,11 @@
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json"
       ],
-      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
+      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-30b-a3b-humaneval",
@@ -618,7 +634,11 @@
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json"
       ],
-      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
+      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-30b-a3b-govreport",
@@ -650,7 +670,11 @@
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json"
       ],
-      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
+      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3.5-4b-sharegpt",
