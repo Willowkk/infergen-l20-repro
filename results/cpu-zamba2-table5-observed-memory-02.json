@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "cpu-zamba2-table5-observed-memory-02",
+  "model": "Zamba2-2.7B",
+  "environment": {
+    "hardware": "designated Linux x86-64 CPU, 15.40 GiB physical memory, no swap",
+    "python": "3.12.16",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2"
+  },
+  "protocol": {
+    "dtype": "FP32",
+    "batch": 1,
+    "prompt_tokens": 16,
+    "threads": 8,
+    "requested_repeats_per_arm": 3
+  },
+  "valid_timed_rounds": 0,
+  "worker_runs": [
+    {
+      "model": "Zamba2-2.7B",
+      "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+      "target": "native",
+      "round": 1,
+      "returncode": -15,
+      "accepted": false,
+      "memory_guard_stopped": true,
+      "preflight_available_kib": 12093400,
+      "sampled_min_available_kib": 1431068,
+      "sampled_peak_rss_kib": 11890748,
+      "reserve_kib": 1572864,
+      "timing": null
+    },
+    {
+      "model": "Zamba2-2.7B",
+      "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+      "target": "vllm",
+      "round": 1,
+      "returncode": -15,
+      "accepted": false,
+      "memory_guard_stopped": true,
+      "preflight_available_kib": 12100068,
+      "sampled_min_available_kib": 1515424,
+      "sampled_peak_rss_kib": 11900228,
+      "reserve_kib": 1572864,
+      "timing": null
+    }
+  ],
+  "private_evidence_sha256": "405cf9f04d0fe91d8b6a74fdcc1e0befa802379f89c9f0158815fa741b4e6975",
+  "conclusion": "The unmodified cold-compile workers reached the host memory reserve and were terminated by our monitor; no timing. This is a verified operating-budget limit, not a kernel OOM or a proof of uncapped failure."
+}

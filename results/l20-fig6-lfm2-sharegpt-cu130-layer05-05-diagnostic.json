@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-05",
+  "model": "LFM2-2.6B",
+  "workload": "sharegpt",
+  "run_status": "failed",
+  "pod_exit_code": 137,
+  "timed_rounds": 0,
+  "real_smoke_tokens": null,
+  "failure": "No application stdout/stderr and no standard TLS archive rows. Pod exit field 137 alone cannot identify OOM; the lifecycle trace endpoint timed out."
+}

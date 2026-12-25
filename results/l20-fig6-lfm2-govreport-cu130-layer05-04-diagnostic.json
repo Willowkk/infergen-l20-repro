@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-lfm2-govreport-cu130-layer05-04",
+  "model": "LFM2-2.6B",
+  "workload": "govreport",
+  "run_status": "failed",
+  "pod_exit_code": 2,
+  "timed_rounds": 0,
+  "real_smoke_tokens": {
+    "native": 1,
+    "generated": 1
+  },
+  "failure": "SIGTERM after both real one-token smoke tests and benchmark entry, before the first timed result. Timeline does not identify the initiator."
+}

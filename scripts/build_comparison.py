@@ -31,6 +31,14 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         a={k:y.get(k,{}).get('median_total_s') for k in ('native','vllm')}
         if m=='LFM2-2.6B' and row['status']=='Failed':
             note='The verified checkpoint failed to mmap under a 10.5 GiB address-space guard before timing. No valid repeats; physical RSS and uncapped feasibility were not measured.'
+        for rel in row['evidence']:
+            if not rel.endswith('-table5-observed-memory-02.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['model'],x['valid_timed_rounds'])!=(BASE,m,0):
+                raise ValueError(f'Unexpected Table 5 memory observation: {rel}')
+            n={'valid_timed_rounds':0,'memory_observations':x['worker_runs']}
+            note='Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed.'
         if m in cpu['table5']:
             rounds={k:[r['total_s'] for r in rr if r['ok']] for k,rr in cpu['table5'][m].items()}
             n={k:{'seconds':v,'median':median(v) if len(v)>=3 else None} for k,v in rounds.items()}

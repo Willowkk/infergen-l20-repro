@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "cpu-lfm2-table5-observed-memory-02",
+  "model": "LFM2-2.6B",
+  "environment": {
+    "hardware": "designated Linux x86-64 CPU, 15.40 GiB physical memory, no swap",
+    "python": "3.12.16",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2"
+  },
+  "protocol": {
+    "dtype": "FP32",
+    "batch": 1,
+    "prompt_tokens": 16,
+    "threads": 8,
+    "requested_repeats_per_arm": 3
+  },
+  "valid_timed_rounds": 0,
+  "worker_runs": [
+    {
+      "model": "LFM2-2.6B",
+      "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+      "target": "native",
+      "round": 1,
+      "returncode": -15,
+      "accepted": false,
+      "memory_guard_stopped": true,
+      "preflight_available_kib": 12107672,
+      "sampled_min_available_kib": 1317644,
+      "sampled_peak_rss_kib": 11575344,
+      "reserve_kib": 1572864,
+      "timing": null
+    },
+    {
+      "model": "LFM2-2.6B",
+      "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+      "target": "vllm",
+      "round": 1,
+      "returncode": -15,
+      "accepted": false,
+      "memory_guard_stopped": true,
+      "preflight_available_kib": 12057224,
+      "sampled_min_available_kib": 1349916,
+      "sampled_peak_rss_kib": 11684872,
+      "reserve_kib": 1572864,
+      "timing": null
+    }
+  ],
+  "private_evidence_sha256": "9c0941cffbc9f83db2a74f3390cf936d49e2f89088a7eeb66317e4ca718c57c2",
+  "conclusion": "The unmodified cold-compile workers reached the host memory reserve and were terminated by our monitor; no timing. This is a verified operating-budget limit, not a kernel OOM or a proof of uncapped failure."
+}

@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Embed the audited experiment index into the standalone Chinese HTML report."""
+import argparse
+from collections import Counter
+from html import escape
+import json
+from pathlib import Path
+import re
+
+TOP = '<!-- BEGIN EXPERIMENT MATRIX -->'
+BOTTOM = '<!-- END EXPERIMENT MATRIX -->'
+REPOSITORY = 'https://github.com/Willowkk/infergen-l20-repro/blob/main/'
+STATES = dict(Completed='完成', Partial='部分完成', Pending='待运行', Preparing='准备中',
+              Queued='排队', Running='运行中', Failed='有失败回执', Blocked='已证实阻塞', Unmeasured='本次未测')
+
+
+def value(obj):
+    if obj is None:
+        return '—'
+    if isinstance(obj, dict) and all(v is None or isinstance(v, (str, int, float, bool)) for v in obj.values()):
+        return '<br>'.join(f'{escape(k)}：{escape(str(v)) if v is not None else "—"}' for k,v in obj.items()) or '—'
+    data = json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False)
+    return '<details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">' + escape(data) + '</pre></details>'
+
+
+def matrix(registry, index, project):
+    rows = registry['experiments']
+    compared = {row['id']:row for row in index['comparisons']}
+    if len(rows) != 84 or len(compared) != 84 or {row['id'] for row in rows} != compared.keys():
+        raise ValueError('registry and comparison index must cover the same 84 experiments')
+    counts = Counter(row['status'] for row in rows)
+    output = [TOP, '<section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>',
+              '<p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>',
+              '<p>' + ' · '.join(f'{STATES[k]} {counts[k]}' for k in STATES if counts[k]) + '</p>']
+    for stage in dict.fromkeys(row['stage'] for row in rows):
+        output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])
+        for row in (x for x in rows if x['stage']==stage):
+            comparison=compared[row['id']]
+            if comparison['status']!=row['status']:
+                raise ValueError(f'comparison index is stale for {row["id"]}')
+            independent = comparison['independent']['values']
+            paper = comparison['paper']
+            author = comparison['author']
+            cites=[]
+            for ref in row['evidence']:
+                if re.fullmatch(r'results/[\w.-]+\.json', ref) and (project/ref).is_file():
+                    cites.append(f'<a href="{REPOSITORY}{ref}">{escape(Path(ref).stem)}</a>')
+            attempts = [f'{label}：{STATES[row[key]["status"]]}' for key,label in
+                        (('active_target_attempt','目标栈尝试'), ('active_compatibility_attempt','兼容栈尝试')) if key in row]
+            explain = '<br>'.join(escape(str(x)) for x in (comparison['interpretation'],row.get('reason')) if x)
+            detail = '<br>'.join(filter(None,[explain,*attempts,' · '.join(cites)]))
+            cells=[escape(row['id'])+'<br><b>'+STATES[row['status']]+'</b>',
+                   value(paper['values'])+f'<br><a href="{escape(paper["reference"], quote=True)}">论文</a>',
+                   value(author['values'])+'<br>'+' · '.join(f'<a href="{escape(url, quote=True)}">作者来源 {i}</a>' for i,url in enumerate(author['references'],1)),
+                   value(independent),detail or '—']
+            output.append('<tr>'+''.join('<td>'+x+'</td>' for x in cells)+'</tr>')
+        output.append('</tbody></table></div>')
+    return '\n'.join([*output,'</section>',BOTTOM])
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--project',type=Path,default=Path(__file__).resolve().parents[1])
+    p.add_argument('--check',action='store_true')
+    a=p.parse_args(); project=a.project
+    report=project/'docs/reproduction-report-zh.html'
+    data=matrix(json.loads((project/'experiments/experiment_registry.json').read_text()),
+                json.loads((project/'experiments/comparisons.json').read_text()),project)
+    old=report.read_text()
+    if TOP in old or BOTTOM in old:
+        assert old.count(TOP)==old.count(BOTTOM)==1 and old.index(TOP)<old.index(BOTTOM)
+        fresh=old[:old.index(TOP)]+data+old[old.index(BOTTOM)+len(BOTTOM):]
+    else:
+        anchor='<section id="recover">'
+        assert old.count(anchor)==1
+        fresh=old.replace(anchor,data+'\n'+anchor)
+    if a.check:
+        if fresh!=old:
+            p.error('HTML experiment matrix is stale')
+    elif fresh!=old:
+        report.write_text(fresh)
+
+
+if __name__=='__main__':
+    main()

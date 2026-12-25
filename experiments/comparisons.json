@@ -773,11 +773,44 @@
       "independent": {
         "evidence": [
           "results/cpu-table5-parameter-guard-01.json",
-          "results/cpu-zamba2-table5-guarded-01.json"
+          "results/cpu-zamba2-table5-guarded-01.json",
+          "results/cpu-zamba2-table5-observed-memory-02.json"
         ],
-        "values": null
+        "values": {
+          "valid_timed_rounds": 0,
+          "memory_observations": [
+            {
+              "model": "Zamba2-2.7B",
+              "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+              "target": "native",
+              "round": 1,
+              "returncode": -15,
+              "accepted": false,
+              "memory_guard_stopped": true,
+              "preflight_available_kib": 12093400,
+              "sampled_min_available_kib": 1431068,
+              "sampled_peak_rss_kib": 11890748,
+              "reserve_kib": 1572864,
+              "timing": null
+            },
+            {
+              "model": "Zamba2-2.7B",
+              "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+              "target": "vllm",
+              "round": 1,
+              "returncode": -15,
+              "accepted": false,
+              "memory_guard_stopped": true,
+              "preflight_available_kib": 12100068,
+              "sampled_min_available_kib": 1515424,
+              "sampled_peak_rss_kib": 11900228,
+              "reserve_kib": 1572864,
+              "timing": null
+            }
+          ]
+        }
       },
-      "interpretation": "Both verified full-checkpoint FP32 workers failed under the 10.5 GiB virtual-address guard before timing, despite parent exit 0. Full-weight BF16 CPU forward passed separately using reference kernels; not Table 5. No safe uncapped RSS result."
+      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",
@@ -800,11 +833,44 @@
       },
       "independent": {
         "evidence": [
-          "results/cpu-lfm2-fp32-guarded-01.json"
+          "results/cpu-lfm2-fp32-guarded-01.json",
+          "results/cpu-lfm2-table5-observed-memory-02.json"
         ],
-        "values": null
+        "values": {
+          "valid_timed_rounds": 0,
+          "memory_observations": [
+            {
+              "model": "LFM2-2.6B",
+              "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+              "target": "native",
+              "round": 1,
+              "returncode": -15,
+              "accepted": false,
+              "memory_guard_stopped": true,
+              "preflight_available_kib": 12107672,
+              "sampled_min_available_kib": 1317644,
+              "sampled_peak_rss_kib": 11575344,
+              "reserve_kib": 1572864,
+              "timing": null
+            },
+            {
+              "model": "LFM2-2.6B",
+              "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+              "target": "vllm",
+              "round": 1,
+              "returncode": -15,
+              "accepted": false,
+              "memory_guard_stopped": true,
+              "preflight_available_kib": 12057224,
+              "sampled_min_available_kib": 1349916,
+              "sampled_peak_rss_kib": 11684872,
+              "reserve_kib": 1572864,
+              "timing": null
+            }
+          ]
+        }
       },
-      "interpretation": "The verified checkpoint failed to mmap under a 10.5 GiB address-space guard before timing. No valid repeats; physical RSS and uncapped feasibility were not measured."
+      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed."
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",
@@ -2178,7 +2244,8 @@
         "evidence": [
           "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
           "results/l20-fig6-lfm2-sharegpt-compat-08-pair.json",
-          "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json"
+          "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json",
+          "results/l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],
@@ -2748,7 +2815,8 @@
         "evidence": [
           "results/l20-lfm2-fig6-compat-03-partial.json",
           "results/l20-lfm2-fig6-compat-04-partial.json",
-          "results/l20-fig6-lfm2-govreport-compat-05-pair.json"
+          "results/l20-fig6-lfm2-govreport-compat-05-pair.json",
+          "results/l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],

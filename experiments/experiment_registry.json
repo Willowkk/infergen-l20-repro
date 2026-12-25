@@ -214,9 +214,10 @@
       "status": "Failed",
       "evidence": [
         "results/cpu-table5-parameter-guard-01.json",
-        "results/cpu-zamba2-table5-guarded-01.json"
+        "results/cpu-zamba2-table5-guarded-01.json",
+        "results/cpu-zamba2-table5-observed-memory-02.json"
       ],
-      "reason": "Both verified full-checkpoint FP32 workers failed under the 10.5 GiB virtual-address guard before timing, despite parent exit 0. Full-weight BF16 CPU forward passed separately using reference kernels; not Table 5. No safe uncapped RSS result."
+      "reason": "Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",
@@ -237,9 +238,10 @@
       },
       "status": "Failed",
       "evidence": [
-        "results/cpu-lfm2-fp32-guarded-01.json"
+        "results/cpu-lfm2-fp32-guarded-01.json",
+        "results/cpu-lfm2-table5-observed-memory-02.json"
       ],
-      "reason": "Full checkpoint verified; guarded native FP32 attempt failed at mmap before timing. No valid rounds and no uncapped measurement."
+      "reason": "Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM."
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",
@@ -431,7 +433,11 @@
         "results/l20-lfm2-pair-legacy-01-partial.json",
         "results/l20-lfm2-pair-legacy-02.json"
       ],
-      "reason": "Same-L20 paired result completed three rounds per arm in the CUDA 12.8 compatibility stack (4.202x). Target stack and token agreement not verified."
+      "reason": "Same-L20 paired result completed three rounds per arm in the CUDA 12.8 compatibility stack (4.202x). Target stack and token agreement not verified.",
+      "active_target_attempt": {
+        "status": "Queued",
+        "run_id": "l20-lfm2-table1-512-cu130-layer05-01"
+      }
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-2048",
@@ -846,6 +852,10 @@
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-zamba2-humaneval-compat-01",
         "status": "Failed"
+      },
+      "active_target_attempt": {
+        "status": "Queued",
+        "run_id": "l20-fig6-zamba2-humaneval-cu130-layer05-01"
       }
     },
     {
@@ -903,7 +913,8 @@
       "evidence": [
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
         "results/l20-fig6-lfm2-sharegpt-compat-08-pair.json",
-        "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json"
+        "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json",
+        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
@@ -911,8 +922,8 @@
       },
       "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
       "active_target_attempt": {
-        "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-05",
-        "status": "Queued"
+        "status": "Failed",
+        "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-05"
       }
     },
     {
@@ -989,15 +1000,16 @@
       "evidence": [
         "results/l20-lfm2-fig6-compat-03-partial.json",
         "results/l20-lfm2-fig6-compat-04-partial.json",
-        "results/l20-fig6-lfm2-govreport-compat-05-pair.json"
+        "results/l20-fig6-lfm2-govreport-compat-05-pair.json",
+        "results/l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig6-compat-05",
         "status": "Completed"
       },
       "active_target_attempt": {
-        "run_id": "l20-fig6-lfm2-govreport-cu130-layer05-04",
-        "status": "Queued"
+        "status": "Failed",
+        "run_id": "l20-fig6-lfm2-govreport-cu130-layer05-04"
       }
     },
     {
