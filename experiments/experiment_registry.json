@@ -462,7 +462,11 @@
       "evidence": [
         "results/l20-lfm2-pair-legacy-2048-01.json"
       ],
-      "reason": "Three valid paired rounds per arm on CUDA 12.8; target stack and token agreement unverified."
+      "reason": "Three valid paired rounds per arm on CUDA 12.8; target stack and token agreement unverified.",
+      "active_target_attempt": {
+        "run_id": "l20-lfm2-table1-2048-cu130-layer05-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-8192",
@@ -493,6 +497,10 @@
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-table1-8192-compat-03",
         "status": "Completed"
+      },
+      "active_target_attempt": {
+        "run_id": "l20-lfm2-table1-8192-cu130-layer05-01",
+        "status": "Queued"
       }
     },
     {
@@ -825,7 +833,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-zamba2-2.7b-humaneval",
@@ -892,7 +904,11 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-01",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-lfm2-2.6b-sharegpt",
