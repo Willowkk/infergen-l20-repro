@@ -282,7 +282,10 @@
         "rounds": 3
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-ouro-load-probes-01.json"
+      ],
+      "reason": "Standalone readiness only: the pinned checkpoint and upstream Figure 7 shims passed verification, but FP32 could not map the checkpoint within the safe host address-space guard; the Table 5 arms were not timed."
     },
     {
       "id": "table5-nanogpt41-cold-compile",
@@ -897,7 +900,7 @@
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig6-compat-05",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1065,7 +1068,7 @@
       "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1092,7 +1095,7 @@
       "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1119,7 +1122,7 @@
       "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {

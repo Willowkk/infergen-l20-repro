@@ -853,10 +853,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-ouro-load-probes-01.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Standalone readiness only: the pinned checkpoint and upstream Figure 7 shims passed verification, but FP32 could not map the checkpoint within the safe host address-space guard; the Table 5 arms were not timed."
     },
     {
       "id": "table5-nanogpt41-cold-compile",
