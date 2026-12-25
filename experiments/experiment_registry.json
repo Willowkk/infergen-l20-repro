@@ -462,7 +462,7 @@
       "reason": "CUDA 12.8 compatibility attempt terminated during staging, before either model arm; no timed inference at this point.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-8192-legacy-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1270,13 +1270,11 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
-      "evidence": [],
-      "active_compatibility_attempt": {
-        "run_id": "l20-nanogpt41-fig7-compat-03",
-        "status": "Queued",
-        "scope": "Only the two InferGen arms"
-      }
+      "status": "Failed",
+      "evidence": [
+        "results/l20-nanogpt41-fig7-compat-03-failure.json"
+      ],
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured."
     },
     {
       "id": "fig7-nanogpt41-humaneval",
@@ -1292,13 +1290,11 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
-      "evidence": [],
-      "active_compatibility_attempt": {
-        "run_id": "l20-nanogpt41-fig7-compat-03",
-        "status": "Queued",
-        "scope": "Only the two InferGen arms"
-      }
+      "status": "Failed",
+      "evidence": [
+        "results/l20-nanogpt41-fig7-compat-03-failure.json"
+      ],
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured."
     },
     {
       "id": "fig7-nanogpt41-govreport",
@@ -1314,13 +1310,11 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
-      "evidence": [],
-      "active_compatibility_attempt": {
-        "run_id": "l20-nanogpt41-fig7-compat-03",
-        "status": "Queued",
-        "scope": "Only the two InferGen arms"
-      }
+      "status": "Failed",
+      "evidence": [
+        "results/l20-nanogpt41-fig7-compat-03-failure.json"
+      ],
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured."
     },
     {
       "id": "fig7-nanogpt85-sharegpt",

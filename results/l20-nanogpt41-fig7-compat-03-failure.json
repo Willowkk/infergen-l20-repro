@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run_id": "l20-nanogpt41-fig7-compat-03",
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "NanoGPT41",
+  "workloads": ["sharegpt", "humaneval", "govreport"],
+  "scope": "The two InferGen arms only on CUDA 12.8, not a four-arm Figure 7 reproduction",
+  "status": "Failed",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "started_utc": "2026-12-25T03:34:49.000Z",
+  "completed_utc": "2026-12-25T03:36:10.383Z",
+  "hardware": {"gpu": "NVIDIA L20", "count": 1},
+  "software": {"torch": "2.11.0+cu128", "cuda": "12.8", "transformers": "5.9.0", "python": "3.11.2"},
+  "python_compat_patch_sha256": "b3b65561529a80ff9d63b66ba9f7b39d113651f2cf4447d200486e564a32f27a",
+  "input_bundle": {"bytes": 5875814, "sha256": "d979c678089440f18cf8700bd40ae3703d9eb076d0716b450c69c59fbd8691c7", "validated_files": 8},
+  "requested_rounds": 3,
+  "actual_timed_rounds": {"infergen_native": 0, "infergen_vllm": 0},
+  "observed_errors": {
+    "infergen_native": "Program is not supported by NativeBatchEngine",
+    "infergen_vllm": "uncertified residual temporal operation: unsqueeze (aten.unsqueeze.default); no token-local proof or backend state mapping"
+  },
+  "interpretation": "The new delivery method resolved staging. Both paths then failed separately before timing. No controlled comparison has identified the reason for differing graph certification in the older stack; keep the certification check in place."
+}

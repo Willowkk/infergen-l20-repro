@@ -2647,7 +2647,7 @@
     },
     {
       "id": "fig7-nanogpt41-sharegpt",
-      "status": "Pending",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -2703,14 +2703,16 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-nanogpt41-fig7-compat-03-failure.json"
+        ],
         "values": null
       },
       "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
     },
     {
       "id": "fig7-nanogpt41-humaneval",
-      "status": "Pending",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -2766,14 +2768,16 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-nanogpt41-fig7-compat-03-failure.json"
+        ],
         "values": null
       },
       "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
     },
     {
       "id": "fig7-nanogpt41-govreport",
-      "status": "Pending",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -2829,7 +2833,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-nanogpt41-fig7-compat-03-failure.json"
+        ],
         "values": null
       },
       "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
