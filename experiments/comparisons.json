@@ -2043,7 +2043,7 @@
     },
     {
       "id": "fig6-qwen3-30b-a3b-govreport",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -2066,7 +2066,8 @@
           "results/l20-tp4-smoke-02-failure.json",
           "results/l20-tp4-smoke-03.json",
           "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
-          "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json"
+          "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json",
+          "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],

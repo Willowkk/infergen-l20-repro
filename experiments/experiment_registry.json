@@ -715,22 +715,23 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json",
         "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
-        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json"
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json",
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json"
       ],
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
+      "reason": "Target TP=4 inference verified; two trials interrupted without a paired result.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
         "status": "Failed"
       },
       "active_target_attempt": {
-        "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02",
-        "status": "Running"
+        "status": "Failed",
+        "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02"
       }
     },
     {

@@ -1,0 +1,93 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "target",
+  "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02",
+  "pod_exit_final": 2,
+  "gpu": "NVIDIA L20",
+  "same_worker_gpus": 4,
+  "tp": 4,
+  "model": "Qwen3-30B-A3B",
+  "workload": "govreport",
+  "trials": [
+    {
+      "trial": 1,
+      "native_rounds": [
+        {
+          "tokens": 16384,
+          "seconds": 101.841,
+          "tok_s": 160.88
+        },
+        {
+          "tokens": 16384,
+          "seconds": 101.738,
+          "tok_s": 161.04
+        }
+      ],
+      "generated_rounds": 0,
+      "shards_verified": 16,
+      "nccl_bf16": [
+        {
+          "check": "nccl-bf16",
+          "rank": 0,
+          "payload_mib": 32,
+          "timings_s": [
+            0.008446073159575462,
+            0.00892912782728672,
+            0.009286213666200638
+          ],
+          "expected_sum": 10,
+          "ok": true
+        },
+        {
+          "check": "nccl-bf16",
+          "rank": 3,
+          "payload_mib": 32,
+          "timings_s": [
+            0.008836686611175537,
+            0.009223690256476402,
+            0.009220410138368607
+          ],
+          "expected_sum": 10,
+          "ok": true
+        },
+        {
+          "check": "nccl-bf16",
+          "rank": 1,
+          "payload_mib": 32,
+          "timings_s": [
+            0.008632557466626167,
+            0.009062368422746658,
+            0.00917222909629345
+          ],
+          "expected_sum": 10,
+          "ok": true
+        },
+        {
+          "check": "nccl-bf16",
+          "rank": 2,
+          "payload_mib": 32,
+          "timings_s": [
+            0.008778590708971024,
+            0.009235439822077751,
+            0.009377220645546913
+          ],
+          "expected_sum": 10,
+          "ok": true
+        }
+      ],
+      "native_one_token_smoke": true,
+      "private_stdout_sha256": "05a2b52166cedd348de5d928ddfe23f7196800a2efb55a733d10a84bdb585c0a"
+    },
+    {
+      "trial": 2,
+      "native_rounds": [],
+      "generated_rounds": 0,
+      "shards_verified": 16,
+      "nccl_bf16": [],
+      "native_one_token_smoke": false,
+      "private_stdout_sha256": "2aa878a76a865af8ecb117c9ec015375dbe31b51a3da4e5599cafeb57aaa7fc9"
+    }
+  ],
+  "conclusion": "First trial ran target-stack NCCL and native inference, then received SIGTERM after two rounds. Automatic second trial was interrupted before model inference. No generated arm, pairing or throughput ratio."
+}

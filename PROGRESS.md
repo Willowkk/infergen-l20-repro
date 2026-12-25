@@ -44,6 +44,9 @@
 - Gemma3n Figure 10 at 256 MiB: two generated arms completed three rounds each in one compatibility run. Shared KV measured 355.83 vs independent KV 229.88 tok/s (1.5479×), with 10 vs 0 runtime sharing targets across 30 attention modules. The native arm initialized but SIGTERM cut off its timing and the full comparison; Pod exit 2. Keep the two-arm result provisional and engine concurrency estimates separate from observed concurrency. [Partial receipt](results/l20-fig10ab-gemma3n-compat-06-partial.json).
 - The LFM2 CUDA 13 Table 1 8192-token attempt was preempted at image pull before any benchmark marker. The 43.32× compatibility result is still separate.
 
+- The second target Qwen3-30B-A3B / GovReport run reached real native inference on four co-located L20s. All 16 shards and four BF16 NCCL ranks passed in its first trial; native timing was 101.841 / 101.738 s for 16,384 output tokens per round. SIGTERM prevented the third round and the generated arm. A platform retry under the same Run verified all 16 shards again but terminated before inference. [Separate trial observations](results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json).
+- SGLang independent CUDA 13 image attempt 01 took HTTP 429 at external Dockerfile frontend resolution; pip did not start. The next regional build uses the built-in frontend with the same hash-locked wheel dependencies. Build status is not model inference. [Diagnostic](results/sglang-cu130-image-01-diagnostic.json).
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "run_id": "sglang-cu130-image-01",
+  "source": "independent_attempt",
+  "stage": "resolve Dockerfile frontend image",
+  "status": "Failed",
+  "observed_http_status": 429,
+  "gpu_executed": false,
+  "pip_started": false,
+  "repair": "Use the built-in Dockerfile frontend; keep the same hash-locked dependencies."
+}
