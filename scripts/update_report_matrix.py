@@ -40,6 +40,9 @@ def matrix(registry, index, project):
         coverage.append(f'{label} {stats["accepted_points"]}/{n6}' +
                         (f'，吞吐比几何平均 {mu:.4f}×（分母 {stats["geomean_denominator"]}）' if mu is not None else ''))
     output.append('<p>图 6：' + '；'.join(coverage) + f'；去重覆盖 {c["distinct_accepted_points"]}/{n6}。两栈不合并计算。</p>')
+    t=c['target']; comparable=t['excluding_author_path_asymmetry_denominator']
+    if comparable and comparable < t['geomean_denominator']:
+        output.append(f'<p>去掉作者多模态／文本不对称路径后，目标栈几何平均 {t["excluding_author_path_asymmetry_geomean"]:.4f}×（分母 {comparable}）。</p>')
     for stage in dict.fromkeys(row['stage'] for row in rows):
         output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])
         for row in (x for x in rows if x['stage']==stage):

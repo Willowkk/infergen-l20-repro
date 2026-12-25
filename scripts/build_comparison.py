@@ -308,15 +308,22 @@ def figure6_coverage(comparisons):
         # Prefer the latest registered clean pair per model/workload so a rerun
         # does not silently increase the denominator or double-weight a model.
         ratios = {}
+        controlled = {}
         for row in comparisons:
             if row['id'] not in ids:
                 continue
             paired = (row['independent']['values'] or {}).get(scope+'_stack_pairs', [])
             if paired:
-                ratios[row['id']] = paired[-1]['matched_pair_ratio']
+                last=paired[-1]
+                ratios[row['id']] = last['matched_pair_ratio']
+                if last['configuration'].get('qwen35_author_path_asymmetry') is not True:
+                    controlled[row['id']]=last['matched_pair_ratio']
         unions.update(ratios)
+        geomean=lambda vals: exp(sum(log(r) for r in vals.values())/len(vals)) if vals else None
         coverage[scope] = {'accepted_points':len(ratios), 'geomean_denominator':len(ratios),
-                           'geomean_ratio':exp(sum(log(r) for r in ratios.values())/len(ratios)) if ratios else None,
+                           'geomean_ratio':geomean(ratios),
+                           'excluding_author_path_asymmetry_denominator':len(controlled),
+                           'excluding_author_path_asymmetry_geomean':geomean(controlled),
                            'point_ids':sorted(ratios)}
     return {'registered_points':len(ids), 'distinct_accepted_points':len(unions), **coverage}
 

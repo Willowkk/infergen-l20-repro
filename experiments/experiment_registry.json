@@ -971,21 +971,23 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
         "results/l20-fig6-lfm2-sharegpt-compat-08-pair.json",
         "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json",
-        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic.json"
+        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic.json",
+        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair.json",
+        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
         "status": "Completed"
       },
-      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
+      "reason": "Accepted same-L20 target and compatibility pairs independently. Target throughput is near parity with 49/256 exact outputs.",
       "active_target_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-06",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {

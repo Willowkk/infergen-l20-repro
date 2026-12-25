@@ -3,7 +3,7 @@
 <style>
 :root{color-scheme:light;--ink:#15223a;--muted:#50627b;--line:#dbe3ee;--blue:#1553a3;--ice:#eaf3ff;--paper:#f6f8fc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:1080px;margin:auto;padding:28px 24px 56px}header{padding:27px 30px;background:#102a4c;color:#fff;border-radius:14px}h1{font-size:clamp(24px,4vw,42px);line-height:1.2;margin:5px 0 12px}header p{margin:3px 0}header small{color:#d6e5fa}section{margin:20px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:18px 24px}h2{margin:0 0 9px;font-size:22px}h3{margin:12px 0 5px}p,ul{margin:8px 0}nav{display:flex;gap:15px;flex-wrap:wrap;margin:16px 0}a{color:var(--blue)}.stats,.flow{display:grid;gap:10px;align-items:stretch}.stats{grid-template-columns:repeat(3,1fr);margin:18px 0}.flow{grid-template-columns:1fr auto 1fr auto 1fr;margin:14px 0}.card,.node{background:var(--ice);border-radius:8px;padding:9px 12px}.stats b{display:block;font-size:25px;color:#133c74}.arrow{align-self:center;color:var(--blue);font-size:23px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#edf2f9}td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.scroll{overflow:auto}.foot{font-size:14px;color:var(--muted)}.chart{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;align-items:center;font-size:13px}.bars span{display:inline-block;background:#1553a3;color:white;white-space:nowrap;padding:1px 5px;min-width:38px;border-radius:3px}.bars{background:#eef2f7;border-radius:3px}code{font-size:.88em;overflow-wrap:anywhere}.badge{display:inline-block;background:#fff2d9;color:#6d4400;border-radius:4px;padding:0 7px;font-size:13px}@media(max-width:635px){main{padding:14px 10px}.flow{grid-template-columns:1fr}.arrow{justify-self:center;transform:rotate(90deg)}section,header{padding:16px}.stats{grid-template-columns:1fr}.chart{grid-template-columns:102px 1fr}}
 </style></head><body><main>
-<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 4/18，兼容栈验收 5/18，去重覆盖 7 组（含 Qwen3.5 作者不对称路径）。</strong> 新通过的 Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 / 2048 token 增量快 4.19× / 13.36×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p></header>
+<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 5/18，兼容栈验收 5/18，去重覆盖 7 组（含 Qwen3.5 作者不对称路径）。</strong> 新通过的 Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 / 2048 token 增量快 4.19× / 13.36×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p></header>
 <nav aria-label="报告目录"><a href="#mechanism">原理与 CPU</a><a href="#compile">冷编译</a><a href="#map">逐图逐表</a><a href="#fig9">前缀复用</a><a href="#retention-chart">显存与状态</a><a href="#recover">恢复</a></nav>
 <div class="stats"><div class="card"><b>41 / 41</b>必需 CPU 回归条目（三批去重，均通过）</div><div class="card"><b>8 / 2 / 2</b>抽查派生 / Replay / 非因果拒绝</div><div class="card"><b>12 轮</b>NanoGPT 冷编译有效计时</div></div>
 <section id="mechanism"><h2>InferGen 在做什么</h2>
@@ -44,8 +44,9 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 15 · 部分完成 19 · 待运行 33 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
-<p>图 6：目标栈 4/18，吞吐比几何平均 1.0604×（分母 4）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 7/18。两栈不合并计算。</p>
+<p>完成 16 · 部分完成 18 · 待运行 33 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
+<p>图 6：目标栈 5/18，吞吐比几何平均 1.0484×（分母 5）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 7/18。两栈不合并计算。</p>
+<p>去掉作者多模态／文本不对称路径后，目标栈几何平均 1.0012×（分母 4）。</p>
 <h3>P0</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
 <tr><td>mechanism-fixtures-running_example<br><b>完成</b></td><td>kind：fixture or functional invariant, not throughput<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>exit_code：0</td><td>Successful fixture tests support the corresponding semantics on their tested CPU configurations.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a></td></tr>
@@ -1972,8 +1973,120 @@
   ]
 }</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.<br>Target core software pair verified on one L20, using the authors’ 4096 context; compatibility diagnostics are separate.<br>目标栈尝试：完成<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json">l20-fig6-zamba2-humaneval-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-zamba2-humaneval-cu130-layer05-01-pair.json">l20-fig6-zamba2-humaneval-cu130-layer05-01-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-zamba2-humaneval-cu130-layer05-01-divergence.json">l20-fig6-zamba2-humaneval-cu130-layer05-01-divergence</a></td></tr>
 <tr><td>fig6-zamba2-2.7b-govreport<br><b>待运行</b></td><td>ratio：0.97<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：650.9<br>infergen_vllm：659.07<br>ratio：1.0126<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Zamba2-2.7B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json">l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic</a></td></tr>
-<tr><td>fig6-lfm2-2.6b-sharegpt<br><b>部分完成</b></td><td>ratio：0.97<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：14145.18<br>infergen_vllm：14337.61<br>ratio：1.0136<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/LFM2-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
-  &quot;target_stack_pairs&quot;: [],
+<tr><td>fig6-lfm2-2.6b-sharegpt<br><b>完成</b></td><td>ratio：0.97<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：14145.18<br>infergen_vllm：14337.61<br>ratio：1.0136<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/LFM2-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;target_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;LFM2-2.6B&quot;,
+      &quot;workload&quot;: &quot;sharegpt&quot;,
+      &quot;environment&quot;: &quot;target&quot;,
+      &quot;matched_pair_ratio&quot;: 1.0017800479839023,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 256,
+        &quot;first_token_matches&quot;: 254,
+        &quot;exact_sequence_matches&quot;: 49,
+        &quot;mean_prefix_match_ratio&quot;: 0.351282,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.12.16&quot;,
+        &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+        &quot;cuda_build&quot;: &quot;13.0&quot;,
+        &quot;transformers&quot;: &quot;5.22.2&quot;,
+        &quot;vllm&quot;: &quot;0.34.0&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig6-lfm2-sharegpt-cu130-layer05-06&quot;,
+      &quot;model_revision&quot;: &quot;36ed799f7024ef169ba92ffe184821835e15cc66&quot;,
+      &quot;project_sha&quot;: &quot;62e09412bfd785d48fdc8f24c30e746b52c16696&quot;,
+      &quot;workload_sha256&quot;: &quot;1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a&quot;,
+      &quot;patches&quot;: {
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          17.9382,
+          17.8697,
+          17.9236
+        ],
+        &quot;round_out_tokens&quot;: [
+          104301,
+          104196,
+          104196
+        ],
+        &quot;round_tok_s&quot;: [
+          5814.45,
+          5830.87,
+          5813.33
+        ],
+        &quot;median_tok_s&quot;: 5814.45,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501&quot;,
+        &quot;input_tokens&quot;: 106713,
+        &quot;load_s&quot;: 36.587
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          18.5594,
+          17.724,
+          17.8025
+        ],
+        &quot;round_out_tokens&quot;: [
+          103696,
+          103696,
+          103696
+        ],
+        &quot;round_tok_s&quot;: [
+          5587.25,
+          5850.6,
+          5824.8
+        ],
+        &quot;median_tok_s&quot;: 5824.8,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501&quot;,
+        &quot;input_tokens&quot;: 106713,
+        &quot;load_s&quot;: 49.976,
+        &quot;emit_s&quot;: 8.856,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 0
+      },
+      &quot;private_evidence_sha256&quot;: {
+        &quot;summary&quot;: &quot;477ce5d432c1e30fe317ab932b2ef4ee2afd1f7871ad27b869415bd49d6ff8ed&quot;,
+        &quot;native&quot;: &quot;703a2ff22d34412ff13a1ffe185100928efd9fa751c5e19d943d5191f9db5bc5&quot;,
+        &quot;infergen&quot;: &quot;c36d7fca5d667b46b2357a4bfb6db4bc0fe72f454004e6c83fc538e9fd7b9905&quot;,
+        &quot;native_toks&quot;: &quot;dcbe2b58e35b6e461a428953302e45a76e934832a1aaab6f4c07ebd99670e23f&quot;,
+        &quot;infergen_toks&quot;: &quot;939ab5d8c8343d531bfe0df21a2659da2924cded8137a59b3306c03f72ecaf54&quot;
+      },
+      &quot;ratio_delta_vs_paper_pct&quot;: 3.28,
+      &quot;ratio_delta_vs_author_pct&quot;: -1.17
+    }
+  ],
   &quot;compatibility_stack_pairs&quot;: [
     {
       &quot;evidence&quot;: &quot;results/l20-fig6-lfm2-sharegpt-compat-08-pair.json&quot;,
@@ -2144,7 +2257,7 @@
       }
     }
   ]
-}</pre></details></td><td>Same-worker compatibility measurements only; the target software has not been measured.<br>Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.<br>目标栈尝试：运行中<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json">l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-compat-08-pair.json">l20-fig6-lfm2-sharegpt-compat-08-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json">l20-fig6-lfm2-sharegpt-compat-08-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic.json">l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic</a></td></tr>
+}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.<br>Accepted same-L20 target and compatibility pairs independently. Target throughput is near parity with 49/256 exact outputs.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json">l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-compat-08-pair.json">l20-fig6-lfm2-sharegpt-compat-08-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json">l20-fig6-lfm2-sharegpt-compat-08-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic.json">l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair.json">l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-divergence.json">l20-fig6-lfm2-sharegpt-cu130-layer05-06-divergence</a></td></tr>
 <tr><td>fig6-lfm2-2.6b-humaneval<br><b>完成</b></td><td>ratio：0.99<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：13384.37<br>infergen_vllm：13609.93<br>ratio：1.0169<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/LFM2-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [
     {
