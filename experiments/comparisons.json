@@ -1305,10 +1305,48 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+        ],
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
+              "run_id": "l20-fig6-qwen3-8b-compat-01",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [
+                    {
+                      "round": 1,
+                      "output_tokens": 130970,
+                      "wall_s_log_rounded": 64.571,
+                      "tokens_per_second": 2028.3
+                    },
+                    {
+                      "round": 2,
+                      "output_tokens": 130970,
+                      "wall_s_log_rounded": 65.132,
+                      "tokens_per_second": 2010.83
+                    }
+                  ],
+                  "reset_acknowledgments": 4,
+                  "median_tok_s_if_three_rounds": null
+                },
+                "infergen_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-qwen3-8b-humaneval",
@@ -1330,10 +1368,35 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+        ],
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
+              "run_id": "l20-fig6-qwen3-8b-compat-01",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                },
+                "infergen_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-qwen3-8b-govreport",
@@ -1355,10 +1418,35 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+        ],
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
+              "run_id": "l20-fig6-qwen3-8b-compat-01",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                },
+                "infergen_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-qwen3-30b-a3b-sharegpt",
@@ -1383,11 +1471,35 @@
         "evidence": [
           "results/l20-tp4-smoke-01-failure.json",
           "results/l20-tp4-smoke-02-failure.json",
-          "results/l20-tp4-smoke-03.json"
+          "results/l20-tp4-smoke-03.json",
+          "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
         ],
-        "values": null
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
+              "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                },
+                "infergen_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-qwen3-30b-a3b-humaneval",
@@ -1412,11 +1524,35 @@
         "evidence": [
           "results/l20-tp4-smoke-01-failure.json",
           "results/l20-tp4-smoke-02-failure.json",
-          "results/l20-tp4-smoke-03.json"
+          "results/l20-tp4-smoke-03.json",
+          "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
         ],
-        "values": null
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
+              "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                },
+                "infergen_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-qwen3-30b-a3b-govreport",
@@ -1441,11 +1577,35 @@
         "evidence": [
           "results/l20-tp4-smoke-01-failure.json",
           "results/l20-tp4-smoke-02-failure.json",
-          "results/l20-tp4-smoke-03.json"
+          "results/l20-tp4-smoke-03.json",
+          "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
         ],
-        "values": null
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
+              "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                },
+                "infergen_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-qwen3.5-4b-sharegpt",
@@ -1617,10 +1777,67 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
+        ],
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
+              "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [
+                    {
+                      "round": 1,
+                      "output_tokens": 103098,
+                      "wall_s_log_rounded": 18.099,
+                      "tokens_per_second": 5696.45
+                    },
+                    {
+                      "round": 2,
+                      "output_tokens": 103098,
+                      "wall_s_log_rounded": 18.108,
+                      "tokens_per_second": 5693.57
+                    },
+                    {
+                      "round": 3,
+                      "output_tokens": 104241,
+                      "wall_s_log_rounded": 18.167,
+                      "tokens_per_second": 5737.94
+                    }
+                  ],
+                  "reset_acknowledgments": 4,
+                  "median_tok_s_if_three_rounds": 5696.45
+                },
+                "infergen_vllm": {
+                  "rounds": [
+                    {
+                      "round": 1,
+                      "output_tokens": 104537,
+                      "wall_s_log_rounded": 19.845,
+                      "tokens_per_second": 5267.71
+                    },
+                    {
+                      "round": 2,
+                      "output_tokens": 104721,
+                      "wall_s_log_rounded": 18.187,
+                      "tokens_per_second": 5758.11
+                    }
+                  ],
+                  "reset_acknowledgments": 4,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-lfm2-2.6b-humaneval",
@@ -1642,10 +1859,54 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
+        ],
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
+              "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
+              "pod_exit_code": 2,
+              "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+              "observed": {
+                "native_vllm": {
+                  "rounds": [
+                    {
+                      "round": 1,
+                      "output_tokens": 41984,
+                      "wall_s_log_rounded": 6.506,
+                      "tokens_per_second": 6453.5
+                    },
+                    {
+                      "round": 2,
+                      "output_tokens": 41984,
+                      "wall_s_log_rounded": 6.508,
+                      "tokens_per_second": 6451.52
+                    },
+                    {
+                      "round": 3,
+                      "output_tokens": 41984,
+                      "wall_s_log_rounded": 6.514,
+                      "tokens_per_second": 6445.66
+                    }
+                  ],
+                  "reset_acknowledgments": 4,
+                  "median_tok_s_if_three_rounds": 6451.52
+                },
+                "infergen_vllm": {
+                  "rounds": [],
+                  "reset_acknowledgments": 0,
+                  "median_tok_s_if_three_rounds": null
+                }
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-lfm2-2.6b-govreport",

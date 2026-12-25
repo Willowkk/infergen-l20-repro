@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-fig6-qwen3-8b-compat-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "compatibility",
+  "model": "Qwen3-8B",
+  "status": "Partial",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "driver": "535.261.03",
+  "torch": "2.11.0+cu128",
+  "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+  "started_utc": "2026-12-25T05:03:57.000Z",
+  "finished_utc": "2026-12-25T05:13:59.000Z",
+  "pod_exit_code": 2,
+  "wrapper_exit_marker": 0,
+  "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+  "private_stdout_sha256": "737537c26888c359438610a80014c71f1790cfd7e953f09bdbf9fd278df8c679",
+  "smoke": [
+    {
+      "gpu": [
+        "NVIDIA L20"
+      ],
+      "tp": 1,
+      "output_tokens": 1,
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+      "generated_arch": null
+    },
+    {
+      "gpu": [
+        "NVIDIA L20"
+      ],
+      "tp": 1,
+      "output_tokens": 1,
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+      "generated_arch": "InferGenQwen38B"
+    }
+  ],
+  "workloads": {
+    "sharegpt": {
+      "native_vllm": {
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 130970,
+            "wall_s_log_rounded": 64.571,
+            "tokens_per_second": 2028.3
+          },
+          {
+            "round": 2,
+            "output_tokens": 130970,
+            "wall_s_log_rounded": 65.132,
+            "tokens_per_second": 2010.83
+          }
+        ],
+        "reset_acknowledgments": 4,
+        "median_tok_s_if_three_rounds": null
+      },
+      "infergen_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      }
+    },
+    "humaneval": {
+      "native_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      },
+      "infergen_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      }
+    },
+    "govreport": {
+      "native_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      },
+      "infergen_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      }
+    }
+  },
+  "matched_pair_ratio": null,
+  "greedy_agreement": null
+}

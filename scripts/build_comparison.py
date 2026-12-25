@@ -46,8 +46,17 @@ def build(row, project, receipts, cpu, legacy, retention, fig9, cpu_extended, cp
         a['ratio']=y.get('ratio_infergen_vs_native',{}).get(w)
         attempts=[]
         pairs={'target': [], 'compatibility': []}
+        interrupted=[]
         pair_runs=set()
         for rel in row['evidence']:
+            if rel.endswith('-interrupted.json'):
+                x=json.loads((project/rel).read_text())
+                if ((x['upstream_sha'],x['model'],x['source'],x['environment']) != (BASE,m,'independent_attempt','compatibility')
+                        or x['pod_exit_code']==0 or x['matched_pair_ratio'] is not None or x['greedy_agreement'] is not None):
+                    raise ValueError(f'Invalid interrupted Figure 6 receipt: {rel}')
+                interrupted.append({'evidence':rel,'run_id':x['run_id'],'pod_exit_code':x['pod_exit_code'],
+                                    'termination':x['termination'],'observed':x['workloads'][w]})
+                continue
             if rel.endswith('-pair.json'):
                 from archive_fig6_pair import ARMS, WORKLOADS as SHAPES, measurement
                 x=json.loads((project/rel).read_text())
@@ -81,6 +90,12 @@ def build(row, project, receipts, cpu, legacy, retention, fig9, cpu_extended, cp
                'compatibility_attempts':attempts}
             note=('Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.'
                   if pairs['target'] else 'Same-worker compatibility measurements only; the target software has not been measured.')
+        if interrupted:
+            if n is None:
+                n={'target_stack_pairs':[],'compatibility_stack_pairs':[]}
+            n['interrupted_compatibility_attempts']=interrupted
+            if not any(pairs.values()):
+                note='A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.'
     elif fig=='table1-fig8ab':
         L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "compatibility",
+  "model": "Qwen3-30B-A3B",
+  "status": "Failed",
+  "gpu": "NVIDIA L20",
+  "gpus": 4,
+  "driver": "535.261.03",
+  "torch": "2.11.0+cu128",
+  "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+  "started_utc": "2026-12-25T05:05:26.000Z",
+  "finished_utc": "2026-12-25T05:11:29.000Z",
+  "pod_exit_code": 2,
+  "wrapper_exit_marker": 0,
+  "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+  "private_stdout_sha256": "e47bbda27de3999e87c38cfdc55e89ccba957ce2f5dd36595f5ab26e974b9e14",
+  "smoke": [],
+  "workloads": {
+    "sharegpt": {
+      "native_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      },
+      "infergen_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      }
+    },
+    "humaneval": {
+      "native_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      },
+      "infergen_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      }
+    },
+    "govreport": {
+      "native_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      },
+      "infergen_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      }
+    }
+  },
+  "matched_pair_ratio": null,
+  "greedy_agreement": null,
+  "verified_weight_shards": 8,
+  "expected_weight_shards": 16,
+  "verified_weight_bytes": 31994015920,
+  "collective_test_rank_receipts": [
+    {
+      "check": "nccl-bf16",
+      "rank": 0,
+      "payload_mib": 32,
+      "timings_s": [
+        0.009957674890756607,
+        0.009618006646633148,
+        0.00971834734082222
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 1,
+      "payload_mib": 32,
+      "timings_s": [
+        0.009560242295265198,
+        0.009881153702735901,
+        0.009675510227680206
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 2,
+      "payload_mib": 32,
+      "timings_s": [
+        0.009873412549495697,
+        0.009710323065519333,
+        0.0095139741897583
+      ],
+      "expected_sum": 10,
+      "ok": true
+    },
+    {
+      "check": "nccl-bf16",
+      "rank": 3,
+      "payload_mib": 32,
+      "timings_s": [
+        0.009859029203653336,
+        0.009699296206235886,
+        0.009609013795852661
+      ],
+      "expected_sum": 10,
+      "ok": true
+    }
+  ],
+  "collective_scope": "one worker; NCCL P2P disabled for this compatibility run; no real model generation"
+}

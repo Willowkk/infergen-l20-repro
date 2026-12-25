@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "compatibility",
+  "model": "LFM2-2.6B",
+  "status": "Partial",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "driver": "535.183.06",
+  "torch": "2.11.0+cu128",
+  "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+  "started_utc": "2026-12-25T05:03:56.000Z",
+  "finished_utc": "2026-12-25T05:13:03.000Z",
+  "pod_exit_code": 2,
+  "wrapper_exit_marker": 0,
+  "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
+  "private_stdout_sha256": "a25a88c9a11dd6508a763c8e7d9e37404a62c142f7b59f3455ae09ba136b4f51",
+  "smoke": [
+    {
+      "gpu": [
+        "NVIDIA L20"
+      ],
+      "tp": 1,
+      "output_tokens": 1,
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+      "generated_arch": null
+    },
+    {
+      "gpu": [
+        "NVIDIA L20"
+      ],
+      "tp": 1,
+      "output_tokens": 1,
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "vllm": "0.26.1.dev0+g568afb3a1.d20260824",
+      "generated_arch": "InferGenLFM226B"
+    }
+  ],
+  "workloads": {
+    "sharegpt": {
+      "native_vllm": {
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 103098,
+            "wall_s_log_rounded": 18.099,
+            "tokens_per_second": 5696.45
+          },
+          {
+            "round": 2,
+            "output_tokens": 103098,
+            "wall_s_log_rounded": 18.108,
+            "tokens_per_second": 5693.57
+          },
+          {
+            "round": 3,
+            "output_tokens": 104241,
+            "wall_s_log_rounded": 18.167,
+            "tokens_per_second": 5737.94
+          }
+        ],
+        "reset_acknowledgments": 4,
+        "median_tok_s_if_three_rounds": 5696.45
+      },
+      "infergen_vllm": {
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 104537,
+            "wall_s_log_rounded": 19.845,
+            "tokens_per_second": 5267.71
+          },
+          {
+            "round": 2,
+            "output_tokens": 104721,
+            "wall_s_log_rounded": 18.187,
+            "tokens_per_second": 5758.11
+          }
+        ],
+        "reset_acknowledgments": 4,
+        "median_tok_s_if_three_rounds": null
+      }
+    },
+    "humaneval": {
+      "native_vllm": {
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 41984,
+            "wall_s_log_rounded": 6.506,
+            "tokens_per_second": 6453.5
+          },
+          {
+            "round": 2,
+            "output_tokens": 41984,
+            "wall_s_log_rounded": 6.508,
+            "tokens_per_second": 6451.52
+          },
+          {
+            "round": 3,
+            "output_tokens": 41984,
+            "wall_s_log_rounded": 6.514,
+            "tokens_per_second": 6445.66
+          }
+        ],
+        "reset_acknowledgments": 4,
+        "median_tok_s_if_three_rounds": 6451.52
+      },
+      "infergen_vllm": {
+        "rounds": [],
+        "reset_acknowledgments": 0,
+        "median_tok_s_if_three_rounds": null
+      }
+    }
+  },
+  "matched_pair_ratio": null,
+  "greedy_agreement": null
+}

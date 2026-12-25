@@ -504,11 +504,14 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Running"
-      }
+        "status": "Partial"
+      },
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
     {
       "id": "fig6-qwen3-8b-humaneval",
@@ -535,11 +538,14 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Running"
-      }
+        "status": "Failed"
+      },
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
     {
       "id": "fig6-qwen3-8b-govreport",
@@ -566,11 +572,14 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Running"
-      }
+        "status": "Failed"
+      },
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
     {
       "id": "fig6-qwen3-30b-a3b-sharegpt",
@@ -600,12 +609,13 @@
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
-        "results/l20-tp4-smoke-03.json"
+        "results/l20-tp4-smoke-03.json",
+        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
       ],
-      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
-        "status": "Running"
+        "status": "Failed"
       }
     },
     {
@@ -636,12 +646,13 @@
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
-        "results/l20-tp4-smoke-03.json"
+        "results/l20-tp4-smoke-03.json",
+        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
       ],
-      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
-        "status": "Running"
+        "status": "Failed"
       }
     },
     {
@@ -672,12 +683,13 @@
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
-        "results/l20-tp4-smoke-03.json"
+        "results/l20-tp4-smoke-03.json",
+        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
       ],
-      "reason": "Same-worker four-L20 scalar NCCL all-reduce passed with P2P disabled in the smoke environment. Target vLLM environment, weights and paired TP=4 measurements are still required.",
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
-        "status": "Running"
+        "status": "Failed"
       }
     },
     {
@@ -867,11 +879,14 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
-        "status": "Running"
-      }
+        "status": "Partial"
+      },
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
     {
       "id": "fig6-lfm2-2.6b-humaneval",
@@ -898,11 +913,14 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
-        "status": "Running"
-      }
+        "status": "Partial"
+      },
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
     {
       "id": "fig6-lfm2-2.6b-govreport",
@@ -1188,8 +1206,8 @@
         "results/l20-fig10ab-gemma3n-compat-01-failure.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-01",
-        "status": "Failed"
+        "run_id": "l20-fig10ab-gemma3n-compat-02",
+        "status": "Queued"
       },
       "reason": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
     },
@@ -1216,8 +1234,8 @@
         "results/l20-fig10ab-gemma3n-compat-01-failure.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-01",
-        "status": "Failed"
+        "run_id": "l20-fig10ab-gemma3n-compat-02",
+        "status": "Queued"
       },
       "reason": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
     },
