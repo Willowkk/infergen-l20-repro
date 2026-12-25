@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01",
+  "model": "Qwen3-30B-A3B",
+  "workload": "govreport",
+  "gpus_requested_on_one_worker": 4,
+  "tensor_parallel_size_requested": 4,
+  "pod_exit_code": 137,
+  "timed_rounds": 0,
+  "verified_collective": false,
+  "verified_model_tokens": false,
+  "scope": "Lifecycle trace recorded Preempted and image pull cancellation (context canceled) at the same second. No application log or standard TLS archive rows. This attempt says nothing about CUDA, NCCL or model feasibility.",
+  "private_trace_sha256": "31bc9b202121c381ff5499a11bfa12b4915d0ac26041c211fb99b78ae5550b16"
+}

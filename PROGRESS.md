@@ -36,6 +36,7 @@
 - The Figure 9 process-isolation attempt received the verified workload bundle but was terminated during checkpoint staging (Pod exit 2, generic job failure). It did not reach the model, so it neither validates nor disproves isolation. [Attempt 03 diagnostic](results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json).
 - The designated CPU was tested again with the unchanged upstream FP32 model worker and independent cold processes, without the prior address-space cap. LFM2 and Zamba2 in both paths crossed the 1.5 GiB available-memory safety reserve before producing a valid result. The monitor stopped only its own workers. See the Table 5 rows for real sampled RSS; this is an operating-budget limit, not an uncapped kernel OOM.
 - LFM2 target GovReport passed both real one-token smoke tests, then received SIGTERM before the first timed round (Pod 2). Target ShareGPT had a Pod exit field of 137, no application log and no standard TLS archive rows; the lifecycle trace request timed out. Neither is an accepted pair, and the second exit field alone does not prove an OOM. Zamba2 HumanEval and LFM2 Table 1 512 remain separate submissions.
+- The first target-stack Qwen3-30B-A3B GovReport attempt requested four L20s on one worker. The pod lifecycle trace records `Preempted` and image-pull context cancellation at the same second, before application logs or a CUDA/NCCL marker. There is no TP=4 timing from this attempt. The earlier HumanEval TP=4 compatibility pair remains valid and separate.
 
 ## CPU and GPU execution log
 

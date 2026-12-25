@@ -435,7 +435,7 @@
       ],
       "reason": "Same-L20 paired result completed three rounds per arm in the CUDA 12.8 compatibility stack (4.202x). Target stack and token agreement not verified.",
       "active_target_attempt": {
-        "status": "Queued",
+        "status": "Running",
         "run_id": "l20-lfm2-table1-512-cu130-layer05-01"
       }
     },
@@ -705,12 +705,17 @@
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json",
-        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
+        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json"
       ],
       "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
         "status": "Failed"
+      },
+      "active_target_attempt": {
+        "status": "Failed",
+        "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01"
       }
     },
     {
@@ -854,7 +859,7 @@
         "status": "Failed"
       },
       "active_target_attempt": {
-        "status": "Queued",
+        "status": "Running",
         "run_id": "l20-fig6-zamba2-humaneval-cu130-layer05-01"
       }
     },
@@ -1289,8 +1294,8 @@
         "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-05",
-        "status": "Failed"
+        "status": "Running",
+        "run_id": "l20-fig10ab-gemma3n-compat-06"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },

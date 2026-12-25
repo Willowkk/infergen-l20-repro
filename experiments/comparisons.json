@@ -2028,7 +2028,8 @@
           "results/l20-tp4-smoke-01-failure.json",
           "results/l20-tp4-smoke-02-failure.json",
           "results/l20-tp4-smoke-03.json",
-          "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
+          "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
+          "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],
