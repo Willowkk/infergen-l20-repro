@@ -1,0 +1,15 @@
+--- a/infergen/acceleration/structured_region.py
++++ b/infergen/acceleration/structured_region.py
+@@ -303,6 +303,12 @@
+         return args[0]
+     if value.target is operator.getitem and len(args) == 2 and isinstance(args[0], Node) and type(args[1]) is int:
+         parent_target, parent_args = str(args[0].target), args[0].args
++        # Treat only the proven full-span split as an identity. Other getitem
++        # producers (including list-valued FX inputs) keep their own signature.
++        if parent_target not in ('aten.split_with_sizes.default', 'aten.tensor_split.indices'):
++            return None
++        if len(parent_args) < 2 or not isinstance(parent_args[0], Node):
++            return None
+         dim = parent_args[2] if len(parent_args) > 2 else 0
+         src = parent_args[0]
+         shape = getattr(src.meta.get('val'), 'shape', None)

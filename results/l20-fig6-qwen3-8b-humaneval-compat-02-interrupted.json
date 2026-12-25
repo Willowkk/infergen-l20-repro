@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "run_id": "l20-fig6-qwen3-8b-humaneval-compat-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "started_utc": "2026-12-25T05:40:14.000Z",
+  "finished_utc": "2026-12-25T05:49:17.000Z",
+  "pod_exit_code": 2,
+  "private_stdout_sha256": "a50cfa9f417392f3854cd2a47328a9d340d5a6a3f56defa05d6e168ef27e5a30",
+  "paired_ratio": null,
+  "status": "Partial",
+  "termination": "SIGTERM observed; initiator not established.",
+  "matched_pair_ratio": null,
+  "greedy_agreement": null,
+  "workloads": {
+    "humaneval": {
+      "native_vllm": {
+        "rounds": [
+          {
+            "round": 1,
+            "tokens": 41984,
+            "wall_s": 18.92,
+            "tok_s": 2218.98
+          },
+          {
+            "round": 2,
+            "tokens": 41984,
+            "wall_s": 18.945,
+            "tok_s": 2216.08
+          },
+          {
+            "round": 3,
+            "tokens": 41984,
+            "wall_s": 18.973,
+            "tok_s": 2212.77
+          }
+        ]
+      },
+      "infergen_vllm": {
+        "rounds": []
+      }
+    }
+  }
+}

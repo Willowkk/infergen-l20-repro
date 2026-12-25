@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "model": "LFM2-2.6B",
+  "environment": "compatibility",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-lfm2-humaneval-compat-07",
+  "pod_exit_code": 2,
+  "matched_pair_ratio": null,
+  "greedy_agreement": null,
+  "termination": "SIGTERM after benchmark summary, during the post-benchmark result retrieval window. This fails the clean Pod-exit gate.",
+  "workloads": {
+    "humaneval": {
+      "native_vllm": {
+        "num_prompts": 164,
+        "max_out": 256,
+        "round_wall_s": [
+          6.5007,
+          6.4585,
+          6.4589
+        ],
+        "round_out_tokens": [
+          41984,
+          41984,
+          41984
+        ],
+        "round_tok_s": [
+          6458.43,
+          6500.56,
+          6500.23
+        ],
+        "median_tok_s": 6500.23,
+        "prefix_reset_acknowledged": 4,
+        "prompt_token_sha256": "f7771aa4a0ca71d404eef3ae2eb4578b675712adea4b27ca389f1946bd7f84fd",
+        "input_tokens": 23090
+      },
+      "infergen_vllm": {
+        "num_prompts": 164,
+        "max_out": 256,
+        "round_wall_s": [
+          6.8658,
+          6.3849,
+          6.3825
+        ],
+        "round_out_tokens": [
+          41984,
+          41984,
+          41984
+        ],
+        "round_tok_s": [
+          6114.92,
+          6575.51,
+          6577.97
+        ],
+        "median_tok_s": 6575.51,
+        "prefix_reset_acknowledged": 4,
+        "prompt_token_sha256": "f7771aa4a0ca71d404eef3ae2eb4578b675712adea4b27ca389f1946bd7f84fd",
+        "input_tokens": 23090
+      }
+    }
+  },
+  "diagnostic_output_agreement": {
+    "requests": 164,
+    "first_token_matches": 164,
+    "exact_sequence_matches": 80,
+    "mean_prefix_match_ratio": 0.7258003048780488,
+    "token_round": 1
+  },
+  "started_utc": "2026-12-25T05:40:13.000Z",
+  "finished_utc": "2026-12-25T05:49:17.000Z",
+  "private_evidence_sha256": {
+    "summary": "bf1812f069322af87a1a14dfd03d566f5b1c3b20910d6669c4fc6a2665fb89ec",
+    "native": "43a9c9b22ebf33182b09bf7b6aab9676ecb3be196d63bed2d40e4b69ea73f003",
+    "infergen": "2aee523c6a3d4779ce5396ce51e33ff412669363df1c5400d337c9871f7c4985",
+    "native_toks": "b336d2f7f2a277b01d097ff7adb6a21f3aa64b1872468bebadc23d941d9c4876",
+    "infergen_toks": "a7a54c00932d247b67bb036297d9cd3a7b6a4dd22ac9243f4f83d75ea1cff517"
+  }
+}

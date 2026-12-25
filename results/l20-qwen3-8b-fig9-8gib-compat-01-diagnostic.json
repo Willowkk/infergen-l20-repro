@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "run_id": "l20-qwen3-8b-fig9-8gib-compat-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "started_utc": "2026-12-25T05:40:15.000Z",
+  "finished_utc": "2026-12-25T05:49:16.000Z",
+  "pod_exit_code": 1,
+  "private_stdout_sha256": "509d2d683f112333a1393a332aceb45824df41e6a16554782028bbea7cbf1730",
+  "paired_ratio": null,
+  "status": "Partial",
+  "termination": "SIGTERM observed; initiator not established.",
+  "repeats_per_arm": 1,
+  "kv_planner_budget_bytes": 8589934592,
+  "workloads": {
+    "sharegpt_3turn": {
+      "none_paged": {
+        "wall_s": 28.572,
+        "total_out_tokens": 12288,
+        "scheduler_backend": "rust"
+      },
+      "auto_cow_paged": {
+        "wall_s": 26.078,
+        "total_out_tokens": 12288,
+        "scheduler_backend": "rust"
+      },
+      "none_dense_copy": {
+        "wall_s": 31.745,
+        "total_out_tokens": 12288,
+        "scheduler_backend": "rust"
+      }
+    },
+    "overlap_50": {
+      "none_paged": {
+        "wall_s": 34.928,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      },
+      "auto_cow_paged": {
+        "wall_s": 36.114,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      },
+      "none_dense_copy": {
+        "wall_s": 38.72,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      }
+    },
+    "overlap_75": {
+      "none_paged": {
+        "wall_s": 34.867,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      },
+      "auto_cow_paged": {
+        "wall_s": 26.5,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      },
+      "none_dense_copy": {
+        "wall_s": 38.578,
+        "total_out_tokens": 8192,
+        "scheduler_backend": "rust"
+      }
+    }
+  }
+}

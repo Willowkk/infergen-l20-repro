@@ -350,10 +350,12 @@
         "dtype": "BF16"
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-table1-512-compat-01",
-        "status": "Queued"
+        "status": "Partial"
       }
     },
     {
@@ -545,11 +547,12 @@
       },
       "status": "Pending",
       "evidence": [
-        "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+        "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
+        "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-humaneval-compat-02",
-        "status": "Queued"
+        "status": "Partial"
       },
       "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
@@ -884,15 +887,16 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
-        "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
+        "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
+        "results/l20-fig6-lfm2-sharegpt-compat-08-pair.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
-        "status": "Queued"
+        "status": "Completed"
       },
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
+      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates."
     },
     {
       "id": "fig6-lfm2-2.6b-humaneval",
@@ -918,15 +922,16 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
-        "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
+        "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
+        "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-humaneval-compat-07",
-        "status": "Queued"
+        "status": "Partial"
       },
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
+      "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates."
     },
     {
       "id": "fig6-lfm2-2.6b-govreport",
@@ -1063,10 +1068,12 @@
         "paper_kv_budget_gib": 8
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-01",
-        "status": "Queued"
+        "status": "Partial"
       }
     },
     {
@@ -1087,10 +1094,12 @@
         "paper_kv_budget_gib": 8
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-01",
-        "status": "Queued"
+        "status": "Partial"
       }
     },
     {
@@ -1111,10 +1120,12 @@
         "paper_kv_budget_gib": 8
       },
       "status": "Pending",
-      "evidence": [],
+      "evidence": [
+        "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json"
+      ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-01",
-        "status": "Queued"
+        "status": "Partial"
       }
     },
     {
@@ -1222,11 +1233,12 @@
       "status": "Pending",
       "evidence": [
         "results/l20-fig10ab-gemma3n-compat-01-failure.json",
-        "results/l20-fig10ab-gemma3n-compat-02-failure.json"
+        "results/l20-fig10ab-gemma3n-compat-02-failure.json",
+        "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-03",
-        "status": "Queued"
+        "status": "Failed"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
@@ -1251,11 +1263,12 @@
       "status": "Pending",
       "evidence": [
         "results/l20-fig10ab-gemma3n-compat-01-failure.json",
-        "results/l20-fig10ab-gemma3n-compat-02-failure.json"
+        "results/l20-fig10ab-gemma3n-compat-02-failure.json",
+        "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-03",
-        "status": "Queued"
+        "status": "Failed"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "run_id": "l20-fig10ab-gemma3n-compat-03",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Gemma3n-E2B",
+  "gpu": "NVIDIA L20",
+  "started_utc": "2026-12-25T05:40:12.000Z",
+  "finished_utc": "2026-12-25T05:44:40.000Z",
+  "pod_exit_code": 1,
+  "private_stdout_sha256": "a41c08de6379ecb2353eb28babf8d10b865fe9258f0c3009fb1f51734935a397",
+  "paired_ratio": null,
+  "status": "Failed",
+  "valid_timed_rounds": 0,
+  "first_error": "AttributeError: 'immutable_list' object has no attribute 'meta'",
+  "stage": "InferGen emission after snapshot and timm verification",
+  "private_stderr_sha256": "b88f131c658c3f24332536be35824c98f2e55c0c1c21700799158e80c94956cd",
+  "fix": "Restrict identity-canonicalization to known split operators before reading FX Node metadata; isolated CPU check reproduced the failure and preserved full/partial split behavior. Full-model verification remains pending."
+}
