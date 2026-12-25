@@ -421,7 +421,7 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-lfm2-512-01-failure.json",
         "results/l20-lfm2-512-02-failure.json",
@@ -431,11 +431,12 @@
         "results/l20-lfm2-512-06-failure.json",
         "results/l20-lfm2-native-legacy-01.json",
         "results/l20-lfm2-pair-legacy-01-partial.json",
-        "results/l20-lfm2-pair-legacy-02.json"
+        "results/l20-lfm2-pair-legacy-02.json",
+        "results/l20-lfm2-table1-512-cu130-layer05-01-pair.json"
       ],
-      "reason": "Same-L20 paired result completed three rounds per arm in the CUDA 12.8 compatibility stack (4.202x). Target stack and token agreement not verified.",
+      "reason": "Target core software, unchanged upstream Table 1 and same L20 three rounds per arm; no token-equivalence measurement.",
       "active_target_attempt": {
-        "status": "Running",
+        "status": "Completed",
         "run_id": "l20-lfm2-table1-512-cu130-layer05-01"
       }
     },

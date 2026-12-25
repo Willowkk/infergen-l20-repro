@@ -39,6 +39,8 @@
 - The first target-stack Qwen3-30B-A3B GovReport attempt requested four L20s on one worker. The pod lifecycle trace records `Preempted` and image-pull context cancellation at the same second, before application logs or a CUDA/NCCL marker. There is no TP=4 timing from this attempt. The earlier HumanEval TP=4 compatibility pair remains valid and separate.
 - Zamba2/HumanEval is the second accepted target core software Figure 6 pair (2/18 total). Native 2448.42 vs generated 2422.78 tok/s (0.9895×), 160/164 first tokens, 41/164 exact, 52.632% mean common prefix. One L20, author 4096 context, three rounds each, same tokenized inputs, no FP32 fallback, verified output retrieval and Pod exit 0. The legacy Transformers tied-weight failure is not present in this target run. [Round data](results/l20-fig6-zamba2-humaneval-cu130-layer05-01-pair.json).
 
+- Table 1 / Figure 8(a–b), LFM2 at 512 input tokens: the CUDA 13 target core software pair completed on one L20 with three rounds per path and clean exit. Median recompute 33.295 s, incremental 7.940 s (4.1933×). Peak allocator allocation across both paths was 7,388,243,968 B, not a per-path peak. Paper: 18.3/4.2 s; author archive: 18.083/4.051 s. The speedup direction agrees; absolute latency differs. Output-token equivalence was not measured. [Six rounds](results/l20-lfm2-table1-512-cu130-layer05-01-pair.json).
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).
