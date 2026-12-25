@@ -476,7 +476,7 @@
       "reason": "The first CUDA 12.8 attempt was terminated during staging. The second verified inputs and loaded the model, then the worker was preempted in the recompute arm with no completed timing. No paired result.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-table1-8192-compat-03",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -542,8 +542,8 @@
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig6-qwen3-8b-compat-01",
-        "status": "Failed"
+        "run_id": "l20-fig6-qwen3-8b-humaneval-compat-02",
+        "status": "Queued"
       },
       "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
@@ -883,8 +883,8 @@
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
-        "status": "Partial"
+        "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
+        "status": "Queued"
       },
       "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
@@ -917,8 +917,8 @@
         "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
-        "status": "Partial"
+        "run_id": "l20-fig6-lfm2-humaneval-compat-07",
+        "status": "Queued"
       },
       "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
     },
@@ -1203,13 +1203,14 @@
       },
       "status": "Pending",
       "evidence": [
-        "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+        "results/l20-fig10ab-gemma3n-compat-01-failure.json",
+        "results/l20-fig10ab-gemma3n-compat-02-failure.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-02",
-        "status": "Queued"
+        "status": "Failed"
       },
-      "reason": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
+      "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -1231,13 +1232,14 @@
       },
       "status": "Pending",
       "evidence": [
-        "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+        "results/l20-fig10ab-gemma3n-compat-01-failure.json",
+        "results/l20-fig10ab-gemma3n-compat-02-failure.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-02",
-        "status": "Queued"
+        "status": "Failed"
       },
-      "reason": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
+      "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",

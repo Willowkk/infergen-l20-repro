@@ -3297,11 +3297,12 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+          "results/l20-fig10ab-gemma3n-compat-01-failure.json",
+          "results/l20-fig10ab-gemma3n-compat-02-failure.json"
         ],
         "values": null
       },
-      "interpretation": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
+      "interpretation": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -3381,11 +3382,12 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig10ab-gemma3n-compat-01-failure.json"
+          "results/l20-fig10ab-gemma3n-compat-01-failure.json",
+          "results/l20-fig10ab-gemma3n-compat-02-failure.json"
         ],
         "values": null
       },
-      "interpretation": "The CUDA 12.8 compatibility attempt verified all files and inputs but stopped before model initialization because timm was absent. No timing. Target-stack state is unchanged."
+      "interpretation": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
