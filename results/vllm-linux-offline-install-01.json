@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "run_id": "vllm-linux-offline-install-01",
+  "source": "independent_environment_check",
+  "scope": "Designated Linux CPU host, isolated offline venv; no CUDA device or GPU inference",
+  "lock": "environments/l20-cu130-linux-x86_64.lock",
+  "lock_sha256": "805f36250b1712ce21e97b13c0cd5434e71a0332aed4de545351721ca0ccb016",
+  "verified_wheels": 202,
+  "verified_artifacts_total": 205,
+  "offline_pip_require_hashes": "passed",
+  "pip_check": "No broken requirements found.",
+  "imported_versions": {"python": "3.12.16", "torch": "2.14.0+cu130", "torch_build_cuda": "13.0", "transformers": "5.22.2", "vllm": "0.34.0"},
+  "interpretation": "The locked environment installed and its Python packages imported on Linux with CUDA_VISIBLE_DEVICES empty. This is not a GPU runtime, Triton, vLLM native extension, model token, or TP=4 result. The main unresolved provisioning step is an approved builder/worker-readable staging path."
+}
