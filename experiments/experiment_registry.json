@@ -506,8 +506,8 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "status": "Failed",
-        "run_id": "l20-lfm2-table1-8192-cu130-layer05-01"
+        "run_id": "l20-lfm2-table1-8192-cu130-layer05-02",
+        "status": "Queued"
       }
     },
     {
@@ -984,8 +984,8 @@
       },
       "reason": "Target stack unmeasured. Compatibility evidence is separately classified by the benchmark and Pod exit gates.",
       "active_target_attempt": {
-        "status": "Failed",
-        "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-05"
+        "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-06",
+        "status": "Running"
       }
     },
     {
@@ -1179,8 +1179,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
-        "status": "Failed"
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
+        "status": "Running"
       }
     },
     {
@@ -1207,8 +1207,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
-        "status": "Failed"
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
+        "status": "Running"
       }
     },
     {
@@ -1235,8 +1235,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-qwen3-8b-fig9-8gib-compat-03",
-        "status": "Failed"
+        "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
+        "status": "Running"
       }
     },
     {
