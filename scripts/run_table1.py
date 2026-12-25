@@ -30,6 +30,7 @@ def main():
     p.add_argument('--datasets', required=True, type=Path)
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--length', type=int, choices=[512, 2048, 8192], required=True)
+    p.add_argument('--require-three-rounds', action='store_true', help='Disable only the upstream 200-second early break; fail if either arm has fewer than three rounds')
     p.add_argument('--compatibility-python311', action='store_true', help='Enable the process-local Python 3.11 dataclass shim')
     a = p.parse_args()
     if a.compatibility_python311:
@@ -71,7 +72,19 @@ def main():
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
     sys.path[:0] = [str(upstream), str(upstream / 'paper-repro/scripts')]
-    from bench_table1_fig8 import bench_table1_and_fig8ab
+    if a.require_three_rounds:
+        import types
+        script = upstream / 'paper-repro/scripts/bench_table1_fig8.py'
+        source = script.read_text()
+        early_break = '                    if wall > 200.0 and r == 0:\n                        break\n'
+        if source.count(early_break) != 1:
+            raise ValueError('unexpected upstream recompute guard')
+        module = types.ModuleType('infergen_table1_three_rounds')
+        module.__file__ = str(script)
+        exec(compile(source.replace(early_break, ''), str(script), 'exec'), module.__dict__)
+        bench_table1_and_fig8ab = module.bench_table1_and_fig8ab
+    else:
+        from bench_table1_fig8 import bench_table1_and_fig8ab
     import torch
     import transformers
     if not a.compatibility_python311 and (sys.version_info[:2] != (3,12) or torch.__version__ != '2.14.0+cu130'
@@ -97,6 +110,7 @@ def main():
                    kind='legacy_stack_table1_protocol' if a.compatibility_python311 else 'target_stack_table1_protocol',
                    inputs={'requests':8,'prompt_tokens':a.length,'output_tokens':128,'batch':1,'dtype':'BF16'},
                    rounds=counts, paired_ratio=med[0]/med[1] if min(counts.values())==3 else None,
+                   upstream_early_stop_disabled=a.require_three_rounds,
                    checkpoint_manifest_sha256=digest(a.snapshot_manifest), reference_result=measured,
                    upstream_native_allows_unverified_numerics=True,
                    recompute_attention='sdpa', synthesis_input_attention='eager',
@@ -110,6 +124,8 @@ def main():
         f.write('\n')
     # Avoid losing completed data to a temporary container filesystem. This receipt contains no prompts.
     print('INFERGEN_TABLE1_RECEIPT=' + json.dumps(receipt, allow_nan=False), flush=True)
+    if a.require_three_rounds and min(counts.values()) != 3:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':
