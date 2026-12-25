@@ -1,0 +1,16 @@
+{
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Gemma3n-E2B",
+  "run_id": "l20-fig10ab-gemma3n-compat-05",
+  "environment": "compatibility",
+  "source": "independent_attempt",
+  "gpu": "NVIDIA L20",
+  "platform_status": "failed",
+  "pod_exit_code": 2,
+  "valid_timed_rounds": 0,
+  "started_utc": "2026-12-25T06:23:16.000Z",
+  "finished_utc": "2026-12-25T06:26:40.000Z",
+  "termination": "SIGTERM before any arm receipt; initiator not established.",
+  "worker_inspection_runtime_verified": false,
+  "private_stdout_sha256": "82ffd438276d48f92ae906abf07149fe8011124bb2b32ee8647d32407063be08"
+}

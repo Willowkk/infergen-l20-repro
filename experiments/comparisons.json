@@ -995,7 +995,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json"
+          "results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json",
+          "results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json"
         ],
         "values": null
       },
@@ -1627,7 +1628,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+          "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
+          "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json"
         ],
         "values": {
           "target_stack_pairs": [],
@@ -3994,7 +3996,8 @@
           "results/l20-fig10ab-gemma3n-compat-02-failure.json",
           "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
           "results/cpu-structured-getitem-guard-01.json",
-          "results/l20-fig10ab-gemma3n-compat-04-failure.json"
+          "results/l20-fig10ab-gemma3n-compat-04-failure.json",
+          "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json"
         ],
         "values": null
       },
@@ -4082,7 +4085,8 @@
           "results/l20-fig10ab-gemma3n-compat-02-failure.json",
           "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
           "results/cpu-structured-getitem-guard-01.json",
-          "results/l20-fig10ab-gemma3n-compat-04-failure.json"
+          "results/l20-fig10ab-gemma3n-compat-04-failure.json",
+          "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json"
         ],
         "values": null
       },

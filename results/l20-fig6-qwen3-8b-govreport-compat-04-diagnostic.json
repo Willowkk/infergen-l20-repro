@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "run_id": "l20-fig6-qwen3-8b-govreport-compat-04",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_status": "failed",
+  "pod_exit_code": 0,
+  "pod_state": 4,
+  "same_host_simultaneous_sigterm_verified": true,
+  "termination_initiator": null,
+  "started_utc": "2026-12-25T06:18:36.000Z",
+  "finished_utc": "2026-12-25T06:25:00.000Z",
+  "paired_ratio": null,
+  "private_stdout_sha256": "31640de4a22d41df51c851cb222e7d7a71cd9c9d41d7b4bb308bf0b864b4a121",
+  "valid_timed_rounds": 0,
+  "native_smoke_tokens": 1,
+  "generated_smoke_tokens": 0
+}

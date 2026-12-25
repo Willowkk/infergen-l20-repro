@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "run_id": "l20-qwen3-8b-table1-512-compat-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_status": "failed",
+  "pod_exit_code": 0,
+  "pod_state": 4,
+  "same_host_simultaneous_sigterm_verified": true,
+  "termination_initiator": null,
+  "started_utc": "2026-12-25T06:18:37.000Z",
+  "finished_utc": "2026-12-25T06:25:00.000Z",
+  "paired_ratio": null,
+  "private_stdout_sha256": "b415e9c553213534225e48e2725314db8c8ddfb4e83610fb6e6272e29c0ed7f5",
+  "recompute_seconds": [
+    92.511
+  ],
+  "incremental_seconds": []
+}
