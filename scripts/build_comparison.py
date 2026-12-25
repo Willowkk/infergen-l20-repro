@@ -45,7 +45,25 @@ def build(row, project, receipts, cpu, legacy, retention, fig9, cpu_extended, cp
         a={k:y.get(k,{}).get('workloads',{}).get(w,{}).get('median_tok_s') for k in ('native_vllm','infergen_vllm')}
         a['ratio']=y.get('ratio_infergen_vs_native',{}).get(w)
         attempts=[]
+        pairs={'target': [], 'compatibility': []}
+        pair_runs=set()
         for rel in row['evidence']:
+            if rel.endswith('-pair.json'):
+                from archive_fig6_pair import ARMS, WORKLOADS as SHAPES, measurement
+                x=json.loads((project/rel).read_text())
+                if (x['upstream_sha'], x['model'], x['workload'], x['source']) != (BASE,m,w,'independent_measurement'):
+                    raise ValueError(f'Figure 6 pair does not match registry: {rel}')
+                if x['run_id'] in pair_runs or x['same_worker_verified'] is not True or x['pod_exit_code'] != 0:
+                    raise ValueError(f'Duplicate or invalid Figure 6 pair: {rel}')
+                pair_runs.add(x['run_id'])
+                native, generated = (measurement(x[k], *SHAPES[w]) for k in ARMS)
+                ratio = generated['median_tok_s']/native['median_tok_s']
+                if (native['prompt_token_sha256'],native['input_tokens']) != (generated['prompt_token_sha256'],generated['input_tokens']) or abs(x['matched_pair_ratio']-ratio)>1e-8:
+                    raise ValueError(f'Invalid pairing or ratio: {rel}')
+                pairs[x['environment']].append({'evidence':rel, **x,
+                    'ratio_delta_vs_paper_pct':round((ratio/p['ratio']-1)*100,2),
+                    'ratio_delta_vs_author_pct':round((ratio/a['ratio']-1)*100,2) if a['ratio'] else None})
+                continue
             if not rel.endswith('-partial.json'):
                 continue
             x=json.loads((project/rel).read_text())
@@ -58,6 +76,11 @@ def build(row, project, receipts, cpu, legacy, retention, fig9, cpu_extended, cp
         if attempts:
             n={'target_stack_pair':None,'compatibility_attempts':attempts,'matched_pair_ratio':None,'greedy_agreement':None}
             note='Single-arm compatibility data only. The paper and author paired ratios cannot be compared to it. No across-run pairing or strict Figure 6 result.'
+        if any(pairs.values()):
+            n={'target_stack_pairs':pairs['target'],'compatibility_stack_pairs':pairs['compatibility'],
+               'compatibility_attempts':attempts}
+            note=('Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.'
+                  if pairs['target'] else 'Same-worker compatibility measurements only; the target software has not been measured.')
     elif fig=='table1-fig8ab':
         L=w.rsplit('-',1)[1]; p=dict(zip(('recompute_s','incremental_s'),P1[m][('512','2048','8192').index(L)]))
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')

@@ -10,5 +10,6 @@
   "offline_pip_require_hashes": "passed",
   "pip_check": "No broken requirements found.",
   "imported_versions": {"python": "3.12.16", "torch": "2.14.0+cu130", "torch_build_cuda": "13.0", "transformers": "5.22.2", "vllm": "0.34.0"},
+  "cpu_only_import_probe": {"visible_cuda_devices": 0, "triton": "3.8.0", "vllm._C": "ModuleNotFoundError", "vllm._C_stable_libtorch": "ImportError: missing libcuda.so"},
   "interpretation": "The locked environment installed and its Python packages imported on Linux with CUDA_VISIBLE_DEVICES empty. This is not a GPU runtime, Triton, vLLM native extension, model token, or TP=4 result. The main unresolved provisioning step is an approved builder/worker-readable staging path."
 }

@@ -1,0 +1,48 @@
+{
+  "model": "Zyphra/Zamba2-2.7B",
+  "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+  "weights": [
+    {
+      "file": "model-00001-of-00002.safetensors",
+      "bytes": 4940965304,
+      "sha256": "c557054b311e2facbd3b4349da3fb01621f2d88caab63edf00f6eeddd66d1791"
+    },
+    {
+      "file": "model-00002-of-00002.safetensors",
+      "bytes": 383523136,
+      "sha256": "8cd585cfd6c097bac38f0b4c1ecb9b4f7b0140d89839aebe1a599b9a92fce961"
+    }
+  ],
+  "metadata": [
+    {
+      "file": "config.json",
+      "bytes": 2020,
+      "sha256": "0497ca3001366ed8eaef1030c84f856fd864f6f5e2ba86cef9ee9b211807df02"
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 137,
+      "sha256": "efcaa4b7605e2dafc4f59192f6b820be4f16b12794e4024bfbad1ccc250d7589"
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "bytes": 42959,
+      "sha256": "bf3732e68d43c6785a06d8de1e7967a0c070ff9d9c121a33f8fb54ed79202da8"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "bytes": 414,
+      "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 1795331,
+      "sha256": "bdc45dc7f18a5c55e0dcb36f4f187a7c429d6aaa1693a17d20422b85081642d9"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 995,
+      "sha256": "e384765a936399d9c456bf1b950a4ce02929f09510246a99b5cae2fc6065393c"
+    }
+  ]
+}

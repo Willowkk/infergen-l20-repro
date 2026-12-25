@@ -726,7 +726,7 @@
     },
     {
       "id": "table5-qwen3.5-4b-cold-compile",
-      "status": "Pending",
+      "status": "Blocked",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -744,10 +744,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-table5-parameter-guard-01.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "The pinned FP32 model resolves to Qwen3_5ForCausalLM; unique parameters alone require 16823005184 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing."
     },
     {
       "id": "table5-zamba2-2.7b-cold-compile",
@@ -769,10 +771,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-table5-parameter-guard-01.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "FP32 parameter estimate fits physical RAM in isolation. Full-weight load/capture peaks unmeasured; stage and reverify the snapshot and use an enforceable memory guard."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",
@@ -803,7 +807,7 @@
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",
-      "status": "Pending",
+      "status": "Blocked",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -821,10 +825,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-table5-parameter-guard-01.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "The pinned FP32 model resolves to Gemma3nForConditionalGeneration; unique parameters alone require 21673856768 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing."
     },
     {
       "id": "table5-ouro-2.6b-cold-compile",

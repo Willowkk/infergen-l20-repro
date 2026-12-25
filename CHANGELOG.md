@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Verified the main 202-package CUDA 13 vLLM lock offline on the designated Linux CPU host; its native extension still needs a GPU-worker import and real inference. Archived the separate SGLang CPU-host installation as well.
+- Added same-run Figure 6 evidence validation and fixed snapshot manifests for Qwen3.5-4B, Zamba2-2.7B, Gemma3n-E2B and Ouro-2.6B. Pinning manifests does not indicate downloaded or measured models.
+- Submitted an independent one-L20 Figure 9 repeated supplement, passing 8 GiB to the KV planner and measuring a subset of explicit snapshot copy payloads. The prior single-round evidence remains Partial.
+
 - Archived the second single-arm LFM2 Figure 6 run, including successful emission and the generated worker's short-convolution ABI failure. The comparison index preserves both compatibility attempts independently and leaves the paired ratio empty.
 - Archived the CUDA 13 regional build timeout during dependency downloads; no runtime result.
 - Verified four-rank, same-host 32 MiB BF16 NCCL all-reduces on four L20s in the compatibility stack. No model inference is implied.

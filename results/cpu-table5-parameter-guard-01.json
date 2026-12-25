@@ -1,0 +1,56 @@
+{
+  "run_id": "cpu-table5-parameter-guard-01",
+  "source": "independent_environment_check",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "host": {
+    "physical_memory_bytes": 16534245376,
+    "available_memory_bytes_at_readback": 12356743168,
+    "swap_bytes": 0
+  },
+  "models": [
+    {
+      "model": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "class": "Qwen3_5ForCausalLM",
+      "torch": "2.14.0+cu130",
+      "transformers": "5.22.2",
+      "fp32_parameter_bytes": 16823005184,
+      "unique_parameter_objects": 426,
+      "scope": "meta construction; no full model load, measured RSS or cold compilation",
+      "parameters_exceed_total_host_ram": true
+    },
+    {
+      "model": "unsloth/gemma-3n-E2B-it",
+      "revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+      "class": "Gemma3nForConditionalGeneration",
+      "torch": "2.14.0+cu130",
+      "transformers": "5.22.2",
+      "fp32_parameter_bytes": 21673856768,
+      "unique_parameter_objects": 1526,
+      "scope": "meta construction; no full model load, measured RSS or cold compilation",
+      "parameters_exceed_total_host_ram": true
+    },
+    {
+      "model": "Zyphra/Zamba2-2.7B",
+      "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+      "class": "Zamba2ForCausalLM",
+      "torch": "2.14.0+cu130",
+      "transformers": "5.22.2",
+      "fp32_parameter_bytes": 10648858240,
+      "unique_parameter_objects": 531,
+      "scope": "meta construction; no full model load, measured RSS or cold compilation",
+      "parameters_exceed_total_host_ram": false
+    }
+  ],
+  "memory_controller_probe": {
+    "requested_limit_bytes": 67108864,
+    "observed_memory_limit_in_bytes": 9223372036854771712,
+    "paths_tried": [
+      "systemd user MemoryMax",
+      "systemd user MemoryLimit with MemoryAccounting"
+    ],
+    "conclusion": "No effective isolated resident-memory cap observed in either transient user unit."
+  },
+  "valid_cold_compile_rounds": 0,
+  "interpretation": "Reads only pinned configurations. Counts unique FP32 parameter objects after weight tying. If they exceed physical RAM on this no-swap host, do not run the full checkpoint cold compile. If they fit in isolation, that does not prove full loader/capture safety."
+}

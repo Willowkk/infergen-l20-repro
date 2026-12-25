@@ -188,8 +188,11 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Blocked",
+      "evidence": [
+        "results/cpu-table5-parameter-guard-01.json"
+      ],
+      "reason": "The pinned FP32 model resolves to Qwen3_5ForCausalLM; unique parameters alone require 16823005184 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing."
     },
     {
       "id": "table5-zamba2-2.7b-cold-compile",
@@ -209,7 +212,10 @@
         "rounds": 3
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-table5-parameter-guard-01.json"
+      ],
+      "reason": "FP32 parameter estimate fits physical RAM in isolation. Full-weight load/capture peaks unmeasured; stage and reverify the snapshot and use an enforceable memory guard."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",
@@ -251,8 +257,11 @@
         "prompt_tokens": 16,
         "rounds": 3
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Blocked",
+      "evidence": [
+        "results/cpu-table5-parameter-guard-01.json"
+      ],
+      "reason": "The pinned FP32 model resolves to Gemma3nForConditionalGeneration; unique parameters alone require 21673856768 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing."
     },
     {
       "id": "table5-ouro-2.6b-cold-compile",
@@ -1052,7 +1061,11 @@
       "evidence": [
         "results/l20-lfm2-fig9-legacy-01.json"
       ],
-      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison."
+      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-fig9-8gib-compat-02",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig9-lfm2-2.6b-overlap_50",
@@ -1075,7 +1088,11 @@
       "evidence": [
         "results/l20-lfm2-fig9-legacy-01.json"
       ],
-      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison."
+      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-fig9-8gib-compat-02",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig9-lfm2-2.6b-overlap_75",
@@ -1098,7 +1115,11 @@
       "evidence": [
         "results/l20-lfm2-fig9-legacy-01.json"
       ],
-      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison."
+      "reason": "One timed round per arm using Rust scheduling on a CUDA 12.8 compatibility stack; no strict prefill or COW-copy comparison.",
+      "active_compatibility_attempt": {
+        "run_id": "l20-lfm2-fig9-8gib-compat-02",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-256mib",
