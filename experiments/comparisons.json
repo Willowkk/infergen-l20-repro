@@ -1401,7 +1401,8 @@
           "results/l20-lfm2-8192-legacy-01-failure.json",
           "results/l20-lfm2-8192-legacy-02-failure.json",
           "results/l20-lfm2-table1-8192-compat-03-checkpoint.json",
-          "results/l20-lfm2-table1-8192-compat-03-pair.json"
+          "results/l20-lfm2-table1-8192-compat-03-pair.json",
+          "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json"
         ],
         "values": {
           "compatibility_stack_only": true,
@@ -4279,7 +4280,7 @@
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-256mib",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -4360,11 +4361,80 @@
           "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
           "results/cpu-structured-getitem-guard-01.json",
           "results/l20-fig10ab-gemma3n-compat-04-failure.json",
-          "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json"
+          "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
+          "results/l20-fig10ab-gemma3n-compat-06-partial.json"
         ],
-        "values": null
+        "values": {
+          "interrupted_same_worker_observations": [
+            {
+              "evidence": "results/l20-fig10ab-gemma3n-compat-06-partial.json",
+              "arms": {
+                "shared_kv": {
+                  "num_gpu_blocks": 2048,
+                  "attention_modules_observed": 30,
+                  "sharing_targets_observed": 10,
+                  "kv_banks_from_attention_targets": 20,
+                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+                  "warmup_requests": 2,
+                  "round_out_tokens": [
+                    4096,
+                    4096,
+                    4096
+                  ],
+                  "round_tok_s": [
+                    355.83,
+                    355.9,
+                    355.05
+                  ],
+                  "round_wall_s": [
+                    11.511,
+                    11.509,
+                    11.536
+                  ],
+                  "median_tok_s": 355.83,
+                  "gpu_kv_cache_tokens": 6520,
+                  "max_concurrency_for_tokens": 2560,
+                  "max_concurrency_x": 2.55
+                },
+                "independent_kv": {
+                  "num_gpu_blocks": 1365,
+                  "attention_modules_observed": 30,
+                  "sharing_targets_observed": 0,
+                  "kv_banks_from_attention_targets": 30,
+                  "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+                  "warmup_requests": 2,
+                  "round_out_tokens": [
+                    4096,
+                    4096,
+                    4096
+                  ],
+                  "round_tok_s": [
+                    229.84,
+                    229.99,
+                    229.88
+                  ],
+                  "round_wall_s": [
+                    17.821,
+                    17.809,
+                    17.818
+                  ],
+                  "median_tok_s": 229.88,
+                  "gpu_kv_cache_tokens": 4346,
+                  "max_concurrency_for_tokens": 2560,
+                  "max_concurrency_x": 1.7
+                }
+              },
+              "missing": [
+                "native_vllm final receipt",
+                "cross-arm token agreement",
+                "clean exit"
+              ],
+              "provisional_shared_vs_independent_ratio": 1.547894553680181
+            }
+          ]
+        }
       },
-      "interpretation": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."
+      "interpretation": "Compatibility attempt timed the two generated arms; the native arm and the clean-exit gate did not complete. No strict three-arm conclusion."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",

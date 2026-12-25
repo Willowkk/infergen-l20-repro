@@ -41,6 +41,9 @@
 
 - Table 1 / Figure 8(a–b), LFM2 at 512 input tokens: the CUDA 13 target core software pair completed on one L20 with three rounds per path and clean exit. Median recompute 33.295 s, incremental 7.940 s (4.1933×). Peak allocator allocation across both paths was 7,388,243,968 B, not a per-path peak. Paper: 18.3/4.2 s; author archive: 18.083/4.051 s. The speedup direction agrees; absolute latency differs. Output-token equivalence was not measured. [Six rounds](results/l20-lfm2-table1-512-cu130-layer05-01-pair.json).
 
+- Gemma3n Figure 10 at 256 MiB: two generated arms completed three rounds each in one compatibility run. Shared KV measured 355.83 vs independent KV 229.88 tok/s (1.5479×), with 10 vs 0 runtime sharing targets across 30 attention modules. The native arm initialized but SIGTERM cut off its timing and the full comparison; Pod exit 2. Keep the two-arm result provisional and engine concurrency estimates separate from observed concurrency. [Partial receipt](results/l20-fig10ab-gemma3n-compat-06-partial.json).
+- The LFM2 CUDA 13 Table 1 8192-token attempt was preempted at image pull before any benchmark marker. The 43.32× compatibility result is still separate.
+
 ## CPU and GPU execution log
 
 - Ran six structural Python scripts plus the architecture-dispatch gate on the designated Linux CPU host. All seven returned zero; this is only a subset of the full gate, not a numerical or Rust result. [Receipt](results/cpu-static-01.json).

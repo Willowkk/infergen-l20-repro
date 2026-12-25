@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "environment": "compatibility",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig10ab-gemma3n-compat-06",
+  "model": "Gemma3n-E2B",
+  "gpu": "NVIDIA L20",
+  "budget_mib": 256,
+  "pod_exit_code": 2,
+  "started_utc": "2026-12-25T07:15:00.000Z",
+  "finished_utc": "2026-12-25T07:33:28.000Z",
+  "arms": {
+    "shared_kv": {
+      "num_gpu_blocks": 2048,
+      "attention_modules_observed": 30,
+      "sharing_targets_observed": 10,
+      "kv_banks_from_attention_targets": 20,
+      "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+      "warmup_requests": 2,
+      "round_out_tokens": [
+        4096,
+        4096,
+        4096
+      ],
+      "round_tok_s": [
+        355.83,
+        355.9,
+        355.05
+      ],
+      "round_wall_s": [
+        11.511,
+        11.509,
+        11.536
+      ],
+      "median_tok_s": 355.83,
+      "gpu_kv_cache_tokens": 6520,
+      "max_concurrency_for_tokens": 2560,
+      "max_concurrency_x": 2.55
+    },
+    "independent_kv": {
+      "num_gpu_blocks": 1365,
+      "attention_modules_observed": 30,
+      "sharing_targets_observed": 0,
+      "kv_banks_from_attention_targets": 30,
+      "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+      "warmup_requests": 2,
+      "round_out_tokens": [
+        4096,
+        4096,
+        4096
+      ],
+      "round_tok_s": [
+        229.84,
+        229.99,
+        229.88
+      ],
+      "round_wall_s": [
+        17.821,
+        17.809,
+        17.818
+      ],
+      "median_tok_s": 229.88,
+      "gpu_kv_cache_tokens": 4346,
+      "max_concurrency_for_tokens": 2560,
+      "max_concurrency_x": 1.7
+    }
+  },
+  "shared_vs_independent_tok_s": 1.547894553680181,
+  "missing": [
+    "native_vllm final receipt",
+    "cross-arm token agreement",
+    "clean exit"
+  ],
+  "limitations": "Two valid within-job arms give a provisional shared/independent comparison only. Maximum concurrency is estimated. Termination actor is unknown.",
+  "private_stdout_sha256": "7de7a2d20a50e88c0088b69a100a3d8e3d5bdf06a375eee415f9af753aeebc26"
+}

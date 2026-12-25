@@ -40,10 +40,11 @@
 <!-- END L20 RETENTION -->
 <section><h2>新增消融实测</h2><p>LFM2 图 8(d) 跨框架代理对照：batch 1 为 24.548 对 22.249 秒（1.1033×），batch 16 为 3.677 对 3.040 秒（1.2095×）；每臂三轮，不是同一引擎内的 kernel mapping 开关。Qwen3-8B 图 9 新跑完两轮，第三轮加载参数时显存不足。保留原负载和 8 GiB KV 规划预算的独立进程补跑收到了校验通过的输入，但在准备权重时收到 SIGTERM，Pod 退出码 2，未进入首轮。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">中断证据</a>。这次没有检验进程隔离能否避免显存积累。</p></section>
 <section><h2>表 1：CUDA 13 实测</h2><p>LFM2、512 输入 token、8 条 GovReport，每条固定生成 128 token。同一张 L20 两臂各三轮，重算与增量时间中位数为 <b>33.295 秒 → 7.940 秒（4.1933×）</b>；论文为 18.3 秒 → 4.2 秒，作者公开复跑为 18.083 秒 → 4.051 秒。加速方向一致，绝对延迟不同；未隔离硬件与软件因素，也未验证输出 token 等价。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-512-cu130-layer05-01-pair.json">逐轮计时和配置</a>。</p></section>
+<section><h2>图 10(a–b)：Gemma3n 256 MiB 的两臂实测</h2><p>CUDA 12.8 兼容环境下，同一张 L20、同输入、两臂各三轮：共享 KV 为 <b>355.83 tok/s</b>，独立 KV 为 <b>229.88 tok/s</b>，暂得 1.5479×，论文为 1.62×。在 30 个 Attention 模块中，运行时查到 10 对共享目标；关闭共享后为 0。引擎的并发估算为 2.55× 和 1.70×，不是实测并发。原生 vLLM 已初始化但在最终计时前收到 SIGTERM，未取得三臂结果与完整 token 一致性。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-06-partial.json">原始轮次与边界</a>。</p></section>
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 12 · 部分完成 18 · 待运行 39 · 有失败回执 5 · 已证实阻塞 4 · 本次未测 6</p>
+<p>完成 12 · 部分完成 19 · 待运行 38 · 有失败回执 5 · 已证实阻塞 4 · 本次未测 6</p>
 <h3>P0</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
 <tr><td>mechanism-fixtures-running_example<br><b>完成</b></td><td>kind：fixture or functional invariant, not throughput<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>exit_code：0</td><td>Successful fixture tests support the corresponding semantics on their tested CPU configurations.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a></td></tr>
@@ -939,7 +940,7 @@
     }
   ],
   &quot;target_stack_pairs&quot;: []
-}</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Three same-L20 rounds per arm in CUDA 12.8 (43.32x). Only the first-round &gt;200 s cutoff was removed. Target software and token agreement remain unverified.<br>目标栈尝试：排队<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-8192-legacy-01-failure.json">l20-lfm2-8192-legacy-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-8192-legacy-02-failure.json">l20-lfm2-8192-legacy-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-compat-03-checkpoint.json">l20-lfm2-table1-8192-compat-03-checkpoint</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-compat-03-pair.json">l20-lfm2-table1-8192-compat-03-pair</a></td></tr>
+}</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Three same-L20 rounds per arm in CUDA 12.8 (43.32x). Only the first-round &gt;200 s cutoff was removed. Target software and token agreement remain unverified.<br>目标栈尝试：有失败回执<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-8192-legacy-01-failure.json">l20-lfm2-8192-legacy-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-8192-legacy-02-failure.json">l20-lfm2-8192-legacy-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-compat-03-checkpoint.json">l20-lfm2-table1-8192-compat-03-checkpoint</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-compat-03-pair.json">l20-lfm2-table1-8192-compat-03-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json">l20-lfm2-table1-8192-cu130-layer05-01-diagnostic</a></td></tr>
 <tr><td>fig6-qwen3-8b-sharegpt<br><b>待运行</b></td><td>ratio：0.99<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：3376.1<br>infergen_vllm：3364.42<br>ratio：0.9965<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-8B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [],
   &quot;compatibility_stack_pairs&quot;: [],
@@ -3158,7 +3159,7 @@
     }
   ]
 }</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a></td></tr>
-<tr><td>fig10ab-gemma3n-e2b-govreport-256mib<br><b>待运行</b></td><td>shared_vs_independent_throughput：1.62<br>paper_peak_concurrency_ratio：2.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>fig10ab-gemma3n-e2b-govreport-256mib<br><b>部分完成</b></td><td>shared_vs_independent_throughput：1.62<br>paper_peak_concurrency_ratio：2.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;shared_kv&quot;: {
     &quot;label&quot;: &quot;shared_kv&quot;,
     &quot;kv_mib&quot;: 256,
@@ -3218,7 +3219,75 @@
   },
   &quot;shared_vs_indep_first_tok_match&quot;: &quot;32/32&quot;,
   &quot;shared_vs_native_first_tok_match&quot;: &quot;32/32&quot;
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig10/Gemma3n-E2B-shared-kv.json">作者来源 1</a></td><td>—</td><td>First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&amp;B telemetry protobuf bindings during import, before any inference. No GPU model result.<br>First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&amp;B telemetry protobuf bindings during import, before any inference. No GPU model result.<br>兼容栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-01-failure.json">l20-fig10ab-gemma3n-compat-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-02-failure.json">l20-fig10ab-gemma3n-compat-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-03-diagnostic.json">l20-fig10ab-gemma3n-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-structured-getitem-guard-01.json">cpu-structured-getitem-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-04-failure.json">l20-fig10ab-gemma3n-compat-04-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-05-diagnostic.json">l20-fig10ab-gemma3n-compat-05-diagnostic</a></td></tr>
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig10/Gemma3n-E2B-shared-kv.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;interrupted_same_worker_observations&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig10ab-gemma3n-compat-06-partial.json&quot;,
+      &quot;arms&quot;: {
+        &quot;shared_kv&quot;: {
+          &quot;num_gpu_blocks&quot;: 2048,
+          &quot;attention_modules_observed&quot;: 30,
+          &quot;sharing_targets_observed&quot;: 10,
+          &quot;kv_banks_from_attention_targets&quot;: 20,
+          &quot;prompt_token_sha256&quot;: &quot;09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429&quot;,
+          &quot;warmup_requests&quot;: 2,
+          &quot;round_out_tokens&quot;: [
+            4096,
+            4096,
+            4096
+          ],
+          &quot;round_tok_s&quot;: [
+            355.83,
+            355.9,
+            355.05
+          ],
+          &quot;round_wall_s&quot;: [
+            11.511,
+            11.509,
+            11.536
+          ],
+          &quot;median_tok_s&quot;: 355.83,
+          &quot;gpu_kv_cache_tokens&quot;: 6520,
+          &quot;max_concurrency_for_tokens&quot;: 2560,
+          &quot;max_concurrency_x&quot;: 2.55
+        },
+        &quot;independent_kv&quot;: {
+          &quot;num_gpu_blocks&quot;: 1365,
+          &quot;attention_modules_observed&quot;: 30,
+          &quot;sharing_targets_observed&quot;: 0,
+          &quot;kv_banks_from_attention_targets&quot;: 30,
+          &quot;prompt_token_sha256&quot;: &quot;09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429&quot;,
+          &quot;warmup_requests&quot;: 2,
+          &quot;round_out_tokens&quot;: [
+            4096,
+            4096,
+            4096
+          ],
+          &quot;round_tok_s&quot;: [
+            229.84,
+            229.99,
+            229.88
+          ],
+          &quot;round_wall_s&quot;: [
+            17.821,
+            17.809,
+            17.818
+          ],
+          &quot;median_tok_s&quot;: 229.88,
+          &quot;gpu_kv_cache_tokens&quot;: 4346,
+          &quot;max_concurrency_for_tokens&quot;: 2560,
+          &quot;max_concurrency_x&quot;: 1.7
+        }
+      },
+      &quot;missing&quot;: [
+        &quot;native_vllm final receipt&quot;,
+        &quot;cross-arm token agreement&quot;,
+        &quot;clean exit&quot;
+      ],
+      &quot;provisional_shared_vs_independent_ratio&quot;: 1.547894553680181
+    }
+  ]
+}</pre></details></td><td>Compatibility attempt timed the two generated arms; the native arm and the clean-exit gate did not complete. No strict three-arm conclusion.<br>First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&amp;B telemetry protobuf bindings during import, before any inference. No GPU model result.<br>兼容栈尝试：部分完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-01-failure.json">l20-fig10ab-gemma3n-compat-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-02-failure.json">l20-fig10ab-gemma3n-compat-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-03-diagnostic.json">l20-fig10ab-gemma3n-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-structured-getitem-guard-01.json">cpu-structured-getitem-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-04-failure.json">l20-fig10ab-gemma3n-compat-04-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-05-diagnostic.json">l20-fig10ab-gemma3n-compat-05-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-06-partial.json">l20-fig10ab-gemma3n-compat-06-partial</a></td></tr>
 <tr><td>fig10ab-gemma3n-e2b-govreport-1024mib<br><b>待运行</b></td><td>shared_vs_independent_throughput：1.01<br>paper_peak_concurrency_ratio：1.53<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;shared_kv&quot;: {
     &quot;label&quot;: &quot;shared_kv&quot;,

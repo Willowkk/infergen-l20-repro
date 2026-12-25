@@ -491,7 +491,8 @@
         "results/l20-lfm2-8192-legacy-01-failure.json",
         "results/l20-lfm2-8192-legacy-02-failure.json",
         "results/l20-lfm2-table1-8192-compat-03-checkpoint.json",
-        "results/l20-lfm2-table1-8192-compat-03-pair.json"
+        "results/l20-lfm2-table1-8192-compat-03-pair.json",
+        "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json"
       ],
       "reason": "Three same-L20 rounds per arm in CUDA 12.8 (43.32x). Only the first-round >200 s cutoff was removed. Target software and token agreement remain unverified.",
       "active_compatibility_attempt": {
@@ -499,8 +500,8 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "run_id": "l20-lfm2-table1-8192-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Failed",
+        "run_id": "l20-lfm2-table1-8192-cu130-layer05-01"
       }
     },
     {
@@ -1304,17 +1305,18 @@
         "prompt_tokens": 2048,
         "output_tokens": 128
       },
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
         "results/l20-fig10ab-gemma3n-compat-01-failure.json",
         "results/l20-fig10ab-gemma3n-compat-02-failure.json",
         "results/l20-fig10ab-gemma3n-compat-03-diagnostic.json",
         "results/cpu-structured-getitem-guard-01.json",
         "results/l20-fig10ab-gemma3n-compat-04-failure.json",
-        "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json"
+        "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
+        "results/l20-fig10ab-gemma3n-compat-06-partial.json"
       ],
       "active_compatibility_attempt": {
-        "status": "Running",
+        "status": "Partial",
         "run_id": "l20-fig10ab-gemma3n-compat-06"
       },
       "reason": "First compatibility attempt lacked timm. The second installed the hash-pinned wheel but hit incompatible optional W&B telemetry protobuf bindings during import, before any inference. No GPU model result."

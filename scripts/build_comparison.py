@@ -192,6 +192,19 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             note='The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.'
     elif fig=='fig10ab':
         b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
+        partial=[]
+        for rel in row['evidence']:
+            if not rel.endswith('-partial.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if x.get('run_id')!='l20-fig10ab-gemma3n-compat-06':
+                continue
+            if (x['upstream_sha'],x['model'],x['budget_mib'],x['pod_exit_code'])!=(BASE,m,int(b),2):
+                raise ValueError(f'Figure 10 partial does not match registry: {rel}')
+            partial.append({'evidence':rel,'arms':x['arms'],'missing':x['missing'],'provisional_shared_vs_independent_ratio':x['shared_vs_independent_tok_s']})
+        if partial:
+            n={'interrupted_same_worker_observations':partial}
+            note='Compatibility attempt timed the two generated arms; the native arm and the clean-exit gate did not complete. No strict three-arm conclusion.'
         for rel in row['evidence']:
             if not rel.endswith('-three-arm.json'):
                 continue
