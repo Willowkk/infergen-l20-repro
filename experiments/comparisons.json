@@ -1550,7 +1550,8 @@
           "results/l20-lfm2-table1-8192-compat-03-pair.json",
           "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json",
           "results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json",
-          "results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json"
+          "results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json",
+          "results/l20-lfm2-table1-8192-03-cu130-interruption.json"
         ],
         "values": {
           "compatibility_stack_only": true,
@@ -4578,11 +4579,12 @@
       "independent": {
         "evidence": [
           "results/cpu-gemma3n-fig6-keys-01.json",
-          "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json"
+          "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json",
+          "results/l20-gemma3n-humaneval-01-cu130-interruption.json"
         ],
         "values": null
       },
-      "interpretation": "Preempted during image pull before application output; not a model failure."
+      "interpretation": "Pod preempted before image pull completed; no model or timing evidence."
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",
@@ -8878,11 +8880,12 @@
           "results/sglang-cu130-image-02-diagnostic.json",
           "results/sglang-linux-offline-plugin-02.json",
           "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
-          "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json"
+          "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json",
+          "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json"
         ],
         "values": null
       },
-      "interpretation": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result."
+      "interpretation": "The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings."
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-sglang",
@@ -8909,11 +8912,12 @@
           "results/sglang-cu130-image-02-diagnostic.json",
           "results/sglang-linux-offline-plugin-02.json",
           "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
-          "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json"
+          "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json",
+          "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json"
         ],
         "values": null
       },
-      "interpretation": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result."
+      "interpretation": "The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings."
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",

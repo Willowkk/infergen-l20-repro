@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Five additional Figure 6 workloads and Qwen3-8B Figure 9 have actual submission receipts; most recently they were queued without active workers. LFM2 Table 1 8192 target measured two recompute rounds (507.708/509.663 s) before SIGTERM, no second arm; SGLang fix attempt verified the offline archive but was interrupted during installation. Gemma3n Figure 6 HumanEval was independently preempted during image pull. [Long-context](results/l20-lfm2-table1-8192-03-cu130-interruption.json) · [SGLang](results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json) · [Gemma3n](results/l20-gemma3n-humaneval-01-cu130-interruption.json).
+
 - LFM2 target Table 1/8192 preserved two real recompute rounds, 507.708 and 509.663 s, before SIGTERM; no incremental timing, so no target speedup. [Interrupted run](results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json). SGLang retry 02 received and verified the wheelhouse but was interrupted during installation, before the fixed hook. [Interrupted smoke](results/l20-sglang-lfm2-offline-smoke-02-interrupted.json). Gemma3n HumanEval was preempted during image pull. [Lifecycle evidence](results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json).
 - Both remaining same-host TP4 workloads, Qwen3-8B GovReport, Qwen3.5 GovReport, Zamba2 ShareGPT and Qwen3-8B Figure 9 have unique platform receipts and are tracked; first readback is not experimental evidence.
 

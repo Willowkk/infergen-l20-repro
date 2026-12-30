@@ -1,0 +1,20 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "target",
+  "platform_state": "failed",
+  "gpu": "NVIDIA L20",
+  "reported_pod_status_code": -25535,
+  "start_at_utc": "2026-12-30T06:05:33.000Z",
+  "stop_at_utc": "2026-12-30T06:09:26.000Z",
+  "private_archive_sha256": "0e512b4eb69ee64407b38b08fe79981adef7a9022cf8b0d82e5e365ce3bcde64",
+  "business_exit_marker": 0,
+  "diagnosis": "Received SIGTERM. The issuer was not independently identified. Business wrapper 0 does not override the failed platform state.",
+  "run_id": "l20-sglang-lfm2-offline-smoke-02",
+  "model": "LFM2-2.6B",
+  "wheelhouse_verified": true,
+  "installed_and_checked": false,
+  "native_generation_verified": false,
+  "generated_forward_verified": false,
+  "timed_rounds": 0
+}

@@ -1,0 +1,17 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "target",
+  "platform_state": "failed",
+  "gpu": "NVIDIA L20",
+  "reported_pod_status_code": -25535,
+  "start_at_utc": "2026-12-30T06:07:05.000Z",
+  "stop_at_utc": null,
+  "private_archive_sha256": "3fff5823d8c8fab3ed2a65b65ce30705cdeae50109a1f8ff5930f8afdd439b94",
+  "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-01",
+  "model": "Gemma3n-E2B",
+  "workload": "humaneval",
+  "timed_rounds": 0,
+  "application_logs_available": false,
+  "diagnosis": "Scheduler Preempted and kubelet image pull canceled. No evidence the benchmark or material handoff executed."
+}
