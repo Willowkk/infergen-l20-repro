@@ -16,6 +16,7 @@
 <tr><td>§7.4 跨架构数值</td><td>12 个小配置：8 派生、2 Replay、2 拒绝非因果。10 个得出数值的最大相对误差 3.894e−7，低于 1e−4。</td><td>Replay 是重算，不算派生。186 家族全量归档未重跑。</td></tr></tbody></table></div>
 <p class="foot">原始 CPU 回执：<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03.json</a>。Python 3.11 的 dataclass 失败和 Python 3.12 缺少 Triton 的导入失败均保留；最终组合未改上游源码，Rust 扩展实际导入，Rust 调度器同步测试 2/2。</p></section>
 <section id="compile"><h2>Table 5：CPU 冷编译</h2><p>Batch 1、输入长 16、8 线程，每轮独立子进程与空编译缓存；计时不含模型加载。</p>
+<p><strong>LFM2 独立替代实验：</strong>完整 FP32 参数改用可回收的文件映射页后，Native 三轮为 31.885、26.864、25.957 秒，中位 26.864 秒；vLLM 代码生成三轮为 25.735、25.763、25.828 秒，中位 25.763 秒。六轮都验证了权重并正常退出，未触发原有 1.5 GiB 内存保护线。论文对应 4.6、5.4 秒。文件页可能在计时期间被重新读取，本实验未测页读取量，不能据此解释差距，也不替代原协议的失败记录。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-file-backed-01.json">六轮实测证据</a>。</p>
 <div class="scroll"><table><thead><tr><th>模型 / 目标</th><th>论文（秒）</th><th>作者归档（秒）</th><th>本次中位数（秒）</th><th>本次三轮（秒）</th></tr></thead><tbody>
 <tr><td>#41 Native</td><td>3.0</td><td>3.702</td><td><b>4.549</b></td><td class="num">4.628 / 4.524 / 4.549</td></tr>
 <tr><td>#41 vLLM 代码生成</td><td>3.8</td><td>33.284</td><td><b>3.095</b></td><td class="num">2.912 / 3.095 / 3.175</td></tr>
@@ -673,8 +674,196 @@
       }
     ],
     &quot;scope&quot;: &quot;Full pinned BF16 checkpoint promoted to FP32 into preallocated parameters; only loader replaced. Exact coverage, dtype, tensor shapes and tied embeddings checked. Separate loader variant, not the author default or proof of complete mathematical parity.&quot;
+  },
+  &quot;supplemental_file_backed_fp32_loader&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-table5-lfm2-file-backed-01.json&quot;,
+    &quot;arms&quot;: {
+      &quot;native&quot;: {
+        &quot;seconds&quot;: [
+          31.885,
+          26.864,
+          25.957
+        ],
+        &quot;valid_rounds&quot;: 3,
+        &quot;median_s&quot;: 26.864
+      },
+      &quot;vllm&quot;: {
+        &quot;seconds&quot;: [
+          25.735,
+          25.763,
+          25.828
+        ],
+        &quot;valid_rounds&quot;: 3,
+        &quot;median_s&quot;: 25.763
+      }
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12092172,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 6385796,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10211904,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 31.885,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;82a3f5399269b85f03470fb27a4164711de0835222822793a8e29dc2bdf2798c&quot;
+      },
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 2,
+        &quot;preflight_available_kib&quot;: 12086776,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 6382416,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 11056432,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 26.864,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;4bbc5bb442804b429155ffa7e27aa5a5943cd76e0a4a5ff4529ec024fcf94aef&quot;
+      },
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 3,
+        &quot;preflight_available_kib&quot;: 12050452,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 6394136,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 11544112,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 25.957,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;1471ece17ac569489bd59554653fa4d90f6d5d076329f5d3d4082eb22c08e562&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12084564,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 8374360,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10746012,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 25.735,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 7.681,
+          &quot;lower_s&quot;: 7.681,
+          &quot;emit_s&quot;: 18.053,
+          &quot;render_validate_s&quot;: 0.802
+        },
+        &quot;diagnostics_hash&quot;: &quot;70ded949d0802a8f1f215b5d00176b10ff3a65b0befe544feb0a36cf540a688f&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 2,
+        &quot;preflight_available_kib&quot;: 12030704,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 8408052,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10642704,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 25.763,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 7.603,
+          &quot;lower_s&quot;: 7.603,
+          &quot;emit_s&quot;: 18.16,
+          &quot;render_validate_s&quot;: 0.8
+        },
+        &quot;diagnostics_hash&quot;: &quot;a51146e2ffbcb28f44026f186a1756f3216e82da50682fc9a4b25e82b9de8e1c&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 3,
+        &quot;preflight_available_kib&quot;: 12076252,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 8371508,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10637764,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 25.828,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 7.426,
+          &quot;lower_s&quot;: 7.426,
+          &quot;emit_s&quot;: 18.403,
+          &quot;render_validate_s&quot;: 0.941
+        },
+        &quot;diagnostics_hash&quot;: &quot;de1ceea02311beddf13015249f9d6c15f99a30e9ed42543300308bfdf9b774a3&quot;
+      }
+    ],
+    &quot;scope&quot;: &quot;Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked.&quot;
   }
-}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. A separate bounded loader materialized the full FP32 model in both arms, but both workers crossed the unchanged host reserve before a valid cold-compile result.<br>Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM. The bounded full-FP32 streaming loader materialized all parameters but also crossed the same unchanged host reserve before a valid compile result.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fp32-guarded-01.json">cpu-lfm2-fp32-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-table5-observed-memory-02.json">cpu-lfm2-table5-observed-memory-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-stream-load-01.json">cpu-table5-lfm2-stream-load-01</a></td></tr>
+}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. A separate bounded loader materialized the full FP32 model in both arms, but both workers crossed the unchanged host reserve before a valid cold-compile result. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets.<br>The original FP32 workers and the bounded anonymous FP32 variant crossed the designated host safety reserve before timing; this is not an uncapped kernel OOM. A separate file-backed FP32 variant completed three cold timings per arm on the same CPU host, but is not the original weight-backing protocol, so the main status stays Failed.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fp32-guarded-01.json">cpu-lfm2-fp32-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-table5-observed-memory-02.json">cpu-lfm2-table5-observed-memory-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-stream-load-01.json">cpu-table5-lfm2-stream-load-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-file-backed-01.json">cpu-table5-lfm2-file-backed-01</a></td></tr>
 <tr><td>table5-gemma3n-e2b-cold-compile<br><b>已证实阻塞</b></td><td>native_s：13.7<br>vllm_codegen_s：10.6<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：25.934<br>vllm：30.133<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>The pinned FP32 model resolves to Gemma3nForConditionalGeneration; unique parameters alone require 21673856768 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing.<br>The pinned FP32 model resolves to Gemma3nForConditionalGeneration; unique parameters alone require 21673856768 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">cpu-table5-parameter-guard-01</a></td></tr>
 <tr><td>table5-ouro-2.6b-cold-compile<br><b>已证实阻塞</b></td><td>native_s：21.4<br>vllm_codegen_s：26.2<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：—<br>vllm：12.304<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/Ouro-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;valid_timed_rounds&quot;: 0,

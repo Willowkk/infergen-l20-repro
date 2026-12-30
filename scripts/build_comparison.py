@@ -54,6 +54,36 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 raise ValueError(f'Bounded loader result not on the verified memory-fence path: {rel}')
             n=n or {};n['supplemental_bounded_fp32_loader']={'evidence':rel,'number_of_accepted_rounds':0,'rows':x['rows'],'scope':x['scope']}
             note+=' A separate bounded loader materialized the full FP32 model in both arms, but both workers crossed the unchanged host reserve before a valid cold-compile result.'
+        for rel in row['evidence']:
+            if not rel.endswith('-table5-lfm2-file-backed-01.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (m,x['model'],x['source'],x['upstream_sha'],x['dtype'],x['threads'],x['batch'],x['prompt_tokens'],
+                x['model_load_in_timing'],x['weights_file_backed'],x['reserve_kib']) != (
+                    'LFM2-2.6B','LFM2-2.6B','independent_cpu_table5_loader_variant',BASE,'FP32',8,1,16,False,True,1536*1024):
+                raise ValueError(f'Invalid Table 5 file-backed protocol: {rel}')
+            summaries={}
+            for arm in ('native','vllm'):
+                trials=[r for r in x['rows'] if r['target']==arm]
+                if not 1<=len(trials)<=3 or [r['round'] for r in trials]!=list(range(1,len(trials)+1)):
+                    raise ValueError(f'Invalid file-backed attempt sequence: {rel}')
+                elapsed=[]
+                for i,r in enumerate(trials):
+                    if r['status']!='accepted':
+                        if r['timing'] is not None or i!=len(trials)-1:
+                            raise ValueError(f'Invalid interrupted file-backed timing: {rel}')
+                        continue
+                    t=r['timing']; load=r['model_load']
+                    if (r['returncode']!=0 or r['safety_trigger_sample_kib'] is not None
+                        or r['sampled_min_available_kib']<x['reserve_kib'] or t['ok'] is not True
+                        or not math.isfinite(t['total_s']) or t['total_s']<=0
+                        or (load['tensors'],load['source_bf16_payload_bytes'],load['unique_fp32_parameter_bytes'])!=(266,5138544640,10277089280)
+                        or any(load.get(k) is not True for k in ('private_file_backed_fp32','tied_embedding','rotary_initialized_with_official_constructor'))):
+                        raise ValueError(f'Unverified file-backed observation: {rel}')
+                    elapsed.append(t['total_s'])
+                summaries[arm]={'seconds':elapsed,'valid_rounds':len(elapsed),'median_s':median(elapsed) if len(elapsed)==3 else None}
+            n=n or {};n['supplemental_file_backed_fp32_loader']={'evidence':rel,'arms':summaries,'rows':x['rows'],'scope':x['scope']}
+            note+=' The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets.'
         if m in cpu['table5']:
             rounds={k:[r['total_s'] for r in rr if r['ok']] for k,rr in cpu['table5'][m].items()}
             n={k:{'seconds':v,'median':median(v) if len(v)>=3 else None} for k,v in rounds.items()}

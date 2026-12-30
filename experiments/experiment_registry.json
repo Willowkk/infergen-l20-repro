@@ -240,9 +240,10 @@
       "evidence": [
         "results/cpu-lfm2-fp32-guarded-01.json",
         "results/cpu-lfm2-table5-observed-memory-02.json",
-        "results/cpu-table5-lfm2-stream-load-01.json"
+        "results/cpu-table5-lfm2-stream-load-01.json",
+        "results/cpu-table5-lfm2-file-backed-01.json"
       ],
-      "reason": "Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM. The bounded full-FP32 streaming loader materialized all parameters but also crossed the same unchanged host reserve before a valid compile result."
+      "reason": "The original FP32 workers and the bounded anonymous FP32 variant crossed the designated host safety reserve before timing; this is not an uncapped kernel OOM. A separate file-backed FP32 variant completed three cold timings per arm on the same CPU host, but is not the original weight-backing protocol, so the main status stays Failed."
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",
