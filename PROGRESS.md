@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- The nine remaining Figure 6 points now have separately submitted target attempts, including the two remaining same-host TP=4 workloads. Two additional Figure 11 L20 experiments fix KV budget at 8 GiB; these are not Figure 6 results and cannot be counted towards Figure 6. Figure 11(c–d) now links eligible vLLM runs to the original Figure 6 evidence without double-counting.
+
 - Five additional Figure 6 workloads and Qwen3-8B Figure 9 have actual submission receipts; most recently they were queued without active workers. LFM2 Table 1 8192 target measured two recompute rounds (507.708/509.663 s) before SIGTERM, no second arm; SGLang fix attempt verified the offline archive but was interrupted during installation. Gemma3n Figure 6 HumanEval was independently preempted during image pull. [Long-context](results/l20-lfm2-table1-8192-03-cu130-interruption.json) · [SGLang](results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json) · [Gemma3n](results/l20-gemma3n-humaneval-01-cu130-interruption.json).
 
 - LFM2 target Table 1/8192 preserved two real recompute rounds, 507.708 and 509.663 s, before SIGTERM; no incremental timing, so no target speedup. [Interrupted run](results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json). SGLang retry 02 received and verified the wheelhouse but was interrupted during installation, before the fixed hook. [Interrupted smoke](results/l20-sglang-lfm2-offline-smoke-02-interrupted.json). Gemma3n HumanEval was preempted during image pull. [Lifecycle evidence](results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json).

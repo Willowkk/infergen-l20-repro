@@ -45,7 +45,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 21 · 部分完成 20 · 待运行 21 · 排队 5 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 21 · 部分完成 23 · 待运行 14 · 排队 10 · 有失败回执 5 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 9/18，吞吐比几何平均 1.0238×（分母 9）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 9/18。两栈不合并计算。</p>
 <p>去掉作者多模态／文本不对称路径后，目标栈几何平均 0.9975×（分母 8）。</p>
 <h3>P0</h3>
@@ -1612,7 +1612,7 @@
       }
     }
   ]
-}</pre></details></td><td>A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.<br>Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.<br>目标栈尝试：排队<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-01-failure.json">l20-tp4-smoke-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-02-failure.json">l20-tp4-smoke-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-03.json">l20-tp4-smoke-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json">l20-fig6-qwen3-30b-a3b-compat-01-interrupted</a></td></tr>
+}</pre></details></td><td>A run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.<br>Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.<br>目标栈尝试：排队<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-01-failure.json">l20-tp4-smoke-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-02-failure.json">l20-tp4-smoke-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-03.json">l20-tp4-smoke-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json">l20-fig6-qwen3-30b-a3b-compat-01-interrupted</a></td></tr>
 <tr><td>fig6-qwen3-30b-a3b-humaneval<br><b>完成</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：4627.75<br>infergen_vllm：4625.63<br>ratio：0.9995<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-30B-A3B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [
     {
@@ -2107,7 +2107,7 @@
 <tr><td>fig6-qwen3.5-4b-sharegpt<br><b>部分完成</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：5452.86<br>infergen_vllm：6660.32<br>ratio：1.2214<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3.5-4B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [],
   &quot;compatibility_stack_pairs&quot;: [],
-  &quot;interrupted_compatibility_attempts&quot;: [
+  &quot;interrupted_target_attempts&quot;: [
     {
       &quot;evidence&quot;: &quot;results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json&quot;,
       &quot;run_id&quot;: &quot;l20-fig6-qwen35-4b-sharegpt-cu130-layer05-01&quot;,
@@ -2121,7 +2121,7 @@
       }
     }
   ]
-}</pre></details></td><td>A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.<br>Native three timed rounds; generated smoke only, then SIGTERM and Pod 1. No paired throughput.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json">l20-qwen35-fig6-sharegpt-cu130-01-interrupted</a></td></tr>
+}</pre></details></td><td>A run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.<br>Native three timed rounds; generated smoke only, then SIGTERM and Pod 1. No paired throughput.<br>目标栈尝试：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json">l20-qwen35-fig6-sharegpt-cu130-01-interrupted</a></td></tr>
 <tr><td>fig6-qwen3.5-4b-humaneval<br><b>完成</b></td><td>ratio：0.97<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：5012.01<br>infergen_vllm：5984.56<br>ratio：1.194<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3.5-4B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [
     {
@@ -3550,9 +3550,9 @@
     }
   ]
 }</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.<br>Target and compatibility same-worker pairs accepted separately. Neither run establishes sequence equality or per-arm memory peaks.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig6-compat-03-partial.json">l20-lfm2-fig6-compat-03-partial</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig6-compat-04-partial.json">l20-lfm2-fig6-compat-04-partial</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-compat-05-pair.json">l20-fig6-lfm2-govreport-compat-05-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic.json">l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json">l20-fig6-lfm2-govreport-cu130-layer05-07-pair</a></td></tr>
-<tr><td>fig6-gemma3n-e2b-sharegpt<br><b>待运行</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：8287.35<br>infergen_vllm：8403.61<br>ratio：1.014<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a></td></tr>
-<tr><td>fig6-gemma3n-e2b-humaneval<br><b>有失败回执</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：4692.78<br>infergen_vllm：4657.52<br>ratio：0.9925<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>Pod preempted before image pull completed; no model or timing evidence.<br>Pod preempted before image pull completed; no model or timing evidence.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json">l20-fig6-gemma3n-humaneval-cu130-01-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-gemma3n-humaneval-01-cu130-interruption.json">l20-gemma3n-humaneval-01-cu130-interruption</a></td></tr>
-<tr><td>fig6-gemma3n-e2b-govreport<br><b>待运行</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：168.84<br>infergen_vllm：177.49<br>ratio：1.0512<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a></td></tr>
+<tr><td>fig6-gemma3n-e2b-sharegpt<br><b>排队</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：8287.35<br>infergen_vllm：8403.61<br>ratio：1.014<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.<br>目标栈尝试：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a></td></tr>
+<tr><td>fig6-gemma3n-e2b-humaneval<br><b>排队</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：4692.78<br>infergen_vllm：4657.52<br>ratio：0.9925<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>Pod preempted before image pull completed; no model or timing evidence.<br>Pod preempted before image pull completed; no model or timing evidence.<br>目标栈尝试：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json">l20-fig6-gemma3n-humaneval-cu130-01-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-gemma3n-humaneval-01-cu130-interruption.json">l20-gemma3n-humaneval-01-cu130-interruption</a></td></tr>
+<tr><td>fig6-gemma3n-e2b-govreport<br><b>排队</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：168.84<br>infergen_vllm：177.49<br>ratio：1.0512<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.<br>目标栈尝试：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a></td></tr>
 </tbody></table></div>
 <h3>P2</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
@@ -6743,11 +6743,150 @@
   ],
   &quot;compatibility_cross_framework_proxies&quot;: []
 }</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Three target-stack timing repeats per arm reproduce the author cross-framework proxy. Strict within-vLLM kernel-only ablation remains unmeasured.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json">l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair</a></td></tr>
-<tr><td>fig11ab-l20-extension-qwen3-8b-govreport<br><b>待运行</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.</td></tr>
+<tr><td>fig11ab-l20-extension-qwen3-8b-govreport<br><b>排队</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.<br>目标栈尝试：排队</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-rtx-5090<br><b>本次未测</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-5090.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-a100-80-gb<br><b>本次未测</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-h200<br><b>本次未测</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-H200.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
-<tr><td>fig11cd-qwen3-8b-sharegpt-vllm<br><b>待运行</b></td><td>ratio：0.99<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：0.9965<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-8B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
+<tr><td>fig11cd-qwen3-8b-sharegpt-vllm<br><b>部分完成</b></td><td>ratio：0.99<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：0.9965<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-8B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;same_runs_as_figure6&quot;: &quot;fig6-qwen3-8b-sharegpt&quot;,
+  &quot;target_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;Qwen3-8B&quot;,
+      &quot;workload&quot;: &quot;sharegpt&quot;,
+      &quot;environment&quot;: &quot;target&quot;,
+      &quot;matched_pair_ratio&quot;: 0.9983471720994825,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 256,
+        &quot;first_token_matches&quot;: 252,
+        &quot;exact_sequence_matches&quot;: 28,
+        &quot;mean_prefix_match_ratio&quot;: 0.252151,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.12.16&quot;,
+        &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+        &quot;cuda_build&quot;: &quot;13.0&quot;,
+        &quot;transformers&quot;: &quot;5.22.2&quot;,
+        &quot;vllm&quot;: &quot;0.34.0&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02&quot;,
+      &quot;model_revision&quot;: &quot;b968826d9c46dd6066d109eabc6255188de91218&quot;,
+      &quot;project_sha&quot;: &quot;4577361e2c7da271b62facd6e4a25e0fbe36aa24&quot;,
+      &quot;workload_sha256&quot;: &quot;1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c&quot;,
+      &quot;patches&quot;: {
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          63.7745,
+          64.0944,
+          64.3387
+        ],
+        &quot;round_out_tokens&quot;: [
+          131072,
+          131072,
+          131072
+        ],
+        &quot;round_tok_s&quot;: [
+          2055.24,
+          2044.98,
+          2037.22
+        ],
+        &quot;median_tok_s&quot;: 2044.98,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241&quot;,
+        &quot;input_tokens&quot;: 102925,
+        &quot;load_s&quot;: 46.737
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          63.8688,
+          64.2008,
+          64.3705
+        ],
+        &quot;round_out_tokens&quot;: [
+          131072,
+          131072,
+          131072
+        ],
+        &quot;round_tok_s&quot;: [
+          2052.21,
+          2041.6,
+          2036.21
+        ],
+        &quot;median_tok_s&quot;: 2041.6,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241&quot;,
+        &quot;input_tokens&quot;: 102925,
+        &quot;load_s&quot;: 75.17,
+        &quot;emit_s&quot;: 11.721,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 0
+      },
+      &quot;independent_input_audit&quot;: {
+        &quot;sha256&quot;: &quot;8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e&quot;,
+        &quot;prompt_token_sha256&quot;: &quot;cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241&quot;
+      },
+      &quot;private_evidence_sha256&quot;: {
+        &quot;summary&quot;: &quot;f7c625312c4a8d67fb01a825ff4a334c2f318769ba8d0e50dfa05223fcb94d75&quot;,
+        &quot;native&quot;: &quot;6c336ec00cc46d6f9af91bbf2989a5bd994c5c4850b81f881665fb2bb03efee1&quot;,
+        &quot;infergen&quot;: &quot;06a43181350e23bb0d73418d1e683e674c5fd67a2634a2b206672a9e7d92e02c&quot;,
+        &quot;native_toks&quot;: &quot;71327dc07f6e87912ca21ff7325391122ea29c7012a70a4015c9800454177065&quot;,
+        &quot;infergen_toks&quot;: &quot;9c640ae516f7b660a6b11fc21c129eabbd8e39e9cd8579af80e999a16d67f321&quot;
+      },
+      &quot;launcher_sha256&quot;: &quot;b5c964300e0b096c305c425af4fe93dd60d4d2142d53984a9885b650e145a068&quot;,
+      &quot;terminal&quot;: {
+        &quot;platform_state&quot;: &quot;done&quot;,
+        &quot;start_at_utc&quot;: &quot;2026-12-30T05:41:51.000Z&quot;,
+        &quot;stop_at_utc&quot;: &quot;2026-12-30T06:01:22.000Z&quot;,
+        &quot;business_exit&quot;: 0,
+        &quot;private_stdout_sha256&quot;: &quot;afa53643db11f7c033cac72eba7a66ef802ab394d453f96e3223e43aee107259&quot;
+      },
+      &quot;observed_work&quot;: {
+        &quot;native_batch_median_s&quot;: 64.0944,
+        &quot;generated_batch_median_s&quot;: 64.2008,
+        &quot;generated_batch_wall_change_pct&quot;: 0.16600514241496,
+        &quot;native_median_output_tokens&quot;: 131072,
+        &quot;generated_median_output_tokens&quot;: 131072,
+        &quot;generated_output_count_change_pct&quot;: 0.0,
+        &quot;native_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;generated_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;scope&quot;: &quot;Independent medians and token-count stability, not token equality or a fixed-output latency comparison.&quot;
+      },
+      &quot;ratio_delta_vs_paper_pct&quot;: 0.84,
+      &quot;ratio_delta_vs_author_pct&quot;: 0.19
+    }
+  ],
+  &quot;compatibility_stack_pairs&quot;: []
+}</pre></details></td><td>The author Figure 11 vLLM row uses the corresponding Figure 6 protocol. Linked independent L20 measurements are the same runs, never a second hardware measurement.<br>Uses the same L20 runs as the corresponding Figure 6 author-protocol comparison; not an additional run or original RTX 5090 hardware.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json">l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair</a></td></tr>
 <tr><td>fig11cd-qwen3-8b-govreport-vllm<br><b>待运行</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：0.9999<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-8B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11cd-qwen3-8b-sharegpt-sglang<br><b>待运行</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_tok_s：3702.01<br>infergen_tok_s：3697.47<br>ratio：0.9987736391851992<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-sglang-native.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-sglang-infergen.json">作者来源 2</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-cu130-image-02-diagnostic.json">sglang-cu130-image-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-linux-offline-plugin-02.json">sglang-linux-offline-plugin-02</a></td></tr>
 <tr><td>fig11cd-qwen3-8b-govreport-sglang<br><b>待运行</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_tok_s：179.77<br>infergen_tok_s：179.73<br>ratio：0.9997774934638703<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-sglang-native.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-sglang-infergen.json">作者来源 2</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-cu130-image-02-diagnostic.json">sglang-cu130-image-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-linux-offline-plugin-02.json">sglang-linux-offline-plugin-02</a></td></tr>
@@ -6841,12 +6980,545 @@
     }
   ]
 }</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Author cross-framework proxy measured; strict within-engine ablation not measured.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig8cd-proxy-compat-01-pair.json">l20-lfm2-fig8cd-proxy-compat-01-pair</a></td></tr>
-<tr><td>fig11ab-l20-extension-lfm2-2.6b-govreport<br><b>待运行</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.</td></tr>
+<tr><td>fig11ab-l20-extension-lfm2-2.6b-govreport<br><b>排队</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.<br>目标栈尝试：排队</td></tr>
 <tr><td>fig11ab-original-lfm2-2.6b-govreport-rtx-5090<br><b>本次未测</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-5090.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-lfm2-2.6b-govreport-a100-80-gb<br><b>本次未测</b></td><td>ratio：1.04<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-lfm2-2.6b-govreport-h200<br><b>本次未测</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-H200.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
-<tr><td>fig11cd-lfm2-2.6b-sharegpt-vllm<br><b>待运行</b></td><td>ratio：0.97<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：1.0136<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/LFM2-2.6B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
-<tr><td>fig11cd-lfm2-2.6b-govreport-vllm<br><b>待运行</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：1.0222<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/LFM2-2.6B.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
+<tr><td>fig11cd-lfm2-2.6b-sharegpt-vllm<br><b>部分完成</b></td><td>ratio：0.97<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：1.0136<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/LFM2-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;same_runs_as_figure6&quot;: &quot;fig6-lfm2-2.6b-sharegpt&quot;,
+  &quot;target_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;LFM2-2.6B&quot;,
+      &quot;workload&quot;: &quot;sharegpt&quot;,
+      &quot;environment&quot;: &quot;target&quot;,
+      &quot;matched_pair_ratio&quot;: 1.0017800479839023,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 256,
+        &quot;first_token_matches&quot;: 254,
+        &quot;exact_sequence_matches&quot;: 49,
+        &quot;mean_prefix_match_ratio&quot;: 0.351282,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.12.16&quot;,
+        &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+        &quot;cuda_build&quot;: &quot;13.0&quot;,
+        &quot;transformers&quot;: &quot;5.22.2&quot;,
+        &quot;vllm&quot;: &quot;0.34.0&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig6-lfm2-sharegpt-cu130-layer05-06&quot;,
+      &quot;model_revision&quot;: &quot;36ed799f7024ef169ba92ffe184821835e15cc66&quot;,
+      &quot;project_sha&quot;: &quot;62e09412bfd785d48fdc8f24c30e746b52c16696&quot;,
+      &quot;workload_sha256&quot;: &quot;1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a&quot;,
+      &quot;patches&quot;: {
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          17.9382,
+          17.8697,
+          17.9236
+        ],
+        &quot;round_out_tokens&quot;: [
+          104301,
+          104196,
+          104196
+        ],
+        &quot;round_tok_s&quot;: [
+          5814.45,
+          5830.87,
+          5813.33
+        ],
+        &quot;median_tok_s&quot;: 5814.45,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501&quot;,
+        &quot;input_tokens&quot;: 106713,
+        &quot;load_s&quot;: 36.587
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          18.5594,
+          17.724,
+          17.8025
+        ],
+        &quot;round_out_tokens&quot;: [
+          103696,
+          103696,
+          103696
+        ],
+        &quot;round_tok_s&quot;: [
+          5587.25,
+          5850.6,
+          5824.8
+        ],
+        &quot;median_tok_s&quot;: 5824.8,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501&quot;,
+        &quot;input_tokens&quot;: 106713,
+        &quot;load_s&quot;: 49.976,
+        &quot;emit_s&quot;: 8.856,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 0
+      },
+      &quot;private_evidence_sha256&quot;: {
+        &quot;summary&quot;: &quot;477ce5d432c1e30fe317ab932b2ef4ee2afd1f7871ad27b869415bd49d6ff8ed&quot;,
+        &quot;native&quot;: &quot;703a2ff22d34412ff13a1ffe185100928efd9fa751c5e19d943d5191f9db5bc5&quot;,
+        &quot;infergen&quot;: &quot;c36d7fca5d667b46b2357a4bfb6db4bc0fe72f454004e6c83fc538e9fd7b9905&quot;,
+        &quot;native_toks&quot;: &quot;dcbe2b58e35b6e461a428953302e45a76e934832a1aaab6f4c07ebd99670e23f&quot;,
+        &quot;infergen_toks&quot;: &quot;939ab5d8c8343d531bfe0df21a2659da2924cded8137a59b3306c03f72ecaf54&quot;
+      },
+      &quot;observed_work&quot;: {
+        &quot;native_batch_median_s&quot;: 17.9236,
+        &quot;generated_batch_median_s&quot;: 17.8025,
+        &quot;generated_batch_wall_change_pct&quot;: -0.6756455176415543,
+        &quot;native_median_output_tokens&quot;: 104196,
+        &quot;generated_median_output_tokens&quot;: 103696,
+        &quot;generated_output_count_change_pct&quot;: -0.47986487005259315,
+        &quot;native_output_count_constant_across_timed_rounds&quot;: false,
+        &quot;generated_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;scope&quot;: &quot;Independent medians and token-count stability, not token equality or a fixed-output latency comparison.&quot;
+      },
+      &quot;ratio_delta_vs_paper_pct&quot;: 3.28,
+      &quot;ratio_delta_vs_author_pct&quot;: -1.17
+    }
+  ],
+  &quot;compatibility_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-lfm2-sharegpt-compat-08-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;LFM2-2.6B&quot;,
+      &quot;workload&quot;: &quot;sharegpt&quot;,
+      &quot;environment&quot;: &quot;compatibility&quot;,
+      &quot;matched_pair_ratio&quot;: 0.9927385438233869,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 256,
+        &quot;first_token_matches&quot;: 250,
+        &quot;exact_sequence_matches&quot;: 45,
+        &quot;mean_prefix_match_ratio&quot;: 0.328304,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.11.2&quot;,
+        &quot;torch&quot;: &quot;2.11.0+cu128&quot;,
+        &quot;cuda_build&quot;: &quot;12.8&quot;,
+        &quot;transformers&quot;: &quot;5.9.0&quot;,
+        &quot;vllm&quot;: &quot;0.26.1.dev0+g568afb3a1.d20260824&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig6-lfm2-sharegpt-compat-08&quot;,
+      &quot;model_revision&quot;: &quot;36ed799f7024ef169ba92ffe184821835e15cc66&quot;,
+      &quot;project_sha&quot;: &quot;c7ab123462c1a8ed158cdb1f3607bf4f9eb31254&quot;,
+      &quot;workload_sha256&quot;: &quot;1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a&quot;,
+      &quot;patches&quot;: {
+        &quot;py311-region-dataclass.patch&quot;: &quot;b3b65561529a80ff9d63b66ba9f7b39d113651f2cf4447d200486e564a32f27a&quot;,
+        &quot;vllm-short-conv-shape-abi.patch&quot;: &quot;f738a76b2ee08acefc1d09ac28a3722afb33074712812bcb267e6b84b480626f&quot;,
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          17.9833,
+          18.0272,
+          18.031
+        ],
+        &quot;round_out_tokens&quot;: [
+          102752,
+          104318,
+          102752
+        ],
+        &quot;round_tok_s&quot;: [
+          5713.73,
+          5786.7,
+          5698.64
+        ],
+        &quot;median_tok_s&quot;: 5713.73,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501&quot;,
+        &quot;input_tokens&quot;: 106713,
+        &quot;load_s&quot;: 37.152
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 256,
+        &quot;max_out&quot;: 512,
+        &quot;round_wall_s&quot;: [
+          19.1504,
+          18.2341,
+          17.9228
+        ],
+        &quot;round_out_tokens&quot;: [
+          104242,
+          103428,
+          104242
+        ],
+        &quot;round_tok_s&quot;: [
+          5443.33,
+          5672.24,
+          5816.17
+        ],
+        &quot;median_tok_s&quot;: 5672.24,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501&quot;,
+        &quot;input_tokens&quot;: 106713,
+        &quot;load_s&quot;: 43.979,
+        &quot;emit_s&quot;: 8.883,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 0
+      },
+      &quot;started_utc&quot;: &quot;2026-12-25T05:39:59.000Z&quot;,
+      &quot;finished_utc&quot;: &quot;2026-12-25T05:50:25.000Z&quot;,
+      &quot;private_evidence_sha256&quot;: {
+        &quot;summary&quot;: &quot;e1a8c9493181c9caf1eb0b9d5fcb8b375297207e7afe27d09c4df1362bc9cf6c&quot;,
+        &quot;native&quot;: &quot;a6373e6aecff5dd70a4bbcbc00ffb264b27b3df79a15db7635f6d6a7599b5353&quot;,
+        &quot;infergen&quot;: &quot;4db60f11d134589002f322e7d9eca2e16fc186e4f82551b4556c717841952b7e&quot;,
+        &quot;native_toks&quot;: &quot;782dfb928ecc4b19e7e6d6c70741e3193623bde9d4d4f13672dd65a07ce7f7be&quot;,
+        &quot;infergen_toks&quot;: &quot;45ebade41e0ca75da2ebdbd30630c04a2f2344bffabf3ee0bc69a881d4e47a5e&quot;
+      },
+      &quot;observed_work&quot;: {
+        &quot;native_batch_median_s&quot;: 18.0272,
+        &quot;generated_batch_median_s&quot;: 18.2341,
+        &quot;generated_batch_wall_change_pct&quot;: 1.1477101269193213,
+        &quot;native_median_output_tokens&quot;: 102752,
+        &quot;generated_median_output_tokens&quot;: 104242,
+        &quot;generated_output_count_change_pct&quot;: 1.4500934288383727,
+        &quot;native_output_count_constant_across_timed_rounds&quot;: false,
+        &quot;generated_output_count_constant_across_timed_rounds&quot;: false,
+        &quot;scope&quot;: &quot;Independent medians and token-count stability, not token equality or a fixed-output latency comparison.&quot;
+      },
+      &quot;ratio_delta_vs_paper_pct&quot;: 2.34,
+      &quot;ratio_delta_vs_author_pct&quot;: -2.06
+    }
+  ]
+}</pre></details></td><td>The author Figure 11 vLLM row uses the corresponding Figure 6 protocol. Linked independent L20 measurements are the same runs, never a second hardware measurement.<br>Uses the same L20 runs as the corresponding Figure 6 author-protocol comparison; not an additional run or original RTX 5090 hardware.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-compat-08-pair.json">l20-fig6-lfm2-sharegpt-compat-08-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair.json">l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair</a></td></tr>
+<tr><td>fig11cd-lfm2-2.6b-govreport-vllm<br><b>部分完成</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：1.0222<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/LFM2-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;same_runs_as_figure6&quot;: &quot;fig6-lfm2-2.6b-govreport&quot;,
+  &quot;target_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;LFM2-2.6B&quot;,
+      &quot;workload&quot;: &quot;govreport&quot;,
+      &quot;environment&quot;: &quot;target&quot;,
+      &quot;matched_pair_ratio&quot;: 0.9991483321504613,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 64,
+        &quot;first_token_matches&quot;: 64,
+        &quot;exact_sequence_matches&quot;: 30,
+        &quot;mean_prefix_match_ratio&quot;: 0.613293,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.12.16&quot;,
+        &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+        &quot;cuda_build&quot;: &quot;13.0&quot;,
+        &quot;transformers&quot;: &quot;5.22.2&quot;,
+        &quot;vllm&quot;: &quot;0.34.0&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig6-lfm2-govreport-cu130-layer05-07&quot;,
+      &quot;model_revision&quot;: &quot;36ed799f7024ef169ba92ffe184821835e15cc66&quot;,
+      &quot;project_sha&quot;: &quot;4577361e2c7da271b62facd6e4a25e0fbe36aa24&quot;,
+      &quot;workload_sha256&quot;: &quot;359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a&quot;,
+      &quot;patches&quot;: {
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          39.9329,
+          40.369,
+          40.6068
+        ],
+        &quot;round_out_tokens&quot;: [
+          11376,
+          11376,
+          11376
+        ],
+        &quot;round_tok_s&quot;: [
+          284.88,
+          281.8,
+          280.15
+        ],
+        &quot;median_tok_s&quot;: 281.8,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;,
+        &quot;input_tokens&quot;: 603828,
+        &quot;load_s&quot;: 33.307
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          39.7797,
+          40.1373,
+          40.3233
+        ],
+        &quot;round_out_tokens&quot;: [
+          11301,
+          11301,
+          11301
+        ],
+        &quot;round_tok_s&quot;: [
+          284.09,
+          281.56,
+          280.26
+        ],
+        &quot;median_tok_s&quot;: 281.56,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;,
+        &quot;input_tokens&quot;: 603828,
+        &quot;load_s&quot;: 46.226,
+        &quot;emit_s&quot;: 8.678,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 0
+      },
+      &quot;independent_input_audit&quot;: {
+        &quot;sha256&quot;: &quot;8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e&quot;,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;
+      },
+      &quot;private_evidence_sha256&quot;: {
+        &quot;summary&quot;: &quot;c9eab7e0af3aecb4002ef90395ce1ae7c70b973710e47fc4cd4629eb02367d23&quot;,
+        &quot;native&quot;: &quot;39103cf10dd3e208c4acdce8c140d369a9e693806f3b415d61e81f6335c64629&quot;,
+        &quot;infergen&quot;: &quot;54397fc0e361ab864717703f1024196fafdb62327886f1df1be67a1a114820b8&quot;,
+        &quot;native_toks&quot;: &quot;ed063ca7f75c83ee6655a153f30410efd8f379d200ffdc73cfb8f96356f9a94c&quot;,
+        &quot;infergen_toks&quot;: &quot;6fcbce8d47012795f8e008a8d1cfaf9c0f8045084d6714172dc094a57bdc80e3&quot;
+      },
+      &quot;terminal&quot;: {
+        &quot;platform_state&quot;: &quot;done&quot;,
+        &quot;start_at_utc&quot;: &quot;2026-12-30T05:41:56.000Z&quot;,
+        &quot;stop_at_utc&quot;: &quot;2026-12-30T05:57:21.000Z&quot;,
+        &quot;business_exit&quot;: 0,
+        &quot;private_stdout_sha256&quot;: &quot;a8c3d6b05db22b7f90d9d8b54dafb53f044c45eb1f06af6e037cbed6b37ecf0b&quot;
+      },
+      &quot;launcher_sha256&quot;: &quot;2b81d276c6c93ae20448dcc8a343b301294ae82a2a4b4c4e07c1e4c369805ea6&quot;,
+      &quot;observed_work&quot;: {
+        &quot;native_batch_median_s&quot;: 40.369,
+        &quot;generated_batch_median_s&quot;: 40.1373,
+        &quot;generated_batch_wall_change_pct&quot;: -0.5739552627015643,
+        &quot;native_median_output_tokens&quot;: 11376,
+        &quot;generated_median_output_tokens&quot;: 11301,
+        &quot;generated_output_count_change_pct&quot;: -0.659282700421937,
+        &quot;native_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;generated_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;scope&quot;: &quot;Independent medians and token-count stability, not token equality or a fixed-output latency comparison.&quot;
+      },
+      &quot;ratio_delta_vs_paper_pct&quot;: 1.95,
+      &quot;ratio_delta_vs_author_pct&quot;: -2.26
+    }
+  ],
+  &quot;compatibility_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-lfm2-govreport-compat-05-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;LFM2-2.6B&quot;,
+      &quot;workload&quot;: &quot;govreport&quot;,
+      &quot;environment&quot;: &quot;compatibility&quot;,
+      &quot;matched_pair_ratio&quot;: 0.9863834800083154,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 64,
+        &quot;first_token_matches&quot;: 62,
+        &quot;exact_sequence_matches&quot;: 27,
+        &quot;mean_prefix_match_ratio&quot;: 0.577597,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.11.2&quot;,
+        &quot;torch&quot;: &quot;2.11.0+cu128&quot;,
+        &quot;cuda_build&quot;: &quot;12.8&quot;,
+        &quot;transformers&quot;: &quot;5.9.0&quot;,
+        &quot;vllm&quot;: &quot;0.26.1.dev0+g568afb3a1.d20260824.cu128&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig6-lfm2-govreport-compat-05&quot;,
+      &quot;model_revision&quot;: &quot;36ed799f7024ef169ba92ffe184821835e15cc66&quot;,
+      &quot;project_sha&quot;: &quot;c7ab123462c1a8ed158cdb1f3607bf4f9eb31254&quot;,
+      &quot;workload_sha256&quot;: &quot;359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a&quot;,
+      &quot;patches&quot;: {
+        &quot;py311-region-dataclass.patch&quot;: &quot;b3b65561529a80ff9d63b66ba9f7b39d113651f2cf4447d200486e564a32f27a&quot;,
+        &quot;vllm-short-conv-shape-abi.patch&quot;: &quot;f738a76b2ee08acefc1d09ac28a3722afb33074712812bcb267e6b84b480626f&quot;,
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          39.4138,
+          39.734,
+          39.9221
+        ],
+        &quot;round_out_tokens&quot;: [
+          11468,
+          11468,
+          11468
+        ],
+        &quot;round_tok_s&quot;: [
+          290.96,
+          288.62,
+          287.26
+        ],
+        &quot;median_tok_s&quot;: 288.62,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;,
+        &quot;input_tokens&quot;: 603828,
+        &quot;load_s&quot;: 38.481
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          39.2776,
+          39.4085,
+          39.5198
+        ],
+        &quot;round_out_tokens&quot;: [
+          11219,
+          11219,
+          11219
+        ],
+        &quot;round_tok_s&quot;: [
+          285.63,
+          284.69,
+          283.88
+        ],
+        &quot;median_tok_s&quot;: 284.69,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;,
+        &quot;input_tokens&quot;: 603828,
+        &quot;load_s&quot;: 45.843,
+        &quot;emit_s&quot;: 9.249,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 0
+      },
+      &quot;started_utc&quot;: &quot;2026-12-25T04:40:17.000Z&quot;,
+      &quot;finished_utc&quot;: &quot;2026-12-25T04:51:48.000Z&quot;,
+      &quot;triton&quot;: &quot;3.6.0&quot;,
+      &quot;gpu_memory_total_mib&quot;: 46068,
+      &quot;flashinfer_python_and_cubin&quot;: &quot;0.6.6&quot;,
+      &quot;model_weights_sha256&quot;: &quot;15ee648709c5d878c254882ae9539ea8c7b2ea8b863a686b60a7feb76a117b5b&quot;,
+      &quot;arm_round_wall_s_scope&quot;: &quot;same worker, sequential distinct processes, one warmup plus three measured rounds; prefix reset acknowledged 4/4 per arm&quot;,
+      &quot;warnings&quot;: [
+        &quot;Per-arm peak GPU memory and peak host RSS were not measured.&quot;,
+        &quot;Generated output token count differs under EOS stopping; report throughput and wall time together.&quot;
+      ],
+      &quot;first_round_divergence&quot;: {
+        &quot;nonidentical_requests&quot;: 37,
+        &quot;median_matching_leading_tokens_on_mismatches&quot;: 30,
+        &quot;only_length_differs&quot;: 0,
+        &quot;generated_length_relative_to_native&quot;: {
+          &quot;same&quot;: 54,
+          &quot;shorter&quot;: 7,
+          &quot;longer&quot;: 3
+        },
+        &quot;both_at_max_output&quot;: 37
+      },
+      &quot;observed_work&quot;: {
+        &quot;native_batch_median_s&quot;: 39.734,
+        &quot;generated_batch_median_s&quot;: 39.4085,
+        &quot;generated_batch_wall_change_pct&quot;: -0.8191976644687293,
+        &quot;native_median_output_tokens&quot;: 11468,
+        &quot;generated_median_output_tokens&quot;: 11219,
+        &quot;generated_output_count_change_pct&quot;: -2.1712591559121086,
+        &quot;native_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;generated_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;scope&quot;: &quot;Independent medians and token-count stability, not token equality or a fixed-output latency comparison.&quot;
+      },
+      &quot;ratio_delta_vs_paper_pct&quot;: 0.65,
+      &quot;ratio_delta_vs_author_pct&quot;: -3.5
+    }
+  ]
+}</pre></details></td><td>The author Figure 11 vLLM row uses the corresponding Figure 6 protocol. Linked independent L20 measurements are the same runs, never a second hardware measurement.<br>Uses the same L20 runs as the corresponding Figure 6 author-protocol comparison; not an additional run or original RTX 5090 hardware.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-compat-05-pair.json">l20-fig6-lfm2-govreport-compat-05-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json">l20-fig6-lfm2-govreport-cu130-layer05-07-pair</a></td></tr>
 <tr><td>fig11cd-lfm2-2.6b-sharegpt-sglang<br><b>待运行</b></td><td>ratio：1.18<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_tok_s：11452.0<br>infergen_tok_s：11460.6<br>ratio：1.0007509605309117<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-sglang-native.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-sglang-infergen.json">作者来源 2</a></td><td>—</td><td>The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings.<br>The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-cu130-image-02-diagnostic.json">sglang-cu130-image-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-linux-offline-plugin-02.json">sglang-linux-offline-plugin-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json">l20-sglang-lfm2-offline-smoke-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-sglang-lfm2-offline-smoke-02-interrupted.json">l20-sglang-lfm2-offline-smoke-02-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json">l20-sglang-lfm2-offline-smoke-02-cu130-interruption</a></td></tr>
 <tr><td>fig11cd-lfm2-2.6b-govreport-sglang<br><b>待运行</b></td><td>ratio：1.09<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_tok_s：563.59<br>infergen_tok_s：561.75<br>ratio：0.9967352153160985<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-sglang-native.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-sglang-infergen.json">作者来源 2</a></td><td>—</td><td>The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings.<br>The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-cu130-image-02-diagnostic.json">sglang-cu130-image-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/sglang-linux-offline-plugin-02.json">sglang-linux-offline-plugin-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json">l20-sglang-lfm2-offline-smoke-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-sglang-lfm2-offline-smoke-02-interrupted.json">l20-sglang-lfm2-offline-smoke-02-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json">l20-sglang-lfm2-offline-smoke-02-cu130-interruption</a></td></tr>
 <tr><td>fig11cd-lfm2-2.6b-sharegpt-transformers<br><b>待运行</b></td><td>ratio：0.93<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_tok_s：153.31<br>infergen_tok_s：142.22<br>ratio：0.9276629052247081<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-hf-native.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-hf-infergen-sdpa.json">作者来源 2</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>

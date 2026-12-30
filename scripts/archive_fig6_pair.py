@@ -80,7 +80,8 @@ def capture(summary, workers, tokens, meta, workload):
     need(HEX40.fullmatch(meta['project_sha']) and HEX40.fullmatch(meta['model_revision']) and
          HEX64.fullmatch(meta['workload_sha256']) and HEX64.fullmatch(meta['checkpoint_manifest_sha256']),
          'missing version or data hashes')
-    need(valid_label(meta['run_id']) and meta['run_id'].startswith('l20-fig6-'), 'use a public experiment ID')
+    prefix = 'l20-fig11ab-' if meta.get('figure11_l20_kv_budget_bytes') is not None else 'l20-fig6-'
+    need(valid_label(meta['run_id']) and meta['run_id'].startswith(prefix), 'use a public experiment ID for the correct protocol')
     versions = {key: meta['versions'][key] for key in ('python','torch','cuda_build','transformers','vllm','driver')}
     need(all(valid_label(v) for v in versions.values()), 'invalid version field')
     scope = meta['environment']
@@ -94,7 +95,12 @@ def capture(summary, workers, tokens, meta, workload):
         gpu_memory_utilization=.90, greedy=True, eos_stopping=True, cuda_graph=True, chunked_prefill=True,
         prefix_caching=True, allow_unverified_numerics=False)
     need(all(type(config[k]) is type(v) and config[k] == v for k,v in expected.items()), 'parameters differ from Figure 6 protocol')
-    need(summary.get('kv_cache_memory_bytes') is None and summary.get('gpu_memory_utilization') == .9 and
+    fixed_kv = meta.get('figure11_l20_kv_budget_bytes')
+    if fixed_kv is not None:
+        need(type(fixed_kv) is int and fixed_kv == 8 * 2**30 and tp == 1 and workload == 'govreport'
+             and model in ('Qwen3-8B', 'LFM2-2.6B') and scope == 'target', 'wrong Figure 11 L20 extension protocol')
+        config['figure11_l20_kv_budget_bytes'] = fixed_kv
+    need(summary.get('kv_cache_memory_bytes') == fixed_kv and summary.get('gpu_memory_utilization') == .9 and
          summary.get('compile_model') is True, 'summary shows a different resource or compile policy')
     patches = meta['patches']
     need(isinstance(patches, dict) and all(valid_label(k) and k.endswith('.patch') and HEX64.fullmatch(v)

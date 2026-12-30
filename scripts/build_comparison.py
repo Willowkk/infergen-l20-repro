@@ -80,8 +80,8 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 x=json.loads((project/rel).read_text())
                 if (x['upstream_sha'], x['model'], x['workload'], x['source']) != (BASE,m,w,'independent_measurement'):
                     raise ValueError(f'Figure 6 pair does not match registry: {rel}')
-                if x['run_id'] in pair_runs or x['same_worker_verified'] is not True or x['pod_exit_code'] != 0:
-                    raise ValueError(f'Duplicate or invalid Figure 6 pair: {rel}')
+                if x['run_id'] in pair_runs or x['same_worker_verified'] is not True or x['pod_exit_code'] != 0 or 'figure11_l20_kv_budget_bytes' in x['configuration']:
+                    raise ValueError(f'Duplicate, invalid or fixed-budget Figure 6 pair: {rel}')
                 pair_runs.add(x['run_id'])
                 native, generated = (measurement(x[k], *SHAPES[w]) for k in ARMS)
                 ratio = generated['median_tok_s']/native['median_tok_s']
@@ -132,9 +132,12 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         if interrupted:
             if n is None:
                 n={'target_stack_pairs':[],'compatibility_stack_pairs':[]}
-            n['interrupted_compatibility_attempts']=interrupted
+            for scope in pairs:
+                matching = [item for item in interrupted if item['environment'] == scope]
+                if matching:
+                    n[f'interrupted_{scope}_attempts'] = matching
             if not any(pairs.values()):
-                note='A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.'
+                note='A run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result.'
         target_diagnostics=[]
         for rel in row['evidence']:
             if not rel.endswith('-diagnostic.json'):
@@ -311,10 +314,36 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         y=author(f'fig11/{m}-{suffix}.json'); a={'ratio':y.get('ratio_infergen_vs_native',{}).get(w)} if y else None
     elif fig=='fig11ab-l20-extension':
         note='New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.'
+        fixed = []
+        for rel in row['evidence']:
+            if not rel.startswith('results/l20-fig11ab-') or not rel.endswith('-pair.json'):
+                continue
+            from archive_fig6_pair import ARMS, WORKLOADS as SHAPES, measurement
+            x = json.loads((project/rel).read_text())
+            if (x['source'],x['upstream_sha'],x['model'],x['workload'],x['environment'],x['gpus'],
+                x['gpu'],x['same_worker_verified'],x['pod_exit_code'],x['configuration'].get('figure11_l20_kv_budget_bytes')) != (
+                    'independent_measurement',BASE,m,w,'target',1,'NVIDIA L20',True,0,8*2**30):
+                raise ValueError(f'Invalid Figure 11 L20 fixed-KV pair: {rel}')
+            native, generated = (measurement(x[arm], *SHAPES[w]) for arm in ARMS)
+            if (native['prompt_token_sha256'] != generated['prompt_token_sha256'] or not math.isclose(
+                    x['matched_pair_ratio'],generated['median_tok_s']/native['median_tok_s'],rel_tol=1e-10)):
+                raise ValueError(f'Invalid Figure 11 L20 result pairing: {rel}')
+            fixed.append({'evidence':rel,**x})
+        if fixed:
+            n={'target_fixed_8gib_pairs':fixed}
+            note='New hardware point on one L20, not a replacement for 5090, A100 or H200 measurements.'
     elif fig=='fig11cd':
         w,e=w.split('-',1);p={'ratio':P11[m][e][('sharegpt','govreport').index(w)]}
         if e=='vllm':
             y=author(f'fig6/{m}.json'); a={'ratio':y['ratio_infergen_vs_native'][w]}
+            # The authors use these exact Figure 6 runs as the vLLM row of Figure 11(c–d).
+            # Link to the already validated artifacts; do not count them as another run.
+            source = {r['id']:r for r in json.loads((project/'experiments/experiment_registry.json').read_text())['experiments']}
+            src = source[f'fig6-{m.lower()}-{w}']
+            reused = build(src,project,receipts,cpu,retention,fig9,cpu_extended,cpu_remaining)['independent']['values'] or {}
+            if any(reused.get(k) for k in ('target_stack_pairs','compatibility_stack_pairs')):
+                n={'same_runs_as_figure6':src['id'],**{k:reused.get(k,[]) for k in ('target_stack_pairs','compatibility_stack_pairs')}}
+                note='The author Figure 11 vLLM row uses the corresponding Figure 6 protocol. Linked independent L20 measurements are the same runs, never a second hardware measurement.'
         else:
             labels=('sglang-native','sglang-infergen') if e=='sglang' else ('hf-native','hf-infergen-sdpa')
             values=[author(f'fig11/{m}-{n}.json')['workloads'][w]['median_tok_s'] for n in labels]; a={'native_tok_s':values[0],'infergen_tok_s':values[1],'ratio':values[1]/values[0] if values[0] else None}
