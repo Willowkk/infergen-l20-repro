@@ -1,0 +1,12 @@
+{
+  "source": "independent_attempt",
+  "run_id": "l20-fig7-nanogpt41-cu130-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_state": "failed",
+  "reported_pod_status_code": -25535,
+  "pod_stop_time_available": false,
+  "timed_rounds": 0,
+  "verified_bootstrap": false,
+  "diagnosis": "Scheduler recorded Preempted; kubelet recorded image pull canceled. No application output from signed streams or TLS. The corrected launcher was not exercised.",
+  "private_lifecycle_sha256": "66a071b07e10b47d266575985998483a336272d1528f79222e98eb253baaf72a"
+}

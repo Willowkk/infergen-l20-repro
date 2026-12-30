@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Zamba2/GovReport target 352.80→344.62 tok/s, first token 62/64, full sequence 1/64. Figure 6 is now 9 target and 9 distinct of 18. [Receipt](results/l20-fig6-zamba2-govreport-cu130-layer05-02-pair.json). NanoGPT attempt 02 was preempted during image pull; the launcher fix was not exercised. [Lifecycle evidence](results/l20-fig7-nanogpt41-cu130-02-preempted.json).
+
 - Target same-host TP=4 Qwen3-30B-A3B/HumanEval: 2210.62→2213.18 tok/s, first token 164/164, full sequence 24/164, audited 16 weight shards and original four-rank BF16 collective. The distinct Qwen3-8B/ShareGPT target pair measured 2044.98→2041.60 tok/s, full sequence 28/256. [TP4](results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json) · [8B](results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json).
 - Gemma3n 1024 MiB compatibility: shared/independent/native 630.63/636.28/641.64 tok/s (three rounds each); 0.9911× for shared versus independent. 256 MiB was 1.5863× in a separate allocation; the two-budget results do not by themselves isolate the budget as a causal factor. [1024 MiB](results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json).
 - Qwen3.5 ShareGPT target interrupted after three native rounds, median 2487.11 tok/s; generated smoke did not convert into measured rounds. [Exit and native rounds](results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json). Gemma3n HumanEval and Qwen3-8B 2048/8192 attempts submitted separately.

@@ -968,15 +968,16 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Running",
+      "status": "Completed",
       "evidence": [
-        "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json"
+        "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json",
+        "results/l20-fig6-zamba2-govreport-cu130-layer05-02-pair.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-02",
-        "status": "Running"
+        "status": "Completed"
       },
-      "reason": "Same published model/workload protocol at the author's 4096-token limit; pinned source and data now staged by hash before timing."
+      "reason": "Target same L20, three rounds per arm and clean exit; 4096-token author context, exact output agreement 1/64."
     },
     {
       "id": "fig6-lfm2-2.6b-sharegpt",
@@ -1616,13 +1617,14 @@
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
-        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
+        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
+        "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
       ],
       "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-02",
-        "status": "Queued",
-        "scope": "Repaired launcher, same two-arm diagnostic; original terminal attempt 01 preserved."
+        "status": "Failed",
+        "scope": "Preempted during image pull; no launcher or model validation."
       }
     },
     {
@@ -1645,13 +1647,14 @@
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
-        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
+        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
+        "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
       ],
       "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-02",
-        "status": "Queued",
-        "scope": "Repaired launcher, same two-arm diagnostic; original terminal attempt 01 preserved."
+        "status": "Failed",
+        "scope": "Preempted during image pull; no launcher or model validation."
       }
     },
     {
@@ -1674,13 +1677,14 @@
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
-        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
+        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
+        "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
       ],
       "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-02",
-        "status": "Queued",
-        "scope": "Repaired launcher, same two-arm diagnostic; original terminal attempt 01 preserved."
+        "status": "Failed",
+        "scope": "Preempted during image pull; no launcher or model validation."
       }
     },
     {
