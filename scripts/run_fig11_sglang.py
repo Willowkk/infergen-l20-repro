@@ -95,8 +95,8 @@ def run_arm(a):
     assert torch.cuda.device_count() == 1 and torch.cuda.get_device_name(0) == 'NVIDIA L20'
     assert [ep.value for ep in md.entry_points(group='sglang.srt.plugins') if ep.name == 'infergen'] == ['infergen.backends.sglang:register']
     tok = transformers.AutoTokenizer.from_pretrained(a.ckpt)
-    engine = sglang.Engine(model_path=str(a.ckpt), dtype='bfloat16', context_length=16384,
-                           mem_fraction_static=.85, max_running_requests=128)
+    from sglang_prepare_engine import prepared_server_args
+    engine = sglang.Engine(server_args=prepared_server_args(a.ckpt))
     try:
         for workload in a.workloads:
             prompts, cap = load_workload_prompts(workload, tok, max_model_len=16384)

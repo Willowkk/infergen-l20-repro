@@ -36,8 +36,8 @@ def main():
     assert len(plugins) == 1, 'install the pinned upstream distribution into this independent venv'
     x = torch.ones((128,128), device='cuda', dtype=torch.bfloat16)
     assert bool(((x@x)==128).all().item())
-    engine = sglang.Engine(model_path=str(ckpt), dtype='bfloat16', context_length=16384,
-                           mem_fraction_static=.85, max_running_requests=128)
+    from sglang_prepare_engine import prepared_server_args
+    engine = sglang.Engine(server_args=prepared_server_args(ckpt))
     try:
         token = engine.generate('The next number after one is', {'temperature':0, 'max_new_tokens':1})
         assert token['meta_info']['completion_tokens'] == 1

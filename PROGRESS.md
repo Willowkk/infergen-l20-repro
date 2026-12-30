@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- Figure 6 LFM2/GovReport target stack accepted on one L20: 281.80 vs 281.56 tok/s, three rounds per arm and four acknowledged cache resets per arm, exact Pod exit 0. First token 64/64; complete sequence 30/64. This adds a target-stack result, not a new deduplicated point. [Three rounds and output agreement](results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json).
+- An isolated L20 SGLang 0.5.23 run validated the offline wheelhouse, Triton and native one-token generation. Its generated path bypassed the author’s hook when calling Engine with kwargs. The fixed CLI preparation path invoked the AFTER hook once on the designated Linux CPU, retaining all benchmark settings; follow up on L20 before timing. [Diagnostic](results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json).
+
 - All 12 original jobs moved past the earlier no-Worker queue snapshot. Eleven runs progressed to running; NanoGPT #41 target attempt 01 ended with Pod exit 1 after the L20 CUDA gate and input transfer. A staging shell variable caused the exit before either model path. The repaired stage helper passed nounset and missing-input tests and the single-L20 launch received a success precheck, without changing the two-arm author protocol. [Terminal diagnosis](results/l20-fig7-nanogpt41-cu130-01-launch-failure.json).
 
 - Figure 10 observed concurrency: add an untimed scheduler-snapshot mode, separate from the reference throughput test. The designated CPU loaded vLLM 0.34.0's actual OutputProcessor and SchedulerStats; fixture checks preserved the callback and rejected both invalid counts and missing samples. This is not a live scheduler or GPU capacity result. [Interface regression](results/cpu-fig10ab-scheduler-trace-01.json).

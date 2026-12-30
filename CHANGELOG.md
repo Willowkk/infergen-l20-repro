@@ -1,5 +1,7 @@
 # Changelog
 
+- Accepted the LFM2/GovReport target-stack Figure 6 pair; preserved the isolated SGLang plugin-entry failure and verified an argument-hook fix on CPU.
+
 - Archive the first L20 Transformers Figure 11 compatibility pair and record the regional CUDA 13 candidate build success separately from its GPU gate.
 
 ## Unreleased

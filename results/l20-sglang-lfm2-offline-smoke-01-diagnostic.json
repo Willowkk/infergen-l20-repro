@@ -1,0 +1,34 @@
+{
+  "source": "independent_attempt",
+  "run_id": "l20-sglang-lfm2-offline-smoke-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "native": {
+    "mode": "native",
+    "gpu": "NVIDIA L20",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.19.0",
+    "sglang": "0.5.23",
+    "output_tokens": 1,
+    "generated_forward_observed": false
+  },
+  "triton_kernel_validated": true,
+  "generated_forward_observed": false,
+  "failed_gate": "required plugin-status.json not written; output from this path is not verified as generated",
+  "valid_timed_rounds": 0,
+  "diagnosis": "The installed SGLang 0.5.23 Engine kwargs path calls load_plugins but constructs ServerArgs directly, bypassing InferGen’s AFTER hook on prepare_server_args.",
+  "fix": {
+    "helper": "scripts/sglang_prepare_engine.py",
+    "helper_sha256": "3436d633183d8f53a70a098099a09a93a35a5ef29bf98df43aecda6b1b257aa3",
+    "designated_linux_after_hook_probe_calls": 1,
+    "observed_config": {
+      "dtype": "bfloat16",
+      "context_length": 16384,
+      "mem_fraction_static": 0.85,
+      "max_running_requests": 128
+    },
+    "gpu_fix_validated": false
+  },
+  "private_archive_sha256": "9f12763c9182f9348053dee662f65e402e7e89103619fae84b94fd965598fca9"
+}

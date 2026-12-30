@@ -5,12 +5,13 @@
     "registered_points": 18,
     "distinct_accepted_points": 7,
     "target": {
-      "accepted_points": 5,
-      "geomean_denominator": 5,
-      "geomean_ratio": 1.048427421432461,
-      "excluding_author_path_asymmetry_denominator": 4,
-      "excluding_author_path_asymmetry_geomean": 1.001165781691777,
+      "accepted_points": 6,
+      "geomean_denominator": 6,
+      "geomean_ratio": 1.0400486087444778,
+      "excluding_author_path_asymmetry_denominator": 5,
+      "excluding_author_path_asymmetry_geomean": 1.0007619661606706,
       "point_ids": [
+        "fig6-lfm2-2.6b-govreport",
         "fig6-lfm2-2.6b-humaneval",
         "fig6-lfm2-2.6b-sharegpt",
         "fig6-qwen3-8b-humaneval",
@@ -1090,7 +1091,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-512",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1553,7 +1554,7 @@
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -2470,7 +2471,7 @@
     },
     {
       "id": "fig6-qwen3.5-4b-sharegpt",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -2878,7 +2879,7 @@
     },
     {
       "id": "fig6-zamba2-2.7b-govreport",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -3634,7 +3635,7 @@
     },
     {
       "id": "fig6-lfm2-2.6b-govreport",
-      "status": "Partial",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -3656,10 +3657,146 @@
           "results/l20-lfm2-fig6-compat-03-partial.json",
           "results/l20-lfm2-fig6-compat-04-partial.json",
           "results/l20-fig6-lfm2-govreport-compat-05-pair.json",
-          "results/l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic.json"
+          "results/l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic.json",
+          "results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json"
         ],
         "values": {
-          "target_stack_pairs": [],
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "LFM2-2.6B",
+              "workload": "govreport",
+              "environment": "target",
+              "matched_pair_ratio": 0.9991483321504613,
+              "greedy_agreement": {
+                "requests": 64,
+                "first_token_matches": 64,
+                "exact_sequence_matches": 30,
+                "mean_prefix_match_ratio": 0.613293,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 16384,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false
+              },
+              "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cu130",
+                "cuda_build": "13.0",
+                "transformers": "5.22.2",
+                "vllm": "0.34.0",
+                "driver": "535.261.03"
+              },
+              "run_id": "l20-fig6-lfm2-govreport-cu130-layer05-07",
+              "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+              "project_sha": "4577361e2c7da271b62facd6e4a25e0fbe36aa24",
+              "workload_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+              "checkpoint_manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+              "patches": {
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 1,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 64,
+                "max_out": 256,
+                "round_wall_s": [
+                  39.9329,
+                  40.369,
+                  40.6068
+                ],
+                "round_out_tokens": [
+                  11376,
+                  11376,
+                  11376
+                ],
+                "round_tok_s": [
+                  284.88,
+                  281.8,
+                  280.15
+                ],
+                "median_tok_s": 281.8,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01",
+                "input_tokens": 603828,
+                "load_s": 33.307
+              },
+              "infergen_vllm": {
+                "num_prompts": 64,
+                "max_out": 256,
+                "round_wall_s": [
+                  39.7797,
+                  40.1373,
+                  40.3233
+                ],
+                "round_out_tokens": [
+                  11301,
+                  11301,
+                  11301
+                ],
+                "round_tok_s": [
+                  284.09,
+                  281.56,
+                  280.26
+                ],
+                "median_tok_s": 281.56,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01",
+                "input_tokens": 603828,
+                "load_s": 46.226,
+                "emit_s": 8.678,
+                "required_declared_fp32_agreement": false,
+                "required_unused_checkpoint_keys_count": 0
+              },
+              "independent_input_audit": {
+                "sha256": "8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e",
+                "prompt_token_sha256": "e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01"
+              },
+              "private_evidence_sha256": {
+                "summary": "c9eab7e0af3aecb4002ef90395ce1ae7c70b973710e47fc4cd4629eb02367d23",
+                "native": "39103cf10dd3e208c4acdce8c140d369a9e693806f3b415d61e81f6335c64629",
+                "infergen": "54397fc0e361ab864717703f1024196fafdb62327886f1df1be67a1a114820b8",
+                "native_toks": "ed063ca7f75c83ee6655a153f30410efd8f379d200ffdc73cfb8f96356f9a94c",
+                "infergen_toks": "6fcbce8d47012795f8e008a8d1cfaf9c0f8045084d6714172dc094a57bdc80e3"
+              },
+              "terminal": {
+                "platform_state": "done",
+                "start_at_utc": "2026-12-30T05:41:56.000Z",
+                "stop_at_utc": "2026-12-30T05:57:21.000Z",
+                "business_exit": 0,
+                "private_stdout_sha256": "a8c3d6b05db22b7f90d9d8b54dafb53f044c45eb1f06af6e037cbed6b37ecf0b"
+              },
+              "launcher_sha256": "2b81d276c6c93ae20448dcc8a343b301294ae82a2a4b4c4e07c1e4c369805ea6",
+              "observed_work": {
+                "native_batch_median_s": 40.369,
+                "generated_batch_median_s": 40.1373,
+                "generated_batch_wall_change_pct": -0.5739552627015643,
+                "native_median_output_tokens": 11376,
+                "generated_median_output_tokens": 11301,
+                "generated_output_count_change_pct": -0.659282700421937,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
+              "ratio_delta_vs_paper_pct": 1.95,
+              "ratio_delta_vs_author_pct": -2.26
+            }
+          ],
           "compatibility_stack_pairs": [
             {
               "evidence": "results/l20-fig6-lfm2-govreport-compat-05-pair.json",
@@ -3865,7 +4002,7 @@
           ]
         }
       },
-      "interpretation": "Same-worker compatibility measurements only; the target software has not been measured."
+      "interpretation": "Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated."
     },
     {
       "id": "fig6-gemma3n-e2b-sharegpt",
@@ -6789,7 +6926,7 @@
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -6828,7 +6965,7 @@
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b16",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -7394,11 +7531,12 @@
       "independent": {
         "evidence": [
           "results/sglang-cu130-image-02-diagnostic.json",
-          "results/sglang-linux-offline-plugin-02.json"
+          "results/sglang-linux-offline-plugin-02.json",
+          "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json"
         ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result."
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-sglang",
@@ -7423,11 +7561,12 @@
       "independent": {
         "evidence": [
           "results/sglang-cu130-image-02-diagnostic.json",
-          "results/sglang-linux-offline-plugin-02.json"
+          "results/sglang-linux-offline-plugin-02.json",
+          "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json"
         ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result."
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",
