@@ -8536,7 +8536,8 @@
           "results/cpu-fig9-phase-meter-01.json",
           "results/cpu-fig9-lfm2-full-weight-01.json",
           "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
-          "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
+          "results/l20-lfm2-fig9-phase-slots-cu130-01.json",
+          "results/cpu-fig9-lfm2-snapshot-copy-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -9076,6 +9077,25 @@
               5344,
               5344
             ]
+          },
+          "cpu_full_weight_snapshot_helper": {
+            "evidence": "results/cpu-fig9-lfm2-snapshot-copy-01.json",
+            "requests": 4,
+            "complete_sequence_matches": 4,
+            "restored_tokens": 32,
+            "totals": {
+              "capture": {
+                "operations": 18,
+                "tensor_copies": 396,
+                "payload_bytes": 4866048
+              },
+              "restore": {
+                "operations": 1,
+                "tensor_copies": 22,
+                "payload_bytes": 270336
+              }
+            },
+            "scope": "Executed CPU Tensor.copy_ logical payload in the heterogeneous snapshot helper. Not paged KV COW, CUDA traffic, DRAM counters, or storage I/O."
           }
         }
       },

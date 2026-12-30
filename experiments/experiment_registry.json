@@ -1499,7 +1499,8 @@
         "results/cpu-fig9-phase-meter-01.json",
         "results/cpu-fig9-lfm2-full-weight-01.json",
         "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
-        "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
+        "results/l20-lfm2-fig9-phase-slots-cu130-01.json",
+        "results/cpu-fig9-lfm2-snapshot-copy-01.json"
       ],
       "reason": "Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.",
       "active_compatibility_attempt": {

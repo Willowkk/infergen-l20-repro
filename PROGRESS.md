@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Figure 9 full-weight LFM2 CPU diagnostic separated snapshot capture from restore on four real ShareGPT requests. Eighteen captures copied 4,866,048 logical bytes in total; one restore reused 32 prefix tokens and copied 270,336 bytes. All four greedy sequences matched the no-cache arm. The Rust counters reconciled with 396 capture-side and 22 restore-side tensor copies; neither paged KV copy traffic nor GPU/device I/O was measured. [Receipt](results/cpu-fig9-lfm2-snapshot-copy-01.json).
+
 - Figure 6 first-round divergence was independently recomputed from private token files matched to each accepted receipt by SHA-256. All 1,692 nonidentical requests in the 17 target pairs differed at a token within the common output length; none was a strict-prefix-only difference. The separately verified compatibility subset is four pairs, 748 requests, and 543 within-overlap differences; the earlier LFM2 GovReport compatibility pair is not counted in this supplemental audit. This distinguishes token mismatch from length-only differences, not the numerical or implementation cause.
 
 - The NanoGPT CPU FP32 multi-step window diagnostic used both full author transcriptions, five synthetic input lengths and eight greedy output tokens each. The original handwritten path agreed with full-prefix eager in 9/10 cases; the sliding-window fix agreed in 10/10. #85 at 129 input tokens first differed on token eight before the fix. Not a GPU timing or general parity claim. [Receipt](results/cpu-fig7-nanogpt-window-decode-01.json).

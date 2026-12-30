@@ -405,6 +405,24 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 raise ValueError(f'Figure 9 input analysis does not match registry: {rel}')
             n = n or {}
             n['cpu_input_analysis']={'evidence':rel,'scope':x['scope'],**x['workloads'][w]}
+        for rel in row['evidence']:
+            if not rel.endswith('-fig9-lfm2-snapshot-copy-01.json'):
+                continue
+            x=json.loads((project/rel).read_text()); audit=x['snapshot_copy_audit']
+            if (m,w,x['upstream_sha'],x['model'],x['requests'],x['dtype'],x['source'],x['platform']) != (
+                    'LFM2-2.6B','sharegpt_3turn',BASE,'LiquidAI/LFM2-2.6B',4,'BF16','independent_cpu_model_diagnostic','linux'):
+                raise ValueError(f'Invalid Figure 9 CPU copy diagnostic: {rel}')
+            counters=x['rows']['auto_cow']['cache_stats']
+            for kind,count in (('capture',counters['savepoints_sealed']),('restore',counters['cow_restores'])):
+                events=audit['events'][kind]
+                observed={'operations':len(events),**{k:sum(e[k] for e in events) for k in ('tensor_copies','payload_bytes')}}
+                if observed!=audit['totals'][kind] or len(events)!=count or not all(e['payload_bytes']>0 and e['tensor_copies']>0 for e in events):
+                    raise ValueError(f'Inconsistent Fig. 9 snapshot operation tally: {rel}')
+            n=n or {}
+            n['cpu_full_weight_snapshot_helper']={'evidence':rel,'requests':x['requests'],
+                'complete_sequence_matches':x['complete_sequence_matches'],
+                'restored_tokens':x['rows']['auto_cow']['phase_counts']['restored_tokens'],
+                'totals':audit['totals'],'scope':audit['scope']}
     elif fig=='fig10ab':
         b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
         partial=[]

@@ -7802,8 +7802,27 @@
       5344,
       5344
     ]
+  },
+  &quot;cpu_full_weight_snapshot_helper&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig9-lfm2-snapshot-copy-01.json&quot;,
+    &quot;requests&quot;: 4,
+    &quot;complete_sequence_matches&quot;: 4,
+    &quot;restored_tokens&quot;: 32,
+    &quot;totals&quot;: {
+      &quot;capture&quot;: {
+        &quot;operations&quot;: 18,
+        &quot;tensor_copies&quot;: 396,
+        &quot;payload_bytes&quot;: 4866048
+      },
+      &quot;restore&quot;: {
+        &quot;operations&quot;: 1,
+        &quot;tensor_copies&quot;: 22,
+        &quot;payload_bytes&quot;: 270336
+      }
+    },
+    &quot;scope&quot;: &quot;Executed CPU Tensor.copy_ logical payload in the heterogeneous snapshot helper. Not paged KV COW, CUDA traffic, DRAM counters, or storage I/O.&quot;
   }
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br>分段插桩：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-lfm2-full-weight-01.json">cpu-fig9-lfm2-full-weight-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">l20-lfm2-fig9-8gib-cu130-layer05-01-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-phase-slots-cu130-01.json">l20-lfm2-fig9-phase-slots-cu130-01</a></td></tr>
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br>分段插桩：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-lfm2-full-weight-01.json">cpu-fig9-lfm2-full-weight-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">l20-lfm2-fig9-8gib-cu130-layer05-01-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-phase-slots-cu130-01.json">l20-lfm2-fig9-phase-slots-cu130-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-lfm2-snapshot-copy-01.json">cpu-fig9-lfm2-snapshot-copy-01</a></td></tr>
 <tr><td>fig9-lfm2-2.6b-overlap_50<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;requests&quot;: 64,
   &quot;exact_hits&quot;: 0,
