@@ -45,7 +45,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 25 · 部分完成 22 · 待运行 4 · 排队 19 · 有失败回执 3 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 25 · 部分完成 22 · 待运行 4 · 排队 16 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 12/18，吞吐比几何平均 1.0161×（分母 12）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 12/18。两栈不合并计算。</p>
 <p>去掉作者多模态／文本不对称路径后，目标栈几何平均 0.9967×（分母 10）。</p>
 <h3>P0</h3>
@@ -7682,7 +7682,7 @@
 </tbody></table></div>
 <h3>P3</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
-<tr><td>fig7-ouro-2.6b-sharegpt<br><b>排队</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>fig7-ouro-2.6b-sharegpt<br><b>有失败回执</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 26.79
   },
@@ -7713,8 +7713,8 @@
       108381
     ]
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.<br>目标栈尝试：排队</td></tr>
-<tr><td>fig7-ouro-2.6b-humaneval<br><b>排队</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.<br>L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a></td></tr>
+<tr><td>fig7-ouro-2.6b-humaneval<br><b>有失败回执</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 26.79
   },
@@ -7745,8 +7745,8 @@
       31869
     ]
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.<br>目标栈尝试：排队</td></tr>
-<tr><td>fig7-ouro-2.6b-govreport<br><b>排队</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.<br>L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a></td></tr>
+<tr><td>fig7-ouro-2.6b-govreport<br><b>有失败回执</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 0.23
   },
@@ -7772,7 +7772,7 @@
     ],
     &quot;note&quot;: &quot;1 full round (64/64 prompts); stopped before round 2 due to single-run time limit&quot;
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.<br>目标栈尝试：排队</td></tr>
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.<br>L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a></td></tr>
 <tr><td>fig7-nanogpt41-sharegpt<br><b>排队</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 804.23,

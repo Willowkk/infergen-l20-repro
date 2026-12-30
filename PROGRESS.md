@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Ouro Figure 7 attempt 01 passed target L20 CUDA gates but the ModelScope URL returned HTTP 404 (0 of 9 exact files verified, Pod 1, zero inference rounds). The official pinned Hugging Face config returned 200 and matched the manifest in a local check. The full checkpoint is required to match the same manifest in any retry. [Failure evidence](results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json).
+
 - LFM2 Table 1/8192 attempt 04 was interrupted before either timed arm during checkpoint staging (Pod 1). Preserve attempt 03 and the separate compatibility results unchanged. Figure 11 Qwen3-8B/GovReport now references the accepted Figure 6 pair without double-counting it as an independently repeated benchmark.
 
 - Two actual fresh attempts accepted for launch: Gemma3n/HumanEval with the SHA-pinned non-split FX guard in both emission paths, and Qwen3-8B/8192 with the incremental block first and the same three repeats per arm. Earlier failed receipts remain linked; submission is not a measurement.

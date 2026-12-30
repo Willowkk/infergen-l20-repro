@@ -1,0 +1,20 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "schema_version": 1,
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig7-ouro-cu130-01",
+  "model": "Ouro-2.6B",
+  "model_revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "failure_stage": "checkpoint staging",
+  "verified_files": 0,
+  "required_snapshot_files": 9,
+  "model_artifacts_http_status": 404,
+  "download_source": "modelscope",
+  "timed_rounds": 0,
+  "private_terminal_archive_sha256": "dcdfdf6fe7ba4999b572df4d733c97298ab2eccb95f18328e5327a8cbe28e91b",
+  "next_attempt": "Use the official Hugging Face fixed revision. Config download returned 200 and matched its pinned SHA-256 in a local connectivity check; the entire Worker snapshot must still validate."
+}
