@@ -443,6 +443,15 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             if (x['upstream_sha'],x['model'],x['workload'],x['engine'],x['pod_exit_code'],x['same_worker_verified']) != (BASE,m,w,e,0,True):
                 raise ValueError(f'Invalid Figure 11 engine pair: {rel}')
             ratio=x['matched_pair_ratio']
+            if e=='sglang':
+                from archive_fig11_sglang import check_pair
+                check_pair(x,w)
+                if x['environment']!='target' or not math.isclose(ratio,x['throughput_ratio'],rel_tol=1e-12):
+                    raise ValueError(f'Invalid SGLang runtime label or ratio: {rel}')
+                n=n or {}
+                n.setdefault('target_pairs',[]).append({**x,'evidence':rel,'delta_vs_paper_pct':round((ratio/p['ratio']-1)*100,2)})
+                note='Same-worker SGLang using the isolated target stack, confirmed cache resets and actual generated forward; greedy sequence comparison uses the first timed round only.'
+                continue
             for arm in ('native_hf','infergen_hf'):
                 arm_data=x[arm]
                 if len(arm_data['round_tok_s']) != 3 or median(arm_data['round_tok_s']) != arm_data['median_tok_s']:
