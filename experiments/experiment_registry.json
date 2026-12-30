@@ -290,9 +290,10 @@
       "evidence": [
         "results/cpu-ouro-load-probes-01.json",
         "results/cpu-ouro-table5-unmodified-01.json",
-        "results/cpu-ouro-table5-observed-memory-02.json"
+        "results/cpu-ouro-table5-observed-memory-02.json",
+        "results/cpu-table5-ouro-file-backed-01.json"
       ],
-      "reason": "Unmodified loader fails on missing pad_token_id; with the author compatibility loader both FP32 arms crossed the designated CPU host physical-memory safety reserve before timing. No uncapped kernel OOM is claimed."
+      "reason": "Unmodified loader fails on missing pad_token_id; with the author compatibility loader both FP32 arms crossed the designated CPU host safety reserve before timing. A separately labeled file-backed run with the author's Transformers shims and the public 48-layer x 4-loop checkpoint completed three cold timings per arm. It does not lift the original protocol blocker."
     },
     {
       "id": "table5-nanogpt41-cold-compile",

@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Ouro Table 5 file-backed FP32, designated CPU: Native 76.251 / 68.989 / 68.139 s (median 68.989); vLLM codegen 115.598 / 115.777 / 111.140 s (median 115.598). Six fresh workers exited zero without tripping the 1.5 GiB reserve, on the verified public 48-layer × 4-loop checkpoint and using the author's Transformers compatibility shims. Paper 21.4 / 26.2 s; author archive Native unavailable / vLLM 12.304 s. This is a full-weight alternative, not the original RAM-backed timing or a measurement of paging cost. [Receipt](results/cpu-table5-ouro-file-backed-01.json).
+
 - Zamba2 Table 5 file-backed FP32, designated CPU: Native 12.834 / 11.970 / 12.916 s (median 12.834), vLLM codegen 75.487 / 54.520 / 48.064 s (median 54.520). Six cold processes exited zero; the pinned two-shard index and all 121 tied parameter aliases were verified in each process. Paper 6.3 / 12.9 s; author archive 6.287 / 25.315 s. The observed spread does not isolate paging or any compiler phase as the cause; original RAM-backed status is unchanged. [Receipt](results/cpu-table5-zamba2-file-backed-01.json).
 
 - LFM2 Table 5 supplemental file-backed FP32 run finished on the designated CPU: Native 31.885 / 26.864 / 25.957 s (median 26.864), vLLM codegen 25.735 / 25.763 / 25.828 s (median 25.763). All six fresh workers loaded the same complete checkpoint, exited zero and did not trip the unchanged 1.5 GiB reserve. The paper reports 4.6 / 5.4 s; these supplemental timings do not reproduce those values or identify the reason for the gap. The file-backed weights allow reclaimable pages and can make page reads enter the timed region. The original and anonymous-loader failures remain unchanged. [Six-round receipt](results/cpu-table5-lfm2-file-backed-01.json).

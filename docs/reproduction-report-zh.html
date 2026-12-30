@@ -18,6 +18,7 @@
 <section id="compile"><h2>Table 5：CPU 冷编译</h2><p>Batch 1、输入长 16、8 线程，每轮独立子进程与空编译缓存；计时不含模型加载。</p>
 <p><strong>LFM2 独立替代实验：</strong>完整 FP32 参数改用可回收的文件映射页后，Native 三轮为 31.885、26.864、25.957 秒，中位 26.864 秒；vLLM 代码生成三轮为 25.735、25.763、25.828 秒，中位 25.763 秒。六轮都验证了权重并正常退出，未触发原有 1.5 GiB 内存保护线。论文对应 4.6、5.4 秒。文件页可能在计时期间被重新读取，本实验未测页读取量，不能据此解释差距，也不替代原协议的失败记录。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-file-backed-01.json">六轮实测证据</a>。</p>
 <p><strong>Zamba2 独立替代实验：</strong>相同 CPU 和内存保护条件下，完整 FP32 权重映射自两份已验证分片，六轮均核对 121 个参数共享关系并正常退出。Native 三轮 12.834、11.970、12.916 秒（中位 12.834）；vLLM 代码生成 75.487、54.520、48.064 秒（中位 54.520）。论文为 6.3、12.9 秒，作者复跑为 6.287、25.315 秒。不能把波动或与论文的差距直接归因于磁盘读页。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-01.json">六轮实测证据</a>。</p>
+<p><strong>Ouro 独立替代实验：</strong>使用公开的 48 层 × 4 循环模型、完整 FP32 权重文件映射和作者的 Transformers 兼容适配。Native 三轮 76.251、68.989、68.139 秒（中位 68.989）；vLLM 代码生成 115.598、115.777、111.140 秒（中位 115.598）。论文为 21.4、26.2 秒；作者归档没有有效 Native 计时，vLLM 为 12.304 秒。本次确认两侧能在指定 CPU 上完成，而非在相同条件下复现论文的时延。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-ouro-file-backed-01.json">六轮实测证据</a>。</p>
 <div class="scroll"><table><thead><tr><th>模型 / 目标</th><th>论文（秒）</th><th>作者归档（秒）</th><th>本次中位数（秒）</th><th>本次三轮（秒）</th></tr></thead><tbody>
 <tr><td>#41 Native</td><td>3.0</td><td>3.702</td><td><b>4.549</b></td><td class="num">4.628 / 4.524 / 4.549</td></tr>
 <tr><td>#41 vLLM 代码生成</td><td>3.8</td><td>33.284</td><td><b>3.095</b></td><td class="num">2.912 / 3.095 / 3.175</td></tr>
@@ -1091,8 +1092,220 @@
       &quot;reserve_kib&quot;: 1572864,
       &quot;timing&quot;: null
     }
-  ]
-}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed.<br>Unmodified loader fails on missing pad_token_id; with the author compatibility loader both FP32 arms crossed the designated CPU host physical-memory safety reserve before timing. No uncapped kernel OOM is claimed.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-ouro-load-probes-01.json">cpu-ouro-load-probes-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-ouro-table5-unmodified-01.json">cpu-ouro-table5-unmodified-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-ouro-table5-observed-memory-02.json">cpu-ouro-table5-observed-memory-02</a></td></tr>
+  ],
+  &quot;supplemental_file_backed_fp32_loader&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-table5-ouro-file-backed-01.json&quot;,
+    &quot;arms&quot;: {
+      &quot;native&quot;: {
+        &quot;seconds&quot;: [
+          76.251,
+          68.989,
+          68.139
+        ],
+        &quot;valid_rounds&quot;: 3,
+        &quot;median_s&quot;: 68.989
+      },
+      &quot;vllm&quot;: {
+        &quot;seconds&quot;: [
+          115.598,
+          115.777,
+          111.14
+        ],
+        &quot;valid_rounds&quot;: 3,
+        &quot;median_s&quot;: 115.598
+      }
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12065416,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 4766036,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 11043728,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 533,
+          &quot;source_bf16_payload_bytes&quot;: 5335949314,
+          &quot;source_payload_sha256&quot;: &quot;3d306745a9e431d6264e591ed9e3d471ea4a0c60d983a70d1d3cb06e3580b8b9&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10671898628,
+          &quot;tied_embedding&quot;: false,
+          &quot;declared_tied_parameters_verified&quot;: 0,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;ouro_author_transformers5_shims&quot;: true,
+          &quot;model_layers&quot;: 48,
+          &quot;model_loops&quot;: 4,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 76.251,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;222df222a7295b1e682a429c4489b9b4de851568644eb629e36e6df3a3fe0dfb&quot;
+      },
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 2,
+        &quot;preflight_available_kib&quot;: 12054500,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 4779220,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 11788252,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 533,
+          &quot;source_bf16_payload_bytes&quot;: 5335949314,
+          &quot;source_payload_sha256&quot;: &quot;3d306745a9e431d6264e591ed9e3d471ea4a0c60d983a70d1d3cb06e3580b8b9&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10671898628,
+          &quot;tied_embedding&quot;: false,
+          &quot;declared_tied_parameters_verified&quot;: 0,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;ouro_author_transformers5_shims&quot;: true,
+          &quot;model_layers&quot;: 48,
+          &quot;model_loops&quot;: 4,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 68.989,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;7964e92157a7e06ae0fdabdef24941340c6da4fdf30c6389501a7b9cbd4d2344&quot;
+      },
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 3,
+        &quot;preflight_available_kib&quot;: 12080088,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 4775468,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 11786540,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 533,
+          &quot;source_bf16_payload_bytes&quot;: 5335949314,
+          &quot;source_payload_sha256&quot;: &quot;3d306745a9e431d6264e591ed9e3d471ea4a0c60d983a70d1d3cb06e3580b8b9&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10671898628,
+          &quot;tied_embedding&quot;: false,
+          &quot;declared_tied_parameters_verified&quot;: 0,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;ouro_author_transformers5_shims&quot;: true,
+          &quot;model_layers&quot;: 48,
+          &quot;model_loops&quot;: 4,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 68.139,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;60e31cab6f77c6007453909682e00db1fd92d46ecbcb959971e2288cab050309&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12090348,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 8357164,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10881740,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 533,
+          &quot;source_bf16_payload_bytes&quot;: 5335949314,
+          &quot;source_payload_sha256&quot;: &quot;3d306745a9e431d6264e591ed9e3d471ea4a0c60d983a70d1d3cb06e3580b8b9&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10671898628,
+          &quot;tied_embedding&quot;: false,
+          &quot;declared_tied_parameters_verified&quot;: 0,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;ouro_author_transformers5_shims&quot;: true,
+          &quot;model_layers&quot;: 48,
+          &quot;model_loops&quot;: 4,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 115.598,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 11.471,
+          &quot;lower_s&quot;: 11.471,
+          &quot;emit_s&quot;: 104.127,
+          &quot;render_validate_s&quot;: 4.27
+        },
+        &quot;diagnostics_hash&quot;: &quot;1bc3bb9938ca721240c258d0d8e4bc0c9fb4419da29568ea96572e27a3e5889d&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 2,
+        &quot;preflight_available_kib&quot;: 12016692,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 8352148,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10882744,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 533,
+          &quot;source_bf16_payload_bytes&quot;: 5335949314,
+          &quot;source_payload_sha256&quot;: &quot;3d306745a9e431d6264e591ed9e3d471ea4a0c60d983a70d1d3cb06e3580b8b9&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10671898628,
+          &quot;tied_embedding&quot;: false,
+          &quot;declared_tied_parameters_verified&quot;: 0,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;ouro_author_transformers5_shims&quot;: true,
+          &quot;model_layers&quot;: 48,
+          &quot;model_loops&quot;: 4,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 115.777,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 11.347,
+          &quot;lower_s&quot;: 11.347,
+          &quot;emit_s&quot;: 104.43,
+          &quot;render_validate_s&quot;: 3.989
+        },
+        &quot;diagnostics_hash&quot;: &quot;6d30021d87704e41cd20065bfff81431510f362c09da283c5445640ae4d7607f&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 3,
+        &quot;preflight_available_kib&quot;: 12020804,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 8301144,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10901960,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 533,
+          &quot;source_bf16_payload_bytes&quot;: 5335949314,
+          &quot;source_payload_sha256&quot;: &quot;3d306745a9e431d6264e591ed9e3d471ea4a0c60d983a70d1d3cb06e3580b8b9&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10671898628,
+          &quot;tied_embedding&quot;: false,
+          &quot;declared_tied_parameters_verified&quot;: 0,
+          &quot;rotary_initialized_with_official_constructor&quot;: true,
+          &quot;ouro_author_transformers5_shims&quot;: true,
+          &quot;model_layers&quot;: 48,
+          &quot;model_loops&quot;: 4,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 111.14,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 10.843,
+          &quot;lower_s&quot;: 10.843,
+          &quot;emit_s&quot;: 100.297,
+          &quot;render_validate_s&quot;: 4.287
+        },
+        &quot;diagnostics_hash&quot;: &quot;f8b31d2efd828242d8347f3f37512858a546f1dcb2f1c12f0c6493f4c7ebdd56&quot;
+      }
+    ],
+    &quot;scope&quot;: &quot;Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked.&quot;
+  }
+}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets.<br>Unmodified loader fails on missing pad_token_id; with the author compatibility loader both FP32 arms crossed the designated CPU host safety reserve before timing. A separately labeled file-backed run with the author&#x27;s Transformers shims and the public 48-layer x 4-loop checkpoint completed three cold timings per arm. It does not lift the original protocol blocker.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-ouro-load-probes-01.json">cpu-ouro-load-probes-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-ouro-table5-unmodified-01.json">cpu-ouro-table5-unmodified-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-ouro-table5-observed-memory-02.json">cpu-ouro-table5-observed-memory-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-ouro-file-backed-01.json">cpu-table5-ouro-file-backed-01</a></td></tr>
 <tr><td>table5-nanogpt41-cold-compile<br><b>完成</b></td><td>native_s：3.0<br>vllm_codegen_s：3.8<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：3.702<br>vllm：33.284<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/NanoGPT41.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;native&quot;: {
     &quot;seconds&quot;: [
