@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source": "independent_environment_check",
+  "run_id": "sglang-linux-offline-plugin-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "hardware": "Designated Linux x86-64 CPU developer machine",
+  "lock_sha256": "b425539d75abd807038733ce6f86e3de2be246f1715b8b42e7eeea49b3578a46",
+  "installer_sha256": "53928c30beee8c979eb913e84693c77a3dc367b78810024ff3602afcdeed19c6",
+  "packages": 207,
+  "package_bytes": 4381121220,
+  "isolated_new_venv": true,
+  "no_index": true,
+  "pip_check": "No broken requirements found.",
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.14.1+cu130",
+    "cuda_build": "13.0",
+    "transformers": "5.19.0",
+    "sglang": "0.5.23"
+  },
+  "plugin_entry_point": "infergen.backends.sglang:register",
+  "entry_point_loads_callable": true,
+  "gpu_model_requests": 0,
+  "limits": "Metadata and import validation on CPU; not backend runtime or GPU validation."
+}

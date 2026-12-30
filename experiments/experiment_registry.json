@@ -1785,7 +1785,8 @@
       "params": {},
       "status": "Pending",
       "evidence": [
-        "results/sglang-cu130-image-02-diagnostic.json"
+        "results/sglang-cu130-image-02-diagnostic.json",
+        "results/sglang-linux-offline-plugin-02.json"
       ]
     },
     {
@@ -1802,7 +1803,8 @@
       "params": {},
       "status": "Pending",
       "evidence": [
-        "results/sglang-cu130-image-02-diagnostic.json"
+        "results/sglang-cu130-image-02-diagnostic.json",
+        "results/sglang-linux-offline-plugin-02.json"
       ]
     },
     {
@@ -2005,8 +2007,14 @@
       "params": {},
       "status": "Pending",
       "evidence": [
-        "results/sglang-cu130-image-02-diagnostic.json"
-      ]
+        "results/sglang-cu130-image-02-diagnostic.json",
+        "results/sglang-linux-offline-plugin-02.json"
+      ],
+      "environment_gate": {
+        "run_id": "l20-sglang-lfm2-offline-smoke-01",
+        "status": "Queued",
+        "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
+      }
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-sglang",
@@ -2022,8 +2030,14 @@
       "params": {},
       "status": "Pending",
       "evidence": [
-        "results/sglang-cu130-image-02-diagnostic.json"
-      ]
+        "results/sglang-cu130-image-02-diagnostic.json",
+        "results/sglang-linux-offline-plugin-02.json"
+      ],
+      "environment_gate": {
+        "run_id": "l20-sglang-lfm2-offline-smoke-01",
+        "status": "Queued",
+        "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
+      }
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",

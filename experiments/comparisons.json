@@ -6693,7 +6693,8 @@
       },
       "independent": {
         "evidence": [
-          "results/sglang-cu130-image-02-diagnostic.json"
+          "results/sglang-cu130-image-02-diagnostic.json",
+          "results/sglang-linux-offline-plugin-02.json"
         ],
         "values": null
       },
@@ -6721,7 +6722,8 @@
       },
       "independent": {
         "evidence": [
-          "results/sglang-cu130-image-02-diagnostic.json"
+          "results/sglang-cu130-image-02-diagnostic.json",
+          "results/sglang-linux-offline-plugin-02.json"
         ],
         "values": null
       },
@@ -7055,7 +7057,8 @@
       },
       "independent": {
         "evidence": [
-          "results/sglang-cu130-image-02-diagnostic.json"
+          "results/sglang-cu130-image-02-diagnostic.json",
+          "results/sglang-linux-offline-plugin-02.json"
         ],
         "values": null
       },
@@ -7083,7 +7086,8 @@
       },
       "independent": {
         "evidence": [
-          "results/sglang-cu130-image-02-diagnostic.json"
+          "results/sglang-cu130-image-02-diagnostic.json",
+          "results/sglang-linux-offline-plugin-02.json"
         ],
         "values": null
       },

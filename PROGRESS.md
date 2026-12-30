@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- SGLang recovery: installed all 207 locked wheels in a fresh isolated environment on the designated Linux CPU and confirmed that the pinned InferGen plugin entry point loads. The separate L20 smoke job is queued; the new formal Figure 11 runner is locally checked for receipt accounting, not yet GPU-validated. [Offline plugin receipt](results/sglang-linux-offline-plugin-02.json).
+
 - New parallel batch accepted for scheduling: target Figure 6 LFM2/GovReport, Qwen3-8B/ShareGPT, Qwen3-30B-A3B/HumanEval on one four-L20 host; target Table 1 LFM2/8192; and compatibility Figure 10 Gemma3n/1024 MiB. All five initially read back as queued; this did not add any measurements. The uploader follows current trials so a retry after staging is not mistaken for a worker with the same files.
 
 - Figure 9 Qwen3-8B: all three rounds recovered in the platform archive and accepted on the same L20 with isolated processes, Rust scheduling and a clean exit. No-cache paged → Auto COW: 26.956 → 25.136 s (−6.75%) for three-turn ShareGPT; 34.941 → 36.563 s (+4.64%) at 50% overlap; 34.963 → 26.644 s (−23.79%) at 75%. Request hits were 53/96, 60/64 and 60/64, respectively. The recorded snapshot-copy helper was unused in these Qwen3 cases; this is neither a total copy count nor storage I/O. [Three rounds for all arms](results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json).
