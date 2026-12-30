@@ -1,0 +1,596 @@
+[
+  {
+    "schema_version": 1,
+    "source": "independent_cpu_model_diagnostic",
+    "run_id": "cpu-fig9-lfm2-overlap-controls-context96-02",
+    "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+    "model": "LiquidAI/LFM2-2.6B",
+    "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+    "manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+    "datasets_sha256": {
+      "sharegpt.json": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+      "govreport.json": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70"
+    },
+    "script_sha256": "ba5e4f0bb0e3e94a5c91485ecc5200f552d66d390ce90db7a8b893159e410333",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2",
+    "dtype": "BF16",
+    "threads": 8,
+    "block_size": 16,
+    "snapshot_stride": 16,
+    "snapshot_slots": 32,
+    "slot_count": 1,
+    "context_capacity_tokens": 96,
+    "requests_per_control": 4,
+    "input_tokens_per_request": 64,
+    "output_tokens_per_request": 4,
+    "allow_unverified_numerics": true,
+    "controls": {
+      "zero_overlap": {
+        "input_token_sha256": "5eef3e4c9f07ba697bb2fdd32567cfb113cbb39c1472c5619d7f2d9561f581fe",
+        "analytical_opportunity": {
+          "requests": 4,
+          "input_tokens": 256,
+          "exact_prior_matches": 0,
+          "lexical_nonempty_prefix_matches": 0,
+          "block_eligible_prior_matches": 0,
+          "block_eligible_tokens": 0
+        },
+        "arms": {
+          "no_cache": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": null,
+            "allocated_kv_blocks": 6
+          },
+          "auto_cow": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": {
+              "requests": 4,
+              "hits": 0,
+              "hit_rate": 0.0,
+              "cached_prompt_tokens": 0,
+              "total_prompt_tokens": 256,
+              "token_hit_rate": 0.0,
+              "savepoints_sealed": 12,
+              "cow_restores": 0,
+              "evictions_blocks": 8,
+              "evictions_snapshots": 8,
+              "cached_blocks": 4,
+              "cached_snapshots": 4,
+              "free_snapshots": 28,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "suffix_capture_seconds": 0.0
+            },
+            "allocated_kv_blocks": 6
+          }
+        },
+        "complete_output_matches": 4
+      },
+      "half_overlap": {
+        "input_token_sha256": "b434d956ef6bf06c52ffe698530792c4901b5f13a36733e9e8d66e6ef03861c2",
+        "analytical_opportunity": {
+          "requests": 4,
+          "input_tokens": 256,
+          "exact_prior_matches": 0,
+          "lexical_nonempty_prefix_matches": 2,
+          "block_eligible_prior_matches": 2,
+          "block_eligible_tokens": 64
+        },
+        "arms": {
+          "no_cache": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": null,
+            "allocated_kv_blocks": 6
+          },
+          "auto_cow": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": {
+              "requests": 4,
+              "hits": 0,
+              "hit_rate": 0.0,
+              "cached_prompt_tokens": 0,
+              "total_prompt_tokens": 256,
+              "token_hit_rate": 0.0,
+              "savepoints_sealed": 10,
+              "cow_restores": 0,
+              "evictions_blocks": 8,
+              "evictions_snapshots": 6,
+              "cached_blocks": 4,
+              "cached_snapshots": 4,
+              "free_snapshots": 28,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "suffix_capture_seconds": 0.0
+            },
+            "allocated_kv_blocks": 6
+          }
+        },
+        "complete_output_matches": 4
+      },
+      "exact_duplicates": {
+        "input_token_sha256": "3e6ac8d44a0e562b074451957a82fb1b0bc73f9b3b249729248aeac3894b9358",
+        "analytical_opportunity": {
+          "requests": 4,
+          "input_tokens": 256,
+          "exact_prior_matches": 2,
+          "lexical_nonempty_prefix_matches": 2,
+          "block_eligible_prior_matches": 2,
+          "block_eligible_tokens": 96
+        },
+        "arms": {
+          "no_cache": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": null,
+            "allocated_kv_blocks": 6
+          },
+          "auto_cow": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": {
+              "requests": 4,
+              "hits": 0,
+              "hit_rate": 0.0,
+              "cached_prompt_tokens": 0,
+              "total_prompt_tokens": 256,
+              "token_hit_rate": 0.0,
+              "savepoints_sealed": 8,
+              "cow_restores": 0,
+              "evictions_blocks": 8,
+              "evictions_snapshots": 4,
+              "cached_blocks": 4,
+              "cached_snapshots": 4,
+              "free_snapshots": 28,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "suffix_capture_seconds": 0.0
+            },
+            "allocated_kv_blocks": 6
+          }
+        },
+        "complete_output_matches": 4
+      }
+    },
+    "scope": "Full weights, fixed GovReport-derived spans and real Rust host scheduling on CPU. Exact duplicates are an input control, not an implementation of exact-only caching. This is not L20 timing or device I/O."
+  },
+  {
+    "schema_version": 1,
+    "source": "independent_cpu_model_diagnostic",
+    "run_id": "cpu-fig9-lfm2-overlap-controls-context512-02",
+    "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+    "model": "LiquidAI/LFM2-2.6B",
+    "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+    "manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+    "datasets_sha256": {
+      "sharegpt.json": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+      "govreport.json": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70"
+    },
+    "script_sha256": "ba5e4f0bb0e3e94a5c91485ecc5200f552d66d390ce90db7a8b893159e410333",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2",
+    "dtype": "BF16",
+    "threads": 8,
+    "block_size": 16,
+    "snapshot_stride": 16,
+    "snapshot_slots": 32,
+    "slot_count": 1,
+    "context_capacity_tokens": 512,
+    "requests_per_control": 4,
+    "input_tokens_per_request": 64,
+    "output_tokens_per_request": 4,
+    "allow_unverified_numerics": true,
+    "controls": {
+      "zero_overlap": {
+        "input_token_sha256": "5eef3e4c9f07ba697bb2fdd32567cfb113cbb39c1472c5619d7f2d9561f581fe",
+        "analytical_opportunity": {
+          "requests": 4,
+          "input_tokens": 256,
+          "exact_prior_matches": 0,
+          "lexical_nonempty_prefix_matches": 0,
+          "block_eligible_prior_matches": 0,
+          "block_eligible_tokens": 0
+        },
+        "arms": {
+          "no_cache": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": null,
+            "allocated_kv_blocks": 32
+          },
+          "auto_cow": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": {
+              "requests": 4,
+              "hits": 0,
+              "hit_rate": 0.0,
+              "cached_prompt_tokens": 0,
+              "total_prompt_tokens": 256,
+              "token_hit_rate": 0.0,
+              "savepoints_sealed": 12,
+              "cow_restores": 0,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 12,
+              "cached_snapshots": 12,
+              "free_snapshots": 20,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "suffix_capture_seconds": 0.0
+            },
+            "allocated_kv_blocks": 32
+          }
+        },
+        "complete_output_matches": 4
+      },
+      "half_overlap": {
+        "input_token_sha256": "b434d956ef6bf06c52ffe698530792c4901b5f13a36733e9e8d66e6ef03861c2",
+        "analytical_opportunity": {
+          "requests": 4,
+          "input_tokens": 256,
+          "exact_prior_matches": 0,
+          "lexical_nonempty_prefix_matches": 2,
+          "block_eligible_prior_matches": 2,
+          "block_eligible_tokens": 64
+        },
+        "arms": {
+          "no_cache": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": null,
+            "allocated_kv_blocks": 32
+          },
+          "auto_cow": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 64,
+              "scheduled_suffix_tokens": 192,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": {
+              "requests": 4,
+              "hits": 2,
+              "hit_rate": 0.5,
+              "cached_prompt_tokens": 64,
+              "total_prompt_tokens": 256,
+              "token_hit_rate": 0.25,
+              "savepoints_sealed": 6,
+              "cow_restores": 2,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 8,
+              "cached_snapshots": 6,
+              "free_snapshots": 26,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "suffix_capture_seconds": 0.0
+            },
+            "allocated_kv_blocks": 32
+          }
+        },
+        "complete_output_matches": 4
+      },
+      "exact_duplicates": {
+        "input_token_sha256": "3e6ac8d44a0e562b074451957a82fb1b0bc73f9b3b249729248aeac3894b9358",
+        "analytical_opportunity": {
+          "requests": 4,
+          "input_tokens": 256,
+          "exact_prior_matches": 2,
+          "lexical_nonempty_prefix_matches": 2,
+          "block_eligible_prior_matches": 2,
+          "block_eligible_tokens": 96
+        },
+        "arms": {
+          "no_cache": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 0,
+              "scheduled_suffix_tokens": 256,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": null,
+            "allocated_kv_blocks": 32
+          },
+          "auto_cow": {
+            "phase_counts": {
+              "admitted_requests": 4,
+              "retry_admissions": 0,
+              "admitted_tokens": 256,
+              "restored_tokens": 96,
+              "scheduled_suffix_tokens": 160,
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                },
+                "prefill_prefix": {
+                  "calls": 4,
+                  "cuda_stream_ms": null
+                },
+                "decode_forward": {
+                  "calls": 12,
+                  "cuda_stream_ms": null
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "cuda_stream_ms": null
+                }
+              }
+            },
+            "cache_stats": {
+              "requests": 4,
+              "hits": 2,
+              "hit_rate": 0.5,
+              "cached_prompt_tokens": 96,
+              "total_prompt_tokens": 256,
+              "token_hit_rate": 0.375,
+              "savepoints_sealed": 2,
+              "cow_restores": 2,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 6,
+              "cached_snapshots": 2,
+              "free_snapshots": 30,
+              "suffix_captures": 0,
+              "suffix_replays": 0,
+              "suffix_capture_seconds": 0.0
+            },
+            "allocated_kv_blocks": 32
+          }
+        },
+        "complete_output_matches": 4
+      }
+    },
+    "scope": "Full weights, fixed GovReport-derived spans and real Rust host scheduling on CPU. Exact duplicates are an input control, not an implementation of exact-only caching. This is not L20 timing or device I/O."
+  }
+]

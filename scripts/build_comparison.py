@@ -439,6 +439,35 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 'complete_sequence_matches':x['complete_sequence_matches'],
                 'restored_tokens':x['rows']['auto_cow']['phase_counts']['restored_tokens'],
                 'totals':audit['totals'],'scope':audit['scope']}
+        for rel in row['evidence']:
+            if not rel.endswith('-fig9-lfm2-overlap-capacity-controls-02.json'):
+                continue
+            runs=json.loads((project/rel).read_text())
+            if [x['context_capacity_tokens'] for x in runs]!=[96,512]:
+                raise ValueError(f'Missing paired prefix capacities: {rel}')
+            grouped={}; prompt_hashes={}
+            for x in runs:
+                ctx=x['context_capacity_tokens']
+                if (m,w,x['source'],x['upstream_sha'],x['model'],x['dtype'],x['requests_per_control'],x['input_tokens_per_request'])!=(
+                        'LFM2-2.6B','overlap_50','independent_cpu_model_diagnostic',BASE,'LiquidAI/LFM2-2.6B','BF16',4,64):
+                    raise ValueError(f'Unexpected full-model prefix-control receipt: {rel}')
+                if set(x['controls'])!={'zero_overlap','half_overlap','exact_duplicates'}:
+                    raise ValueError(f'Incomplete prefix controls: {rel}')
+                groups={}
+                for name, group in x['controls'].items():
+                    auto=group['arms']['auto_cow']; base=group['arms']['no_cache']; analytical=group['analytical_opportunity']; hits=auto['phase_counts']['restored_tokens']
+                    if (auto['phase_counts']['admitted_tokens']!=256 or base['phase_counts']['restored_tokens'] or
+                            hits!=auto['cache_stats']['cached_prompt_tokens'] or
+                            not 0<=hits<=analytical['block_eligible_tokens'] or (name=='zero_overlap' and hits) or
+                            group['input_token_sha256']!=prompt_hashes.setdefault(name,group['input_token_sha256']) or
+                            any(s['allocated_kv_blocks']!=ctx//16 for s in (auto,base))):
+                        raise ValueError(f'Invalid full-model prefix-control counts: {rel}')
+                    groups[name]={'exact_input_repeats':analytical['exact_prior_matches'],'restored_tokens':hits,
+                       'allocated_kv_blocks':auto['allocated_kv_blocks'],'block_evictions':auto['cache_stats']['evictions_blocks'],
+                       'admitted_tokens':auto['phase_counts']['admitted_tokens'],'actual_hits':auto['cache_stats']['hits'],
+                       'complete_output_matches':group['complete_output_matches']}
+                grouped[str(ctx)]=groups
+            n=n or {};n['cpu_full_weight_overlap_controls']={'evidence':rel,'scope':runs[0]['scope'],'context_capacities':grouped}
     elif fig=='fig10ab':
         b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
         partial=[]

@@ -52,6 +52,7 @@
 <p>目标栈首轮分叉（17/17 组有绑定证据）：2648 个请求中，1692 个在共同输出长度内换了 token，0 个仅表现为一侧是另一侧的严格前缀。后者也不能单凭长度判定为 EOS。</p>
 <p>兼容栈首轮分叉（4/5 组有绑定证据）：748 个请求中，543 个在共同输出长度内换了 token，0 个仅表现为一侧是另一侧的严格前缀。后者也不能单凭长度判定为 EOS。</p>
 <figure style="margin:1em 0"><div style="overflow-x:auto"><svg viewBox="0 0 780 432" width="780" height="432" role="img" aria-label="图6目标栈逐项吞吐比；虚线为原生和生成吞吐相同"><path d="M 310.0 14 V 402" stroke="#64748b" stroke-dasharray="4 4"/><text x="310.0" y="423" text-anchor="middle" fill="#475569" font-size="12">1.00×</text><text x="8" y="24" fill="#182b43" font-size="13">Qwen3-8B / sharegpt</text><path d="M 310.0 20 H 308.1" stroke="#09647c" stroke-width="4"/><circle cx="308.1" cy="20" r="4" fill="#09647c"/><text x="685" y="24" fill="#09647c" font-size="12">0.9983×</text><text x="8" y="45" fill="#182b43" font-size="13">Qwen3-8B / humaneval</text><path d="M 310.0 41 H 309.8" stroke="#09647c" stroke-width="4"/><circle cx="309.8" cy="41" r="4" fill="#09647c"/><text x="685" y="45" fill="#09647c" font-size="12">0.9998×</text><text x="8" y="66" fill="#182b43" font-size="13">Qwen3-8B / govreport</text><path d="M 310.0 62 H 309.6" stroke="#09647c" stroke-width="4"/><circle cx="309.6" cy="62" r="4" fill="#09647c"/><text x="685" y="66" fill="#09647c" font-size="12">0.9997×</text><text x="8" y="87" fill="#182b43" font-size="13">Qwen3-30B-A3B / sharegpt</text><path d="M 310.0 83 H 311.5" stroke="#09647c" stroke-width="4"/><circle cx="311.5" cy="83" r="4" fill="#09647c"/><text x="685" y="87" fill="#09647c" font-size="12">1.0013×</text><text x="8" y="108" fill="#182b43" font-size="13">Qwen3-30B-A3B / humaneval</text><path d="M 310.0 104 H 311.4" stroke="#09647c" stroke-width="4"/><circle cx="311.4" cy="104" r="4" fill="#09647c"/><text x="685" y="108" fill="#09647c" font-size="12">1.0012×</text><text x="8" y="129" fill="#182b43" font-size="13">Qwen3-30B-A3B / govreport</text><path d="M 310.0 125 H 295.5" stroke="#09647c" stroke-width="4"/><circle cx="295.5" cy="125" r="4" fill="#09647c"/><text x="685" y="129" fill="#09647c" font-size="12">0.9876×</text><text x="8" y="150" fill="#182b43" font-size="13">Qwen3.5-4B / sharegpt</text><text x="685" y="150" fill="#64748b" font-size="12">未验收</text><text x="8" y="171" fill="#182b43" font-size="13">Qwen3.5-4B / humaneval</text><path d="M 310.0 167 H 614.3" stroke="#b45309" stroke-width="4"/><circle cx="614.3" cy="167" r="4" fill="#b45309"/><text x="685" y="171" fill="#b45309" font-size="12">1.2609×</text><text x="8" y="192" fill="#182b43" font-size="13">Qwen3.5-4B / govreport</text><path d="M 310.0 188 H 301.9" stroke="#b45309" stroke-width="4"/><circle cx="301.9" cy="188" r="4" fill="#b45309"/><text x="685" y="192" fill="#b45309" font-size="12">0.9930×</text><text x="8" y="213" fill="#182b43" font-size="13">Zamba2-2.7B / sharegpt</text><path d="M 310.0 209 H 299.3" stroke="#09647c" stroke-width="4"/><circle cx="299.3" cy="209" r="4" fill="#09647c"/><text x="685" y="213" fill="#09647c" font-size="12">0.9909×</text><text x="8" y="234" fill="#182b43" font-size="13">Zamba2-2.7B / humaneval</text><path d="M 310.0 230 H 297.8" stroke="#09647c" stroke-width="4"/><circle cx="297.8" cy="230" r="4" fill="#09647c"/><text x="685" y="234" fill="#09647c" font-size="12">0.9895×</text><text x="8" y="255" fill="#182b43" font-size="13">Zamba2-2.7B / govreport</text><path d="M 310.0 251 H 282.9" stroke="#09647c" stroke-width="4"/><circle cx="282.9" cy="251" r="4" fill="#09647c"/><text x="685" y="255" fill="#09647c" font-size="12">0.9768×</text><text x="8" y="276" fill="#182b43" font-size="13">LFM2-2.6B / sharegpt</text><path d="M 310.0 272 H 312.1" stroke="#09647c" stroke-width="4"/><circle cx="312.1" cy="272" r="4" fill="#09647c"/><text x="685" y="276" fill="#09647c" font-size="12">1.0018×</text><text x="8" y="297" fill="#182b43" font-size="13">LFM2-2.6B / humaneval</text><path d="M 310.0 293 H 326.0" stroke="#09647c" stroke-width="4"/><circle cx="326.0" cy="293" r="4" fill="#09647c"/><text x="685" y="297" fill="#09647c" font-size="12">1.0137×</text><text x="8" y="318" fill="#182b43" font-size="13">LFM2-2.6B / govreport</text><path d="M 310.0 314 H 309.0" stroke="#09647c" stroke-width="4"/><circle cx="309.0" cy="314" r="4" fill="#09647c"/><text x="685" y="318" fill="#09647c" font-size="12">0.9991×</text><text x="8" y="339" fill="#182b43" font-size="13">Gemma3n-E2B / sharegpt</text><path d="M 310.0 335 H 297.7" stroke="#09647c" stroke-width="4"/><circle cx="297.7" cy="335" r="4" fill="#09647c"/><text x="685" y="339" fill="#09647c" font-size="12">0.9894×</text><text x="8" y="360" fill="#182b43" font-size="13">Gemma3n-E2B / humaneval</text><path d="M 310.0 356 H 287.0" stroke="#09647c" stroke-width="4"/><circle cx="287.0" cy="356" r="4" fill="#09647c"/><text x="685" y="360" fill="#09647c" font-size="12">0.9803×</text><text x="8" y="381" fill="#182b43" font-size="13">Gemma3n-E2B / govreport</text><path d="M 310.0 377 H 314.6" stroke="#09647c" stroke-width="4"/><circle cx="314.6" cy="377" r="4" fill="#09647c"/><text x="685" y="381" fill="#09647c" font-size="12">1.0040×</text></svg></div><figcaption>目标栈 InferGen-vLLM ÷ 原生 vLLM，以两侧三轮吞吐中位数计算。橙色为作者的多模态／纯文本不对称路径；空项不计入汇总。</figcaption></figure>
+<h4>图 6 · 计时段资源采样</h4><div style="overflow-x:auto"><table><thead><tr><th>模型 / 负载</th><th>卡数</th><th>该 Worker 显存合计（GiB）</th><th>容器 RSS（GiB）</th><th>证据</th></tr></thead><tbody><tr><td>Qwen3-8B / govreport</td><td>1</td><td>40.90 → 40.90</td><td>2.51 → 3.18</td><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-sampled-resources.json">采样记录</a></td></tr><tr><td>Qwen3-30B-A3B / govreport</td><td>4</td><td>161.77 → 161.77</td><td>8.88 → 61.71</td><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-sampled-resources.json">采样记录</a></td></tr><tr><td>Qwen3.5-4B / govreport</td><td>1</td><td>41.38 → 41.24</td><td>4.40 → 3.82</td><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-sampled-resources.json">采样记录</a></td></tr><tr><td>Zamba2-2.7B / sharegpt</td><td>1</td><td>42.13 → 42.19</td><td>2.14 → 2.99</td><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-sampled-resources.json">采样记录</a></td></tr><tr><td>Zamba2-2.7B / govreport</td><td>1</td><td>41.51 → 41.57</td><td>2.18 → 2.99</td><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-zamba2-govreport-cu130-layer05-02-sampled-resources.json">采样记录</a></td></tr><tr><td>Gemma3n-E2B / govreport</td><td>1</td><td>36.35 → 38.58</td><td>4.54 → 4.74</td><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-sampled-resources.json">采样记录</a></td></tr></tbody></table></div><p>原生 → 生成。采样窗从首轮重置到第三轮结束日志；不含预热，不等同于全程峰值或逐卡峰值。未达到采样门槛的对照不列入本表。</p>
 <h3>P0</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
 <tr><td>mechanism-fixtures-running_example<br><b>完成</b></td><td>kind：fixture or functional invariant, not throughput<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>exit_code：0</td><td>Successful fixture tests support the corresponding semantics on their tested CPU configurations.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a></td></tr>
@@ -10471,8 +10472,72 @@
       61440,
       61440
     ]
+  },
+  &quot;cpu_full_weight_overlap_controls&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig9-lfm2-overlap-capacity-controls-02.json&quot;,
+    &quot;scope&quot;: &quot;Full weights, fixed GovReport-derived spans and real Rust host scheduling on CPU. Exact duplicates are an input control, not an implementation of exact-only caching. This is not L20 timing or device I/O.&quot;,
+    &quot;context_capacities&quot;: {
+      &quot;96&quot;: {
+        &quot;zero_overlap&quot;: {
+          &quot;exact_input_repeats&quot;: 0,
+          &quot;restored_tokens&quot;: 0,
+          &quot;allocated_kv_blocks&quot;: 6,
+          &quot;block_evictions&quot;: 8,
+          &quot;admitted_tokens&quot;: 256,
+          &quot;actual_hits&quot;: 0,
+          &quot;complete_output_matches&quot;: 4
+        },
+        &quot;half_overlap&quot;: {
+          &quot;exact_input_repeats&quot;: 0,
+          &quot;restored_tokens&quot;: 0,
+          &quot;allocated_kv_blocks&quot;: 6,
+          &quot;block_evictions&quot;: 8,
+          &quot;admitted_tokens&quot;: 256,
+          &quot;actual_hits&quot;: 0,
+          &quot;complete_output_matches&quot;: 4
+        },
+        &quot;exact_duplicates&quot;: {
+          &quot;exact_input_repeats&quot;: 2,
+          &quot;restored_tokens&quot;: 0,
+          &quot;allocated_kv_blocks&quot;: 6,
+          &quot;block_evictions&quot;: 8,
+          &quot;admitted_tokens&quot;: 256,
+          &quot;actual_hits&quot;: 0,
+          &quot;complete_output_matches&quot;: 4
+        }
+      },
+      &quot;512&quot;: {
+        &quot;zero_overlap&quot;: {
+          &quot;exact_input_repeats&quot;: 0,
+          &quot;restored_tokens&quot;: 0,
+          &quot;allocated_kv_blocks&quot;: 32,
+          &quot;block_evictions&quot;: 0,
+          &quot;admitted_tokens&quot;: 256,
+          &quot;actual_hits&quot;: 0,
+          &quot;complete_output_matches&quot;: 4
+        },
+        &quot;half_overlap&quot;: {
+          &quot;exact_input_repeats&quot;: 0,
+          &quot;restored_tokens&quot;: 64,
+          &quot;allocated_kv_blocks&quot;: 32,
+          &quot;block_evictions&quot;: 0,
+          &quot;admitted_tokens&quot;: 256,
+          &quot;actual_hits&quot;: 2,
+          &quot;complete_output_matches&quot;: 4
+        },
+        &quot;exact_duplicates&quot;: {
+          &quot;exact_input_repeats&quot;: 2,
+          &quot;restored_tokens&quot;: 96,
+          &quot;allocated_kv_blocks&quot;: 32,
+          &quot;block_evictions&quot;: 0,
+          &quot;admitted_tokens&quot;: 256,
+          &quot;actual_hits&quot;: 2,
+          &quot;complete_output_matches&quot;: 4
+        }
+      }
+    }
   }
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br>分段插桩：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">l20-lfm2-fig9-8gib-cu130-layer05-01-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-phase-slots-cu130-01.json">l20-lfm2-fig9-phase-slots-cu130-01</a></td></tr>
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br>分段插桩：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">l20-lfm2-fig9-8gib-cu130-layer05-01-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-phase-slots-cu130-01.json">l20-lfm2-fig9-phase-slots-cu130-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-lfm2-overlap-capacity-controls-02.json">cpu-fig9-lfm2-overlap-capacity-controls-02</a></td></tr>
 <tr><td>fig9-lfm2-2.6b-overlap_75<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;requests&quot;: 64,
   &quot;exact_hits&quot;: 0,

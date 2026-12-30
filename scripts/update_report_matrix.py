@@ -51,6 +51,31 @@ def figure6_plot(index):
     return ''.join(box)
 
 
+def figure6_resources(index):
+    samples=[]
+    for row in index['comparisons']:
+        if not row['id'].startswith('fig6-'):
+            continue
+        pairs=(row['independent']['values'] or {}).get('target_stack_pairs', [])
+        if pairs and 'sampled_resources' in pairs[-1]:
+            samples.append((pairs[-1], pairs[-1]['sampled_resources']))
+    if not samples:
+        return ''
+    header=('<h4>图 6 · 计时段资源采样</h4><div style="overflow-x:auto"><table><thead><tr>'
+            '<th>模型 / 负载</th><th>卡数</th><th>该 Worker 显存合计（GiB）</th>'
+            '<th>容器 RSS（GiB）</th><th>证据</th></tr></thead><tbody>')
+    rows=[]
+    for pair, r in samples:
+        def peaks(metric):
+            return ' → '.join(f'{r["arms"][arm]["metrics"][metric]["peak_sample_bytes"]/2**30:.2f}'
+                              for arm in ('native_vllm','infergen_vllm'))
+        rows.append(f'<tr><td>{escape(pair["model"])} / {escape(pair["workload"])}</td><td>{pair["gpus"]}</td>'
+                    f'<td>{peaks("worker_gpu_memory_used")}</td><td>{peaks("container_rss")}</td>'
+                    f'<td><a href="{REPOSITORY}{escape(r["evidence"],quote=True)}">采样记录</a></td></tr>')
+    return header+''.join(rows)+('</tbody></table></div><p>原生 → 生成。采样窗从首轮重置到第三轮结束日志；'
+                                  '不含预热，不等同于全程峰值或逐卡峰值。未达到采样门槛的对照不列入本表。</p>')
+
+
 def matrix(registry, index, project):
     rows = registry['experiments']
     compared = {row['id']:row for row in index['comparisons']}
@@ -82,6 +107,7 @@ def matrix(registry, index, project):
                           f'{d["requests"]} 个请求中，{d["overlapping_token_divergences"]} 个在共同输出长度内换了 token，'
                           f'{d["strict_prefix_only_differences"]} 个仅表现为一侧是另一侧的严格前缀。后者也不能单凭长度判定为 EOS。</p>')
     output.append(figure6_plot(index))
+    output.append(figure6_resources(index))
     for stage in dict.fromkeys(row['stage'] for row in rows):
         output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])
         for row in (x for x in rows if x['stage']==stage):

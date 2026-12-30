@@ -11239,7 +11239,8 @@
           "results/cpu-fig9-rust-wheel-cp312-01.json",
           "results/cpu-fig9-phase-meter-01.json",
           "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
-          "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
+          "results/l20-lfm2-fig9-phase-slots-cu130-01.json",
+          "results/cpu-fig9-lfm2-overlap-capacity-controls-02.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -11779,6 +11780,70 @@
               61440,
               61440
             ]
+          },
+          "cpu_full_weight_overlap_controls": {
+            "evidence": "results/cpu-fig9-lfm2-overlap-capacity-controls-02.json",
+            "scope": "Full weights, fixed GovReport-derived spans and real Rust host scheduling on CPU. Exact duplicates are an input control, not an implementation of exact-only caching. This is not L20 timing or device I/O.",
+            "context_capacities": {
+              "96": {
+                "zero_overlap": {
+                  "exact_input_repeats": 0,
+                  "restored_tokens": 0,
+                  "allocated_kv_blocks": 6,
+                  "block_evictions": 8,
+                  "admitted_tokens": 256,
+                  "actual_hits": 0,
+                  "complete_output_matches": 4
+                },
+                "half_overlap": {
+                  "exact_input_repeats": 0,
+                  "restored_tokens": 0,
+                  "allocated_kv_blocks": 6,
+                  "block_evictions": 8,
+                  "admitted_tokens": 256,
+                  "actual_hits": 0,
+                  "complete_output_matches": 4
+                },
+                "exact_duplicates": {
+                  "exact_input_repeats": 2,
+                  "restored_tokens": 0,
+                  "allocated_kv_blocks": 6,
+                  "block_evictions": 8,
+                  "admitted_tokens": 256,
+                  "actual_hits": 0,
+                  "complete_output_matches": 4
+                }
+              },
+              "512": {
+                "zero_overlap": {
+                  "exact_input_repeats": 0,
+                  "restored_tokens": 0,
+                  "allocated_kv_blocks": 32,
+                  "block_evictions": 0,
+                  "admitted_tokens": 256,
+                  "actual_hits": 0,
+                  "complete_output_matches": 4
+                },
+                "half_overlap": {
+                  "exact_input_repeats": 0,
+                  "restored_tokens": 64,
+                  "allocated_kv_blocks": 32,
+                  "block_evictions": 0,
+                  "admitted_tokens": 256,
+                  "actual_hits": 2,
+                  "complete_output_matches": 4
+                },
+                "exact_duplicates": {
+                  "exact_input_repeats": 2,
+                  "restored_tokens": 96,
+                  "allocated_kv_blocks": 32,
+                  "block_evictions": 0,
+                  "admitted_tokens": 256,
+                  "actual_hits": 2,
+                  "complete_output_matches": 4
+                }
+              }
+            }
           }
         }
       },
