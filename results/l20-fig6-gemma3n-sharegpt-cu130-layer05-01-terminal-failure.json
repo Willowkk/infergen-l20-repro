@@ -1,0 +1,19 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-01",
+  "model": "Gemma3n-E2B",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "failure_stage": "generated smoke emission",
+  "diagnosis": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.",
+  "valid_timed_rounds": 0,
+  "matched_pair_ratio": null,
+  "start_at_utc": "2026-12-30T06:56:56.000Z",
+  "stop_at_utc": "2026-12-30T07:00:45.000Z",
+  "private_terminal_archive_sha256": "91f35409860b8e99e49d842c745a0a69b25859b34af814cad4ad70219274a892",
+  "workload": "sharegpt",
+  "patch": "patches/structured-getitem-nonsplit-guard.patch"
+}

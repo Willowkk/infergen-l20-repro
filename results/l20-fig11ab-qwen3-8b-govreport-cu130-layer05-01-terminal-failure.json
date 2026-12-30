@@ -1,0 +1,18 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "failure_stage": "waiting for verified upstream archive",
+  "diagnosis": "The final Trial exited at source staging before a verified archive or CUDA smoke; no model timing. A previous Trial auto-requeued; do not confuse these attempts.",
+  "valid_timed_rounds": 0,
+  "matched_pair_ratio": null,
+  "start_at_utc": "2026-12-30T06:48:58.000Z",
+  "stop_at_utc": "2026-12-30T06:57:58.000Z",
+  "private_terminal_archive_sha256": "7f9e40bd461a394195f88463f237a6e1a54a802b689b35a17713e47a841a4aa9",
+  "kv_budget_bytes": 8589934592
+}

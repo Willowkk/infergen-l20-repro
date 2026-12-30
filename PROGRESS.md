@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Gemma3n ShareGPT and GovReport reached native one-token smoke, then hit the same missing FX guard in generated emission. The fixed 8 GiB 8B run ended at archive staging on its final Trial. Ouro retry 02 proved the official download route timed out from that GPU Worker (0/9); 03 has a real receipt to transfer the locally SHA-verified nine files without changing the revision. None of these terminal failures produced a benchmark pair.
+
 - Two NanoGPT vocabulary-aligned retries and one guarded Gemma3n scheduler-trace retry have real submit/readback receipts. Preserve the original three Native observations per workload separately; no four-arm conclusion or scheduler numbers from submission.
 
 - Both NanoGPT transcriptions emitted real Native GPU tokens in all three workloads, three observations each, but generated-vLLM hit the 50,304-item index bound before formal timing. The Native author entry has no separate warmup, and these failed worker receipts are not accepted pairs. Gemma3n target scheduler trace also failed with the already diagnosed non-split FX guard omission, before collecting any cohort. Ouro retry uses the official pinned checkpoint route and has a platform receipt.

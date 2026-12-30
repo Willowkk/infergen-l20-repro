@@ -1178,15 +1178,17 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Failed",
       "evidence": [
-        "results/cpu-gemma3n-fig6-keys-01.json"
+        "results/cpu-gemma3n-fig6-keys-01.json",
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Submitted; no accepted measurement yet."
-      }
+      },
+      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard."
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
@@ -1257,15 +1259,17 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Failed",
       "evidence": [
-        "results/cpu-gemma3n-fig6-keys-01.json"
+        "results/cpu-gemma3n-fig6-keys-01.json",
+        "results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Submitted; no accepted measurement yet."
-      }
+      },
+      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard."
     },
     {
       "id": "fig9-qwen3-8b-sharegpt_3turn",
@@ -1684,19 +1688,25 @@
       "params": {},
       "status": "Queued",
       "evidence": [
-        "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
+        "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
+        "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig7-ouro-cu130-02",
+        "run_id": "l20-fig7-ouro-cu130-03",
         "status": "Queued",
-        "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
+        "scope": "Privately transfer nine existing verified snapshot files; pending Worker hash checks."
       },
-      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.",
+      "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig7-ouro-cu130-01",
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        },
+        {
+          "run_id": "l20-fig7-ouro-cu130-02",
+          "status": "Failed",
+          "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
         }
       ]
     },
@@ -1716,19 +1726,25 @@
       "params": {},
       "status": "Queued",
       "evidence": [
-        "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
+        "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
+        "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig7-ouro-cu130-02",
+        "run_id": "l20-fig7-ouro-cu130-03",
         "status": "Queued",
-        "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
+        "scope": "Privately transfer nine existing verified snapshot files; pending Worker hash checks."
       },
-      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.",
+      "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig7-ouro-cu130-01",
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        },
+        {
+          "run_id": "l20-fig7-ouro-cu130-02",
+          "status": "Failed",
+          "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
         }
       ]
     },
@@ -1748,19 +1764,25 @@
       "params": {},
       "status": "Queued",
       "evidence": [
-        "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
+        "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
+        "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig7-ouro-cu130-02",
+        "run_id": "l20-fig7-ouro-cu130-03",
         "status": "Queued",
-        "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
+        "scope": "Privately transfer nine existing verified snapshot files; pending Worker hash checks."
       },
-      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.",
+      "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig7-ouro-cu130-01",
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        },
+        {
+          "run_id": "l20-fig7-ouro-cu130-02",
+          "status": "Failed",
+          "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
         }
       ]
     },
@@ -2055,13 +2077,16 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Queued",
-      "evidence": [],
+      "status": "Failed",
+      "evidence": [
+        "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Submitted; no accepted measurement yet."
-      }
+      },
+      "reason": "The final Trial exited at source staging before a verified archive or CUDA smoke; no model timing. A previous Trial auto-requeued; do not confuse these attempts."
     },
     {
       "id": "fig11ab-original-qwen3-8b-govreport-rtx-5090",

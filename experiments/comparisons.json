@@ -5308,7 +5308,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-sharegpt",
-      "status": "Queued",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -5327,11 +5327,12 @@
       },
       "independent": {
         "evidence": [
-          "results/cpu-gemma3n-fig6-keys-01.json"
+          "results/cpu-gemma3n-fig6-keys-01.json",
+          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json"
         ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard."
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
@@ -5365,7 +5366,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",
-      "status": "Queued",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -5384,11 +5385,12 @@
       },
       "independent": {
         "evidence": [
-          "results/cpu-gemma3n-fig6-keys-01.json"
+          "results/cpu-gemma3n-fig6-keys-01.json",
+          "results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json"
         ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard."
     },
     {
       "id": "fig9-qwen3-8b-sharegpt_3turn",
@@ -9123,7 +9125,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
+          "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
+          "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
         ],
         "values": null
       },
@@ -9176,7 +9179,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
+          "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
+          "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
         ],
         "values": null
       },
@@ -9224,7 +9228,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
+          "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
+          "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
         ],
         "values": null
       },
@@ -9985,7 +9990,7 @@
     },
     {
       "id": "fig11ab-l20-extension-qwen3-8b-govreport",
-      "status": "Queued",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9997,7 +10002,9 @@
         "values": null
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json"
+        ],
         "values": null
       },
       "interpretation": "New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed."

@@ -1,0 +1,20 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig7-ouro-cu130-02",
+  "model": "Ouro-2.6B",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "failure_stage": "checkpoint staging",
+  "diagnosis": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
+  "valid_timed_rounds": 0,
+  "matched_pair_ratio": null,
+  "start_at_utc": "2026-12-30T06:56:17.000Z",
+  "stop_at_utc": "2026-12-30T07:00:56.000Z",
+  "private_terminal_archive_sha256": "4074154e843fb3e1dcf3ba5e48c075701337b3ba98db7c951bef659b30577ac6",
+  "model_revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+  "verified_snapshot_files": 0,
+  "required_snapshot_files": 9
+}
