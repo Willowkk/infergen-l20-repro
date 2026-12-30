@@ -1321,17 +1321,20 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Running",
+      "status": "Completed",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
-        "results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json"
+        "results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json",
+        "results/l20-fig6-gemma3n-govreport-cu130-layer05-02-pair.json",
+        "results/l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence.json",
+        "results/l20-fig6-gemma3n-govreport-cu130-layer05-02-startup.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-02",
-        "status": "Running",
-        "scope": "Checkpoint and both real-token engine gates passed; formal timing started, not accepted."
+        "status": "Completed",
+        "scope": "Both arms ran three rounds with confirmed cache reset; separate token/compile audit preserved."
       },
-      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.",
+      "reason": "Target same-worker full GovReport pair, audited shared-KV checkpoint exception, MRoPE retained and clean Pod.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-01",
@@ -1836,7 +1839,19 @@
           "status": "Failed",
           "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
         }
-      ]
+      ],
+      "active_isolated_attempts": {
+        "generated": {
+          "run_id": "l20-fig7-ouro-generated-cu130-01",
+          "status": "Queued",
+          "scope": "Retained author timed loops and same pinned inputs. Never merge as a matched four-arm ratio."
+        },
+        "handwritten": {
+          "run_id": "l20-fig7-ouro-handwritten-cu130-01",
+          "status": "Queued",
+          "scope": "Retained author timed loops and same pinned inputs. Never merge as a matched four-arm ratio."
+        }
+      }
     },
     {
       "id": "fig7-ouro-2.6b-humaneval",
@@ -1875,7 +1890,19 @@
           "status": "Failed",
           "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
         }
-      ]
+      ],
+      "active_isolated_attempts": {
+        "generated": {
+          "run_id": "l20-fig7-ouro-generated-cu130-01",
+          "status": "Queued",
+          "scope": "Retained author timed loops and same pinned inputs. Never merge as a matched four-arm ratio."
+        },
+        "handwritten": {
+          "run_id": "l20-fig7-ouro-handwritten-cu130-01",
+          "status": "Queued",
+          "scope": "Retained author timed loops and same pinned inputs. Never merge as a matched four-arm ratio."
+        }
+      }
     },
     {
       "id": "fig7-ouro-2.6b-govreport",
@@ -1914,7 +1941,19 @@
           "status": "Failed",
           "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
         }
-      ]
+      ],
+      "active_isolated_attempts": {
+        "generated": {
+          "run_id": "l20-fig7-ouro-generated-cu130-01",
+          "status": "Queued",
+          "scope": "Retained author timed loops and same pinned inputs. Never merge as a matched four-arm ratio."
+        },
+        "handwritten": {
+          "run_id": "l20-fig7-ouro-handwritten-cu130-01",
+          "status": "Queued",
+          "scope": "Retained author timed loops and same pinned inputs. Never merge as a matched four-arm ratio."
+        }
+      }
     },
     {
       "id": "fig7-nanogpt41-sharegpt",

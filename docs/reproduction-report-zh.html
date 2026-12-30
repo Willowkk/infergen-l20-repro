@@ -3,7 +3,7 @@
 <style>
 :root{color-scheme:light;--ink:#15223a;--muted:#50627b;--line:#dbe3ee;--blue:#1553a3;--ice:#eaf3ff;--paper:#f6f8fc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:1080px;margin:auto;padding:28px 24px 56px}header{padding:27px 30px;background:#102a4c;color:#fff;border-radius:14px}h1{font-size:clamp(24px,4vw,42px);line-height:1.2;margin:5px 0 12px}header p{margin:3px 0}header small{color:#d6e5fa}section{margin:20px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:18px 24px}h2{margin:0 0 9px;font-size:22px}h3{margin:12px 0 5px}p,ul{margin:8px 0}nav{display:flex;gap:15px;flex-wrap:wrap;margin:16px 0}a{color:var(--blue)}.stats,.flow{display:grid;gap:10px;align-items:stretch}.stats{grid-template-columns:repeat(3,1fr);margin:18px 0}.flow{grid-template-columns:1fr auto 1fr auto 1fr;margin:14px 0}.card,.node{background:var(--ice);border-radius:8px;padding:9px 12px}.stats b{display:block;font-size:25px;color:#133c74}.arrow{align-self:center;color:var(--blue);font-size:23px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#edf2f9}td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.scroll{overflow:auto}.foot{font-size:14px;color:var(--muted)}.chart{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;align-items:center;font-size:13px}.bars span{display:inline-block;background:#1553a3;color:white;white-space:nowrap;padding:1px 5px;min-width:38px;border-radius:3px}.bars{background:#eef2f7;border-radius:3px}code{font-size:.88em;overflow-wrap:anywhere}.badge{display:inline-block;background:#fff2d9;color:#6d4400;border-radius:4px;padding:0 7px;font-size:13px}@media(max-width:635px){main{padding:14px 10px}.flow{grid-template-columns:1fr}.arrow{justify-self:center;transform:rotate(90deg)}section,header{padding:16px}.stats{grid-template-columns:1fr}.chart{grid-template-columns:102px 1fr}}
 </style></head><body><main>
-<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 16/18，兼容栈验收 5/18，去重覆盖 16 组（含 Qwen3.5 作者不对称路径）。</strong> LFM2 / GovReport 目标栈已通过：原生 281.80、生成侧 281.56 tok/s，首 token 64/64，完整序列 30/64。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json">同卡三轮证据</a>。Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 / 2048 token 增量快 4.19× / 13.36×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p><p>新增目标栈：Qwen3-8B / 512 与 2048 在表 1 的增量路径分别为 4.24× 与 14.63×；图 9 LFM2 自动前缀恢复使真实三轮会话端到端慢 12.23%，两组构造重叠则快 14.00% 和 24.56%。</p></header>
+<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 17/18，兼容栈验收 5/18，去重覆盖 17 组（含 Qwen3.5 作者不对称路径）。</strong> LFM2 / GovReport 目标栈已通过：原生 281.80、生成侧 281.56 tok/s，首 token 64/64，完整序列 30/64。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json">同卡三轮证据</a>。Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 / 2048 token 增量快 4.19× / 13.36×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p><p>新增目标栈：Qwen3-8B / 512 与 2048 在表 1 的增量路径分别为 4.24× 与 14.63×；图 9 LFM2 自动前缀恢复使真实三轮会话端到端慢 12.23%，两组构造重叠则快 14.00% 和 24.56%。</p><p>Gemma3n / GovReport 同卡各三轮已验收：原生 93.17、生成侧 93.54 tok/s，首 token 61/64、完整序列 52/64。只剩 Qwen3.5 / ShareGPT 的正式双臂结果。</p></header>
 <nav aria-label="报告目录"><a href="#mechanism">原理与 CPU</a><a href="#compile">冷编译</a><a href="#map">逐图逐表</a><a href="#fig9">前缀复用</a><a href="#retention-chart">显存与状态</a><a href="#recover">恢复</a></nav>
 <div class="stats"><div class="card"><b>41 / 41</b>必需 CPU 回归条目（三批去重，均通过）</div><div class="card"><b>8 / 2 / 2</b>抽查派生 / Replay / 非因果拒绝</div><div class="card"><b>12 轮</b>NanoGPT 冷编译有效计时</div></div>
 <section id="mechanism"><h2>InferGen 在做什么</h2>
@@ -45,10 +45,10 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 35 · 部分完成 32 · 排队 3 · 运行中 1 · 有失败回执 2 · 已证实阻塞 5 · 本次未测 6</p>
-<p>图 6：目标栈 16/18，吞吐比几何平均 1.0096×（分母 16）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 16/18。两栈不合并计算。</p>
-<p>去掉作者多模态／文本不对称路径后，目标栈几何平均 0.9949×（分母 14）。</p>
-<figure style="margin:1em 0"><div style="overflow-x:auto"><svg viewBox="0 0 780 432" width="780" height="432" role="img" aria-label="图6目标栈逐项吞吐比；虚线为原生和生成吞吐相同"><path d="M 310.0 14 V 402" stroke="#64748b" stroke-dasharray="4 4"/><text x="310.0" y="423" text-anchor="middle" fill="#475569" font-size="12">1.00×</text><text x="8" y="24" fill="#182b43" font-size="13">Qwen3-8B / sharegpt</text><path d="M 310.0 20 H 308.1" stroke="#09647c" stroke-width="4"/><circle cx="308.1" cy="20" r="4" fill="#09647c"/><text x="685" y="24" fill="#09647c" font-size="12">0.9983×</text><text x="8" y="45" fill="#182b43" font-size="13">Qwen3-8B / humaneval</text><path d="M 310.0 41 H 309.8" stroke="#09647c" stroke-width="4"/><circle cx="309.8" cy="41" r="4" fill="#09647c"/><text x="685" y="45" fill="#09647c" font-size="12">0.9998×</text><text x="8" y="66" fill="#182b43" font-size="13">Qwen3-8B / govreport</text><path d="M 310.0 62 H 309.6" stroke="#09647c" stroke-width="4"/><circle cx="309.6" cy="62" r="4" fill="#09647c"/><text x="685" y="66" fill="#09647c" font-size="12">0.9997×</text><text x="8" y="87" fill="#182b43" font-size="13">Qwen3-30B-A3B / sharegpt</text><path d="M 310.0 83 H 311.5" stroke="#09647c" stroke-width="4"/><circle cx="311.5" cy="83" r="4" fill="#09647c"/><text x="685" y="87" fill="#09647c" font-size="12">1.0013×</text><text x="8" y="108" fill="#182b43" font-size="13">Qwen3-30B-A3B / humaneval</text><path d="M 310.0 104 H 311.4" stroke="#09647c" stroke-width="4"/><circle cx="311.4" cy="104" r="4" fill="#09647c"/><text x="685" y="108" fill="#09647c" font-size="12">1.0012×</text><text x="8" y="129" fill="#182b43" font-size="13">Qwen3-30B-A3B / govreport</text><path d="M 310.0 125 H 295.5" stroke="#09647c" stroke-width="4"/><circle cx="295.5" cy="125" r="4" fill="#09647c"/><text x="685" y="129" fill="#09647c" font-size="12">0.9876×</text><text x="8" y="150" fill="#182b43" font-size="13">Qwen3.5-4B / sharegpt</text><text x="685" y="150" fill="#64748b" font-size="12">未验收</text><text x="8" y="171" fill="#182b43" font-size="13">Qwen3.5-4B / humaneval</text><path d="M 310.0 167 H 614.3" stroke="#b45309" stroke-width="4"/><circle cx="614.3" cy="167" r="4" fill="#b45309"/><text x="685" y="171" fill="#b45309" font-size="12">1.2609×</text><text x="8" y="192" fill="#182b43" font-size="13">Qwen3.5-4B / govreport</text><path d="M 310.0 188 H 301.9" stroke="#b45309" stroke-width="4"/><circle cx="301.9" cy="188" r="4" fill="#b45309"/><text x="685" y="192" fill="#b45309" font-size="12">0.9930×</text><text x="8" y="213" fill="#182b43" font-size="13">Zamba2-2.7B / sharegpt</text><path d="M 310.0 209 H 299.3" stroke="#09647c" stroke-width="4"/><circle cx="299.3" cy="209" r="4" fill="#09647c"/><text x="685" y="213" fill="#09647c" font-size="12">0.9909×</text><text x="8" y="234" fill="#182b43" font-size="13">Zamba2-2.7B / humaneval</text><path d="M 310.0 230 H 297.8" stroke="#09647c" stroke-width="4"/><circle cx="297.8" cy="230" r="4" fill="#09647c"/><text x="685" y="234" fill="#09647c" font-size="12">0.9895×</text><text x="8" y="255" fill="#182b43" font-size="13">Zamba2-2.7B / govreport</text><path d="M 310.0 251 H 282.9" stroke="#09647c" stroke-width="4"/><circle cx="282.9" cy="251" r="4" fill="#09647c"/><text x="685" y="255" fill="#09647c" font-size="12">0.9768×</text><text x="8" y="276" fill="#182b43" font-size="13">LFM2-2.6B / sharegpt</text><path d="M 310.0 272 H 312.1" stroke="#09647c" stroke-width="4"/><circle cx="312.1" cy="272" r="4" fill="#09647c"/><text x="685" y="276" fill="#09647c" font-size="12">1.0018×</text><text x="8" y="297" fill="#182b43" font-size="13">LFM2-2.6B / humaneval</text><path d="M 310.0 293 H 326.0" stroke="#09647c" stroke-width="4"/><circle cx="326.0" cy="293" r="4" fill="#09647c"/><text x="685" y="297" fill="#09647c" font-size="12">1.0137×</text><text x="8" y="318" fill="#182b43" font-size="13">LFM2-2.6B / govreport</text><path d="M 310.0 314 H 309.0" stroke="#09647c" stroke-width="4"/><circle cx="309.0" cy="314" r="4" fill="#09647c"/><text x="685" y="318" fill="#09647c" font-size="12">0.9991×</text><text x="8" y="339" fill="#182b43" font-size="13">Gemma3n-E2B / sharegpt</text><path d="M 310.0 335 H 297.7" stroke="#09647c" stroke-width="4"/><circle cx="297.7" cy="335" r="4" fill="#09647c"/><text x="685" y="339" fill="#09647c" font-size="12">0.9894×</text><text x="8" y="360" fill="#182b43" font-size="13">Gemma3n-E2B / humaneval</text><path d="M 310.0 356 H 287.0" stroke="#09647c" stroke-width="4"/><circle cx="287.0" cy="356" r="4" fill="#09647c"/><text x="685" y="360" fill="#09647c" font-size="12">0.9803×</text><text x="8" y="381" fill="#182b43" font-size="13">Gemma3n-E2B / govreport</text><text x="685" y="381" fill="#64748b" font-size="12">未验收</text></svg></div><figcaption>目标栈 InferGen-vLLM ÷ 原生 vLLM，以两侧三轮吞吐中位数计算。橙色为作者的多模态／纯文本不对称路径；空项不计入汇总。</figcaption></figure>
+<p>完成 36 · 部分完成 32 · 排队 3 · 有失败回执 2 · 已证实阻塞 5 · 本次未测 6</p>
+<p>图 6：目标栈 17/18，吞吐比几何平均 1.0093×（分母 17）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 17/18。两栈不合并计算。</p>
+<p>去掉作者多模态／文本不对称路径后，目标栈几何平均 0.9955×（分母 15）。</p>
+<figure style="margin:1em 0"><div style="overflow-x:auto"><svg viewBox="0 0 780 432" width="780" height="432" role="img" aria-label="图6目标栈逐项吞吐比；虚线为原生和生成吞吐相同"><path d="M 310.0 14 V 402" stroke="#64748b" stroke-dasharray="4 4"/><text x="310.0" y="423" text-anchor="middle" fill="#475569" font-size="12">1.00×</text><text x="8" y="24" fill="#182b43" font-size="13">Qwen3-8B / sharegpt</text><path d="M 310.0 20 H 308.1" stroke="#09647c" stroke-width="4"/><circle cx="308.1" cy="20" r="4" fill="#09647c"/><text x="685" y="24" fill="#09647c" font-size="12">0.9983×</text><text x="8" y="45" fill="#182b43" font-size="13">Qwen3-8B / humaneval</text><path d="M 310.0 41 H 309.8" stroke="#09647c" stroke-width="4"/><circle cx="309.8" cy="41" r="4" fill="#09647c"/><text x="685" y="45" fill="#09647c" font-size="12">0.9998×</text><text x="8" y="66" fill="#182b43" font-size="13">Qwen3-8B / govreport</text><path d="M 310.0 62 H 309.6" stroke="#09647c" stroke-width="4"/><circle cx="309.6" cy="62" r="4" fill="#09647c"/><text x="685" y="66" fill="#09647c" font-size="12">0.9997×</text><text x="8" y="87" fill="#182b43" font-size="13">Qwen3-30B-A3B / sharegpt</text><path d="M 310.0 83 H 311.5" stroke="#09647c" stroke-width="4"/><circle cx="311.5" cy="83" r="4" fill="#09647c"/><text x="685" y="87" fill="#09647c" font-size="12">1.0013×</text><text x="8" y="108" fill="#182b43" font-size="13">Qwen3-30B-A3B / humaneval</text><path d="M 310.0 104 H 311.4" stroke="#09647c" stroke-width="4"/><circle cx="311.4" cy="104" r="4" fill="#09647c"/><text x="685" y="108" fill="#09647c" font-size="12">1.0012×</text><text x="8" y="129" fill="#182b43" font-size="13">Qwen3-30B-A3B / govreport</text><path d="M 310.0 125 H 295.5" stroke="#09647c" stroke-width="4"/><circle cx="295.5" cy="125" r="4" fill="#09647c"/><text x="685" y="129" fill="#09647c" font-size="12">0.9876×</text><text x="8" y="150" fill="#182b43" font-size="13">Qwen3.5-4B / sharegpt</text><text x="685" y="150" fill="#64748b" font-size="12">未验收</text><text x="8" y="171" fill="#182b43" font-size="13">Qwen3.5-4B / humaneval</text><path d="M 310.0 167 H 614.3" stroke="#b45309" stroke-width="4"/><circle cx="614.3" cy="167" r="4" fill="#b45309"/><text x="685" y="171" fill="#b45309" font-size="12">1.2609×</text><text x="8" y="192" fill="#182b43" font-size="13">Qwen3.5-4B / govreport</text><path d="M 310.0 188 H 301.9" stroke="#b45309" stroke-width="4"/><circle cx="301.9" cy="188" r="4" fill="#b45309"/><text x="685" y="192" fill="#b45309" font-size="12">0.9930×</text><text x="8" y="213" fill="#182b43" font-size="13">Zamba2-2.7B / sharegpt</text><path d="M 310.0 209 H 299.3" stroke="#09647c" stroke-width="4"/><circle cx="299.3" cy="209" r="4" fill="#09647c"/><text x="685" y="213" fill="#09647c" font-size="12">0.9909×</text><text x="8" y="234" fill="#182b43" font-size="13">Zamba2-2.7B / humaneval</text><path d="M 310.0 230 H 297.8" stroke="#09647c" stroke-width="4"/><circle cx="297.8" cy="230" r="4" fill="#09647c"/><text x="685" y="234" fill="#09647c" font-size="12">0.9895×</text><text x="8" y="255" fill="#182b43" font-size="13">Zamba2-2.7B / govreport</text><path d="M 310.0 251 H 282.9" stroke="#09647c" stroke-width="4"/><circle cx="282.9" cy="251" r="4" fill="#09647c"/><text x="685" y="255" fill="#09647c" font-size="12">0.9768×</text><text x="8" y="276" fill="#182b43" font-size="13">LFM2-2.6B / sharegpt</text><path d="M 310.0 272 H 312.1" stroke="#09647c" stroke-width="4"/><circle cx="312.1" cy="272" r="4" fill="#09647c"/><text x="685" y="276" fill="#09647c" font-size="12">1.0018×</text><text x="8" y="297" fill="#182b43" font-size="13">LFM2-2.6B / humaneval</text><path d="M 310.0 293 H 326.0" stroke="#09647c" stroke-width="4"/><circle cx="326.0" cy="293" r="4" fill="#09647c"/><text x="685" y="297" fill="#09647c" font-size="12">1.0137×</text><text x="8" y="318" fill="#182b43" font-size="13">LFM2-2.6B / govreport</text><path d="M 310.0 314 H 309.0" stroke="#09647c" stroke-width="4"/><circle cx="309.0" cy="314" r="4" fill="#09647c"/><text x="685" y="318" fill="#09647c" font-size="12">0.9991×</text><text x="8" y="339" fill="#182b43" font-size="13">Gemma3n-E2B / sharegpt</text><path d="M 310.0 335 H 297.7" stroke="#09647c" stroke-width="4"/><circle cx="297.7" cy="335" r="4" fill="#09647c"/><text x="685" y="339" fill="#09647c" font-size="12">0.9894×</text><text x="8" y="360" fill="#182b43" font-size="13">Gemma3n-E2B / humaneval</text><path d="M 310.0 356 H 287.0" stroke="#09647c" stroke-width="4"/><circle cx="287.0" cy="356" r="4" fill="#09647c"/><text x="685" y="360" fill="#09647c" font-size="12">0.9803×</text><text x="8" y="381" fill="#182b43" font-size="13">Gemma3n-E2B / govreport</text><path d="M 310.0 377 H 314.6" stroke="#09647c" stroke-width="4"/><circle cx="314.6" cy="377" r="4" fill="#09647c"/><text x="685" y="381" fill="#09647c" font-size="12">1.0040×</text></svg></div><figcaption>目标栈 InferGen-vLLM ÷ 原生 vLLM，以两侧三轮吞吐中位数计算。橙色为作者的多模态／纯文本不对称路径；空项不计入汇总。</figcaption></figure>
 <h3>P0</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
 <tr><td>mechanism-fixtures-running_example<br><b>完成</b></td><td>kind：fixture or functional invariant, not throughput<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>exit_code：0</td><td>Successful fixture tests support the corresponding semantics on their tested CPU configurations.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a></td></tr>
@@ -5298,7 +5298,191 @@
   &quot;compatibility_stack_pairs&quot;: [],
   &quot;compatibility_attempts&quot;: []
 }</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement.<br>Accepted target same-worker L20 pair, each arm three rounds. The minimal non-split FX guard is recorded; only the 30 audited shared-KV keys were excluded; no declared FP32 or unverified-numerical bypass.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json">l20-fig6-gemma3n-humaneval-cu130-01-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-gemma3n-humaneval-01-cu130-interruption.json">l20-gemma3n-humaneval-01-cu130-interruption</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json">l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json">l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json">l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-startup.json">l20-fig6-gemma3n-humaneval-cu130-layer05-03-startup</a></td></tr>
-<tr><td>fig6-gemma3n-e2b-govreport<br><b>运行中</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：168.84<br>infergen_vllm：177.49<br>ratio：1.0512<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.<br>Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.<br>目标栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json">l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure</a></td></tr>
+<tr><td>fig6-gemma3n-e2b-govreport<br><b>完成</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：168.84<br>infergen_vllm：177.49<br>ratio：1.0512<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Gemma3n-E2B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;target_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig6-gemma3n-govreport-cu130-layer05-02-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;Gemma3n-E2B&quot;,
+      &quot;workload&quot;: &quot;govreport&quot;,
+      &quot;environment&quot;: &quot;target&quot;,
+      &quot;matched_pair_ratio&quot;: 1.003971235376194,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 64,
+        &quot;first_token_matches&quot;: 61,
+        &quot;exact_sequence_matches&quot;: 52,
+        &quot;mean_prefix_match_ratio&quot;: 0.853833,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false,
+        &quot;gemma3n_shared_kv_unused_keys_sha256&quot;: &quot;3af234267719dd1d5560b77f21e2b9718b2c8b6728e42cd201c1df7192c9778e&quot;
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.12.16&quot;,
+        &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+        &quot;cuda_build&quot;: &quot;13.0&quot;,
+        &quot;transformers&quot;: &quot;5.22.2&quot;,
+        &quot;vllm&quot;: &quot;0.34.0&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig6-gemma3n-govreport-cu130-layer05-02&quot;,
+      &quot;model_revision&quot;: &quot;c4291af6285b4f90d88bdf6f9a634a8d2f262cc8&quot;,
+      &quot;project_sha&quot;: &quot;aaa607feaadb97558c375aac65cd7b872eb5a002&quot;,
+      &quot;workload_sha256&quot;: &quot;359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;e25c5ef535a8b419077bf43371d78929085d49770f691c2ac09fb8a35ab48573&quot;,
+      &quot;patches&quot;: {
+        &quot;structured-getitem-nonsplit-guard.patch&quot;: &quot;01b292ec882902de5a998699fbd7a833d2bb74920ddabcca4480efbf9b046ad4&quot;,
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          36.6412,
+          36.836,
+          36.9436
+        ],
+        &quot;round_out_tokens&quot;: [
+          3432,
+          3432,
+          3432
+        ],
+        &quot;round_tok_s&quot;: [
+          93.66,
+          93.17,
+          92.9
+        ],
+        &quot;median_tok_s&quot;: 93.17,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;a2fbb21b5a8e039ac271105249a2762ad448e1719ff66672f35f4b13b75d8f9a&quot;,
+        &quot;input_tokens&quot;: 598011,
+        &quot;load_s&quot;: 158.858
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          36.5764,
+          36.799,
+          36.8909
+        ],
+        &quot;round_out_tokens&quot;: [
+          3442,
+          3442,
+          3442
+        ],
+        &quot;round_tok_s&quot;: [
+          94.1,
+          93.54,
+          93.3
+        ],
+        &quot;median_tok_s&quot;: 93.54,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;a2fbb21b5a8e039ac271105249a2762ad448e1719ff66672f35f4b13b75d8f9a&quot;,
+        &quot;input_tokens&quot;: 598011,
+        &quot;load_s&quot;: 144.465,
+        &quot;emit_s&quot;: 37.057,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 30
+      },
+      &quot;independent_input_audit&quot;: {
+        &quot;sha256&quot;: &quot;8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e&quot;,
+        &quot;prompt_token_sha256&quot;: &quot;a2fbb21b5a8e039ac271105249a2762ad448e1719ff66672f35f4b13b75d8f9a&quot;
+      },
+      &quot;private_evidence_sha256&quot;: {
+        &quot;summary&quot;: &quot;5257fe6cf68b559fec2b6428e2f1b509e21f48d7f7aeab885fb066989da7920c&quot;,
+        &quot;native&quot;: &quot;5a5627e25889954666afeeffd90265d6e6bf6d1ddd9f5a90d697ca539d941e97&quot;,
+        &quot;infergen&quot;: &quot;582e20103f0686a2e07e2362ddcdc552802f505ee5e5a3be7dd127a2db8c6e4b&quot;,
+        &quot;native_toks&quot;: &quot;81e6f9cba3a6aeef3e72fd426cfa5d2eeca0fddc3099fc43aa80cdc0714fc0e3&quot;,
+        &quot;infergen_toks&quot;: &quot;f0b69767caa35682dfd6c62a0cb97dfbb0a1e2cda632f0193845e30097531a8f&quot;
+      },
+      &quot;launcher_sha256&quot;: &quot;23ccfb585985905ec70b8fdf12cff1bd7f48361f872808ee42adab7eac38406e&quot;,
+      &quot;terminal&quot;: {
+        &quot;platform_state&quot;: &quot;done&quot;,
+        &quot;start_at_utc&quot;: &quot;2026-12-30T07:51:30.000Z&quot;,
+        &quot;stop_at_utc&quot;: &quot;2026-12-30T08:12:57.000Z&quot;,
+        &quot;business_exit&quot;: 0,
+        &quot;private_stdout_sha256&quot;: &quot;73ce62ae5a4aa2e8be4dbe2c5ae0b2c6726c34f1aa35779d76fd145692cc9311&quot;
+      },
+      &quot;observed_work&quot;: {
+        &quot;native_batch_median_s&quot;: 36.836,
+        &quot;generated_batch_median_s&quot;: 36.799,
+        &quot;generated_batch_wall_change_pct&quot;: -0.10044521663589157,
+        &quot;native_median_output_tokens&quot;: 3432,
+        &quot;generated_median_output_tokens&quot;: 3442,
+        &quot;generated_output_count_change_pct&quot;: 0.2913752913752843,
+        &quot;native_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;generated_output_count_constant_across_timed_rounds&quot;: true,
+        &quot;scope&quot;: &quot;Independent medians and token-count stability, not token equality or a fixed-output latency comparison.&quot;
+      },
+      &quot;ratio_delta_vs_paper_pct&quot;: -2.53,
+      &quot;ratio_delta_vs_author_pct&quot;: -4.49,
+      &quot;startup_observation&quot;: {
+        &quot;evidence&quot;: &quot;results/l20-fig6-gemma3n-govreport-cu130-layer05-02-startup.json&quot;,
+        &quot;source&quot;: &quot;derived_from_independent_terminal_stdout&quot;,
+        &quot;environment&quot;: &quot;target&quot;,
+        &quot;run_id&quot;: &quot;l20-fig6-gemma3n-govreport-cu130-layer05-02&quot;,
+        &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+        &quot;model&quot;: &quot;Gemma3n-E2B&quot;,
+        &quot;workload&quot;: &quot;govreport&quot;,
+        &quot;accepted_pair_sha256&quot;: &quot;95fd3a6e1ffec71a2abaecaefcc752d87d015e748ab953eae5a86726ae226c56&quot;,
+        &quot;private_stdout_sha256&quot;: &quot;73ce62ae5a4aa2e8be4dbe2c5ae0b2c6726c34f1aa35779d76fd145692cc9311&quot;,
+        &quot;arms&quot;: {
+          &quot;native_vllm&quot;: {
+            &quot;ranks&quot;: {
+              &quot;0&quot;: {
+                &quot;model_loading_gib&quot;: 10.25,
+                &quot;model_loading_s&quot;: 6.70715,
+                &quot;backbone_compile_s&quot;: 98.18,
+                &quot;kv_budget_gib_reported&quot;: 23.79,
+                &quot;cuda_graph_s_rounded&quot;: 4.0,
+                &quot;cuda_graph_gib&quot;: 0.58
+              }
+            },
+            &quot;max_rank_backbone_compile_s&quot;: 98.18
+          },
+          &quot;infergen_vllm&quot;: {
+            &quot;ranks&quot;: {
+              &quot;0&quot;: {
+                &quot;model_loading_gib&quot;: 8.29,
+                &quot;model_loading_s&quot;: 5.501367,
+                &quot;backbone_compile_s&quot;: 101.7,
+                &quot;kv_budget_gib_reported&quot;: 27.68,
+                &quot;cuda_graph_s_rounded&quot;: 4.0,
+                &quot;cuda_graph_gib&quot;: 0.6
+              }
+            },
+            &quot;max_rank_backbone_compile_s&quot;: 101.7
+          }
+        },
+        &quot;infergen_export_codegen_wall_s&quot;: null,
+        &quot;device_memory_peak_bytes&quot;: null,
+        &quot;host_memory_peak_bytes&quot;: null,
+        &quot;scope&quot;: &quot;Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory.&quot;
+      }
+    }
+  ],
+  &quot;compatibility_stack_pairs&quot;: [],
+  &quot;compatibility_attempts&quot;: []
+}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement.<br>Target same-worker full GovReport pair, audited shared-KV checkpoint exception, MRoPE retained and clean Pod.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json">l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-pair.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-startup.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-startup</a></td></tr>
 </tbody></table></div>
 <h3>P2</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>

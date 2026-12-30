@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "target",
+  "model": "Gemma3n-E2B",
+  "workload": "govreport",
+  "pair_run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-02",
+  "accepted_pair_sha256": "95fd3a6e1ffec71a2abaecaefcc752d87d015e748ab953eae5a86726ae226c56",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 64,
+    "first_token_matches": 61,
+    "exact_sequence_matches": 52,
+    "mean_prefix_match_ratio": 0.8538326458409953,
+    "token_round": 1,
+    "overlapping_token_divergences": 12,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 0,
+    "generated_output_longer": 3,
+    "same_output_length": 61,
+    "both_reach_output_cap": 11,
+    "overlap_divergence_prefix_tokens_median": 28.5
+  }
+}

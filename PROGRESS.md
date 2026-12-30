@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Gemma3n GovReport accepted with same-worker medians 93.17→93.54 tok/s, 61/64 first-token and 52/64 exact first-round sequences, and mean common prefix 85.38%. The independent input audit, the audited 30-key exclusion and exact clean Pod all passed. Figure 6 target coverage is 17/18; Qwen3.5 ShareGPT remains in flight. Ouro handwritten and generated author paths have separate verified launch receipts. No cross-worker speedup.
+
 - Ouro target Figure 7 attempt 03 verified the official snapshot and measured two recompute rounds per workload. GovReport: 129 tokens in 914.38/914.34 s, with the author’s per-round time guard only checked between requests. Direct emission completed in 64.74 s (not token generation). The 3200-second wrapper expired during the handwritten phase before its first printed round, code 124 / Pod 1. No paired speedup. [Receipt](results/l20-fig7-ouro-cu130-03-author-protocol.json).
 
 - L20 fixed 8 GiB extension, LFM2/GovReport target stack: 284.90→285.44 tok/s (1.0019×), three rounds per arm and clean exact Pod. First token 64/64, full sequence 32/64, common prefix 65.62% in round one; actual outputs 11,450 versus 11,339 per round. Not counted in Figure 6. [Evidence](results/l20-fig11ab-lfm2-govreport-cu130-layer05-02-pair.json).
