@@ -75,6 +75,12 @@ def matrix(registry, index, project):
     if agreement and agreement['requests']:
         r=agreement
         output.append(f'<p>目标栈首轮共 {r["requests"]} 个请求：首 token 一致 {r["first_matches"]}/{r["requests"]}，完整序列一致 {r["exact_matches"]}/{r["requests"]}（{100*r["exact_match_fraction"]:.2f}%）。按请求加权，非准确率，也不代表三轮输出一致。</p>')
+    for key, label in (('target', '目标栈'), ('compatibility', '兼容栈')):
+        d=c[key].get('hash_bound_first_round_divergence')
+        if d and d['requests']:
+            output.append(f'<p>{label}首轮分叉（{d["points_with_bound_evidence"]}/{c[key]["accepted_points"]} 组有绑定证据）：'
+                          f'{d["requests"]} 个请求中，{d["overlapping_token_divergences"]} 个在共同输出长度内换了 token，'
+                          f'{d["strict_prefix_only_differences"]} 个仅表现为一侧是另一侧的严格前缀。后者也不能单凭长度判定为 EOS。</p>')
     output.append(figure6_plot(index))
     for stage in dict.fromkeys(row['stage'] for row in rows):
         output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])

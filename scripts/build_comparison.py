@@ -146,6 +146,30 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 if any(v['configuration'].get('gemma3n_shared_kv_unused_keys_sha256')!='3af234267719dd1d5560b77f21e2b9718b2c8b6728e42cd201c1df7192c9778e' or v['infergen_vllm']['required_unused_checkpoint_keys_count']!=30 for pset in pairs.values() for v in pset):
                     raise ValueError('Gemma3n shared-KV checkpoint key evidence is required')
                 note+=' The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement.'
+        if any(pairs.values()):
+            from archive_fig6_pair import file_sha
+            accepted={x['run_id']:x for cohort in pairs.values() for x in cohort}
+            divergence_keys=('overlapping_token_divergences','strict_prefix_only_differences',
+                             'generated_output_shorter','generated_output_longer','same_output_length','both_reach_output_cap')
+            for rel in row['evidence']:
+                if not rel.endswith('-divergence.json'):
+                    continue
+                rec=json.loads((project/rel).read_text())
+                match=accepted.get(rec.get('pair_run_id'))
+                if (match is None or 'hash_bound_first_round_divergence' in match or
+                        (rec['source'],rec['model'],rec['workload'],rec['environment'],rec['accepted_pair_sha256']) !=
+                        ('derived_from_independent_greedy_outputs',m,w,match['environment'],file_sha(project/match['evidence']))):
+                    raise ValueError(f'Figure 6 divergence is not bound to one accepted pair: {rel}')
+                c=rec['counts']; baseline=match['greedy_agreement']; requests=baseline['requests']
+                if (any(c[k]!=baseline[k] for k in ('requests','first_token_matches','exact_sequence_matches','token_round')) or
+                        abs(c['mean_prefix_match_ratio']-baseline['mean_prefix_match_ratio'])>1e-6 or
+                        any(type(c[k]) is not int or not 0<=c[k]<=requests for k in divergence_keys) or
+                        sum(c[k] for k in divergence_keys[:2]) != requests-c['exact_sequence_matches'] or
+                        sum(c[k] for k in divergence_keys[2:5]) != requests or
+                        c['strict_prefix_only_differences']>c['generated_output_shorter']+c['generated_output_longer'] or
+                        requests-c['first_token_matches']>c['overlapping_token_divergences']):
+                    raise ValueError(f'Figure 6 divergence partition does not match the paired outputs: {rel}')
+                match['hash_bound_first_round_divergence']={'evidence':rel,'accepted_pair_sha256':rec['accepted_pair_sha256'],**c}
         if pairs['target']:
             from archive_fig6_pair import file_sha
             by_run={x['run_id']:x for x in pairs['target']}
@@ -544,6 +568,7 @@ def figure6_coverage(comparisons):
         controlled = {}
         agreement_rows = []
         symmetric_agreement_rows = []
+        overlap_rows = []
         for row in comparisons:
             if row['id'] not in ids:
                 continue
@@ -557,6 +582,8 @@ def figure6_coverage(comparisons):
                         and 0<=exact<=first<=requests and requests>0 and 0<=prefix<=1):
                     raise ValueError(f'Invalid first-round Figure 6 agreement: {row["id"]}')
                 agreement_rows.append((requests,first,exact,prefix))
+                if 'hash_bound_first_round_divergence' in last:
+                    overlap_rows.append(last['hash_bound_first_round_divergence'])
                 if last['configuration'].get('qwen35_author_path_asymmetry') is not True:
                     controlled[row['id']]=last['matched_pair_ratio']
                     symmetric_agreement_rows.append((requests,first,exact,prefix))
@@ -569,6 +596,12 @@ def figure6_coverage(comparisons):
         geomean=lambda vals: exp(sum(log(r) for r in vals.values())/len(vals)) if vals else None
         coverage[scope] = {'accepted_points':len(ratios), 'geomean_denominator':len(ratios),
                            'geomean_ratio':geomean(ratios),
+                           'hash_bound_first_round_divergence':{'points_with_bound_evidence':len(overlap_rows),
+                               'requests':sum(c['requests'] for c in overlap_rows),
+                               'exact_sequence_matches':sum(c['exact_sequence_matches'] for c in overlap_rows),
+                               'overlapping_token_divergences':sum(c['overlapping_token_divergences'] for c in overlap_rows),
+                               'strict_prefix_only_differences':sum(c['strict_prefix_only_differences'] for c in overlap_rows),
+                               'scope':'Only points with a hash-bound supplemental receipt. Strict prefixes do not identify a stop reason.'},
                            'excluding_author_path_asymmetry_denominator':len(controlled),
                            'excluding_author_path_asymmetry_geomean':geomean(controlled),
                            'first_round_agreement':agreement_stats(agreement_rows),

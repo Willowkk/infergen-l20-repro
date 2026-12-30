@@ -8,6 +8,14 @@
       "accepted_points": 17,
       "geomean_denominator": 17,
       "geomean_ratio": 1.0093046879844063,
+      "hash_bound_first_round_divergence": {
+        "points_with_bound_evidence": 17,
+        "requests": 2648,
+        "exact_sequence_matches": 956,
+        "overlapping_token_divergences": 1692,
+        "strict_prefix_only_differences": 0,
+        "scope": "Only points with a hash-bound supplemental receipt. Strict prefixes do not identify a stop reason."
+      },
       "excluding_author_path_asymmetry_denominator": 15,
       "excluding_author_path_asymmetry_geomean": 0.9955193378879409,
       "first_round_agreement": {
@@ -53,6 +61,14 @@
       "accepted_points": 5,
       "geomean_denominator": 5,
       "geomean_ratio": 1.000407966766362,
+      "hash_bound_first_round_divergence": {
+        "points_with_bound_evidence": 4,
+        "requests": 748,
+        "exact_sequence_matches": 205,
+        "overlapping_token_divergences": 543,
+        "strict_prefix_only_differences": 0,
+        "scope": "Only points with a hash-bound supplemental receipt. Strict prefixes do not identify a stop reason."
+      },
       "excluding_author_path_asymmetry_denominator": 5,
       "excluding_author_path_asymmetry_geomean": 1.000407966766362,
       "first_round_agreement": {
@@ -1951,6 +1967,22 @@
               },
               "ratio_delta_vs_paper_pct": 0.84,
               "ratio_delta_vs_author_pct": 0.19,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "11eb0ce1b2a8d7aa58d138bb50aad8cab893bf7686cf02b3ce7c17fb1be85156",
+                "requests": 256,
+                "first_token_matches": 252,
+                "exact_sequence_matches": 28,
+                "mean_prefix_match_ratio": 0.2521514892578125,
+                "token_round": 1,
+                "overlapping_token_divergences": 228,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 256,
+                "both_reach_output_cap": 256,
+                "overlap_divergence_prefix_tokens_median": 54.0
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -2187,7 +2219,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -0.02,
-              "ratio_delta_vs_author_pct": 0.16
+              "ratio_delta_vs_author_pct": 0.16,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "1c7e33b805640052188191b907c56c78caf58adc42e03dc7202a1aea225b8182",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 55,
+                "mean_prefix_match_ratio": 0.596608231707317,
+                "token_round": 1,
+                "overlapping_token_divergences": 109,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 164,
+                "both_reach_output_cap": 164,
+                "overlap_divergence_prefix_tokens_median": 83
+              }
             }
           ],
           "compatibility_stack_pairs": [
@@ -2315,7 +2363,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 0.04,
-              "ratio_delta_vs_author_pct": 0.22
+              "ratio_delta_vs_author_pct": 0.22,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json",
+                "accepted_pair_sha256": "7e22578d3b938672b18395eaa082cb27cb227f1a63749499c682b7ac49445836",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 60,
+                "mean_prefix_match_ratio": 0.6226419588414634,
+                "token_round": 1,
+                "overlapping_token_divergences": 104,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 1,
+                "same_output_length": 163,
+                "both_reach_output_cap": 163,
+                "overlap_divergence_prefix_tokens_median": 88.5
+              }
             }
           ],
           "compatibility_attempts": [],
@@ -2541,6 +2605,22 @@
               },
               "ratio_delta_vs_paper_pct": -1.02,
               "ratio_delta_vs_author_pct": -0.02,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+                "requests": 64,
+                "first_token_matches": 62,
+                "exact_sequence_matches": 28,
+                "mean_prefix_match_ratio": 0.51055908203125,
+                "token_round": 1,
+                "overlapping_token_divergences": 36,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 64,
+                "both_reach_output_cap": 64,
+                "overlap_divergence_prefix_tokens_median": 18.5
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -2849,6 +2929,22 @@
               },
               "ratio_delta_vs_paper_pct": -4.64,
               "ratio_delta_vs_author_pct": 0.09,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-divergence.json",
+                "accepted_pair_sha256": "ec81e9cc79c561b98917952a9e28341efadb1be4a742b8ad312ccf3eaf9b8064",
+                "requests": 256,
+                "first_token_matches": 250,
+                "exact_sequence_matches": 96,
+                "mean_prefix_match_ratio": 0.5036773681640625,
+                "token_round": 1,
+                "overlapping_token_divergences": 160,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 1,
+                "generated_output_longer": 2,
+                "same_output_length": 253,
+                "both_reach_output_cap": 252,
+                "overlap_divergence_prefix_tokens_median": 59.5
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -3170,6 +3266,22 @@
               },
               "ratio_delta_vs_paper_pct": 0.12,
               "ratio_delta_vs_author_pct": 0.17,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "93fbbe5ac25587cf75e50f93af9e54d4b73c1457f9de6976432411f072e7a70a",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 24,
+                "mean_prefix_match_ratio": 0.49506931092198797,
+                "token_round": 1,
+                "overlapping_token_divergences": 140,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 1,
+                "generated_output_longer": 1,
+                "same_output_length": 162,
+                "both_reach_output_cap": 162,
+                "overlap_divergence_prefix_tokens_median": 88.0
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -3434,7 +3546,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 0.69,
-              "ratio_delta_vs_author_pct": 0.74
+              "ratio_delta_vs_author_pct": 0.74,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json",
+                "accepted_pair_sha256": "5ac5c992b3081756a8df0dff313685a2fc4b7e1fb03218a18030f8e6ff788433",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 26,
+                "mean_prefix_match_ratio": 0.45562595274390244,
+                "token_round": 1,
+                "overlapping_token_divergences": 138,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 1,
+                "generated_output_longer": 0,
+                "same_output_length": 163,
+                "both_reach_output_cap": 162,
+                "overlap_divergence_prefix_tokens_median": 70.5
+              }
             }
           ],
           "compatibility_attempts": [],
@@ -3669,6 +3797,22 @@
               },
               "ratio_delta_vs_paper_pct": -1.24,
               "ratio_delta_vs_author_pct": -1.17,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json",
+                "accepted_pair_sha256": "6053562ce4c009dcfb3b14b711bfb0fb3c6db7b8acc858f3d234c68cafbf0122",
+                "requests": 64,
+                "first_token_matches": 64,
+                "exact_sequence_matches": 64,
+                "mean_prefix_match_ratio": 1.0,
+                "token_round": 1,
+                "overlapping_token_divergences": 0,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 64,
+                "both_reach_output_cap": 64,
+                "overlap_divergence_prefix_tokens_median": null
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -4062,7 +4206,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 29.99,
-              "ratio_delta_vs_author_pct": 5.6
+              "ratio_delta_vs_author_pct": 5.6,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-divergence.json",
+                "accepted_pair_sha256": "6fcc2c7292918eb1564c2bde269ded97bd4876493a7b25cf78c6f984bed9e925",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 94,
+                "mean_prefix_match_ratio": 0.690114797566143,
+                "token_round": 1,
+                "overlapping_token_divergences": 70,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 3,
+                "generated_output_longer": 7,
+                "same_output_length": 154,
+                "both_reach_output_cap": 130,
+                "overlap_divergence_prefix_tokens_median": 45.5
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -4230,7 +4390,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 1.33,
-              "ratio_delta_vs_author_pct": -2.74
+              "ratio_delta_vs_author_pct": -2.74,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-divergence.json",
+                "accepted_pair_sha256": "f021304af7d8f033bc298ea2810d7d862da4d623347bbace0ec10993a092bb1c",
+                "requests": 64,
+                "first_token_matches": 64,
+                "exact_sequence_matches": 37,
+                "mean_prefix_match_ratio": 0.68524169921875,
+                "token_round": 1,
+                "overlapping_token_divergences": 27,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 1,
+                "generated_output_longer": 1,
+                "same_output_length": 62,
+                "both_reach_output_cap": 55,
+                "overlap_divergence_prefix_tokens_median": 39
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -4401,6 +4577,22 @@
               },
               "ratio_delta_vs_paper_pct": -4.73,
               "ratio_delta_vs_author_pct": -0.65,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-divergence.json",
+                "accepted_pair_sha256": "e6eb295570b088e920b08ec0f3b19bcde391018c70b5888d62dc4de18be5693e",
+                "requests": 256,
+                "first_token_matches": 251,
+                "exact_sequence_matches": 89,
+                "mean_prefix_match_ratio": 0.430999755859375,
+                "token_round": 1,
+                "overlapping_token_divergences": 167,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 256,
+                "both_reach_output_cap": 256,
+                "overlap_divergence_prefix_tokens_median": 33
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -4609,7 +4801,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -1.05,
-              "ratio_delta_vs_author_pct": -3.77
+              "ratio_delta_vs_author_pct": -3.77,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-divergence.json",
+                "accepted_pair_sha256": "4c9e0e6e9255363eba081f6c22f9b7754fdb2482325ed0d66fd1ac5127062656",
+                "requests": 164,
+                "first_token_matches": 160,
+                "exact_sequence_matches": 41,
+                "mean_prefix_match_ratio": 0.5263195503048781,
+                "token_round": 1,
+                "overlapping_token_divergences": 123,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 164,
+                "both_reach_output_cap": 164,
+                "overlap_divergence_prefix_tokens_median": 83
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -4789,6 +4997,22 @@
               },
               "ratio_delta_vs_paper_pct": 0.7,
               "ratio_delta_vs_author_pct": -3.53,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-zamba2-govreport-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "79e807f9b07ad439d52096103b215641587e5ab0941d606ae8d5970238e67ab2",
+                "requests": 64,
+                "first_token_matches": 62,
+                "exact_sequence_matches": 1,
+                "mean_prefix_match_ratio": 0.101806640625,
+                "token_round": 1,
+                "overlapping_token_divergences": 63,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 64,
+                "both_reach_output_cap": 64,
+                "overlap_divergence_prefix_tokens_median": 14
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-zamba2-govreport-cu130-layer05-02-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -4990,7 +5214,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 3.28,
-              "ratio_delta_vs_author_pct": -1.17
+              "ratio_delta_vs_author_pct": -1.17,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-divergence.json",
+                "accepted_pair_sha256": "4cc43b0256f4bfa5b7a4f10008b76e6a535822a4e877afc2ac22cedb3e27f8a7",
+                "requests": 256,
+                "first_token_matches": 254,
+                "exact_sequence_matches": 49,
+                "mean_prefix_match_ratio": 0.35128247453309397,
+                "token_round": 1,
+                "overlapping_token_divergences": 207,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 30,
+                "generated_output_longer": 35,
+                "same_output_length": 191,
+                "both_reach_output_cap": 158,
+                "overlap_divergence_prefix_tokens_median": 49
+              }
             }
           ],
           "compatibility_stack_pairs": [
@@ -5118,7 +5358,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 2.34,
-              "ratio_delta_vs_author_pct": -2.06
+              "ratio_delta_vs_author_pct": -2.06,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json",
+                "accepted_pair_sha256": "7908aa3c7e46b6da6191e97885cc0a5590f3848d92b304271a271815079a94bb",
+                "requests": 256,
+                "first_token_matches": 250,
+                "exact_sequence_matches": 45,
+                "mean_prefix_match_ratio": 0.3283037459034524,
+                "token_round": 1,
+                "overlapping_token_divergences": 211,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 27,
+                "generated_output_longer": 42,
+                "same_output_length": 187,
+                "both_reach_output_cap": 159,
+                "overlap_divergence_prefix_tokens_median": 37
+              }
             }
           ],
           "compatibility_attempts": [],
@@ -5341,7 +5597,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 2.39,
-              "ratio_delta_vs_author_pct": -0.31
+              "ratio_delta_vs_author_pct": -0.31,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-humaneval-cu130-layer05-03-divergence.json",
+                "accepted_pair_sha256": "356d7b34c290959d5d92db2f442dc0e841448cd57f620cfe8aff722d00c04ecd",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 81,
+                "mean_prefix_match_ratio": 0.7141053734756098,
+                "token_round": 1,
+                "overlapping_token_divergences": 83,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 164,
+                "both_reach_output_cap": 164,
+                "overlap_divergence_prefix_tokens_median": 98
+              }
             }
           ],
           "compatibility_stack_pairs": [
@@ -5469,7 +5741,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 2.62,
-              "ratio_delta_vs_author_pct": -0.09
+              "ratio_delta_vs_author_pct": -0.09,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-humaneval-compat-09-divergence.json",
+                "accepted_pair_sha256": "cd002e7e456a4b2f3b2ff9750648057eda1d1fe4213312538caf72c2eb7e1964",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 74,
+                "mean_prefix_match_ratio": 0.677710556402439,
+                "token_round": 1,
+                "overlapping_token_divergences": 90,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 164,
+                "both_reach_output_cap": 164,
+                "overlap_divergence_prefix_tokens_median": 89.0
+              }
             }
           ],
           "compatibility_attempts": [],
@@ -5736,6 +6024,22 @@
               },
               "ratio_delta_vs_paper_pct": 1.95,
               "ratio_delta_vs_author_pct": -2.26,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-govreport-cu130-layer05-07-divergence.json",
+                "accepted_pair_sha256": "51e37c4063311802e0a30efdcb2f651eedcd56ac73bc46c226e6ab9d6d824004",
+                "requests": 64,
+                "first_token_matches": 64,
+                "exact_sequence_matches": 30,
+                "mean_prefix_match_ratio": 0.6132925590779063,
+                "token_round": 1,
+                "overlapping_token_divergences": 34,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 2,
+                "generated_output_longer": 2,
+                "same_output_length": 60,
+                "both_reach_output_cap": 40,
+                "overlap_divergence_prefix_tokens_median": 34.5
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-lfm2-govreport-cu130-layer05-07-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -6153,6 +6457,22 @@
               },
               "ratio_delta_vs_paper_pct": -3.94,
               "ratio_delta_vs_author_pct": -2.42,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-divergence.json",
+                "accepted_pair_sha256": "f9da093526a7def9465af394eae0429b9bffa717615ab94aa86521a3a20b4d60",
+                "requests": 256,
+                "first_token_matches": 254,
+                "exact_sequence_matches": 50,
+                "mean_prefix_match_ratio": 0.38370332052462847,
+                "token_round": 1,
+                "overlapping_token_divergences": 206,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 39,
+                "generated_output_longer": 34,
+                "same_output_length": 183,
+                "both_reach_output_cap": 138,
+                "overlap_divergence_prefix_tokens_median": 60.5
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -6370,6 +6690,22 @@
               },
               "ratio_delta_vs_paper_pct": 0.03,
               "ratio_delta_vs_author_pct": -1.23,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json",
+                "accepted_pair_sha256": "09cecbf2e9e4846fd9a213a2dee869c9abd290d0463dd33d63eaf04a6ab29c00",
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 137,
+                "mean_prefix_match_ratio": 0.8761975358051265,
+                "token_round": 1,
+                "overlapping_token_divergences": 27,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 9,
+                "generated_output_longer": 12,
+                "same_output_length": 143,
+                "both_reach_output_cap": 8,
+                "overlap_divergence_prefix_tokens_median": 17
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -6585,6 +6921,22 @@
               },
               "ratio_delta_vs_paper_pct": -2.53,
               "ratio_delta_vs_author_pct": -4.49,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "95fd3a6e1ffec71a2abaecaefcc752d87d015e748ab953eae5a86726ae226c56",
+                "requests": 64,
+                "first_token_matches": 61,
+                "exact_sequence_matches": 52,
+                "mean_prefix_match_ratio": 0.8538326458409953,
+                "token_round": 1,
+                "overlapping_token_divergences": 12,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 3,
+                "same_output_length": 61,
+                "both_reach_output_cap": 11,
+                "overlap_divergence_prefix_tokens_median": 28.5
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-gemma3n-govreport-cu130-layer05-02-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -12638,6 +12990,22 @@
               },
               "ratio_delta_vs_paper_pct": 0.84,
               "ratio_delta_vs_author_pct": 0.19,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "11eb0ce1b2a8d7aa58d138bb50aad8cab893bf7686cf02b3ce7c17fb1be85156",
+                "requests": 256,
+                "first_token_matches": 252,
+                "exact_sequence_matches": 28,
+                "mean_prefix_match_ratio": 0.2521514892578125,
+                "token_round": 1,
+                "overlapping_token_divergences": 228,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 256,
+                "both_reach_output_cap": 256,
+                "overlap_divergence_prefix_tokens_median": 54.0
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -12845,6 +13213,22 @@
               },
               "ratio_delta_vs_paper_pct": -1.02,
               "ratio_delta_vs_author_pct": -0.02,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json",
+                "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+                "requests": 64,
+                "first_token_matches": 62,
+                "exact_sequence_matches": 28,
+                "mean_prefix_match_ratio": 0.51055908203125,
+                "token_round": 1,
+                "overlapping_token_divergences": 36,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 0,
+                "generated_output_longer": 0,
+                "same_output_length": 64,
+                "both_reach_output_cap": 64,
+                "overlap_divergence_prefix_tokens_median": 18.5
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json",
                 "source": "derived_from_independent_terminal_stdout",
@@ -13504,7 +13888,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 3.28,
-              "ratio_delta_vs_author_pct": -1.17
+              "ratio_delta_vs_author_pct": -1.17,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-divergence.json",
+                "accepted_pair_sha256": "4cc43b0256f4bfa5b7a4f10008b76e6a535822a4e877afc2ac22cedb3e27f8a7",
+                "requests": 256,
+                "first_token_matches": 254,
+                "exact_sequence_matches": 49,
+                "mean_prefix_match_ratio": 0.35128247453309397,
+                "token_round": 1,
+                "overlapping_token_divergences": 207,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 30,
+                "generated_output_longer": 35,
+                "same_output_length": 191,
+                "both_reach_output_cap": 158,
+                "overlap_divergence_prefix_tokens_median": 49
+              }
             }
           ],
           "compatibility_stack_pairs": [
@@ -13632,7 +14032,23 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 2.34,
-              "ratio_delta_vs_author_pct": -2.06
+              "ratio_delta_vs_author_pct": -2.06,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json",
+                "accepted_pair_sha256": "7908aa3c7e46b6da6191e97885cc0a5590f3848d92b304271a271815079a94bb",
+                "requests": 256,
+                "first_token_matches": 250,
+                "exact_sequence_matches": 45,
+                "mean_prefix_match_ratio": 0.3283037459034524,
+                "token_round": 1,
+                "overlapping_token_divergences": 211,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 27,
+                "generated_output_longer": 42,
+                "same_output_length": 187,
+                "both_reach_output_cap": 159,
+                "overlap_divergence_prefix_tokens_median": 37
+              }
             }
           ]
         }
@@ -13797,6 +14213,22 @@
               },
               "ratio_delta_vs_paper_pct": 1.95,
               "ratio_delta_vs_author_pct": -2.26,
+              "hash_bound_first_round_divergence": {
+                "evidence": "results/l20-fig6-lfm2-govreport-cu130-layer05-07-divergence.json",
+                "accepted_pair_sha256": "51e37c4063311802e0a30efdcb2f651eedcd56ac73bc46c226e6ab9d6d824004",
+                "requests": 64,
+                "first_token_matches": 64,
+                "exact_sequence_matches": 30,
+                "mean_prefix_match_ratio": 0.6132925590779063,
+                "token_round": 1,
+                "overlapping_token_divergences": 34,
+                "strict_prefix_only_differences": 0,
+                "generated_output_shorter": 2,
+                "generated_output_longer": 2,
+                "same_output_length": 60,
+                "both_reach_output_cap": 40,
+                "overlap_divergence_prefix_tokens_median": 34.5
+              },
               "startup_observation": {
                 "evidence": "results/l20-fig6-lfm2-govreport-cu130-layer05-07-startup.json",
                 "source": "derived_from_independent_terminal_stdout",

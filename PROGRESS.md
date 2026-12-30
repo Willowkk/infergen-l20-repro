@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Figure 6 first-round divergence was independently recomputed from private token files matched to each accepted receipt by SHA-256. All 1,692 nonidentical requests in the 17 target pairs differed at a token within the common output length; none was a strict-prefix-only difference. The separately verified compatibility subset is four pairs, 748 requests, and 543 within-overlap differences; the earlier LFM2 GovReport compatibility pair is not counted in this supplemental audit. This distinguishes token mismatch from length-only differences, not the numerical or implementation cause.
+
 - The NanoGPT CPU FP32 multi-step window diagnostic used both full author transcriptions, five synthetic input lengths and eight greedy output tokens each. The original handwritten path agreed with full-prefix eager in 9/10 cases; the sliding-window fix agreed in 10/10. #85 at 129 input tokens first differed on token eight before the fix. Not a GPU timing or general parity claim. [Receipt](results/cpu-fig7-nanogpt-window-decode-01.json).
 
 - Gemma3n GovReport accepted with same-worker medians 93.17→93.54 tok/s, 61/64 first-token and 52/64 exact first-round sequences, and mean common prefix 85.38%. The independent input audit, the audited 30-key exclusion and exact clean Pod all passed. Figure 6 target coverage is 17/18; Qwen3.5 ShareGPT remains in flight. Ouro handwritten and generated author paths have separate verified launch receipts. No cross-worker speedup.
