@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "target",
+  "model": "Zamba2-2.7B",
+  "workload": "sharegpt",
+  "pair_run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-03",
+  "accepted_pair_sha256": "e6eb295570b088e920b08ec0f3b19bcde391018c70b5888d62dc4de18be5693e",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 256,
+    "first_token_matches": 251,
+    "exact_sequence_matches": 89,
+    "mean_prefix_match_ratio": 0.430999755859375,
+    "token_round": 1,
+    "overlapping_token_divergences": 167,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 0,
+    "generated_output_longer": 0,
+    "same_output_length": 256,
+    "both_reach_output_cap": 256,
+    "overlap_divergence_prefix_tokens_median": 33
+  }
+}

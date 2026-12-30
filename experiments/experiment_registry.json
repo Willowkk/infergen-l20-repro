@@ -933,17 +933,19 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Completed",
       "evidence": [
         "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json",
-        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json"
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json",
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-pair.json",
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-divergence.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-03",
-        "status": "Queued",
+        "status": "Completed",
         "scope": "Independent retry on different verified placement."
       },
-      "reason": "Preempted while pulling the image, before benchmark execution; keep the retry on a separately validated placement."
+      "reason": "Target same-worker three rounds per arm with Pod exit 0. Author model context is 4096; sequence agreement covers only round one."
     },
     {
       "id": "fig6-zamba2-2.7b-humaneval",
@@ -1178,17 +1180,24 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-01",
-        "status": "Failed",
-        "scope": "Submitted; no accepted measurement yet."
+        "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-02",
+        "status": "Queued",
+        "scope": "Reuses the guard validated on the full HumanEval pair; no benchmark result yet."
       },
-      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard."
+      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-01",
+          "status": "Failed",
+          "scope": "Submitted; no accepted measurement yet."
+        }
+      ]
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
@@ -1261,17 +1270,24 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-01",
-        "status": "Failed",
-        "scope": "Submitted; no accepted measurement yet."
+        "run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-02",
+        "status": "Queued",
+        "scope": "Reuses the guard validated on the full HumanEval pair; no benchmark result yet."
       },
-      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard."
+      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-01",
+          "status": "Failed",
+          "scope": "Submitted; no accepted measurement yet."
+        }
+      ]
     },
     {
       "id": "fig9-qwen3-8b-sharegpt_3turn",
@@ -2437,20 +2453,21 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
         "results/sglang-cu130-image-02-diagnostic.json",
         "results/sglang-linux-offline-plugin-02.json",
         "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
         "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json",
-        "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json"
+        "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json",
+        "results/l20-sglang-lfm2-offline-smoke-03-passed.json"
       ],
       "environment_gate": {
         "run_id": "l20-sglang-lfm2-offline-smoke-01",
         "status": "Failed",
         "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
       },
-      "reason": "The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings.",
+      "reason": "Real native and generated one-token L20 smoke passed with clean exit. No throughput or performance repeats.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
         "status": "Queued",
@@ -2469,20 +2486,21 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
+      "status": "Partial",
       "evidence": [
         "results/sglang-cu130-image-02-diagnostic.json",
         "results/sglang-linux-offline-plugin-02.json",
         "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
         "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json",
-        "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json"
+        "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json",
+        "results/l20-sglang-lfm2-offline-smoke-03-passed.json"
       ],
       "environment_gate": {
         "run_id": "l20-sglang-lfm2-offline-smoke-01",
         "status": "Failed",
         "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
       },
-      "reason": "The repaired offline smoke got the full wheelhouse but was interrupted before passing isolated installation; no generated GPU evidence or timings.",
+      "reason": "Real native and generated one-token L20 smoke passed with clean exit. No throughput or performance repeats.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
         "status": "Queued",

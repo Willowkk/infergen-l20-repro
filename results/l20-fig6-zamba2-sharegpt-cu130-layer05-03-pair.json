@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Zamba2-2.7B",
+  "workload": "sharegpt",
+  "environment": "target",
+  "matched_pair_ratio": 0.9908586065974463,
+  "greedy_agreement": {
+    "requests": 256,
+    "first_token_matches": 251,
+    "exact_sequence_matches": 89,
+    "mean_prefix_match_ratio": 0.431,
+    "token_round": 1
+  },
+  "configuration": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 128,
+    "gpu_memory_utilization": 0.9,
+    "greedy": true,
+    "eos_stopping": true,
+    "cuda_graph": true,
+    "chunked_prefill": true,
+    "prefix_caching": true,
+    "allow_unverified_numerics": false
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "driver": "535.261.03"
+  },
+  "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-03",
+  "model_revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+  "project_sha": "7ce7311db2f3fa64b35c5634bc3abaa92f0ee8a8",
+  "workload_sha256": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+  "checkpoint_manifest_sha256": "1462c3f81a5a56ea971e03c37e6b70020705183ea0dc758601984675122bcbf7",
+  "patches": {
+    "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+  },
+  "gpus": 1,
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 0,
+  "same_worker_verified": true,
+  "generated_smoke_tokens": 1,
+  "native_vllm": {
+    "num_prompts": 256,
+    "max_out": 512,
+    "round_wall_s": [
+      63.8628,
+      64.0737,
+      64.188
+    ],
+    "round_out_tokens": [
+      131072,
+      131072,
+      131072
+    ],
+    "round_tok_s": [
+      2052.4,
+      2045.64,
+      2042.0
+    ],
+    "median_tok_s": 2045.64,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "0c917c095a54712e1199096989945d9998752fd114a416c081b51528da781039",
+    "input_tokens": 113509,
+    "load_s": 93.451
+  },
+  "infergen_vllm": {
+    "num_prompts": 256,
+    "max_out": 512,
+    "round_wall_s": [
+      64.46,
+      64.665,
+      64.7436
+    ],
+    "round_out_tokens": [
+      131072,
+      131072,
+      131072
+    ],
+    "round_tok_s": [
+      2033.38,
+      2026.94,
+      2024.48
+    ],
+    "median_tok_s": 2026.94,
+    "prefix_reset_acknowledged": 4,
+    "prompt_token_sha256": "0c917c095a54712e1199096989945d9998752fd114a416c081b51528da781039",
+    "input_tokens": 113509,
+    "load_s": 116.109,
+    "emit_s": 14.971,
+    "required_declared_fp32_agreement": false,
+    "required_unused_checkpoint_keys_count": 0
+  },
+  "independent_input_audit": {
+    "sha256": "8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e",
+    "prompt_token_sha256": "0c917c095a54712e1199096989945d9998752fd114a416c081b51528da781039"
+  },
+  "private_evidence_sha256": {
+    "summary": "f37c3d4a9f531572ec0c44ee038e98bc0d48dce66a2898bc6d76553a7cc67e0e",
+    "native": "7d29c9fc22730269dbd41fbeb5e5ec5232a51f9e824fe72625a4033e569ca871",
+    "infergen": "b7f734f712793776c6649b82b453a1af95722675d6747f30adffb2c80a493566",
+    "native_toks": "f2917ffc6c3d43197461cfbe64cb032261beb71b499972f32a293b97144dcd1b",
+    "infergen_toks": "86a7ee6d20482d309c42e8dc06917066180bba1b43f6f0d0efe4daf48a4b1eea"
+  },
+  "launcher_sha256": "6dd902216a51b2b53204b2198e6a3b51601b26e89dfbb5533d0ef24913b83543",
+  "terminal": {
+    "platform_state": "done",
+    "start_at_utc": "2026-12-30T06:46:27.000Z",
+    "stop_at_utc": "2026-12-30T07:07:07.000Z",
+    "business_exit": 0,
+    "private_stdout_sha256": "191a54b44baf50747ebefdcf51fc93c938c361bbc4e0624a7af789700e4ad190"
+  }
+}

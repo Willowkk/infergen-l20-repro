@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Zamba2 ShareGPT accepted: target L20 2045.64→2026.94 tok/s, first token 251/256 and complete 89/256. Figure 6 reaches 14/18; both remaining Gemma3n workloads have new guarded receipts. SGLang LFM2 isolated 0.5.23 emitted a real token on both paths, with generated forward proven and Pod 0; first real generated smoke, not a performance measurement. [Smoke](results/l20-sglang-lfm2-offline-smoke-03-passed.json).
+
 - Gemma3n HumanEval passed on one target-stack L20 after the guarded FX fix, 2707.52→2654.23 tok/s, first token 164/164, full sequence 137/164, first-round mean common prefix 87.62%. Exactly 30 audited shared-KV keys were excluded, and there was no FP32 declaration retry. Three rounds per arm and clean Pod; Figure 6 is 13/18. [Receipt](results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json).
 
 - Gemma3n ShareGPT and GovReport reached native one-token smoke, then hit the same missing FX guard in generated emission. The fixed 8 GiB 8B run ended at archive staging on its final Trial. Ouro retry 02 proved the official download route timed out from that GPU Worker (0/9); 03 has a real receipt to transfer the locally SHA-verified nine files without changing the revision. None of these terminal failures produced a benchmark pair.
