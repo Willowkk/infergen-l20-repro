@@ -548,15 +548,20 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "run_id": "l20-lfm2-table1-8192-cu130-layer05-05",
-        "status": "Failed",
-        "scope": "Attempt 05 preempted during image pull, before model execution."
+        "run_id": "l20-lfm2-table1-8192-cu130-layer05-06",
+        "status": "Queued",
+        "scope": "Same image and placement as completed Table 1 / 2048; 8192-token benchmark and three rounds unchanged."
       },
       "terminal_attempts": [
         {
           "run_id": "l20-lfm2-table1-8192-cu130-layer05-04",
           "status": "Failed",
           "scope": "Full protocol, reverse arm order explicitly recorded."
+        },
+        {
+          "run_id": "l20-lfm2-table1-8192-cu130-layer05-05",
+          "status": "Failed",
+          "scope": "Attempt 05 preempted during image pull, before model execution."
         }
       ]
     },
@@ -1316,15 +1321,15 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-govreport-cu130-layer05-02",
-        "status": "Queued",
-        "scope": "Reuses the guard validated on the full HumanEval pair; no benchmark result yet."
+        "status": "Running",
+        "scope": "Checkpoint and both real-token engine gates passed; formal timing started, not accepted."
       },
       "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.",
       "terminal_attempts": [
@@ -2534,14 +2539,14 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig11ab-lfm2-govreport-cu130-layer05-02",
-        "status": "Queued",
-        "scope": "Accepted and independently read back; no benchmark receipt yet."
+        "status": "Running",
+        "scope": "Native GovReport has three rounds; generated benchmark and terminal evidence are pending."
       },
       "reason": "Target-scope L20 extension interrupted by SIGTERM during environment preparation; no model timings. Issuer not established.",
       "terminal_attempts": [

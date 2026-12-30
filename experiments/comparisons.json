@@ -6384,7 +6384,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -12323,7 +12323,7 @@
     },
     {
       "id": "fig11ab-l20-extension-lfm2-2.6b-govreport",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
