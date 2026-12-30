@@ -845,14 +845,15 @@
       "status": "Partial",
       "evidence": [
         "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json",
-        "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02-placement-failure.json"
+        "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02-placement-failure.json",
+        "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-03-placement-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3.5-4b-sharegpt-cu130-layer05-03",
-        "status": "Queued",
-        "scope": "Submitted to an alternate authorized placement; no measurement yet."
+        "status": "Failed",
+        "scope": "Preempted while pulling the image. No application log or timed round. Check same Run for automatic replacement before retry."
       },
-      "reason": "Native three timed rounds; generated smoke only, then SIGTERM and Pod 1. No paired throughput.",
+      "reason": "Attempt 01 has native rounds only; 02 was evicted on placement rescheduling; 03 was preempted during image pull. No accepted paired throughput or generated sequence evidence.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02",

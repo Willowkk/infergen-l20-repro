@@ -1,0 +1,31 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-qwen35-4b-sharegpt-cu130-layer05-03",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "pod_exit_code": null,
+  "nonstandard_platform_pod_status": -25535,
+  "pod_stop_timestamp_absent": true,
+  "stage": "image pulling, before readable application logs",
+  "diagnosis": "Same-Pod scheduler preemption and canceled image pull; not an application or model error.",
+  "observed_events": [
+    {
+      "event": "Pulling",
+      "epoch_microseconds": 1798617090000000
+    },
+    {
+      "event": "ImagePullCanceled",
+      "epoch_microseconds": 1798617183000000
+    },
+    {
+      "event": "Preempted",
+      "epoch_microseconds": 1798617183208466
+    }
+  ],
+  "tls_application_rows": 0,
+  "valid_timed_rounds": 0,
+  "private_lifecycle_evidence_sha256": "845b25c4770992af6d83e155ad5b8ea46f55aaad0ef741d1fa9aae3b57eed2dc",
+  "private_launch_evidence_sha256": "303f55daebc02adfebe804ee70f987b7dca432cca30e4a9e6688d9d26a7b8f79"
+}
