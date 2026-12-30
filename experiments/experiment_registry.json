@@ -416,13 +416,16 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
-      "evidence": [],
+      "status": "Failed",
+      "evidence": [
+        "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-01",
-        "status": "Running",
+        "status": "Failed",
         "scope": "Accepted; three full repeats explicitly requested, not a timing result."
-      }
+      },
+      "reason": "SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
@@ -1201,18 +1204,19 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Failed",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json",
-        "results/l20-gemma3n-humaneval-01-cu130-interruption.json"
+        "results/l20-gemma3n-humaneval-01-cu130-interruption.json",
+        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-02",
-        "status": "Running",
+        "status": "Failed",
         "scope": "Submitted; no accepted measurement yet."
       },
-      "reason": "Pod preempted before image pull completed; no model or timing evidence."
+      "reason": "FX getitem attempted to read .meta from an immutable_list. The launcher omitted the previously verified non-split guard. No formal timing."
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",
@@ -2182,13 +2186,16 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Queued",
-      "evidence": [],
+      "status": "Failed",
+      "evidence": [
+        "results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig11ab-lfm2-govreport-cu130-layer05-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Submitted; no accepted measurement yet."
-      }
+      },
+      "reason": "Target-scope L20 extension interrupted by SIGTERM during environment preparation; no model timings. Issuer not established."
     },
     {
       "id": "fig11ab-original-lfm2-2.6b-govreport-rtx-5090",

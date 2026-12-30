@@ -1271,7 +1271,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",
-      "status": "Running",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1305,10 +1305,12 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json"
+        ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
@@ -5332,7 +5334,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
-      "status": "Queued",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -5353,11 +5355,12 @@
         "evidence": [
           "results/cpu-gemma3n-fig6-keys-01.json",
           "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json",
-          "results/l20-gemma3n-humaneval-01-cu130-interruption.json"
+          "results/l20-gemma3n-humaneval-01-cu130-interruption.json",
+          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json"
         ],
         "values": null
       },
-      "interpretation": "Pod preempted before image pull completed; no model or timing evidence."
+      "interpretation": "FX getitem attempted to read .meta from an immutable_list. The launcher omitted the previously verified non-split guard. No formal timing."
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",
@@ -10460,7 +10463,7 @@
     },
     {
       "id": "fig11ab-l20-extension-lfm2-2.6b-govreport",
-      "status": "Queued",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -10472,7 +10475,9 @@
         "values": null
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json"
+        ],
         "values": null
       },
       "interpretation": "New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed."

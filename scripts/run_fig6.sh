@@ -66,6 +66,12 @@ source_tree="$out/source"
 mkdir "$source_tree"
 git -C "$up" archive HEAD | tar -xf - -C "$source_tree"
 patch -d "$source_tree" -p1 < "$root/patches/fig6-keep-arms-and-check-reset.patch" > "$out/patch.log"
+if [[ $model = Gemma3n-E2B ]]; then
+    # Only unwrap proven identity splits. Retain all other FX getitem expressions.
+    guard="$root/patches/structured-getitem-nonsplit-guard.patch"
+    sha256sum "$guard" > "$out/structured-getitem-guard.sha256"
+    patch -d "$source_tree" -p1 < "$guard" >> "$out/patch.log"
+fi
 export PYTHONPATH="$source_tree:$source_tree/paper-repro/scripts${PYTHONPATH:+:$PYTHONPATH}"
 export INFERGEN_KEEP_FIG6_ARMS=1
 arch="InferGen${model//[^[:alnum:]]/}"

@@ -1,0 +1,20 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "target",
+  "platform_state": "failed",
+  "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-02",
+  "model": "Gemma3n-E2B",
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 1,
+  "start_at_utc": "2026-12-30T06:39:01.000Z",
+  "stop_at_utc": "2026-12-30T06:43:00.000Z",
+  "failure_stage": "generated model emission after native smoke",
+  "diagnosis": "FX getitem attempted to read .meta from an immutable_list. The launcher omitted the previously verified non-split guard.",
+  "valid_timed_rounds": 0,
+  "matched_pair_ratio": null,
+  "private_terminal_archive_sha256": "7536b2252327679bc3e8e804ad58297a491939d1dc8027b1cc28e3bb9f04b3b0",
+  "workload": "humaneval",
+  "patch": "patches/structured-getitem-nonsplit-guard.patch",
+  "prior_guard_regression": "results/cpu-structured-getitem-guard-01.json"
+}

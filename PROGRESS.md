@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Gemma3n Figure 6 HumanEval attempt 02 produced a native token, then failed in generated export: unsupported FX getitem parent is an immutable list. The launcher omitted the existing tested guard. The public Gemma runner now applies it to the isolated source tree before both emissions; no timing is claimed for this failure. Qwen3-8B Table 1/8192 and the LFM2 8 GiB extension ended with SIGTERM and zero valid rounds, despite wrapper status 0. No issuer identified.
+
 - Two more target same-worker Figure 6 pairs: Qwen3-30B-A3B / GovReport (four L20, TP=4) 134.59→132.92 tok/s, first and full sequence 64/64 in round one; Qwen3-8B / GovReport 99.83→99.80 tok/s, first 62/64 and full 28/64. Four exact NCCL rank records were recovered even when stdout joined three complete objects onto one line. Overall target coverage 12/18.
 
 - Table 1 / Figure 8(a) target Qwen3-8B 2048 tokens: same L20, three rounds per arm, Pod 0: 354.119→24.200 s (14.6330×), vs paper 194.0→11.9 and author 191.164→11.627 s. Supports the incremental speedup direction, not the absolute times. Peak allocator allocated 19,014,056,448 B across both arms; no per-arm peak or token parity. [Receipt](results/l20-qwen3-8b-table1-2048-cu130-layer05-01-pair.json).
