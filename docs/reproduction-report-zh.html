@@ -5816,12 +5816,210 @@
         &quot;device_memory_peak_bytes&quot;: null,
         &quot;host_memory_peak_bytes&quot;: null,
         &quot;scope&quot;: &quot;Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory.&quot;
+      },
+      &quot;sampled_resources&quot;: {
+        &quot;evidence&quot;: &quot;results/l20-fig6-gemma3n-govreport-cu130-layer05-02-sampled-resources.json&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source&quot;: &quot;sampled_independent_worker_telemetry&quot;,
+        &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+        &quot;run_id&quot;: &quot;l20-fig6-gemma3n-govreport-cu130-layer05-02&quot;,
+        &quot;model&quot;: &quot;Gemma3n-E2B&quot;,
+        &quot;workload&quot;: &quot;govreport&quot;,
+        &quot;accepted_pair_sha256&quot;: &quot;95fd3a6e1ffec71a2abaecaefcc752d87d015e748ab953eae5a86726ae226c56&quot;,
+        &quot;private_evidence_sha256&quot;: {
+          &quot;origin&quot;: &quot;8d1d0ebb46acf3abfccfbf6c1208727947f0d972243fd17169340e86c176506b&quot;,
+          &quot;pods&quot;: &quot;fb3360bf40f8d10a0963508a0a96565e5eb721193117404bf43d116dcb033285&quot;,
+          &quot;tls&quot;: &quot;d30ebb289b76a191e0f79e1f7f1fce7a41c57541f8302cbe42d184351e3bea43&quot;,
+          &quot;gpu&quot;: &quot;f8259db2d08d495c081501e5218e16e5805b6eef4501e3714b3ce84eaffad4db&quot;,
+          &quot;host&quot;: &quot;3a858315639f4b679bf651826ae539ce623d66eff0f87a2044dd52888e6c1539&quot;
+        },
+        &quot;utc_clock_encoding&quot;: &quot;epoch_milliseconds_rendered_as_seconds_corrected&quot;,
+        &quot;whole_run_or_instantaneous_peak&quot;: false,
+        &quot;arms&quot;: {
+          &quot;native_vllm&quot;: {
+            &quot;window_duration_s&quot;: 114.524,
+            &quot;metrics&quot;: {
+              &quot;worker_gpu_memory_used&quot;: {
+                &quot;sample_count&quot;: 7,
+                &quot;source_median_sample_spacing_s&quot;: 15,
+                &quot;peak_sample_bytes&quot;: 39027081216,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    11.102,
+                    34088127394.909092
+                  ],
+                  [
+                    26.102,
+                    39027081216
+                  ],
+                  [
+                    41.102,
+                    39027081216
+                  ],
+                  [
+                    56.102,
+                    39027081216
+                  ],
+                  [
+                    71.102,
+                    39027081216
+                  ],
+                  [
+                    86.102,
+                    39027081216
+                  ],
+                  [
+                    101.102,
+                    39027081216
+                  ]
+                ]
+              },
+              &quot;container_rss&quot;: {
+                &quot;sample_count&quot;: 4,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 4879564800,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    11.102,
+                    4861317120
+                  ],
+                  [
+                    41.102,
+                    4879429632
+                  ],
+                  [
+                    71.102,
+                    4879564800
+                  ],
+                  [
+                    101.102,
+                    4879564800
+                  ]
+                ]
+              },
+              &quot;container_memory_used&quot;: {
+                &quot;sample_count&quot;: 4,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 21922660352,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    11.102,
+                    21895933952
+                  ],
+                  [
+                    41.102,
+                    21922660352
+                  ],
+                  [
+                    71.102,
+                    21922619392
+                  ],
+                  [
+                    101.102,
+                    21922639872
+                  ]
+                ]
+              }
+            }
+          },
+          &quot;infergen_vllm&quot;: {
+            &quot;window_duration_s&quot;: 108.506,
+            &quot;metrics&quot;: {
+              &quot;worker_gpu_memory_used&quot;: {
+                &quot;sample_count&quot;: 8,
+                &quot;source_median_sample_spacing_s&quot;: 15,
+                &quot;peak_sample_bytes&quot;: 41428320256,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    1.6,
+                    41153429504
+                  ],
+                  [
+                    16.6,
+                    41426223104
+                  ],
+                  [
+                    31.6,
+                    41426223104
+                  ],
+                  [
+                    46.6,
+                    41427900825.6
+                  ],
+                  [
+                    61.6,
+                    41428320256
+                  ],
+                  [
+                    76.6,
+                    41428320256
+                  ],
+                  [
+                    91.6,
+                    41428320256
+                  ],
+                  [
+                    106.6,
+                    41428320256
+                  ]
+                ]
+              },
+              &quot;container_rss&quot;: {
+                &quot;sample_count&quot;: 4,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 5091237888,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    16.6,
+                    5070016512
+                  ],
+                  [
+                    46.6,
+                    5089075200
+                  ],
+                  [
+                    76.6,
+                    5086642176
+                  ],
+                  [
+                    106.6,
+                    5091237888
+                  ]
+                ]
+              },
+              &quot;container_memory_used&quot;: {
+                &quot;sample_count&quot;: 4,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 22557028352,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    16.6,
+                    22527242240
+                  ],
+                  [
+                    46.6,
+                    22555369472
+                  ],
+                  [
+                    76.6,
+                    22552641536
+                  ],
+                  [
+                    106.6,
+                    22557028352
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        &quot;scope&quot;: &quot;Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks.&quot;
       }
     }
   ],
   &quot;compatibility_stack_pairs&quot;: [],
   &quot;compatibility_attempts&quot;: []
-}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement.<br>Target same-worker full GovReport pair, audited shared-KV checkpoint exception, MRoPE retained and clean Pod.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json">l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-pair.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-startup.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-startup</a></td></tr>
+}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement.<br>Target same-worker full GovReport pair, audited shared-KV checkpoint exception, MRoPE retained and clean Pod.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">cpu-gemma3n-fig6-keys-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure.json">l20-fig6-gemma3n-govreport-cu130-layer05-01-terminal-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-pair.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-startup.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-startup</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-gemma3n-govreport-cu130-layer05-02-sampled-resources.json">l20-fig6-gemma3n-govreport-cu130-layer05-02-sampled-resources</a></td></tr>
 </tbody></table></div>
 <h3>P2</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>

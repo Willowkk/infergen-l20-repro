@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Recovered sampled GPU used memory and host container RSS for both timed arms of accepted Gemma3n/GovReport. The sampled maxima were 39,027,081,216→41,428,320,256 bytes of one-L20 framebuffer use and 4,879,564,800→5,091,237,888 bytes RSS. Samples are exact-worker, within the reset-to-final-round log boundary (GPU 15-second cadence, RSS 30-second cadence). These are not instantaneous or startup peaks and do not explain the memory difference. [Evidence](results/l20-fig6-gemma3n-govreport-cu130-layer05-02-sampled-resources.json).
+
 - Figure 9 full-weight LFM2 CPU diagnostic separated snapshot capture from restore on four real ShareGPT requests. Eighteen captures copied 4,866,048 logical bytes in total; one restore reused 32 prefix tokens and copied 270,336 bytes. All four greedy sequences matched the no-cache arm. The Rust counters reconciled with 396 capture-side and 22 restore-side tensor copies; neither paged KV copy traffic nor GPU/device I/O was measured. [Receipt](results/cpu-fig9-lfm2-snapshot-copy-01.json).
 
 - Figure 6 first-round divergence was independently recomputed from private token files matched to each accepted receipt by SHA-256. All 1,692 nonidentical requests in the 17 target pairs differed at a token within the common output length; none was a strict-prefix-only difference. The separately verified compatibility subset is four pairs, 748 requests, and 543 within-overlap differences; the earlier LFM2 GovReport compatibility pair is not counted in this supplemental audit. This distinguishes token mismatch from length-only differences, not the numerical or implementation cause.

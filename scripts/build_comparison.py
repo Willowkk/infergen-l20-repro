@@ -174,6 +174,22 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             from archive_fig6_pair import file_sha
             by_run={x['run_id']:x for x in pairs['target']}
             for rel in row['evidence']:
+                if rel.endswith('-sampled-resources.json'):
+                    rec=json.loads((project/rel).read_text()); matched=by_run.get(rec['run_id'])
+                    if (matched is None or matched.get('sampled_resources') or
+                            (rec['source'],rec['upstream_sha'],rec['model'],rec['workload'],rec['accepted_pair_sha256']) !=
+                            ('sampled_independent_worker_telemetry',BASE,m,w,file_sha(project/matched['evidence'])) or
+                            rec['whole_run_or_instantaneous_peak'] is not False or set(rec['arms'])!=set(ARMS)):
+                        raise ValueError(f'Unbound Figure 6 resource samples: {rel}')
+                    for arm in rec['arms'].values():
+                        for series in arm['metrics'].values():
+                            samples=series['relative_second_and_bytes']
+                            if (len(samples)!=series['sample_count'] or len(samples)<3 or
+                                    max(v for _,v in samples)!=series['peak_sample_bytes'] or
+                                    any(not (0<t<arm['window_duration_s'] and math.isfinite(v) and v>=0) for t,v in samples)):
+                                raise ValueError(f'Inconsistent Figure 6 resource samples: {rel}')
+                    matched['sampled_resources']={'evidence':rel,**rec}
+                    continue
                 if not rel.endswith('-startup.json'):
                     continue
                 rec=json.loads((project/rel).read_text())
