@@ -1,0 +1,30 @@
+{
+  "source": "independent_cpu_vllm_api_regression",
+  "vllm": "0.34.0",
+  "scope": "Real OutputProcessor and SchedulerStats classes on the designated CPU host with fixture inputs. No scheduler or GPU model ran; the counts below are test inputs, not observations from Figure 10.",
+  "cases": {
+    "hook_preserves_callback": true,
+    "fixture_aggregates_verified": true,
+    "invalid_counts_rejected": true,
+    "empty_trace_rejected": true
+  },
+  "fixture": {
+    "scheduler_snapshots": 5,
+    "peak_observed_running": 3,
+    "peak_observed_waiting_including_deferred": 4,
+    "peak_observed_kv_utilization_fraction": 0.81,
+    "running_count_histogram": {
+      "0": 2,
+      "2": 2,
+      "3": 1
+    },
+    "scope": "Scheduler snapshots forwarded to the single engine frontend, not instantaneous kernel occupancy, physical bytes or the analytical capacity estimate."
+  },
+  "run_id": "cpu-fig10ab-scheduler-trace-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "script_sha256": {
+    "scripts/fig10ab_scheduler_trace.py": "3c48c8d3b57045d846f9482bb2a490d671987c3b01e79cb124a1ad5dc732f1a0",
+    "scripts/test_fig10ab_scheduler_trace_cpu.py": "6167f3c3d3e855cdbc17a3b47ff563ebaec6910543df0a9dea713163f8020147",
+    "patches/fig10ab-scheduler-trace.patch": "ae5727d893d0db1f62930df17f3fa9c35e6a645b8028d42d2777e1ab7ec086e4"
+  }
+}

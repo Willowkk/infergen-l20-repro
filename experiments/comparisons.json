@@ -5873,7 +5873,8 @@
           "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
           "results/l20-fig10ab-gemma3n-compat-06-partial.json",
           "results/l20-fig10ab-gemma3n-compat-07-partial.json",
-          "results/l20-fig10ab-gemma3n-compat-08-three-arm.json"
+          "results/l20-fig10ab-gemma3n-compat-08-three-arm.json",
+          "results/cpu-fig10ab-scheduler-trace-01.json"
         ],
         "values": {
           "schema_version": 1,
@@ -6079,7 +6080,8 @@
           "results/l20-fig10ab-gemma3n-compat-04-failure.json",
           "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
           "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json",
-          "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json"
+          "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json",
+          "results/cpu-fig10ab-scheduler-trace-01.json"
         ],
         "values": null
       },

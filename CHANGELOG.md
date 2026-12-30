@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Add an isolated Figure 10 scheduler-concurrency diagnostic. Validate the callback on the designated CPU with real vLLM 0.34.0 classes and fixture inputs, with no live engine, model timing, or GPU concurrency result.
+
 - Show median batch wall time and generated-token volume beside throughput for all accepted Figure 6 pairs. Distinguish fluctuating output counts from unmeasured token-level repeatability.
 
 - Verify the Figure 9 phase meter on attention-only KV reuse and on the real BF16 LFM2 weights with Rust prefix restoration on CPU. Both are mechanism diagnostics, not GPU timings.

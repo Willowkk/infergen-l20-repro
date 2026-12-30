@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Figure 10 observed concurrency: add an untimed scheduler-snapshot mode, separate from the reference throughput test. The designated CPU loaded vLLM 0.34.0's actual OutputProcessor and SchedulerStats; fixture checks preserved the callback and rejected both invalid counts and missing samples. This is not a live scheduler or GPU capacity result. [Interface regression](results/cpu-fig10ab-scheduler-trace-01.json).
+
 - Recomputed timing and output volumes from all ten accepted Figure 6 receipts. The generated Qwen3.5/HumanEval path is 19.26% faster by median batch time and produces 1.81% more output, but compares multimodal against text-only. The same-host four-L20 compatibility pair saves 0.78% over the median batch, with 0.10% fewer tokens and varying token counts across repeats in both arms. Unchanged token counts in other runs are not repeated token-equality proofs. The three-way matrix now exposes these fields separately.
 
 - Figure 9 full-weight LFM2 CPU diagnostic: restored 32 tokens of real ShareGPT history from one snapshot and reduced the Rust-admitted suffix from 466 to 434 tokens. All four generated sequences agreed between cache modes, and each path executed 12 Decode forwards. This used four selected inputs, single-slot CPU BF16 and the reference convolution, not the L20 benchmark or an I/O measurement. The phase meter also passed a separate attention-only fixture, which reuses KV pages without a recurrent-state snapshot. [Full-weight evidence](results/cpu-fig9-lfm2-full-weight-01.json) · [Attention-only fixture](results/cpu-fig9-phase-meter-attention-01.json).

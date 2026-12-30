@@ -1,0 +1,62 @@
+--- a/paper-repro/scripts/bench_fig10ab_gemma3n.py
++++ b/paper-repro/scripts/bench_fig10ab_gemma3n.py
+@@ -56,6 +56,9 @@
+         llm_kwargs["hf_overrides"] = {"architectures": [args.arch_override]}
+ 
+     llm_kwargs["worker_extension_cls"] = "fig10ab_worker_inspector.Figure10WorkerInspector"
++    trace_concurrency = os.environ.get("INFERGEN_FIG10AB_TRACE_CONCURRENCY") == "1"
++    if trace_concurrency:
++        llm_kwargs["disable_log_stats"] = False
+     llm = LLM(**llm_kwargs)
+     maps = llm.collective_rpc("infergen_fig10_attention_targets", timeout=30)
+     if len(maps) != 1 or not maps[0]:
+@@ -75,6 +78,20 @@
+         kv_blocks = getattr(cache_cfg, "num_gpu_blocks", None)
+     except Exception:
+         pass
++
++    if trace_concurrency:
++        from fig10ab_scheduler_trace import trace_schedule
++        # Separate non-timed cohort, never included in reference rounds.
++        with trace_schedule(llm, len(prompts)) as trace:
++            traced = llm.generate(prompts, sp, use_tqdm=False)
++        if len(traced) != 32 or any(len(row.outputs[0].token_ids) != 128 for row in traced):
++            raise RuntimeError("concurrency cohort did not finish the full workload")
++        print("INFERGEN_FIG10AB_CONCURRENCY=" + json.dumps({
++            "arm": args.label, "budget_mib": args.kv_bytes // 2**20,
++            "prompt_token_sha256": prompt_sha256, "requests": 32,
++            "output_tokens": 4096, "sharing_targets_observed": shared, **trace.result(),
++        }), flush=True)
++        return
+ 
+     # Warmup
+     _ = llm.generate(prompts[:2], sp, use_tqdm=False)
+@@ -260,6 +277,10 @@
+                     captured_lines.append(line)
+                 proc.wait()
+                 full_log = "".join(captured_lines)
++                if os.environ.get("INFERGEN_FIG10AB_TRACE_CONCURRENCY") == "1":
++                    if proc.returncode != 0:
++                        raise RuntimeError(f"concurrency diagnostic failed in {label}")
++                    continue
+                 if proc.returncode == 0 and out_j.is_file():
+                     rec = json.loads(out_j.read_text())
+                     m_tok = re.search(r"GPU KV cache size:\s*([\d,]+)\s*tokens", full_log)
+@@ -275,6 +296,8 @@
+                 public_arm = {k: v for k, v in b_res[label].items()
+                               if k not in ("first_tokens", "private_first_round_tokens")}
+                 print("INFERGEN_FIG10AB_ARM=" + json.dumps(public_arm | {"label": label, "kv_mib": budget_mib}), flush=True)
++            if os.environ.get("INFERGEN_FIG10AB_TRACE_CONCURRENCY") == "1":
++                continue
+             digest = {record["prompt_token_sha256"] for record in b_res.values() if "prompt_token_sha256" in record}
+             if len(digest) > 1:
+                 raise RuntimeError("different tokenized inputs across Figure 10 arms")
+@@ -300,6 +323,8 @@
+                     b_res[k].pop("private_first_round_tokens", None)
+             summary["budgets"][f"{budget_mib}MiB"] = b_res
+ 
++    if os.environ.get("INFERGEN_FIG10AB_TRACE_CONCURRENCY") == "1":
++        return
+     out_path.write_text(json.dumps(summary, indent=2) + "\n")
+     print("INFERGEN_FIG10AB_SUMMARY=" + json.dumps(summary), flush=True)
+     if any("error" in entry.get(arm, {}) for entry in summary["budgets"].values()
