@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- Qwen3-30B-A3B ShareGPT accepted: 2205.17→2208.01 tok/s on the same four NVIDIA L20 cards, TP=4, three repeats per arm and clean Pod. First token 250/256, full sequence 96/256 in the first round. All three Qwen3-30B-A3B target workloads are now accepted; Figure 6 coverage reaches 15/18. [Receipt](results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-pair.json).
+- Figure 10 target scheduler diagnostic returned one 256 MiB shared arm (observed maximum 6 concurrent requests), then SIGTERM. Qwen3-8B Transformers stopped with five native-only observations. Both platform attempts failed even though wrapper printed 0; no paired timing or cross-arm concurrency conclusion. Alternate Figure 6 ShareGPT retries, the LFM2 SGLang performance retry, and Figure 10(c) target all have actual launch receipts.
+
 - Figure 7 NanoGPT #41 and #85: after opt-in vocabulary alignment, both generated paths produced all three timed rounds for each of three workloads, with terminal Pod 0. ShareGPT medians Native/vLLM 26261.93/15562.33 and 25970.31/13111.73 tok/s. #41 generated vLLM produced fewer tokens than Native; first rounds include startup and the two missing baselines were not measured here. Do not compute a controlled speedup or count a four-arm result.
 - Exact lifecycle traces confirmed two image-pull preemptions (Gemma3n ShareGPT and LFM2 SGLang) and one GPU-placement eviction (Qwen3.5 ShareGPT). No readable application logs or timing. The authorized alternative resource inventory showed L20 availability fields but no row with sufficient host CPU and memory; this is an observation, not a permanent blocker.
 

@@ -1,0 +1,58 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig11cd-qwen3-8b-hf-cu130-01",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "terminal_platform_pod_status": -25535,
+  "wrapper_exit": 0,
+  "termination_signal": "SIGTERM",
+  "issuer_verified": false,
+  "matched_pair_ratio": null,
+  "private_terminal_archive_sha256": "a90bda36375ab269478d9764fcbb41f401f2ffeb032f385339b0402af9db6985",
+  "model": "Qwen3-8B",
+  "native_observations": [
+    {
+      "workload": "sharegpt",
+      "requests": 32,
+      "round": 1,
+      "output_tokens": 16384,
+      "wall_s": 426.473,
+      "tok_s": 38.42
+    },
+    {
+      "workload": "sharegpt",
+      "requests": 32,
+      "round": 2,
+      "output_tokens": 16384,
+      "wall_s": 426.644,
+      "tok_s": 38.4
+    },
+    {
+      "workload": "sharegpt",
+      "requests": 32,
+      "round": 3,
+      "output_tokens": 16384,
+      "wall_s": 426.762,
+      "tok_s": 38.39
+    },
+    {
+      "workload": "govreport",
+      "requests": 16,
+      "round": 1,
+      "output_tokens": 4096,
+      "wall_s": 156.376,
+      "tok_s": 26.19
+    },
+    {
+      "workload": "govreport",
+      "requests": 16,
+      "round": 2,
+      "output_tokens": 4096,
+      "wall_s": 156.384,
+      "tok_s": 26.19
+    }
+  ],
+  "generated_timed_rounds": 0
+}

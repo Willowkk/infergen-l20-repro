@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "target",
+  "model": "Qwen3-30B-A3B",
+  "workload": "sharegpt",
+  "pair_run_id": "l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01",
+  "accepted_pair_sha256": "ec81e9cc79c561b98917952a9e28341efadb1be4a742b8ad312ccf3eaf9b8064",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 256,
+    "first_token_matches": 250,
+    "exact_sequence_matches": 96,
+    "mean_prefix_match_ratio": 0.5036773681640625,
+    "token_round": 1,
+    "overlapping_token_divergences": 160,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 1,
+    "generated_output_longer": 2,
+    "same_output_length": 253,
+    "both_reach_output_cap": 252,
+    "overlap_divergence_prefix_tokens_median": 59.5
+  }
+}

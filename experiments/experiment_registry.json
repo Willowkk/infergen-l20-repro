@@ -695,21 +695,23 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Completed",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json",
-        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json"
+        "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
+        "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-pair.json",
+        "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-divergence.json"
       ],
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
+      "reason": "Same host four L20 TP=4, exact four ranks and 16 shard hashes; three rounds per arm and Pod 0. First-round outputs often diverge despite similar throughput.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
         "status": "Failed"
       },
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Completed"
       }
     },
     {
@@ -834,11 +836,18 @@
         "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02-placement-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02",
-        "status": "Failed",
-        "scope": "GPU placement rescheduling eviction; zero timed rounds."
+        "run_id": "l20-fig6-qwen3.5-4b-sharegpt-cu130-layer05-03",
+        "status": "Queued",
+        "scope": "Submitted to an alternate authorized placement; no measurement yet."
       },
-      "reason": "Native three timed rounds; generated smoke only, then SIGTERM and Pod 1. No paired throughput."
+      "reason": "Native three timed rounds; generated smoke only, then SIGTERM and Pod 1. No paired throughput.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02",
+          "status": "Failed",
+          "scope": "GPU placement rescheduling eviction; zero timed rounds."
+        }
+      ]
     },
     {
       "id": "fig6-qwen3.5-4b-humaneval",
@@ -1181,16 +1190,16 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json",
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-02",
-        "status": "Failed",
-        "scope": "preempted during image pulling; zero timed rounds."
+        "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-03",
+        "status": "Queued",
+        "scope": "Submitted to an alternate authorized placement; no measurement yet."
       },
       "reason": "preempted during image pulling; no application logs or performance.",
       "terminal_attempts": [
@@ -1198,6 +1207,11 @@
           "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-01",
           "status": "Failed",
           "scope": "Submitted; no accepted measurement yet."
+        },
+        {
+          "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-02",
+          "status": "Failed",
+          "scope": "preempted during image pulling; zero timed rounds."
         }
       ]
     },
@@ -1565,7 +1579,8 @@
         "results/l20-fig10ab-gemma3n-compat-07-partial.json",
         "results/l20-fig10ab-gemma3n-compat-08-three-arm.json",
         "results/cpu-fig10ab-scheduler-trace-01.json",
-        "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json"
+        "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json",
+        "results/l20-gemma3n-fig10-trace-cu130-02-interrupted.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-08",
@@ -1574,8 +1589,8 @@
       "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
         "run_id": "l20-gemma3n-fig10-trace-cu130-02",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Partial",
+        "scope": "SIGTERM; only 256 MiB shared cohort arrived; not a completed scheduler comparison."
       },
       "terminal_attempts": [
         {
@@ -1615,7 +1630,8 @@
         "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json",
         "results/cpu-fig10ab-scheduler-trace-01.json",
         "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json",
-        "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json"
+        "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json",
+        "results/l20-gemma3n-fig10-trace-cu130-02-interrupted.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-1024-03",
@@ -1624,8 +1640,8 @@
       "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
         "run_id": "l20-gemma3n-fig10-trace-cu130-02",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Failed",
+        "scope": "SIGTERM; only 256 MiB shared cohort arrived; not a completed scheduler comparison."
       },
       "terminal_attempts": [
         {
@@ -1653,7 +1669,12 @@
       "evidence": [
         "results/l20-lfm2-retention-01.json"
       ],
-      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13."
+      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13.",
+      "active_target_attempt": {
+        "run_id": "l20-fig10c-lfm2-cu130-01",
+        "status": "Queued",
+        "scope": "Three-length target-stack state probe; existing compatibility receipt remains separate."
+      }
     },
     {
       "id": "fig10c-lfm2-2.6b-length-2048",
@@ -1673,7 +1694,12 @@
       "evidence": [
         "results/l20-lfm2-retention-01.json"
       ],
-      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13."
+      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13.",
+      "active_target_attempt": {
+        "run_id": "l20-fig10c-lfm2-cu130-01",
+        "status": "Queued",
+        "scope": "Three-length target-stack state probe; existing compatibility receipt remains separate."
+      }
     },
     {
       "id": "fig10c-lfm2-2.6b-length-8192",
@@ -1693,7 +1719,12 @@
       "evidence": [
         "results/l20-lfm2-retention-01.json"
       ],
-      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13."
+      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13.",
+      "active_target_attempt": {
+        "run_id": "l20-fig10c-lfm2-cu130-01",
+        "status": "Queued",
+        "scope": "Three-length target-stack state probe; existing compatibility receipt remains separate."
+      }
     },
     {
       "id": "fig7-ouro-2.6b-sharegpt",
@@ -2252,13 +2283,16 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
-      "evidence": [],
+      "status": "Partial",
+      "evidence": [
+        "results/l20-fig11cd-qwen3-8b-hf-cu130-01-interrupted.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig11cd-qwen3-8b-hf-cu130-01",
-        "status": "Queued",
-        "scope": "Author subsets and SDPA requested for both arms; not yet accepted."
-      }
+        "status": "Partial",
+        "scope": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+      },
+      "reason": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
     },
     {
       "id": "fig11cd-qwen3-8b-govreport-transformers",
@@ -2272,13 +2306,16 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
-      "evidence": [],
+      "status": "Partial",
+      "evidence": [
+        "results/l20-fig11cd-qwen3-8b-hf-cu130-01-interrupted.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig11cd-qwen3-8b-hf-cu130-01",
-        "status": "Queued",
-        "scope": "Author subsets and SDPA requested for both arms; not yet accepted."
-      }
+        "status": "Partial",
+        "scope": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+      },
+      "reason": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
     },
     {
       "id": "fig8cd-lfm2-2.6b-govreport-b1",
@@ -2486,10 +2523,17 @@
         "scope": "One-token gate only; required event and generated forward still need confirmation."
       },
       "active_target_attempt": {
-        "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
-        "status": "Failed",
-        "scope": "preempted during image pulling; zero timed rounds."
-      }
+        "run_id": "l20-fig11cd-lfm2-sglang-cu130-03",
+        "status": "Queued",
+        "scope": "Submitted to an alternate authorized placement; no measurement yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
+          "status": "Failed",
+          "scope": "preempted during image pulling; zero timed rounds."
+        }
+      ]
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-sglang",
@@ -2525,10 +2569,17 @@
         "scope": "One-token gate only; required event and generated forward still need confirmation."
       },
       "active_target_attempt": {
-        "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
-        "status": "Failed",
-        "scope": "preempted during image pulling; zero timed rounds."
-      }
+        "run_id": "l20-fig11cd-lfm2-sglang-cu130-03",
+        "status": "Queued",
+        "scope": "Submitted to an alternate authorized placement; no measurement yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
+          "status": "Failed",
+          "scope": "preempted during image pulling; zero timed rounds."
+        }
+      ]
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",
