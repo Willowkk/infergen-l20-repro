@@ -873,7 +873,8 @@
           "results/cpu-table5-parameter-guard-01.json",
           "results/cpu-zamba2-table5-guarded-01.json",
           "results/cpu-zamba2-table5-observed-memory-02.json",
-          "results/cpu-table5-zamba2-file-backed-01.json"
+          "results/cpu-table5-zamba2-file-backed-01.json",
+          "results/cpu-table5-zamba2-file-backed-io-01.json"
         ],
         "values": {
           "valid_timed_rounds": 0,
@@ -1100,10 +1101,34 @@
               }
             ],
             "scope": "Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked."
+          },
+          "supplemental_post_load_process_io": {
+            "evidence": "results/cpu-table5-zamba2-file-backed-io-01.json",
+            "arms": {
+              "native": {
+                "outer_window_counts": {
+                  "process_read_bytes": 551542784,
+                  "process_write_bytes": 8192,
+                  "minor_faults": 704606,
+                  "major_faults": 2167
+                },
+                "benchmark_seconds": 12.789
+              },
+              "vllm": {
+                "outer_window_counts": {
+                  "process_read_bytes": 6687346688,
+                  "process_write_bytes": 311296,
+                  "minor_faults": 18004078,
+                  "major_faults": 40128
+                },
+                "benchmark_seconds": 69.613
+              }
+            },
+            "scope": "Deltas around the post-load benchmark including untimed imports/setup/cleanup, from Linux process accounting. Not per-file, device telemetry, or a paging-time attribution."
           }
         }
       },
-      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets."
+      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets. The single extra observation measures Linux process-attributed activity, not bytes of any particular model file or a breakdown of elapsed time."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",

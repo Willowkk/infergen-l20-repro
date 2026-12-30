@@ -17,7 +17,7 @@
 <p class="foot">原始 CPU 回执：<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03.json</a>。Python 3.11 的 dataclass 失败和 Python 3.12 缺少 Triton 的导入失败均保留；最终组合未改上游源码，Rust 扩展实际导入，Rust 调度器同步测试 2/2。</p></section>
 <section id="compile"><h2>Table 5：CPU 冷编译</h2><p>Batch 1、输入长 16、8 线程，每轮独立子进程与空编译缓存；计时不含模型加载。</p>
 <p><strong>LFM2 独立替代实验：</strong>完整 FP32 参数改用可回收的文件映射页后，Native 三轮为 31.885、26.864、25.957 秒，中位 26.864 秒；vLLM 代码生成三轮为 25.735、25.763、25.828 秒，中位 25.763 秒。六轮都验证了权重并正常退出，未触发原有 1.5 GiB 内存保护线。论文对应 4.6、5.4 秒。文件页可能在计时期间被重新读取，本实验未测页读取量，不能据此解释差距，也不替代原协议的失败记录。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-file-backed-01.json">六轮实测证据</a>。</p>
-<p><strong>Zamba2 独立替代实验：</strong>相同 CPU 和内存保护条件下，完整 FP32 权重映射自两份已验证分片，六轮均核对 121 个参数共享关系并正常退出。Native 三轮 12.834、11.970、12.916 秒（中位 12.834）；vLLM 代码生成 75.487、54.520、48.064 秒（中位 54.520）。论文为 6.3、12.9 秒，作者复跑为 6.287、25.315 秒。不能把波动或与论文的差距直接归因于磁盘读页。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-01.json">六轮实测证据</a>。</p>
+<p><strong>Zamba2 独立替代实验：</strong>相同 CPU 和内存保护条件下，完整 FP32 权重映射自两份已验证分片，六轮均核对 121 个参数共享关系并正常退出。Native 三轮 12.834、11.970、12.916 秒（中位 12.834）；vLLM 代码生成 75.487、54.520、48.064 秒（中位 54.520）。论文为 6.3、12.9 秒，作者复跑为 6.287、25.315 秒。不能把波动或与论文的差距直接归因于磁盘读页。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-01.json">六轮实测证据</a>。单独插桩的两次运行中，权重加载后的进程读取计数为约 0.514 → 6.228 GiB，重大缺页计数为 2,167 → 40,128（Native → vLLM 代码生成）。这个窗口含计时区前后的准备和清理，不区分文件，不等于设备读量或读页时间；不并入上面的三轮。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-io-01.json">单轮进程计数</a>。</p>
 <p><strong>Ouro 独立替代实验：</strong>使用公开的 48 层 × 4 循环模型、完整 FP32 权重文件映射和作者的 Transformers 兼容适配。Native 三轮 76.251、68.989、68.139 秒（中位 68.989）；vLLM 代码生成 115.598、115.777、111.140 秒（中位 115.598）。论文为 21.4、26.2 秒；作者归档没有有效 Native 计时，vLLM 为 12.304 秒。本次确认两侧能在指定 CPU 上完成，而非在相同条件下复现论文的时延。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-ouro-file-backed-01.json">六轮实测证据</a>。</p>
 <div class="scroll"><table><thead><tr><th>模型 / 目标</th><th>论文（秒）</th><th>作者归档（秒）</th><th>本次中位数（秒）</th><th>本次三轮（秒）</th></tr></thead><tbody>
 <tr><td>#41 Native</td><td>3.0</td><td>3.702</td><td><b>4.549</b></td><td class="num">4.628 / 4.524 / 4.549</td></tr>
@@ -792,8 +792,32 @@
       }
     ],
     &quot;scope&quot;: &quot;Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked.&quot;
+  },
+  &quot;supplemental_post_load_process_io&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-table5-zamba2-file-backed-io-01.json&quot;,
+    &quot;arms&quot;: {
+      &quot;native&quot;: {
+        &quot;outer_window_counts&quot;: {
+          &quot;process_read_bytes&quot;: 551542784,
+          &quot;process_write_bytes&quot;: 8192,
+          &quot;minor_faults&quot;: 704606,
+          &quot;major_faults&quot;: 2167
+        },
+        &quot;benchmark_seconds&quot;: 12.789
+      },
+      &quot;vllm&quot;: {
+        &quot;outer_window_counts&quot;: {
+          &quot;process_read_bytes&quot;: 6687346688,
+          &quot;process_write_bytes&quot;: 311296,
+          &quot;minor_faults&quot;: 18004078,
+          &quot;major_faults&quot;: 40128
+        },
+        &quot;benchmark_seconds&quot;: 69.613
+      }
+    },
+    &quot;scope&quot;: &quot;Deltas around the post-load benchmark including untimed imports/setup/cleanup, from Linux process accounting. Not per-file, device telemetry, or a paging-time attribution.&quot;
   }
-}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets.<br>Both original FP32 workers crossed the designated host safety reserve before timing; no uncapped kernel OOM was observed. A separate file-backed FP32 variant completed three cold timings per arm, preserving 121 parameter ties, but does not replace the original benchmark.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">cpu-table5-parameter-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-guarded-01.json">cpu-zamba2-table5-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-observed-memory-02.json">cpu-zamba2-table5-observed-memory-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-01.json">cpu-table5-zamba2-file-backed-01</a></td></tr>
+}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets. The single extra observation measures Linux process-attributed activity, not bytes of any particular model file or a breakdown of elapsed time.<br>Both original FP32 workers crossed the designated host safety reserve before timing; no uncapped kernel OOM was observed. A separate file-backed FP32 variant completed three cold timings per arm, preserving 121 parameter ties, but does not replace the original benchmark.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">cpu-table5-parameter-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-guarded-01.json">cpu-zamba2-table5-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-observed-memory-02.json">cpu-zamba2-table5-observed-memory-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-01.json">cpu-table5-zamba2-file-backed-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-io-01.json">cpu-table5-zamba2-file-backed-io-01</a></td></tr>
 <tr><td>table5-lfm2-2.6b-cold-compile<br><b>有失败回执</b></td><td>native_s：4.6<br>vllm_codegen_s：5.4<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：4.9<br>vllm：7.766<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/LFM2-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;valid_timed_rounds&quot;: 0,
   &quot;memory_observations&quot;: [

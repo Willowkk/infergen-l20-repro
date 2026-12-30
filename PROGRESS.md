@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Zamba2 file-backed FP32 I/O probe, **one fresh process per arm, outside the three-round comparison**: after loading, Native recorded about 0.514 GiB process-attributed reads and 2,167 major faults; vLLM codegen about 6.228 GiB and 40,128 major faults. The observation window includes setup and cleanup, cannot identify which file was read, and does not show how much of the wall-time gap was due to paging. [Receipt](results/cpu-table5-zamba2-file-backed-io-01.json).
+
 - Ouro Table 5 file-backed FP32, designated CPU: Native 76.251 / 68.989 / 68.139 s (median 68.989); vLLM codegen 115.598 / 115.777 / 111.140 s (median 115.598). Six fresh workers exited zero without tripping the 1.5 GiB reserve, on the verified public 48-layer × 4-loop checkpoint and using the author's Transformers compatibility shims. Paper 21.4 / 26.2 s; author archive Native unavailable / vLLM 12.304 s. This is a full-weight alternative, not the original RAM-backed timing or a measurement of paging cost. [Receipt](results/cpu-table5-ouro-file-backed-01.json).
 
 - Zamba2 Table 5 file-backed FP32, designated CPU: Native 12.834 / 11.970 / 12.916 s (median 12.834), vLLM codegen 75.487 / 54.520 / 48.064 s (median 54.520). Six cold processes exited zero; the pinned two-shard index and all 121 tied parameter aliases were verified in each process. Paper 6.3 / 12.9 s; author archive 6.287 / 25.315 s. The observed spread does not isolate paging or any compiler phase as the cause; original RAM-backed status is unchanged. [Receipt](results/cpu-table5-zamba2-file-backed-01.json).

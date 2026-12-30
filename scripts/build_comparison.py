@@ -60,7 +60,7 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             'Ouro-2.6B':('ouro','1ed04250da1a9936042725d302e81c8fa2ab5abd',533,10671898628,0),
         }
         for rel in row['evidence']:
-            if '-file-backed-' not in rel or m not in file_backed_specs:
+            if '-file-backed-' not in rel or '-file-backed-io-' in rel or m not in file_backed_specs:
                 continue
             family,revision,tensors,parameter_bytes,ties=file_backed_specs[m]
             x=json.loads((project/rel).read_text())
@@ -99,6 +99,32 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 raise ValueError(f'Source checkpoint differs across file-backed rounds: {rel}')
             n=n or {}; n['supplemental_file_backed_fp32_loader']={'evidence':rel,'arms':summaries,'rows':x['rows'],'scope':x['scope']}
             note+=' The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets.'
+        for rel in row['evidence']:
+            if not rel.endswith('-file-backed-io-01.json'):
+                continue
+            x=json.loads((project/rel).read_text()); parent=(n or {}).get('supplemental_file_backed_fp32_loader')
+            if not parent or not all(parent['arms'][arm]['valid_rounds']==3 for arm in ('native','vllm')):
+                raise ValueError(f'Missing separate three-round file-backed receipt: {rel}')
+            original=json.loads((project/parent['evidence']).read_text())
+            fixed=('upstream_sha','benchmark_sha256','model','model_revision','manifest_sha256','torch','transformers',
+                   'dtype','batch','threads','prompt_tokens','weights_file_backed','model_load_in_timing','reserve_kib')
+            if any(x[k]!=original[k] for k in fixed) or (x['source'],x['requested_rounds'],x['run_id'])!=(
+                    'independent_cpu_table5_process_io',1,Path(rel).stem) or not x['process_io_scope']:
+                raise ValueError(f'Unexpected process I/O protocol: {rel}')
+            if [(r['target'],r['round'],r['status'],r['returncode']) for r in x['rows']]!=[
+                    ('native',1,'accepted',0),('vllm',1,'accepted',0)]:
+                raise ValueError(f'Process I/O probe was not a complete one-round pair: {rel}')
+            validated={}
+            for r in x['rows']:
+                c=r['post_load_process_counters']; t=r['timing']['total_s']
+                old=next(z for z in original['rows'] if z['target']==r['target'])
+                if (c.keys()!={'process_read_bytes','process_write_bytes','minor_faults','major_faults'}
+                    or any(type(v) is not int or v<0 for v in c.values()) or r['timing']['ok'] is not True or not math.isfinite(t) or t<=0
+                    or r['model_load']!=old['model_load'] or r['safety_trigger_sample_kib'] is not None or r['sampled_min_available_kib']<x['reserve_kib']):
+                    raise ValueError(f'Invalid or mismatched process I/O observations: {rel}')
+                validated[r['target']]=dict(outer_window_counts=c,benchmark_seconds=t)
+            n['supplemental_post_load_process_io']={'evidence':rel,'arms':validated,'scope':x['process_io_scope']}
+            note+=' The single extra observation measures Linux process-attributed activity, not bytes of any particular model file or a breakdown of elapsed time.'
         if m in cpu['table5']:
             rounds={k:[r['total_s'] for r in rr if r['ok']] for k,rr in cpu['table5'][m].items()}
             n={k:{'seconds':v,'median':median(v) if len(v)>=3 else None} for k,v in rounds.items()}

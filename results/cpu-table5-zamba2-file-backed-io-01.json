@@ -1,0 +1,95 @@
+{
+    "source": "independent_cpu_table5_process_io",
+    "run_id": "cpu-table5-zamba2-file-backed-io-01",
+    "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+    "benchmark_sha256": "db8672573a28bc7218a22150ae84e36bc5c8e388359328b028cc6e334c4c2ddd",
+    "script_sha256": "4a7ee23a7588c07a0c841319ac8fbfc497e0f45f9afae488c7828101448b9ae3",
+    "model": "Zamba2-2.7B",
+    "model_revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+    "manifest_sha256": "1462c3f81a5a56ea971e03c37e6b70020705183ea0dc758601984675122bcbf7",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.22.2",
+    "dtype": "FP32",
+    "threads": 8,
+    "batch": 1,
+    "prompt_tokens": 16,
+    "model_load_in_timing": false,
+    "chunk_bytes": 8388608,
+    "reserve_kib": 1572864,
+    "rows": [
+        {
+            "target": "native",
+            "round": 1,
+            "preflight_available_kib": 12081352,
+            "status": "accepted",
+            "returncode": 0,
+            "sampled_min_available_kib": 9209184,
+            "safety_trigger_sample_kib": null,
+            "sampled_peak_worker_rss_kib": 8307540,
+            "model_load": {
+                "tensors": 531,
+                "source_bf16_payload_bytes": 5324429120,
+                "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                "unique_fp32_parameter_bytes": 10648858240,
+                "tied_embedding": true,
+                "declared_tied_parameters_verified": 121,
+                "rotary_initialized_with_official_constructor": false,
+                "private_file_backed_fp32": true
+            },
+            "timing": {
+                "ok": true,
+                "total_s": 12.789,
+                "mode": "derived"
+            },
+            "diagnostics_hash": "da5fea1bbcdbf3bfea53f94a27fa0b009a50283387fdb57cd5eb7353df1b4921",
+            "post_load_process_counters": {
+                "process_read_bytes": 551542784,
+                "process_write_bytes": 8192,
+                "minor_faults": 704606,
+                "major_faults": 2167
+            }
+        },
+        {
+            "target": "vllm",
+            "round": 1,
+            "preflight_available_kib": 12068408,
+            "status": "accepted",
+            "returncode": 0,
+            "sampled_min_available_kib": 9376708,
+            "safety_trigger_sample_kib": null,
+            "sampled_peak_worker_rss_kib": 10708584,
+            "model_load": {
+                "tensors": 531,
+                "source_bf16_payload_bytes": 5324429120,
+                "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                "unique_fp32_parameter_bytes": 10648858240,
+                "tied_embedding": true,
+                "declared_tied_parameters_verified": 121,
+                "rotary_initialized_with_official_constructor": false,
+                "private_file_backed_fp32": true
+            },
+            "timing": {
+                "ok": true,
+                "total_s": 69.613,
+                "cap_s": 0.0,
+                "plan_s": 22.982,
+                "lower_s": 22.982,
+                "emit_s": 46.631,
+                "render_validate_s": 5.899
+            },
+            "diagnostics_hash": "f311fe6534fc95082d3dd12c5109f3565c36fea11ff95ae20ae5f28ad75505aa",
+            "post_load_process_counters": {
+                "process_read_bytes": 6687346688,
+                "process_write_bytes": 311296,
+                "minor_faults": 18004078,
+                "major_faults": 40128
+            }
+        }
+    ],
+    "weights_file_backed": true,
+    "started_utc": "2026-12-30T10:15:25+00:00",
+    "requested_rounds": 1,
+    "finished_utc": "2026-12-30T10:19:56+00:00",
+    "process_io_scope": "Deltas around the post-load benchmark including untimed imports/setup/cleanup, from Linux process accounting. Not per-file, device telemetry, or a paging-time attribution.",
+    "scope": "Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked."
+}

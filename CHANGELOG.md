@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Record separate post-load Linux process-attributed I/O and fault deltas for one Zamba2 file-backed run per arm; preserve the original three-round medians.
+
 - Archive six Ouro FP32 cold-compile rounds on the designated CPU using the separately marked file-backed loader, the pinned 48-layer × 4-loop checkpoint and author compatibility shims.
 
 - Archive six file-backed Zamba2 FP32 cold-compile measurements and check two source shards plus 121 parameter ties; keep the official-protocol failure separate.
