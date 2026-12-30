@@ -1,0 +1,76 @@
+{
+  "source": "independent_cpu_instrumentation_test",
+  "torch": "2.14.0+cpu",
+  "python": "3.12.16",
+  "upstream_fixture_sha256": "90eca12f353f47ae2981f79522f58eff4aeaac805f0c1b5bc2d8a62db6321e90",
+  "scope": "Runtime hook validation on the designated CPU, tiny upstream fixture with synthetic input; no L20 timing.",
+  "modes": {
+    "no_cache": {
+      "outputs_unchanged": true,
+      "output_tokens": 36,
+      "meter": {
+        "admitted_requests": 6,
+        "retry_admissions": 0,
+        "admitted_tokens": 162,
+        "restored_tokens": 0,
+        "scheduled_suffix_tokens": 162,
+        "phase_samples": {
+          "prefill_uncached": {
+            "calls": 3,
+            "cuda_stream_ms": null
+          },
+          "prefill_prefix": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          },
+          "decode_forward": {
+            "calls": 15,
+            "cuda_stream_ms": null
+          },
+          "decode_chunk": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          }
+        }
+      },
+      "max_new_tokens_one_had_no_decode": true
+    },
+    "auto_cow": {
+      "outputs_unchanged": true,
+      "output_tokens": 36,
+      "meter": {
+        "admitted_requests": 6,
+        "retry_admissions": 0,
+        "admitted_tokens": 162,
+        "restored_tokens": 120,
+        "scheduled_suffix_tokens": 42,
+        "phase_samples": {
+          "prefill_uncached": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          },
+          "prefill_prefix": {
+            "calls": 4,
+            "cuda_stream_ms": null
+          },
+          "decode_forward": {
+            "calls": 15,
+            "cuda_stream_ms": null
+          },
+          "decode_chunk": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          }
+        }
+      },
+      "max_new_tokens_one_had_no_decode": true
+    }
+  },
+  "run_id": "cpu-fig9-phase-meter-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "rust_wheel_sha256": "43b3351b9309370b3c74ec85b5f499e2797f0afd40c86f738bd264d26bc55cdb",
+  "scripts": {
+    "fig9_phase_meter.py": "267a21903a7d5567f8c6fda4ad058a9325b8e7236388f0647fdf0997fe90f90d",
+    "test_fig9_phase_meter_cpu.py": "9221ca9f761a70eb2a9ab9d46e6217d370f63821095c7b0313919a2772eec755"
+  }
+}

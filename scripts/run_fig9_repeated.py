@@ -54,7 +54,11 @@ def main():
                    help='Run one numbered round in this process. Start three independent child processes on the same GPU to avoid retaining previous-round GPU allocations.')
     p.add_argument('--snapshot-slots', type=int, choices=(32, 128),
                    help='Separate LFM2 sensitivity test; set only for one isolated round, never for the reference run.')
+    p.add_argument('--phase-diagnostic', action='store_true',
+                   help='Instrument the measured call on the pinned Rust runtime. Use separate outputs; changes timing overhead.')
     a = p.parse_args()
+    if a.phase_diagnostic and a.isolated_round is None:
+        p.error('--phase-diagnostic requires a single isolated round')
     if a.snapshot_slots is not None and (a.model != 'LFM2-2.6B' or a.isolated_round is None):
         p.error('--snapshot-slots requires the LFM2 model and a single isolated round')
     base = a.upstream.resolve(strict=True)
@@ -127,8 +131,16 @@ def main():
         @functools.wraps(generate)
         def measured(engine, *args, **kwargs):
             before = counter
-            result = generate(engine, *args, **kwargs)
-            pools[-1]['calls'].append({'requests': len(args[0]), 'snapshot_d2d_helper_bytes': counter-before})
+            call = {'requests': len(args[0])}
+            if a.phase_diagnostic and pools[-1]['calls']:
+                from fig9_phase_meter import measure_phases
+                with measure_phases(engine) as phases:
+                    result = generate(engine, *args, **kwargs)
+                call['phase_diagnostic'] = phases
+            else:
+                result = generate(engine, *args, **kwargs)
+            call['snapshot_d2d_helper_bytes'] = counter-before
+            pools[-1]['calls'].append(call)
             return result
 
         target = out / f'round-{round_idx:02}.json'
@@ -159,7 +171,7 @@ def main():
         receipt = {'upstream_sha': UPSTREAM_SHA, 'model': a.model, 'round': round_idx, 'valid': valid,
                    'torch': torch.__version__, 'transformers': transformers.__version__, 'gpu': torch.cuda.get_device_name(),
                    'kv_planner_budget_bytes': BUDGET, 'pools_in_upstream_order': pools,
-                   'snapshot_slot_intervention': a.snapshot_slots,
+                   'snapshot_slot_intervention': a.snapshot_slots, 'phase_diagnostic': a.phase_diagnostic,
                    'scope': 'KV planner cap only; snapshot pool is separate. Counts logical payload of explicit snapshot D2D helper calls, not all COW, memcpy traffic, or device I/O.'}
         (out / f'round-{round_idx:02}-pools.json').write_text(json.dumps(receipt, indent=2)+'\n')
         print('INFERGEN_FIG9_ROUND='+json.dumps({'metadata': receipt, 'result': rows}), flush=True)

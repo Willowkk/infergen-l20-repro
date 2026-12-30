@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Figure 9 phase instrumentation passed on the designated Linux CPU with InferGen's real Rust scheduler and the pinned tiny hybrid model: both modes retained all generated outputs; prefix restoration reduced scheduled suffix tokens from 162 to 42 in the fixed six-request fixture. Both modes made 15 decode forwards, and one-token requests had no decode forward. This is a hook validation, not a model benchmark or GPU latency measurement. [CPU receipt](results/cpu-fig9-phase-meter-01.json).
+
 - Compared full-weight BF16 LFM2 eager recomputation and InferGen Native at identical prefixes on the designated Linux CPU. Strict append rejected uncertified floating-point regrouping; a separate, explicit author-Table-1 numerics diagnostic then completed all 32 next-token comparisons. The argmax matched 32/32, but the maximum absolute logit difference was 0.375 at length 32 and 0.28125 at length 128. Short CPU prefixes with a reference convolution do not explain GPU or vLLM divergences. [Strict and diagnostic evidence](results/cpu-lfm2-teacher-forced-01.json).
 
 - Gemma3n Figure 6 readiness: the real checkpoint index and target Transformers meta-model reproduce the authors' 30 additional keys. They are exactly the K projection, V projection and K normalization weights for the ten layers whose K/V are taken from earlier layers. They are not vision weights and do not justify ignoring any other keys. The opt-in runner checks the exact audited set before emission. This is CPU structure evidence, not a Gemma3n L20 Figure 6 result. [Key audit](results/cpu-gemma3n-fig6-keys-01.json).

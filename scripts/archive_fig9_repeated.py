@@ -34,6 +34,8 @@ def extract(text, run_id, pod_exit):
         require(signature is None or sig == signature, 'software/model changed between rounds')
         require(all(isinstance(x,str) and re.fullmatch(r'[A-Za-z0-9.+-]{1,90}',x) for x in sig[2:]), 'invalid versions')
         signature = sig
+        require(meta.get('phase_diagnostic', False) is False,
+                'instrumented phase diagnostics are not reference benchmark timings')
         intervention = meta.get('snapshot_slot_intervention')
         require(intervention is None or (sig[0] == 'LFM2-2.6B' and type(intervention) is int and intervention in (32, 128)),
                 'unsupported snapshot sensitivity level')
