@@ -1,0 +1,47 @@
+{
+  "source": "independent_attempt",
+  "run_id": "l20-fig6-qwen35-4b-sharegpt-cu130-layer05-01",
+  "model": "Qwen3.5-4B",
+  "workload": "sharegpt",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "business_exit_marker": 0,
+  "generated_smoke_passed": true,
+  "generated_timed_rounds": 0,
+  "native_rounds": [
+    {
+      "round": 1,
+      "output_tokens": 124300,
+      "wall_s": 49.888,
+      "throughput_tok_s": 2491.6
+    },
+    {
+      "round": 2,
+      "output_tokens": 124300,
+      "wall_s": 49.978,
+      "throughput_tok_s": 2487.11
+    },
+    {
+      "round": 3,
+      "output_tokens": 124300,
+      "wall_s": 50.032,
+      "throughput_tok_s": 2484.4
+    }
+  ],
+  "native_median_tok_s": 2487.11,
+  "matched_pair_ratio": null,
+  "greedy_agreement": null,
+  "workloads": {
+    "sharegpt": {
+      "native_median_tok_s": 2487.11,
+      "native_timed_rounds": 3,
+      "generated_timed_rounds": 0
+    }
+  },
+  "termination": "SIGTERM while the generated benchmark was running; origin of signal unverified. Wrapper marker 0 does not override terminal failure.",
+  "private_terminal_archive_sha256": "c27df80c5c971cc1a9a5340da4ed4daabe6abbcedb93a60a6d054e87c72cf23d"
+}

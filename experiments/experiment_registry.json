@@ -387,8 +387,13 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Queued",
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-qwen3-8b-table1-2048-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Accepted; three full repeats explicitly requested, not a timing result."
+      }
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",
@@ -408,8 +413,13 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Queued",
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Accepted; three full repeats explicitly requested, not a timing result."
+      }
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
@@ -541,18 +551,19 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Running",
+      "status": "Completed",
       "evidence": [
-        "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+        "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
+        "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
         "status": "Partial"
       },
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
+      "reason": "Clean exact Worker; corresponding target pair accepted, with full-sequence agreement separately reported.",
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -700,7 +711,7 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
@@ -708,16 +719,17 @@
         "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json",
         "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json",
-        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json"
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json",
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json"
       ],
-      "reason": "Four-L20 target attempt stopped with SIGTERM during model staging, after verifying 8 of 16 shards; no model request or benchmark round. Initiator not established. Prior accepted compatibility evidence remains valid.",
+      "reason": "Clean exact Worker; corresponding target pair accepted, with full-sequence agreement separately reported.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-compat-02",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -787,13 +799,15 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Running",
-      "evidence": [],
+      "status": "Partial",
+      "evidence": [
+        "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3.5-4b-sharegpt-cu130-layer05-01",
-        "status": "Running"
+        "status": "Failed"
       },
-      "reason": "Uses the author's native multimodal vs generated text-only protocol; not an equivalent-architecture ablation."
+      "reason": "Native three timed rounds; generated smoke only, then SIGTERM and Pod 1. No paired throughput."
     },
     {
       "id": "fig6-qwen3.5-4b-humaneval",
@@ -1147,13 +1161,13 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-01",
-        "status": "Preparing",
+        "status": "Queued",
         "scope": "Precheck succeeded; not submitted. Await a verified L20 allocation candidate."
       }
     },
@@ -1452,7 +1466,7 @@
         "prompt_tokens": 2048,
         "output_tokens": 128
       },
-      "status": "Failed",
+      "status": "Partial",
       "evidence": [
         "results/l20-fig10ab-gemma3n-compat-01-failure.json",
         "results/l20-fig10ab-gemma3n-compat-02-failure.json",
@@ -1462,13 +1476,14 @@
         "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
         "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json",
         "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json",
-        "results/cpu-fig10ab-scheduler-trace-01.json"
+        "results/cpu-fig10ab-scheduler-trace-01.json",
+        "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-1024-03",
-        "status": "Running"
+        "status": "Completed"
       },
-      "reason": "The automatic retry reached application startup and passed checkpoint verification, but the normalized workload was missing after the local staging windows expired. No timed arms."
+      "reason": "Three same-worker rounds per arm accepted. Observed scheduler concurrency remains unmeasured."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",

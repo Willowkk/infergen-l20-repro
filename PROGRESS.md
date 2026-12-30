@@ -4,6 +4,10 @@
 
 ## Latest checkpoint
 
+- Target same-host TP=4 Qwen3-30B-A3B/HumanEval: 2210.62→2213.18 tok/s, first token 164/164, full sequence 24/164, audited 16 weight shards and original four-rank BF16 collective. The distinct Qwen3-8B/ShareGPT target pair measured 2044.98→2041.60 tok/s, full sequence 28/256. [TP4](results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json) · [8B](results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json).
+- Gemma3n 1024 MiB compatibility: shared/independent/native 630.63/636.28/641.64 tok/s (three rounds each); 0.9911× for shared versus independent. 256 MiB was 1.5863× in a separate allocation; the two-budget results do not by themselves isolate the budget as a causal factor. [1024 MiB](results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json).
+- Qwen3.5 ShareGPT target interrupted after three native rounds, median 2487.11 tok/s; generated smoke did not convert into measured rounds. [Exit and native rounds](results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json). Gemma3n HumanEval and Qwen3-8B 2048/8192 attempts submitted separately.
+
 - Target Table 1, Qwen3-8B/512: 93.620 s recompute vs 22.101 s incremental (4.2360×), same L20 and three rounds per arm; independently rerun, not equal to paper absolute timings. [results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json](results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json).
 - Target Figure 9 LFM2: prefix restore changes median endpoint time by +12.23% for real three-turn ShareGPT, −14.00% and −24.56% for the synthetic 50% and 75% overlap. Hits are 21/96 and 60/64 for both synthetic groups; real Rust, three isolated rounds, clean exit. No phase split or storage I/O. [Receipt](results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json).
 - Figure 8(c) Qwen3-8B target cross-framework proxy: B1 58.876→49.767 s (1.1830×) and B16 11.692→8.513 s (1.3734×). Higher paper ratios are not reproduced by this proxy; the same-engine ablation is not measured. [Receipt](results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json).

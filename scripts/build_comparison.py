@@ -61,8 +61,9 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         for rel in row['evidence']:
             if rel.endswith('-interrupted.json'):
                 x=json.loads((project/rel).read_text())
-                if ((x['upstream_sha'],x['model'],x['source'],x['environment']) != (BASE,m,'independent_attempt','compatibility')
-                        or x['pod_exit_code']==0 or x['matched_pair_ratio'] is not None or x['greedy_agreement'] is not None):
+                if ((x['upstream_sha'],x['model'],x['source']) != (BASE,m,'independent_attempt')
+                        or x['environment'] not in pairs or x['pod_exit_code']==0
+                        or x['matched_pair_ratio'] is not None or x['greedy_agreement'] is not None):
                     raise ValueError(f'Invalid interrupted Figure 6 receipt: {rel}')
                 # Some attempts terminate at model loading before either timed arm exists.
                 observed = x.get('workloads', {}).get(w)
@@ -72,7 +73,7 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 if not reason:
                     raise ValueError(f'Missing Figure 6 termination reason: {rel}')
                 interrupted.append({'evidence':rel,'run_id':x['run_id'],'pod_exit_code':x['pod_exit_code'],
-                                    'termination':reason,'observed':observed})
+                                    'environment':x['environment'],'termination':reason,'observed':observed})
                 continue
             if rel.endswith('-pair.json'):
                 from archive_fig6_pair import ARMS, WORKLOADS as SHAPES, measurement

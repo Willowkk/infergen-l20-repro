@@ -3,18 +3,20 @@
   "null_means": "No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.",
   "figure6_coverage": {
     "registered_points": 18,
-    "distinct_accepted_points": 7,
+    "distinct_accepted_points": 8,
     "target": {
-      "accepted_points": 6,
-      "geomean_denominator": 6,
-      "geomean_ratio": 1.0400486087444778,
-      "excluding_author_path_asymmetry_denominator": 5,
-      "excluding_author_path_asymmetry_geomean": 1.0007619661606706,
+      "accepted_points": 8,
+      "geomean_denominator": 8,
+      "geomean_ratio": 1.0298245892406699,
+      "excluding_author_path_asymmetry_denominator": 7,
+      "excluding_author_path_asymmetry_geomean": 1.0004731920446845,
       "point_ids": [
         "fig6-lfm2-2.6b-govreport",
         "fig6-lfm2-2.6b-humaneval",
         "fig6-lfm2-2.6b-sharegpt",
+        "fig6-qwen3-30b-a3b-humaneval",
         "fig6-qwen3-8b-humaneval",
+        "fig6-qwen3-8b-sharegpt",
         "fig6-qwen3.5-4b-humaneval",
         "fig6-zamba2-2.7b-humaneval"
       ]
@@ -1175,7 +1177,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-2048",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1218,7 +1220,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1592,7 +1594,7 @@
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",
-      "status": "Running",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1611,16 +1613,154 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
+          "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
+          "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json"
         ],
         "values": {
-          "target_stack_pairs": [],
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "Qwen3-8B",
+              "workload": "sharegpt",
+              "environment": "target",
+              "matched_pair_ratio": 0.9983471720994825,
+              "greedy_agreement": {
+                "requests": 256,
+                "first_token_matches": 252,
+                "exact_sequence_matches": 28,
+                "mean_prefix_match_ratio": 0.252151,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 16384,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false
+              },
+              "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cu130",
+                "cuda_build": "13.0",
+                "transformers": "5.22.2",
+                "vllm": "0.34.0",
+                "driver": "535.261.03"
+              },
+              "run_id": "l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02",
+              "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+              "project_sha": "4577361e2c7da271b62facd6e4a25e0fbe36aa24",
+              "workload_sha256": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+              "checkpoint_manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+              "patches": {
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 1,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 256,
+                "max_out": 512,
+                "round_wall_s": [
+                  63.7745,
+                  64.0944,
+                  64.3387
+                ],
+                "round_out_tokens": [
+                  131072,
+                  131072,
+                  131072
+                ],
+                "round_tok_s": [
+                  2055.24,
+                  2044.98,
+                  2037.22
+                ],
+                "median_tok_s": 2044.98,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241",
+                "input_tokens": 102925,
+                "load_s": 46.737
+              },
+              "infergen_vllm": {
+                "num_prompts": 256,
+                "max_out": 512,
+                "round_wall_s": [
+                  63.8688,
+                  64.2008,
+                  64.3705
+                ],
+                "round_out_tokens": [
+                  131072,
+                  131072,
+                  131072
+                ],
+                "round_tok_s": [
+                  2052.21,
+                  2041.6,
+                  2036.21
+                ],
+                "median_tok_s": 2041.6,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241",
+                "input_tokens": 102925,
+                "load_s": 75.17,
+                "emit_s": 11.721,
+                "required_declared_fp32_agreement": false,
+                "required_unused_checkpoint_keys_count": 0
+              },
+              "independent_input_audit": {
+                "sha256": "8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e",
+                "prompt_token_sha256": "cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241"
+              },
+              "private_evidence_sha256": {
+                "summary": "f7c625312c4a8d67fb01a825ff4a334c2f318769ba8d0e50dfa05223fcb94d75",
+                "native": "6c336ec00cc46d6f9af91bbf2989a5bd994c5c4850b81f881665fb2bb03efee1",
+                "infergen": "06a43181350e23bb0d73418d1e683e674c5fd67a2634a2b206672a9e7d92e02c",
+                "native_toks": "71327dc07f6e87912ca21ff7325391122ea29c7012a70a4015c9800454177065",
+                "infergen_toks": "9c640ae516f7b660a6b11fc21c129eabbd8e39e9cd8579af80e999a16d67f321"
+              },
+              "launcher_sha256": "b5c964300e0b096c305c425af4fe93dd60d4d2142d53984a9885b650e145a068",
+              "terminal": {
+                "platform_state": "done",
+                "start_at_utc": "2026-12-30T05:41:51.000Z",
+                "stop_at_utc": "2026-12-30T06:01:22.000Z",
+                "business_exit": 0,
+                "private_stdout_sha256": "afa53643db11f7c033cac72eba7a66ef802ab394d453f96e3223e43aee107259"
+              },
+              "observed_work": {
+                "native_batch_median_s": 64.0944,
+                "generated_batch_median_s": 64.2008,
+                "generated_batch_wall_change_pct": 0.16600514241496,
+                "native_median_output_tokens": 131072,
+                "generated_median_output_tokens": 131072,
+                "generated_output_count_change_pct": 0.0,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
+              "ratio_delta_vs_paper_pct": 0.84,
+              "ratio_delta_vs_author_pct": 0.19
+            }
+          ],
           "compatibility_stack_pairs": [],
+          "compatibility_attempts": [],
           "interrupted_compatibility_attempts": [
             {
               "evidence": "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
               "run_id": "l20-fig6-qwen3-8b-compat-01",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -1651,7 +1791,7 @@
           ]
         }
       },
-      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
+      "interpretation": "Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated."
     },
     {
       "id": "fig6-qwen3-8b-humaneval",
@@ -1941,6 +2081,7 @@
               "evidence": "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
               "run_id": "l20-fig6-qwen3-8b-compat-01",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -1959,6 +2100,7 @@
               "evidence": "results/l20-fig6-qwen3-8b-humaneval-compat-02-interrupted.json",
               "run_id": "l20-fig6-qwen3-8b-humaneval-compat-02",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; initiator not established.",
               "observed": {
                 "native_vllm": {
@@ -2026,6 +2168,7 @@
               "evidence": "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
               "run_id": "l20-fig6-qwen3-8b-compat-01",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -2111,6 +2254,7 @@
               "evidence": "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
               "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -2132,7 +2276,7 @@
     },
     {
       "id": "fig6-qwen3-30b-a3b-humaneval",
-      "status": "Partial",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -2157,10 +2301,186 @@
           "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
           "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json",
           "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json",
-          "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json"
+          "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json",
+          "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json"
         ],
         "values": {
-          "target_stack_pairs": [],
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "Qwen3-30B-A3B",
+              "workload": "humaneval",
+              "environment": "target",
+              "matched_pair_ratio": 1.0011580461589962,
+              "greedy_agreement": {
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 24,
+                "mean_prefix_match_ratio": 0.495069,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 16384,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false
+              },
+              "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cu130",
+                "cuda_build": "13.0",
+                "transformers": "5.22.2",
+                "vllm": "0.34.0",
+                "driver": "535.183.06"
+              },
+              "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02",
+              "model_revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+              "project_sha": "4577361e2c7da271b62facd6e4a25e0fbe36aa24",
+              "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+              "checkpoint_manifest_sha256": "b22c52e993b01e8cab764c674cf12a65339bbc61e7beac3f03df83bc62e8696d",
+              "patches": {
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 4,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  19.8181,
+                  18.9157,
+                  18.9354
+                ],
+                "round_out_tokens": [
+                  41918,
+                  41918,
+                  41859
+                ],
+                "round_tok_s": [
+                  2115.13,
+                  2216.05,
+                  2210.62
+                ],
+                "median_tok_s": 2210.62,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+                "input_tokens": 21991,
+                "load_s": 72.605
+              },
+              "infergen_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  19.3353,
+                  18.8877,
+                  18.898
+                ],
+                "round_out_tokens": [
+                  41802,
+                  41802,
+                  41859
+                ],
+                "round_tok_s": [
+                  2161.95,
+                  2213.18,
+                  2215.0
+                ],
+                "median_tok_s": 2213.18,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+                "input_tokens": 21991,
+                "load_s": 117.081,
+                "emit_s": 48.158,
+                "required_declared_fp32_agreement": false,
+                "required_unused_checkpoint_keys_count": 0
+              },
+              "independent_input_audit": {
+                "sha256": "8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e",
+                "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879"
+              },
+              "private_evidence_sha256": {
+                "summary": "4105a1060a8e97498aa2ce937996c74596d7c3cd231dea652b31db31e249a6d2",
+                "native": "2e8cc3c742d877065832c78da4721b123a8d22063ca51bd42a3631ec8e1d3118",
+                "infergen": "a6d5f19c11829d8ff570029de0e1b80bb9cb6064baa9da7813d9055121d27ac0",
+                "native_toks": "0434c469e1f6c4e434c3a97314fd8d2530a0bb8c4b1ab397e85dd226fe8335e5",
+                "infergen_toks": "1aa0ff0a9e8383535435a351d9be3cac17fb6e45c388a9af1dc62a8d52b70947"
+              },
+              "launcher_sha256": "eda70f15ae2f242dcca0c819fc431ff63668930fa02acbfd40a0e98d6d6732f6",
+              "terminal": {
+                "platform_state": "done",
+                "start_at_utc": "2026-12-30T05:41:55.000Z",
+                "stop_at_utc": "2026-12-30T06:02:42.000Z",
+                "business_exit": 0,
+                "private_stdout_sha256": "9e6198d42608a103611820c04a76d99a78f6995c69116b2264cca352b3615dd0"
+              },
+              "tp4_verified": {
+                "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02",
+                "environment": "target",
+                "tp": 4,
+                "checked_ranks": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "bf16_collective_mib": 32,
+                "bf16_collective_round_s_by_rank": {
+                  "1": [
+                    0.009636983275413513,
+                    0.00988169014453888,
+                    0.00999923050403595
+                  ],
+                  "0": [
+                    0.010348014533519745,
+                    0.00992593914270401,
+                    0.009993016719818115
+                  ],
+                  "2": [
+                    0.009958460927009583,
+                    0.010005868971347809,
+                    0.009977422654628754
+                  ],
+                  "3": [
+                    0.009983465075492859,
+                    0.009992711246013641,
+                    0.009917408227920532
+                  ]
+                },
+                "native_smoke_output_tokens": 1,
+                "generated_smoke_output_tokens": 1,
+                "private_stdout_sha256": "9e6198d42608a103611820c04a76d99a78f6995c69116b2264cca352b3615dd0",
+                "scope": "Use only stdout bound to the accepted pair by independent Run/Trial/Pod verification. The checkpoint marker supplements, not replaces, individual shard hash verification.",
+                "weight_shards_hash_checked": 16,
+                "nccl_p2p_disabled": true
+              },
+              "observed_work": {
+                "native_batch_median_s": 18.9354,
+                "generated_batch_median_s": 18.898,
+                "generated_batch_wall_change_pct": -0.19751365167887114,
+                "native_median_output_tokens": 41918,
+                "generated_median_output_tokens": 41802,
+                "generated_output_count_change_pct": -0.2767307600553437,
+                "native_output_count_constant_across_timed_rounds": false,
+                "generated_output_count_constant_across_timed_rounds": false,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
+              "ratio_delta_vs_paper_pct": 0.12,
+              "ratio_delta_vs_author_pct": 0.17
+            }
+          ],
           "compatibility_stack_pairs": [
             {
               "evidence": "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json",
@@ -2347,6 +2667,7 @@
               "evidence": "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
               "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -2364,7 +2685,7 @@
           ]
         }
       },
-      "interpretation": "Same-worker compatibility measurements only; the target software has not been measured."
+      "interpretation": "Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated."
     },
     {
       "id": "fig6-qwen3-30b-a3b-govreport",
@@ -2402,6 +2723,7 @@
               "evidence": "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
               "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -2509,7 +2831,7 @@
     },
     {
       "id": "fig6-qwen3.5-4b-sharegpt",
-      "status": "Running",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -2527,10 +2849,29 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json"
+        ],
+        "values": {
+          "target_stack_pairs": [],
+          "compatibility_stack_pairs": [],
+          "interrupted_compatibility_attempts": [
+            {
+              "evidence": "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json",
+              "run_id": "l20-fig6-qwen35-4b-sharegpt-cu130-layer05-01",
+              "pod_exit_code": 1,
+              "environment": "target",
+              "termination": "SIGTERM while the generated benchmark was running; origin of signal unverified. Wrapper marker 0 does not override terminal failure.",
+              "observed": {
+                "native_median_tok_s": 2487.11,
+                "native_timed_rounds": 3,
+                "generated_timed_rounds": 0
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "Uses the author's native multimodal vs generated text-only protocol; not an equivalent-architecture ablation."
+      "interpretation": "A compatibility run ended before the matched-pair gate. The logged rounds are observations, not a throughput ratio or token-agreement result."
     },
     {
       "id": "fig6-qwen3.5-4b-humaneval",
@@ -2907,6 +3248,7 @@
               "evidence": "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json",
               "run_id": "l20-fig6-zamba2-humaneval-compat-01",
               "pod_exit_code": 1,
+              "environment": "compatibility",
               "termination": "Transformers 5.9.0 rejected the expanded Zamba2 shared-transformer tie_weights_keys mapping. No timed arm ran; native smoke does not imply generated success.",
               "observed": null
             }
@@ -3229,6 +3571,7 @@
               "evidence": "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
               "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -3579,6 +3922,7 @@
               "evidence": "results/l20-fig6-lfm2-sharegpt-humaneval-compat-06-interrupted.json",
               "run_id": "l20-fig6-lfm2-sharegpt-humaneval-compat-06",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM observed; no specific cause established by the available timeline or trial error.",
               "observed": {
                 "native_vllm": {
@@ -3616,6 +3960,7 @@
               "evidence": "results/l20-fig6-lfm2-humaneval-compat-07-interrupted.json",
               "run_id": "l20-fig6-lfm2-humaneval-compat-07",
               "pod_exit_code": 2,
+              "environment": "compatibility",
               "termination": "SIGTERM after benchmark summary, during the post-benchmark result retrieval window. This fails the clean Pod-exit gate.",
               "observed": {
                 "native_vllm": {
@@ -4071,7 +4416,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -6811,7 +7156,7 @@
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
-      "status": "Failed",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -6895,11 +7240,134 @@
           "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
           "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json",
           "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json",
-          "results/cpu-fig10ab-scheduler-trace-01.json"
+          "results/cpu-fig10ab-scheduler-trace-01.json",
+          "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json"
         ],
-        "values": null
+        "values": {
+          "schema_version": 1,
+          "source": "independent_measurement",
+          "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+          "run_id": "l20-fig10ab-gemma3n-compat-1024-03",
+          "model": "Gemma3n-E2B",
+          "gpu": "NVIDIA L20",
+          "gpus": 1,
+          "pod_exit_code": 0,
+          "same_worker": true,
+          "budget_mib": 1024,
+          "input_requests": 32,
+          "input_tokens_per_request": 2048,
+          "output_tokens_per_request": 128,
+          "arms": {
+            "shared_kv": {
+              "num_gpu_blocks": 8192,
+              "attention_modules_observed": 30,
+              "sharing_targets_observed": 10,
+              "kv_banks_from_attention_targets": 20,
+              "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+              "warmup_requests": 2,
+              "round_out_tokens": [
+                4096,
+                4096,
+                4096
+              ],
+              "round_tok_s": [
+                631.08,
+                630.63,
+                629.42
+              ],
+              "round_wall_s": [
+                6.49,
+                6.495,
+                6.508
+              ],
+              "median_tok_s": 630.63,
+              "gpu_kv_cache_tokens": 26083,
+              "max_concurrency_for_tokens": 2560,
+              "max_concurrency_x": 10.19
+            },
+            "independent_kv": {
+              "num_gpu_blocks": 5461,
+              "attention_modules_observed": 30,
+              "sharing_targets_observed": 0,
+              "kv_banks_from_attention_targets": 30,
+              "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+              "warmup_requests": 2,
+              "round_out_tokens": [
+                4096,
+                4096,
+                4096
+              ],
+              "round_tok_s": [
+                635.61,
+                636.81,
+                636.28
+              ],
+              "round_wall_s": [
+                6.444,
+                6.432,
+                6.437
+              ],
+              "median_tok_s": 636.28,
+              "gpu_kv_cache_tokens": 17388,
+              "max_concurrency_for_tokens": 2560,
+              "max_concurrency_x": 6.79
+            },
+            "native_vllm": {
+              "num_gpu_blocks": 8192,
+              "attention_modules_observed": 30,
+              "sharing_targets_observed": 10,
+              "kv_banks_from_attention_targets": 20,
+              "prompt_token_sha256": "09e9f79520c998cdf31fbd33a778e32a3e40bfae713d6e2a1477c5b617178429",
+              "warmup_requests": 2,
+              "round_out_tokens": [
+                4096,
+                4096,
+                4096
+              ],
+              "round_tok_s": [
+                642.53,
+                641.64,
+                641.39
+              ],
+              "round_wall_s": [
+                6.375,
+                6.384,
+                6.386
+              ],
+              "median_tok_s": 641.64,
+              "gpu_kv_cache_tokens": 26083,
+              "max_concurrency_for_tokens": 2560,
+              "max_concurrency_x": 10.19
+            }
+          },
+          "correctness": {
+            "independent_kv": {
+              "first_token_matches": 32,
+              "exact_sequences": 6
+            },
+            "native_vllm": {
+              "first_token_matches": 32,
+              "exact_sequences": 8
+            }
+          },
+          "shared_vs_independent_tok_s": 0.9911202615200855,
+          "private_stdout_sha256": "a40d9d7abc17504588b0c5ce12b4eb41f1ec6fe1153369e329f325e6b34cb2e8",
+          "limits": "Sharing targets are runtime model metadata, not pointer identity. Capacity and maximum concurrency are engine estimates, not observed peak concurrency or physical I/O.",
+          "environment": "compatibility",
+          "model_revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+          "checkpoint_manifest_sha256": "e25c5ef535a8b419077bf43371d78929085d49770f691c2ac09fb8a35ab48573",
+          "launcher_sha256": "308ca28eee944d9d2ddc0323c5630c9e006ed4d970f290bd4296e38847a46407",
+          "terminal": {
+            "platform_state": "done",
+            "start_at_utc": "2026-12-30T05:41:54.000Z",
+            "stop_at_utc": "2026-12-30T06:01:13.000Z",
+            "business_exit": 0
+          },
+          "evidence": "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json",
+          "delta_vs_paper_throughput_pct": -1.87
+        }
       },
-      "interpretation": "The automatic retry reached application startup and passed checkpoint verification, but the normalized workload was missing after the local staging windows expired. No timed arms."
+      "interpretation": "Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. Reported maximum concurrency is an engine estimate, not measured peak concurrency."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
