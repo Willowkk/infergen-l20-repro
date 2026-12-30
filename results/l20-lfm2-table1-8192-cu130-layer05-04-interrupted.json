@@ -1,0 +1,18 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-lfm2-table1-8192-cu130-layer05-04",
+  "model": "LFM2-2.6B",
+  "gpu": "NVIDIA L20",
+  "input_tokens": 8192,
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "stage": "model staging before workload",
+  "diagnosis": "SIGTERM before model verification and either timed arm; issuer not established. No valid measurements.",
+  "valid_timed_rounds": 0,
+  "matched_pair_ratio": null,
+  "private_terminal_archive_sha256": "e00545c05517f6d37a3b2dd455f95db9665c069e6dcff3d52a71a604f7fd0bf5",
+  "start_at_utc": "2026-12-30T06:44:26.000Z",
+  "stop_at_utc": "2026-12-30T06:45:56.000Z"
+}

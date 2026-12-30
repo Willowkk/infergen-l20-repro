@@ -1619,7 +1619,8 @@
           "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json",
           "results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json",
           "results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json",
-          "results/l20-lfm2-table1-8192-03-cu130-interruption.json"
+          "results/l20-lfm2-table1-8192-03-cu130-interruption.json",
+          "results/l20-lfm2-table1-8192-cu130-layer05-04-interrupted.json"
         ],
         "values": {
           "compatibility_stack_only": true,
@@ -10059,7 +10060,7 @@
     },
     {
       "id": "fig11cd-qwen3-8b-govreport-vllm",
-      "status": "Pending",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -10075,7 +10076,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-pair.json"
+        ],
         "values": {
           "same_runs_as_figure6": "fig6-qwen3-8b-govreport",
           "target_stack_pairs": [

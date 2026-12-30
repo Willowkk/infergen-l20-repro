@@ -530,16 +530,17 @@
         "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json",
         "results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json",
         "results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json",
-        "results/l20-lfm2-table1-8192-03-cu130-interruption.json"
+        "results/l20-lfm2-table1-8192-03-cu130-interruption.json",
+        "results/l20-lfm2-table1-8192-cu130-layer05-04-interrupted.json"
       ],
-      "reason": "Two target recompute rounds before SIGTERM; no target incremental measurement. The earlier accepted compatibility result is separate.",
+      "reason": "Target attempt 03 retained two recompute rounds; reverse-order attempt 04 stopped in model staging with zero rounds. No accepted target pair; the compatibility measurement remains separate.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-table1-8192-compat-03",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-8192-cu130-layer05-04",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Full protocol, reverse arm order explicitly recorded."
       }
     },
@@ -2049,8 +2050,11 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
-      "evidence": []
+      "status": "Partial",
+      "evidence": [
+        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-pair.json"
+      ],
+      "reason": "Uses the same L20 run as the corresponding Figure 6 author-protocol comparison; not an additional run or original RTX 5090 hardware."
     },
     {
       "id": "fig11cd-qwen3-8b-sharegpt-sglang",
