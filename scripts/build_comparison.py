@@ -249,7 +249,23 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
     elif fig=='fig7':
         y=author(f'fig7/{m}.json'); a={k:v.get(w) for k,v in y.get('systems',{}).items() if isinstance(v,dict)}
         if m.startswith('Ouro'): author(f'fig7/{m}-native.json')
-        note='Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.'
+        note='Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing.'
+        native_only=[]
+        for rel in row['evidence']:
+            if not rel.endswith('-native-only.json'):
+                continue
+            record=json.loads((project/rel).read_text())
+            v=record['infergen_native'][w]
+            rounds=v['rounds']
+            if (record['upstream_sha'],record['source'],record['environment'],record['model'],record['gpu'],record['pod_exit_code'],
+                    record['infergen_vllm_valid_rounds'],record['matched_pair_ratio']) != (BASE,'independent_attempt','target',m,'NVIDIA L20',1,0,None):
+                raise ValueError(f'Invalid Figure 7 native-only identity: {rel}')
+            if [x['round'] for x in rounds]!=[1,2,3] or v['median_tok_s']!=median(x['tok_s'] for x in rounds):
+                raise ValueError(f'Invalid Figure 7 native-only rounds: {rel}')
+            native_only.append({'evidence':rel,'run_id':record['run_id'],'scope':record['scope'],'emitted_vllm_failure':record['failure'],**v})
+        if native_only:
+            n={'target_native_only_diagnostics':native_only,'matched_pair_ratio':None,'matched_four_arm_comparison':None}
+            note='Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio.'
     elif fig=='fig9':
         if m=='Qwen3-8B' and w=='sharegpt_3turn': p={'auto_hits':92,'requests':96,'exact_hits':0,'prefill_speedup':1.70}
         y=author(f'fig9/{m}.json')['workloads'][w]

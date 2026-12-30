@@ -9127,7 +9127,7 @@
         ],
         "values": null
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing."
     },
     {
       "id": "fig7-ouro-2.6b-humaneval",
@@ -9180,7 +9180,7 @@
         ],
         "values": null
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing."
     },
     {
       "id": "fig7-ouro-2.6b-govreport",
@@ -9228,7 +9228,7 @@
         ],
         "values": null
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing."
     },
     {
       "id": "fig7-nanogpt41-sharegpt",
@@ -9297,9 +9297,43 @@
           "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
           "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
         ],
-        "values": null
+        "values": {
+          "target_native_only_diagnostics": [
+            {
+              "evidence": "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
+              "run_id": "l20-fig7-nanogpt41-cu130-03",
+              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
+              "requests": 256,
+              "output_cap": 512,
+              "rounds": [
+                {
+                  "round": 1,
+                  "output_tokens": 131072,
+                  "wall_s_rounded_2dp": 22.12,
+                  "tok_s": 5924.87
+                },
+                {
+                  "round": 2,
+                  "output_tokens": 131072,
+                  "wall_s_rounded_2dp": 4.97,
+                  "tok_s": 26350.76
+                },
+                {
+                  "round": 3,
+                  "output_tokens": 131072,
+                  "wall_s_rounded_2dp": 4.97,
+                  "tok_s": 26377.04
+                }
+              ],
+              "median_tok_s": 26350.76
+            }
+          ],
+          "matched_pair_ratio": null,
+          "matched_four_arm_comparison": null
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio."
     },
     {
       "id": "fig7-nanogpt41-humaneval",
@@ -9368,9 +9402,43 @@
           "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
           "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
         ],
-        "values": null
+        "values": {
+          "target_native_only_diagnostics": [
+            {
+              "evidence": "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
+              "run_id": "l20-fig7-nanogpt41-cu130-03",
+              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
+              "requests": 164,
+              "output_cap": 256,
+              "rounds": [
+                {
+                  "round": 1,
+                  "output_tokens": 41984,
+                  "wall_s_rounded_2dp": 1.82,
+                  "tok_s": 23105.61
+                },
+                {
+                  "round": 2,
+                  "output_tokens": 41984,
+                  "wall_s_rounded_2dp": 1.72,
+                  "tok_s": 24431.13
+                },
+                {
+                  "round": 3,
+                  "output_tokens": 41984,
+                  "wall_s_rounded_2dp": 1.72,
+                  "tok_s": 24468.15
+                }
+              ],
+              "median_tok_s": 24431.13
+            }
+          ],
+          "matched_pair_ratio": null,
+          "matched_four_arm_comparison": null
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio."
     },
     {
       "id": "fig7-nanogpt41-govreport",
@@ -9439,9 +9507,43 @@
           "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
           "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
         ],
-        "values": null
+        "values": {
+          "target_native_only_diagnostics": [
+            {
+              "evidence": "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
+              "run_id": "l20-fig7-nanogpt41-cu130-03",
+              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
+              "requests": 64,
+              "output_cap": 256,
+              "rounds": [
+                {
+                  "round": 1,
+                  "output_tokens": 16384,
+                  "wall_s_rounded_2dp": 6.33,
+                  "tok_s": 2589.07
+                },
+                {
+                  "round": 2,
+                  "output_tokens": 16384,
+                  "wall_s_rounded_2dp": 5.2,
+                  "tok_s": 3149.91
+                },
+                {
+                  "round": 3,
+                  "output_tokens": 16384,
+                  "wall_s_rounded_2dp": 5.21,
+                  "tok_s": 3147.2
+                }
+              ],
+              "median_tok_s": 3147.2
+            }
+          ],
+          "matched_pair_ratio": null,
+          "matched_four_arm_comparison": null
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio."
     },
     {
       "id": "fig7-nanogpt85-sharegpt",
@@ -9507,9 +9609,43 @@
           "results/cpu-fig7-nanogpt-handwritten-window-01.json",
           "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
         ],
-        "values": null
+        "values": {
+          "target_native_only_diagnostics": [
+            {
+              "evidence": "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
+              "run_id": "l20-fig7-nanogpt85-cu130-01",
+              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
+              "requests": 256,
+              "output_cap": 512,
+              "rounds": [
+                {
+                  "round": 1,
+                  "output_tokens": 131072,
+                  "wall_s_rounded_2dp": 26.58,
+                  "tok_s": 4931.04
+                },
+                {
+                  "round": 2,
+                  "output_tokens": 131072,
+                  "wall_s_rounded_2dp": 5.11,
+                  "tok_s": 25632.85
+                },
+                {
+                  "round": 3,
+                  "output_tokens": 131072,
+                  "wall_s_rounded_2dp": 5.14,
+                  "tok_s": 25488.44
+                }
+              ],
+              "median_tok_s": 25488.44
+            }
+          ],
+          "matched_pair_ratio": null,
+          "matched_four_arm_comparison": null
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio."
     },
     {
       "id": "fig7-nanogpt85-humaneval",
@@ -9575,9 +9711,43 @@
           "results/cpu-fig7-nanogpt-handwritten-window-01.json",
           "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
         ],
-        "values": null
+        "values": {
+          "target_native_only_diagnostics": [
+            {
+              "evidence": "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
+              "run_id": "l20-fig7-nanogpt85-cu130-01",
+              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
+              "requests": 164,
+              "output_cap": 256,
+              "rounds": [
+                {
+                  "round": 1,
+                  "output_tokens": 41984,
+                  "wall_s_rounded_2dp": 1.94,
+                  "tok_s": 21684.4
+                },
+                {
+                  "round": 2,
+                  "output_tokens": 41984,
+                  "wall_s_rounded_2dp": 1.83,
+                  "tok_s": 22936.15
+                },
+                {
+                  "round": 3,
+                  "output_tokens": 41984,
+                  "wall_s_rounded_2dp": 1.85,
+                  "tok_s": 22723.12
+                }
+              ],
+              "median_tok_s": 22723.12
+            }
+          ],
+          "matched_pair_ratio": null,
+          "matched_four_arm_comparison": null
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio."
     },
     {
       "id": "fig7-nanogpt85-govreport",
@@ -9643,9 +9813,43 @@
           "results/cpu-fig7-nanogpt-handwritten-window-01.json",
           "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
         ],
-        "values": null
+        "values": {
+          "target_native_only_diagnostics": [
+            {
+              "evidence": "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
+              "run_id": "l20-fig7-nanogpt85-cu130-01",
+              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
+              "requests": 64,
+              "output_cap": 256,
+              "rounds": [
+                {
+                  "round": 1,
+                  "output_tokens": 16384,
+                  "wall_s_rounded_2dp": 6.62,
+                  "tok_s": 2474.57
+                },
+                {
+                  "round": 2,
+                  "output_tokens": 16384,
+                  "wall_s_rounded_2dp": 5.41,
+                  "tok_s": 3027.75
+                },
+                {
+                  "round": 3,
+                  "output_tokens": 16384,
+                  "wall_s_rounded_2dp": 5.41,
+                  "tok_s": 3026.65
+                }
+              ],
+              "median_tok_s": 3026.65
+            }
+          ],
+          "matched_pair_ratio": null,
+          "matched_four_arm_comparison": null
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
+      "interpretation": "Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio."
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",

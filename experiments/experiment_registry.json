@@ -1546,10 +1546,17 @@
       },
       "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
-        "status": "Failed",
-        "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
-      }
+        "run_id": "l20-gemma3n-fig10-trace-cu130-02",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
+          "status": "Failed",
+          "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
+        }
+      ]
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -1589,10 +1596,17 @@
       },
       "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
-        "status": "Failed",
-        "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
-      }
+        "run_id": "l20-gemma3n-fig10-trace-cu130-02",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
+          "status": "Failed",
+          "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
+        }
+      ]
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
@@ -1776,10 +1790,17 @@
       ],
       "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
-        "run_id": "l20-fig7-nanogpt41-cu130-03",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
-      }
+        "run_id": "l20-fig7-nanogpt41-cu130-04",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-nanogpt41-cu130-03",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-nanogpt41-humaneval",
@@ -1807,10 +1828,17 @@
       ],
       "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
-        "run_id": "l20-fig7-nanogpt41-cu130-03",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
-      }
+        "run_id": "l20-fig7-nanogpt41-cu130-04",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-nanogpt41-cu130-03",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-nanogpt41-govreport",
@@ -1838,10 +1866,17 @@
       ],
       "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
-        "run_id": "l20-fig7-nanogpt41-cu130-03",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
-      }
+        "run_id": "l20-fig7-nanogpt41-cu130-04",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-nanogpt41-cu130-03",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-nanogpt85-sharegpt",
@@ -1866,10 +1901,17 @@
       ],
       "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
-        "run_id": "l20-fig7-nanogpt85-cu130-01",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
-      }
+        "run_id": "l20-fig7-nanogpt85-cu130-02",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-nanogpt85-cu130-01",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-nanogpt85-humaneval",
@@ -1894,10 +1936,17 @@
       ],
       "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
-        "run_id": "l20-fig7-nanogpt85-cu130-01",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
-      }
+        "run_id": "l20-fig7-nanogpt85-cu130-02",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-nanogpt85-cu130-01",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-nanogpt85-govreport",
@@ -1922,10 +1971,17 @@
       ],
       "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
-        "run_id": "l20-fig7-nanogpt85-cu130-01",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
-      }
+        "run_id": "l20-fig7-nanogpt85-cu130-02",
+        "status": "Queued",
+        "scope": "Explicitly patched retry; no accepted result yet."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-nanogpt85-cu130-01",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",
