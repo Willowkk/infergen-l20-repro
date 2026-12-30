@@ -6441,7 +6441,8 @@
           "results/l20-nanogpt41-fig7-compat-03-failure.json",
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
           "results/cpu-fig7-nanogpt-inputs-01.json",
-          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+          "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
         ],
         "values": null
       },
@@ -6509,7 +6510,8 @@
           "results/l20-nanogpt41-fig7-compat-03-failure.json",
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
           "results/cpu-fig7-nanogpt-inputs-01.json",
-          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+          "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
         ],
         "values": null
       },
@@ -6577,7 +6579,8 @@
           "results/l20-nanogpt41-fig7-compat-03-failure.json",
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
           "results/cpu-fig7-nanogpt-inputs-01.json",
-          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+          "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
         ],
         "values": null
       },

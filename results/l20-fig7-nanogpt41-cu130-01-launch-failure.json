@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "source": "independent_attempt",
+  "run_id": "l20-fig7-nanogpt41-cu130-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "NanoGPT41",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "environment": "target",
+  "pod_exit_code": 1,
+  "started_utc": "2026-12-30T05:46:52.000Z",
+  "finished_utc": "2026-12-30T05:47:52.000Z",
+  "business_exit_code": 1,
+  "bf16_smoke": true,
+  "cuda_driver_api": 13000,
+  "verified_bundle_sha256": "d979c678089440f18cf8700bd40ae3703d9eb076d0716b450c69c59fbd8691c7",
+  "verified_members": [
+    "datasets/sharegpt.json: OK",
+    "datasets/humaneval.json: OK",
+    "datasets/govreport.json: OK",
+    "tokenizer/config.json: OK",
+    "tokenizer/merges.txt: OK",
+    "tokenizer/tokenizer_config.json: OK",
+    "tokenizer/vocab.json: OK"
+  ],
+  "valid_timed_rounds": 0,
+  "error": "Bash nounset: work: unbound variable",
+  "scope": "Only the two generated author paths were intended. No model forward or vLLM generation reached.",
+  "fix": {
+    "tested_nounset_path_helper": "scripts/fig7_stage_env.sh",
+    "helper_sha256": "5cbf1b8c599e4e8b00c6ed57ec8bc3bbb8c8a9672272f8d51a0d518f7426102b",
+    "changes": [
+      "Use the actual isolated staging root",
+      "Check the tokenizer LFS content hash in the shell",
+      "Use a real Python file with main guard for spawn"
+    ],
+    "bench_protocol_changed": false,
+    "verified_precheck_status": "success",
+    "updated_entrypoint_sha256": "5fae7cd99d1df37f3acec1ddf908ee02212dc1e9b750e2034cc9da20a3769d6f"
+  },
+  "private_terminal_archive_sha256": "e21f6fa0668a3e41dd7a5b6be2c19270604be21d53259f71e66219da15ad3b54"
+}

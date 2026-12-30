@@ -1595,12 +1595,13 @@
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
-        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Two generated arms only; no four-arm performance result."
       }
     },
@@ -1623,12 +1624,13 @@
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
-        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Two generated arms only; no four-arm performance result."
       }
     },
@@ -1651,12 +1653,13 @@
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
-        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+        "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Two generated arms only; no four-arm performance result."
       }
     },
