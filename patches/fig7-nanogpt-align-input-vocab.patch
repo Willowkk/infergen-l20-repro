@@ -1,0 +1,27 @@
+--- a/paper-repro/scripts/bench_fig6_vllm.py
++++ b/paper-repro/scripts/bench_fig6_vllm.py
+@@ -30,12 +30,23 @@
+ 
+     ckpt = resolve_hf_checkpoint(args.ckpt)
+     report_ckpt = public_ckpt_id(args.public_ckpt or args.ckpt)
+     tok = AutoTokenizer.from_pretrained(ckpt, trust_remote_code=args.trust_remote_code)
++    align_nanogpt = os.environ.get("INFERGEN_FIG7_ALIGN_NANOGPT_INPUT") == "1"
++    if align_nanogpt:
++        if args.model_label not in ("NanoGPT41", "NanoGPT85") or args.mode != "infergen_vllm":
++            raise ValueError("Figure 7 input alignment is restricted to the emitted NanoGPT workers")
++        config = json.loads((Path(ckpt) / "config.json").read_text())
++        if config.get("vocab_size") != 50304 or config.get("architectures") != [args.arch_override]:
++            raise ValueError("Figure 7 input alignment requires the matching 50304-token exported NanoGPT checkpoint")
+     workloads = {}
+     for wl in args.workloads.split(","):
+         wl = wl.strip()
+         if wl:
+-            workloads[wl] = load_workload_prompts(wl, tok, max_model_len=args.max_model_len)
++            ids, max_out = load_workload_prompts(wl, tok, max_model_len=args.max_model_len)
++            if align_nanogpt:
++                ids = [[token % config["vocab_size"] for token in seq] for seq in ids]
++                print(f"INFERGEN_FIG7_MODULO_INPUT {wl} vocab={config['vocab_size']}", flush=True)
++            workloads[wl] = ids, max_out
+ 
+     llm_kwargs = dict(
+         model=ckpt,

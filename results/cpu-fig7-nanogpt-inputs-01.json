@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "run_id": "cpu-fig7-nanogpt-inputs-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "source": "independent_cpu_input_audit",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.22.2",
+  "dataset_sha256": {
+    "sharegpt": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+    "humaneval": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+    "govreport": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70"
+  },
+  "author_sources_sha256": {
+    "bench_fig7_unsupported.py": "32ffb5e0eeb20ca9ede75dd98da0f993f1013c3af4f70d0ee7b1685ac81fb373",
+    "bench_fig6_vllm.py": "5a40c0c1d8277d77fb3ea6d4194f1bbb4ec55d7372c2bbe46944c64dab3a84b8",
+    "vllm_helper.py": "48ca2958e2c82e8110869a12f351cc36ed0f1e3cda3284399d3da6824b1446d4"
+  },
+  "scope": "Real author checkpoint serialization and tokenization on CPU. No CUDA decode, no assertion about what the vLLM engine will accept, no use of raw input tokens in the public output.",
+  "models": [
+    {
+      "model": "NanoGPT41",
+      "vocab_size": 50304,
+      "workloads": [
+        {
+          "workload": "sharegpt",
+          "requests": 256,
+          "output_cap": 512,
+          "input_tokens": 102925,
+          "vllm_raw_max_token_id": 142681,
+          "vllm_raw_requests_with_id_outside_model_vocab": 197,
+          "vllm_raw_token_positions_outside_model_vocab": 4875,
+          "source_raw_vs_exported_raw_exact_requests": 256,
+          "native_modulo_vs_vllm_raw_exact_requests": 59,
+          "native_modulo_prompt_sha256": "324c463365a0035173c61fe3c34ed60d847b513385f3ffaf39191d9e4a3901ad",
+          "vllm_raw_prompt_sha256": "cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241"
+        },
+        {
+          "workload": "humaneval",
+          "requests": 164,
+          "output_cap": 256,
+          "input_tokens": 21991,
+          "vllm_raw_max_token_id": 98838,
+          "vllm_raw_requests_with_id_outside_model_vocab": 119,
+          "vllm_raw_token_positions_outside_model_vocab": 461,
+          "source_raw_vs_exported_raw_exact_requests": 164,
+          "native_modulo_vs_vllm_raw_exact_requests": 45,
+          "native_modulo_prompt_sha256": "6860abe47ab15516e737fc41652630def5a768e075ebfb51bb0da3642c5a47de",
+          "vllm_raw_prompt_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879"
+        },
+        {
+          "workload": "govreport",
+          "requests": 64,
+          "output_cap": 256,
+          "input_tokens": 600625,
+          "vllm_raw_max_token_id": 143617,
+          "vllm_raw_requests_with_id_outside_model_vocab": 64,
+          "vllm_raw_token_positions_outside_model_vocab": 20971,
+          "source_raw_vs_exported_raw_exact_requests": 64,
+          "native_modulo_vs_vllm_raw_exact_requests": 0,
+          "native_modulo_prompt_sha256": "44dda6240f18e120d5a33f217c71c2c69232c3cdcbdcde3625e813381a25cc68",
+          "vllm_raw_prompt_sha256": "079426ac77bda45bce432cdabdd66e51df2375da1ee8760c76ed4b51d93f60a1"
+        }
+      ]
+    },
+    {
+      "model": "NanoGPT85",
+      "vocab_size": 50304,
+      "workloads": [
+        {
+          "workload": "sharegpt",
+          "requests": 256,
+          "output_cap": 512,
+          "input_tokens": 102925,
+          "vllm_raw_max_token_id": 142681,
+          "vllm_raw_requests_with_id_outside_model_vocab": 197,
+          "vllm_raw_token_positions_outside_model_vocab": 4875,
+          "source_raw_vs_exported_raw_exact_requests": 256,
+          "native_modulo_vs_vllm_raw_exact_requests": 59,
+          "native_modulo_prompt_sha256": "324c463365a0035173c61fe3c34ed60d847b513385f3ffaf39191d9e4a3901ad",
+          "vllm_raw_prompt_sha256": "cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241"
+        },
+        {
+          "workload": "humaneval",
+          "requests": 164,
+          "output_cap": 256,
+          "input_tokens": 21991,
+          "vllm_raw_max_token_id": 98838,
+          "vllm_raw_requests_with_id_outside_model_vocab": 119,
+          "vllm_raw_token_positions_outside_model_vocab": 461,
+          "source_raw_vs_exported_raw_exact_requests": 164,
+          "native_modulo_vs_vllm_raw_exact_requests": 45,
+          "native_modulo_prompt_sha256": "6860abe47ab15516e737fc41652630def5a768e075ebfb51bb0da3642c5a47de",
+          "vllm_raw_prompt_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879"
+        },
+        {
+          "workload": "govreport",
+          "requests": 64,
+          "output_cap": 256,
+          "input_tokens": 600625,
+          "vllm_raw_max_token_id": 143617,
+          "vllm_raw_requests_with_id_outside_model_vocab": 64,
+          "vllm_raw_token_positions_outside_model_vocab": 20971,
+          "source_raw_vs_exported_raw_exact_requests": 64,
+          "native_modulo_vs_vllm_raw_exact_requests": 0,
+          "native_modulo_prompt_sha256": "44dda6240f18e120d5a33f217c71c2c69232c3cdcbdcde3625e813381a25cc68",
+          "vllm_raw_prompt_sha256": "079426ac77bda45bce432cdabdd66e51df2375da1ee8760c76ed4b51d93f60a1"
+        }
+      ]
+    }
+  ]
+}

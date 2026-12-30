@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Found a Figure 7 NanoGPT input-protocol mismatch on the designated CPU. With the published tokenizer and real exported checkpoints for both models, the vLLM loader reads the same unmapped tokens as the source tokenizer, while the other paths map IDs modulo 50,304. Inputs contain at least one ID outside the model vocabulary in 197/256 ShareGPT, 119/164 HumanEval, and 64/64 GovReport requests. This shows the inputs differ; it does not prove how an actual GPU worker will fail. The opt-in patch matches all three other-arm input hashes and keeps default Figure 6 behavior unchanged. It is not yet GPU-validated. [Input audit](results/cpu-fig7-nanogpt-inputs-01.json) · [Patch](patches/fig7-nanogpt-align-input-vocab.patch).
+
 - NanoGPT #41 and #85: on the designated CPU with target PyTorch, both full transcribed models synthesized a batch-eligible BF16 Derived plan and produced a vLLM package from FP32. This does not prove either runs on L20. The target #41 follow-up is queued for the two author-generated paths, keeping existing certification and labeling the authors' numerical override. [CPU diagnostic](results/cpu-fig7-nanogpt-bf16-capture-01.json).
 
 - Ran all 18 Figure 6 fixed-tokenizer input audits on the designated Linux CPU; both arms of all ten already accepted L20 receipts match the independent prompt SHA-256 values. The Zamba2 4096-context GovReport workload receives 242,149 input tokens (60 of 64 at the input limit), versus about 598k–604k tokens for the other models at context 16384. This is an input audit, not additional GPU timings. [Input readiness evidence](results/cpu-fig6-input-audit-01.json).

@@ -1570,7 +1570,8 @@
       "status": "Failed",
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
-        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json",
+        "results/cpu-fig7-nanogpt-inputs-01.json"
       ],
       "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
       "active_target_attempt": {
@@ -1596,7 +1597,8 @@
       "status": "Failed",
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
-        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json",
+        "results/cpu-fig7-nanogpt-inputs-01.json"
       ],
       "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
       "active_target_attempt": {
@@ -1622,7 +1624,8 @@
       "status": "Failed",
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
-        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json",
+        "results/cpu-fig7-nanogpt-inputs-01.json"
       ],
       "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
       "active_target_attempt": {
@@ -1647,7 +1650,8 @@
       "params": {},
       "status": "Pending",
       "evidence": [
-        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json",
+        "results/cpu-fig7-nanogpt-inputs-01.json"
       ]
     },
     {
@@ -1666,7 +1670,8 @@
       "params": {},
       "status": "Pending",
       "evidence": [
-        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json",
+        "results/cpu-fig7-nanogpt-inputs-01.json"
       ]
     },
     {
@@ -1685,7 +1690,8 @@
       "params": {},
       "status": "Pending",
       "evidence": [
-        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json",
+        "results/cpu-fig7-nanogpt-inputs-01.json"
       ]
     },
     {
