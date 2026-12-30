@@ -498,16 +498,17 @@
         "results/l20-lfm2-8192-legacy-02-failure.json",
         "results/l20-lfm2-table1-8192-compat-03-checkpoint.json",
         "results/l20-lfm2-table1-8192-compat-03-pair.json",
-        "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json"
+        "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json",
+        "results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json"
       ],
-      "reason": "Three same-L20 rounds per arm in CUDA 12.8 (43.32x). Only the first-round >200 s cutoff was removed. Target software and token agreement remain unverified.",
+      "reason": "Three rounds per arm remain valid on CUDA 12.8 (43.32×). CUDA 13 attempt 02 received SIGTERM while waiting for the fixed source archive, with Pod exit 2, no CUDA gate or timings.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-table1-8192-compat-03",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-8192-cu130-layer05-02",
-        "status": "Queued"
+        "status": "Failed"
       }
     },
     {
@@ -1178,12 +1179,14 @@
       "evidence": [
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
-        "status": "Running"
-      }
+        "status": "Completed"
+      },
+      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing."
     },
     {
       "id": "fig9-qwen3-8b-overlap_50",
@@ -1206,12 +1209,14 @@
       "evidence": [
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
-        "status": "Running"
-      }
+        "status": "Completed"
+      },
+      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing."
     },
     {
       "id": "fig9-qwen3-8b-overlap_75",
@@ -1234,12 +1239,14 @@
       "evidence": [
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
+        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
-        "status": "Running"
-      }
+        "status": "Completed"
+      },
+      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing."
     },
     {
       "id": "fig9-lfm2-2.6b-sharegpt_3turn",
@@ -1387,13 +1394,14 @@
         "results/cpu-structured-getitem-guard-01.json",
         "results/l20-fig10ab-gemma3n-compat-04-failure.json",
         "results/l20-fig10ab-gemma3n-compat-05-diagnostic.json",
-        "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json"
+        "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json",
+        "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-1024-02",
-        "status": "Queued"
+        "status": "Failed"
       },
-      "reason": "Alternative queue accepted the request but the Run failed before any observed application start. No readable application log or matching lifecycle trace; exact cause is unknown. Not a permanent blocker."
+      "reason": "The automatic retry reached application startup and passed checkpoint verification, but the normalized workload was missing after the local staging windows expired. No timed arms."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
@@ -1772,7 +1780,9 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/sglang-cu130-image-02-diagnostic.json"
+      ]
     },
     {
       "id": "fig11cd-qwen3-8b-govreport-sglang",
@@ -1787,7 +1797,9 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/sglang-cu130-image-02-diagnostic.json"
+      ]
     },
     {
       "id": "fig11cd-qwen3-8b-sharegpt-transformers",
@@ -1988,7 +2000,9 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/sglang-cu130-image-02-diagnostic.json"
+      ]
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-sglang",
@@ -2003,7 +2017,9 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/sglang-cu130-image-02-diagnostic.json"
+      ]
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",

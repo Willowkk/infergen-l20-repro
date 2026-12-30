@@ -1,0 +1,24 @@
+{
+  "source": "independent_attempt",
+  "run_id": "sglang-cu130-image-02",
+  "target": {
+    "python": "3.12",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.19.0",
+    "sglang": "0.5.23"
+  },
+  "regional_status": "FAIL",
+  "build_step": "buildkit-push",
+  "build_step_status": "TIMED_OUT",
+  "pipeline_wall_s": 9001,
+  "download_observations": {
+    "nvrtc_resume_after_downloaded_mb": 49.7,
+    "cufft_download_mb": 214.1,
+    "cufft_reported_kb_s": 97.6,
+    "cufft_download_s": 2193,
+    "last_visible_package": "nvidia-curand"
+  },
+  "published_usable_image_confirmed": false,
+  "gpu_model_requests": 0,
+  "next": "Use verified wheelhouse on job scratch and install offline in a separate venv rather than repeating full public egress during the image build."
+}

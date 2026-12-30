@@ -1,0 +1,31 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_job_terminal": "failed",
+  "pod_exit_code": 1,
+  "timeline_events": [
+    "job_failed",
+    "start_run",
+    "job_staging",
+    "job_queue",
+    "task_group_submit",
+    "job_auto_retry",
+    "job_staging",
+    "job_queue",
+    "task_group_submit",
+    "job_created"
+  ],
+  "valid_timed_rounds": 0,
+  "gpu": "NVIDIA L20",
+  "application_started": true,
+  "run_id": "l20-fig10ab-gemma3n-compat-1024-02",
+  "model": "Gemma3n-E2B",
+  "environment": "compatibility",
+  "budget_mib": 1024,
+  "verified_checkpoint": true,
+  "failure_stage": "normalized_workload_gate",
+  "pipeline_exit_code": 1,
+  "diagnosis": "An automatic platform retry created a new trial after both local staging windows ended. The new worker started, verified the checkpoint, and reached SHA-256 verification with datasets/govreport.json absent. No benchmark arm ran.",
+  "followup": "Keep hash-verified workload delivery keyed to the active trial and continue monitoring across queue and automatic retries.",
+  "private_stdout_sha256": "a9d131b29c2107336a7d763cfd71eae045a8621c17747d8a0b4627eaa82fb5b2"
+}

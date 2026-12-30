@@ -1,0 +1,27 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_job_terminal": "failed",
+  "pod_exit_code": 2,
+  "timeline_events": [
+    "job_failed",
+    "start_run",
+    "job_staging",
+    "job_queue",
+    "task_group_submit",
+    "job_created"
+  ],
+  "valid_timed_rounds": 0,
+  "gpu": "NVIDIA L20",
+  "application_started": true,
+  "run_id": "l20-lfm2-table1-8192-cu130-layer05-02",
+  "model": "LFM2-2.6B",
+  "environment": "target_attempt",
+  "target_core_verified": false,
+  "prompt_tokens": 8192,
+  "pipeline_exit_code": 0,
+  "failure_stage": "awaiting_fixed_upstream_archive",
+  "diagnosis": "SIGTERM during initial source staging, Pod exit 2 despite user shell reporting 0. Neither verified source nor CUDA gate nor benchmark receipt was observed. Initiator of SIGTERM not established.",
+  "followup": "Restart on a fresh worker after fixing material handoff; keep three timed rounds per arm and the disclosed early-stop override.",
+  "private_stdout_sha256": "5481fe39243eaeea0d5037ddb53a5836709ba4e367491c4805d5c057c84857b5"
+}

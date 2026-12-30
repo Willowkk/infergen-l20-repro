@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Recover and validate the third Qwen3-8B Figure 9 round from terminal logs; archive the complete nine-arm comparison separately from the target stack. Archive the missing-input Gemma3n retry, interrupted LFM2 input staging and SGLang build timeout.
+
 - Accept LFM2/ShareGPT on the target stack using the same-run L20 three-round-per-arm receipt; preserve token divergence separately. Report a second Figure 6 geometric mean excluding the author's asymmetric Qwen3.5 path.
 
 - Archive the interrupted Qwen3-8B target Figure 6 GovReport run and the second incomplete 256 MiB Gemma3n Figure 10 run. Render both receipts without treating them as completed comparisons.
