@@ -5835,7 +5835,8 @@
         "evidence": [
           "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json",
           "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02-placement-failure.json",
-          "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-03-placement-failure.json"
+          "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-03-placement-failure.json",
+          "results/l20-scheduling-checkpoint-03.json"
         ],
         "values": {
           "target_stack_pairs": [],

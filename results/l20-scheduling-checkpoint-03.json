@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "run_id": "l20-scheduling-checkpoint-03",
+  "source": "independent_platform_status_readback",
+  "checked_utc": "2026-12-30T10:37:07+00:00",
+  "observed_runs": 18,
+  "observed_states": {
+    "queued": 18
+  },
+  "observed_pods": 0,
+  "figure6_remaining": {
+    "experiment": "fig6-qwen3.5-4b-sharegpt",
+    "attempt": 4,
+    "state": "queued",
+    "observed_pods": 0,
+    "minutes_since_submit": 160.0,
+    "events": [
+      "job_created",
+      "task_group_submit"
+    ]
+  },
+  "account_visible_resource_view": {
+    "rows_visible": 2,
+    "rows_positive_l20": 2,
+    "rows_positive_all": 0
+  },
+  "private_status_snapshot_sha256": "64adb026752af782913e85260064c8978252dc6d485c5b1c839fcdf2f5ccc7d3",
+  "scope": "Point-in-time account-visible GPU resource view and independent readback of existing experiment attempts. Positive joint capacity means at least one L20 and positive CPU plus memory in the same row. This is neither a platform-wide capacity claim nor a permanent experiment blocker; zero observed Pods is not a benchmark result."
+}

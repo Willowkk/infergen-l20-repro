@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- At the 10:37 UTC scheduling readback, all 18 ongoing target L20 attempts were queued with no Pod. Qwen3.5 ShareGPT attempt 04 had waited 160 minutes with creation and submission events only. Neither of the two visible rows with positive L20 count also had positive CPU and memory. This is a point-in-time constraint, not permanent unavailability. Continue the exact existing attempts; do not duplicate them or infer a new benchmark result. [Sanitized readback](results/l20-scheduling-checkpoint-03.json).
+
 - Recovered startup observations for five earlier accepted Figure 6 pairs from exact terminal pod archive logs, matching all six rounds, eight reset markers and the same private bundle. Startup coverage is now 17/17 accepted target pairs: 15 report both backbone compile times; the two asymmetric Qwen3.5 pairs keep the native value missing. Generated compile took longer in 13 of the 15 reported comparisons, including all three Qwen3-30B-A3B TP=4 workloads. This is observed vLLM backbone compilation, not end-to-end startup, cold compilation or additional throughput evidence.
 
 - Matched Qwen3.5/GovReport startup stdout: model loading 4.311→4.326 s, CUDA Graph capturing 4→7 s (whole-second log resolution) and generated backbone compile 36.43 s. Native backbone compile was not reported in the benchmark arm and stays null. The native multimodal and generated text paths are asymmetric; no paired compile ratio or new workload point. [Receipt](results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-startup.json).

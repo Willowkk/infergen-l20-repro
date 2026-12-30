@@ -866,12 +866,13 @@
       "evidence": [
         "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json",
         "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02-placement-failure.json",
-        "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-03-placement-failure.json"
+        "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-03-placement-failure.json",
+        "results/l20-scheduling-checkpoint-03.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3.5-4b-sharegpt-cu130-layer05-04",
         "status": "Queued",
-        "scope": "Reads back on the same placement and image as an earlier successful target run for this model. Same BF16 three-repeat protocol and explicit multimodal/text asymmetry; no measurement implied."
+        "scope": "Runs on the same placement configuration and image as an earlier successful target run for this model. Same BF16 three-repeat protocol and explicit multimodal/text asymmetry. The 10:37 UTC status readback found no Pod; no measurement implied."
       },
       "reason": "Attempt 01 has native rounds only; 02 was evicted on placement rescheduling; 03 was preempted during image pull. No accepted paired throughput or generated sequence evidence.",
       "terminal_attempts": [
