@@ -830,12 +830,13 @@
       },
       "status": "Partial",
       "evidence": [
-        "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json"
+        "results/l20-qwen35-fig6-sharegpt-cu130-01-interrupted.json",
+        "results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02-placement-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen35-4b-sharegpt-cu130-layer05-02",
-        "status": "Queued",
-        "scope": "Submitted; no accepted measurement yet."
+        "status": "Failed",
+        "scope": "GPU placement rescheduling eviction; zero timed rounds."
       },
       "reason": "Native three timed rounds; generated smoke only, then SIGTERM and Pod 1. No paired throughput."
     },
@@ -1180,17 +1181,18 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Failed",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
-        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json"
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json",
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-02",
-        "status": "Queued",
-        "scope": "Reuses the guard validated on the full HumanEval pair; no benchmark result yet."
+        "status": "Failed",
+        "scope": "preempted during image pulling; zero timed rounds."
       },
-      "reason": "Native smoke returned one token, then generated FX emission failed on immutable_list metadata; the launcher omitted the tested non-split guard.",
+      "reason": "preempted during image pulling; no application logs or performance.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-01",
@@ -1829,13 +1831,14 @@
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
         "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
-        "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
+        "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
+        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json"
       ],
-      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
+      "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-04",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Completed",
+        "scope": "Two generated arms only, all three measured observations in each. Four-arm and correctness goals remain incomplete."
       },
       "terminal_attempts": [
         {
@@ -1867,13 +1870,14 @@
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
         "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
-        "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
+        "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
+        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json"
       ],
-      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
+      "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-04",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Completed",
+        "scope": "Two generated arms only, all three measured observations in each. Four-arm and correctness goals remain incomplete."
       },
       "terminal_attempts": [
         {
@@ -1905,13 +1909,14 @@
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
         "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
-        "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
+        "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
+        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json"
       ],
-      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
+      "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-04",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Completed",
+        "scope": "Two generated arms only, all three measured observations in each. Four-arm and correctness goals remain incomplete."
       },
       "terminal_attempts": [
         {
@@ -1940,13 +1945,14 @@
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
-        "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
+        "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
+        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json"
       ],
-      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
+      "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt85-cu130-02",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Completed",
+        "scope": "Two generated arms only, all three measured observations in each. Four-arm and correctness goals remain incomplete."
       },
       "terminal_attempts": [
         {
@@ -1975,13 +1981,14 @@
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
-        "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
+        "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
+        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json"
       ],
-      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
+      "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt85-cu130-02",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Completed",
+        "scope": "Two generated arms only, all three measured observations in each. Four-arm and correctness goals remain incomplete."
       },
       "terminal_attempts": [
         {
@@ -2010,13 +2017,14 @@
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
-        "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
+        "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
+        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json"
       ],
-      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
+      "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt85-cu130-02",
-        "status": "Queued",
-        "scope": "Explicitly patched retry; no accepted result yet."
+        "status": "Completed",
+        "scope": "Two generated arms only, all three measured observations in each. Four-arm and correctness goals remain incomplete."
       },
       "terminal_attempts": [
         {
@@ -2463,14 +2471,15 @@
         "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
         "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json",
         "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json",
-        "results/l20-sglang-lfm2-offline-smoke-03-passed.json"
+        "results/l20-sglang-lfm2-offline-smoke-03-passed.json",
+        "results/l20-fig11cd-lfm2-sglang-cu130-02-placement-failure.json"
       ],
       "environment_gate": {
         "run_id": "l20-sglang-lfm2-offline-smoke-01",
         "status": "Failed",
         "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
       },
-      "reason": "Real native and generated one-token L20 smoke passed with clean exit. No throughput or performance repeats.",
+      "reason": "preempted during image pulling. Prior functional evidence remains separate; no performance.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
         "status": "Queued",
@@ -2478,8 +2487,8 @@
       },
       "active_target_attempt": {
         "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
-        "status": "Queued",
-        "scope": "Accepted L20 performance job after reducing the entrypoint size; no timed result yet."
+        "status": "Failed",
+        "scope": "preempted during image pulling; zero timed rounds."
       }
     },
     {
@@ -2501,14 +2510,15 @@
         "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
         "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json",
         "results/l20-sglang-lfm2-offline-smoke-02-cu130-interruption.json",
-        "results/l20-sglang-lfm2-offline-smoke-03-passed.json"
+        "results/l20-sglang-lfm2-offline-smoke-03-passed.json",
+        "results/l20-fig11cd-lfm2-sglang-cu130-02-placement-failure.json"
       ],
       "environment_gate": {
         "run_id": "l20-sglang-lfm2-offline-smoke-01",
         "status": "Failed",
         "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
       },
-      "reason": "Real native and generated one-token L20 smoke passed with clean exit. No throughput or performance repeats.",
+      "reason": "preempted during image pulling. Prior functional evidence remains separate; no performance.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
         "status": "Queued",
@@ -2516,8 +2526,8 @@
       },
       "active_target_attempt": {
         "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
-        "status": "Queued",
-        "scope": "Accepted L20 performance job after reducing the entrypoint size; no timed result yet."
+        "status": "Failed",
+        "scope": "preempted during image pulling; zero timed rounds."
       }
     },
     {

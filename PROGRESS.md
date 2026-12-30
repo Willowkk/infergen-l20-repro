@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- Figure 7 NanoGPT #41 and #85: after opt-in vocabulary alignment, both generated paths produced all three timed rounds for each of three workloads, with terminal Pod 0. ShareGPT medians Native/vLLM 26261.93/15562.33 and 25970.31/13111.73 tok/s. #41 generated vLLM produced fewer tokens than Native; first rounds include startup and the two missing baselines were not measured here. Do not compute a controlled speedup or count a four-arm result.
+- Exact lifecycle traces confirmed two image-pull preemptions (Gemma3n ShareGPT and LFM2 SGLang) and one GPU-placement eviction (Qwen3.5 ShareGPT). No readable application logs or timing. The authorized alternative resource inventory showed L20 availability fields but no row with sufficient host CPU and memory; this is an observation, not a permanent blocker.
+
 - LFM2 Figure 9 slot/phase diagnostic completed six cohorts on one target L20. In the real three-turn workload, 32→128 slots reduced snapshot evictions 66→0 and increased hits 21→57 of 96; medians still slower than without caching (17.238 vs 15.364 s and 16.489 vs 15.062 s). The observed snapshot backing was 8.25→33 MiB. Synthetic overlap reduced Prefill admission stream intervals; these include restore/first-token work, not paper-only Prefill or device I/O. [Receipt](results/l20-lfm2-fig9-phase-slots-cu130-01.json).
 - Figure 11 LFM2 Transformers, target: ShareGPT author subset 86.67→75.72 tok/s (0.8737×), GovReport 67.37→62.25 (0.9240×). Three rounds per arm, one L20, clean exit; both request SDPA but dispatch and sequence equality were not measured. The repaired SGLang performance job has a verified launch receipt, not a result.
 

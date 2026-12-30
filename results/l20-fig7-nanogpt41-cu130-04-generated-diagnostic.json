@@ -1,0 +1,187 @@
+{
+  "source": "independent_measurement",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig7-nanogpt41-cu130-04",
+  "model": "NanoGPT41",
+  "parameter_count": 268665620,
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 0,
+  "platform_state": "done",
+  "started_utc": "2026-12-30T07:07:19.000Z",
+  "finished_utc": "2026-12-30T07:16:54.000Z",
+  "stdout_sha256": "a127cc746b37284224fb63800faa42252079ec0728a80a152e7ff9f40acd146c",
+  "scope": "two generated arms, vocabulary-aligned diagnostic",
+  "weights": "author public transcription and seed 42 random weights",
+  "matched_pair_ratio": null,
+  "matched_four_arm_comparison": null,
+  "sequence_agreement": null,
+  "limitations": "Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.",
+  "workloads": {
+    "sharegpt": {
+      "infergen_native": {
+        "requests": 256,
+        "output_cap": 512,
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 131072,
+            "wall_s_log": 21.93,
+            "tok_s": 5975.89
+          },
+          {
+            "round": 2,
+            "output_tokens": 131072,
+            "wall_s_log": 4.98,
+            "tok_s": 26299.42
+          },
+          {
+            "round": 3,
+            "output_tokens": 131072,
+            "wall_s_log": 4.99,
+            "tok_s": 26261.93
+          }
+        ],
+        "median_tok_s": 26261.93
+      },
+      "infergen_vllm": {
+        "requests": 256,
+        "output_cap": 512,
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 129259,
+            "wall_s_log": 15.66,
+            "tok_s": 8254.25,
+            "wall_s_receipt": 15.6597
+          },
+          {
+            "round": 2,
+            "output_tokens": 129259,
+            "wall_s_log": 8.306,
+            "tok_s": 15562.33,
+            "wall_s_receipt": 8.3059
+          },
+          {
+            "round": 3,
+            "output_tokens": 129259,
+            "wall_s_log": 8.285,
+            "tok_s": 15601.98,
+            "wall_s_receipt": 8.2848
+          }
+        ],
+        "median_tok_s": 15562.33
+      }
+    },
+    "humaneval": {
+      "infergen_native": {
+        "requests": 164,
+        "output_cap": 256,
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 41984,
+            "wall_s_log": 1.82,
+            "tok_s": 23100.91
+          },
+          {
+            "round": 2,
+            "output_tokens": 41984,
+            "wall_s_log": 1.73,
+            "tok_s": 24226.03
+          },
+          {
+            "round": 3,
+            "output_tokens": 41984,
+            "wall_s_log": 1.73,
+            "tok_s": 24300.99
+          }
+        ],
+        "median_tok_s": 24226.03
+      },
+      "infergen_vllm": {
+        "requests": 164,
+        "output_cap": 256,
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 41742,
+            "wall_s_log": 3.085,
+            "tok_s": 13532.26,
+            "wall_s_receipt": 3.0846
+          },
+          {
+            "round": 2,
+            "output_tokens": 41742,
+            "wall_s_log": 3.089,
+            "tok_s": 13512.02,
+            "wall_s_receipt": 3.0892
+          },
+          {
+            "round": 3,
+            "output_tokens": 41742,
+            "wall_s_log": 3.082,
+            "tok_s": 13544.04,
+            "wall_s_receipt": 3.0819
+          }
+        ],
+        "median_tok_s": 13532.26
+      }
+    },
+    "govreport": {
+      "infergen_native": {
+        "requests": 64,
+        "output_cap": 256,
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 16384,
+            "wall_s_log": 6.36,
+            "tok_s": 2575.59
+          },
+          {
+            "round": 2,
+            "output_tokens": 16384,
+            "wall_s_log": 5.22,
+            "tok_s": 3140.66
+          },
+          {
+            "round": 3,
+            "output_tokens": 16384,
+            "wall_s_log": 5.22,
+            "tok_s": 3140.09
+          }
+        ],
+        "median_tok_s": 3140.09
+      },
+      "infergen_vllm": {
+        "requests": 64,
+        "output_cap": 256,
+        "rounds": [
+          {
+            "round": 1,
+            "output_tokens": 16285,
+            "wall_s_log": 9.767,
+            "tok_s": 1667.43,
+            "wall_s_receipt": 9.7665
+          },
+          {
+            "round": 2,
+            "output_tokens": 16285,
+            "wall_s_log": 9.718,
+            "tok_s": 1675.84,
+            "wall_s_receipt": 9.7175
+          },
+          {
+            "round": 3,
+            "output_tokens": 16285,
+            "wall_s_log": 9.655,
+            "tok_s": 1686.71,
+            "wall_s_receipt": 9.6549
+          }
+        ],
+        "median_tok_s": 1675.84
+      }
+    }
+  }
+}

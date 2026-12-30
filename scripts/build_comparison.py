@@ -265,7 +265,20 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             native_only.append({'evidence':rel,'run_id':record['run_id'],'scope':record['scope'],'emitted_vllm_failure':record['failure'],**v})
         if native_only:
             n={'target_native_only_diagnostics':native_only,'matched_pair_ratio':None,'matched_four_arm_comparison':None}
-            note='Original author Native arm ran on L20, but its first observation may include startup. No valid generated-vLLM timings or four-arm throughput ratio.'
+            note='The original Native-only attempt did not complete the generated vLLM arm. Its first observation may include startup.'
+        for rel in row['evidence']:
+            if not rel.endswith('-generated-diagnostic.json'):
+                continue
+            x = json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['model'],x['source'],x['scope'],x['pod_exit_code']) != (BASE,m,'independent_measurement','two generated arms, vocabulary-aligned diagnostic',0):
+                raise ValueError(f'Invalid Figure 7 generated diagnostic: {rel}')
+            arms = x['workloads'][w]
+            if set(arms) != {'infergen_native','infergen_vllm'} or any([t['round'] for t in z['rounds']] != [1,2,3] for z in arms.values()):
+                raise ValueError(f'Incomplete Figure 7 generated diagnostic: {rel}')
+            n = n or {}
+            n.setdefault('target_two_generated_arm_diagnostics', []).append({'evidence':rel,'run_id':x['run_id'],'arms':arms,'limitations':x['limitations']})
+            n.update(matched_pair_ratio=None, matched_four_arm_comparison=None)
+            note='Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.'
     elif fig=='fig9':
         if m=='Qwen3-8B' and w=='sharegpt_3turn': p={'auto_hits':92,'requests':96,'exact_hits':0,'prefill_speedup':1.70}
         y=author(f'fig9/{m}.json')['workloads'][w]

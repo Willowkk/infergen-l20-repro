@@ -1,0 +1,26 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-02",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "pod_exit_code": null,
+  "nonstandard_platform_pod_status": -25535,
+  "pod_stop_timestamp_absent": true,
+  "stage": "before readable application logs",
+  "diagnosis": "preempted during image pulling",
+  "observed_events": [
+    {
+      "event": "Pulling",
+      "epoch_microseconds": 1798614545000000
+    },
+    {
+      "event": "Preempted",
+      "epoch_microseconds": 1798614783402854
+    }
+  ],
+  "tls_application_rows": 0,
+  "valid_timed_rounds": 0,
+  "private_lifecycle_evidence_sha256": "c47748494888129f79dfaf41169ad2a881e955d7cc2d863a07eb392d3a972459"
+}
