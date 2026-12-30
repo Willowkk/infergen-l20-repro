@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Five follow-ups have independently read back as accepted: LFM2 8192 on alternate placement, Gemma3n timed three-arm jobs split by 256/1024 MiB, and Qwen3-8B Transformers split by ShareGPT/GovReport. Workload settings remain fixed; submission is not a result.
+
 - Qwen3-30B-A3B ShareGPT accepted: 2205.17→2208.01 tok/s on the same four NVIDIA L20 cards, TP=4, three repeats per arm and clean Pod. First token 250/256, full sequence 96/256 in the first round. All three Qwen3-30B-A3B target workloads are now accepted; Figure 6 coverage reaches 15/18. [Receipt](results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-pair.json).
 - Figure 10 target scheduler diagnostic returned one 256 MiB shared arm (observed maximum 6 concurrent requests), then SIGTERM. Qwen3-8B Transformers stopped with five native-only observations. Both platform attempts failed even though wrapper printed 0; no paired timing or cross-arm concurrency conclusion. Alternate Figure 6 ShareGPT retries, the LFM2 SGLang performance retry, and Figure 10(c) target all have actual launch receipts.
 

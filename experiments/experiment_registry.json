@@ -539,10 +539,17 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "run_id": "l20-lfm2-table1-8192-cu130-layer05-04",
-        "status": "Failed",
-        "scope": "Full protocol, reverse arm order explicitly recorded."
-      }
+        "run_id": "l20-lfm2-table1-8192-cu130-layer05-05",
+        "status": "Queued",
+        "scope": "8192 tokens, incremental-first, alternate authorized placement; both arms must finish here."
+      },
+      "terminal_attempts": [
+        {
+          "run_id": "l20-lfm2-table1-8192-cu130-layer05-04",
+          "status": "Failed",
+          "scope": "Full protocol, reverse arm order explicitly recorded."
+        }
+      ]
     },
     {
       "id": "fig6-qwen3-8b-sharegpt",
@@ -1598,7 +1605,12 @@
           "status": "Failed",
           "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
         }
-      ]
+      ],
+      "active_target_attempt": {
+        "run_id": "l20-fig10ab-gemma3n-target-256-01",
+        "status": "Queued",
+        "scope": "One budget per L20 worker, three arms and independent timing; not the scheduler probe."
+      }
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -1649,7 +1661,12 @@
           "status": "Failed",
           "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
         }
-      ]
+      ],
+      "active_target_attempt": {
+        "run_id": "l20-fig10ab-gemma3n-target-1024-01",
+        "status": "Queued",
+        "scope": "One budget per L20 worker, three arms and independent timing; not the scheduler probe."
+      }
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
@@ -2288,11 +2305,18 @@
         "results/l20-fig11cd-qwen3-8b-hf-cu130-01-interrupted.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig11cd-qwen3-8b-hf-cu130-01",
-        "status": "Partial",
-        "scope": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+        "run_id": "l20-fig11cd-qwen3-8b-hf-sharegpt-cu130-02",
+        "status": "Queued",
+        "scope": "One author workload and both consecutive arms on the same L20; no timing yet."
       },
-      "reason": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+      "reason": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig11cd-qwen3-8b-hf-cu130-01",
+          "status": "Partial",
+          "scope": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+        }
+      ]
     },
     {
       "id": "fig11cd-qwen3-8b-govreport-transformers",
@@ -2311,11 +2335,18 @@
         "results/l20-fig11cd-qwen3-8b-hf-cu130-01-interrupted.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig11cd-qwen3-8b-hf-cu130-01",
-        "status": "Partial",
-        "scope": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+        "run_id": "l20-fig11cd-qwen3-8b-hf-govreport-cu130-02",
+        "status": "Queued",
+        "scope": "One author workload and both consecutive arms on the same L20; no timing yet."
       },
-      "reason": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+      "reason": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig11cd-qwen3-8b-hf-cu130-01",
+          "status": "Partial",
+          "scope": "SIGTERM after three ShareGPT and two GovReport native observations, no generated timing."
+        }
+      ]
     },
     {
       "id": "fig8cd-lfm2-2.6b-govreport-b1",
