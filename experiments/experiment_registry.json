@@ -416,16 +416,23 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-01",
-        "status": "Failed",
-        "scope": "Accepted; three full repeats explicitly requested, not a timing result."
+        "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-02",
+        "status": "Queued",
+        "scope": "Created after successful precheck; no valid timing yet."
       },
-      "reason": "SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing."
+      "reason": "SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-01",
+          "status": "Failed",
+          "scope": "Accepted; three full repeats explicitly requested, not a timing result."
+        }
+      ]
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
@@ -1204,7 +1211,7 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json",
@@ -1212,11 +1219,18 @@
         "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-02",
-        "status": "Failed",
-        "scope": "Submitted; no accepted measurement yet."
+        "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-03",
+        "status": "Queued",
+        "scope": "Created after successful precheck; no valid timing yet."
       },
-      "reason": "FX getitem attempted to read .meta from an immutable_list. The launcher omitted the previously verified non-split guard. No formal timing."
+      "reason": "FX getitem attempted to read .meta from an immutable_list. The launcher omitted the previously verified non-split guard. No formal timing.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-02",
+          "status": "Failed",
+          "scope": "Submitted; no accepted measurement yet."
+        }
+      ]
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",

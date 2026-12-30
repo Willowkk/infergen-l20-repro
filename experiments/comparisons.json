@@ -1271,7 +1271,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -5334,7 +5334,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {

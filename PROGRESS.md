@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Two actual fresh attempts accepted for launch: Gemma3n/HumanEval with the SHA-pinned non-split FX guard in both emission paths, and Qwen3-8B/8192 with the incremental block first and the same three repeats per arm. Earlier failed receipts remain linked; submission is not a measurement.
+
 - Gemma3n Figure 6 HumanEval attempt 02 produced a native token, then failed in generated export: unsupported FX getitem parent is an immutable list. The launcher omitted the existing tested guard. The public Gemma runner now applies it to the isolated source tree before both emissions; no timing is claimed for this failure. Qwen3-8B Table 1/8192 and the LFM2 8 GiB extension ended with SIGTERM and zero valid rounds, despite wrapper status 0. No issuer identified.
 
 - Two more target same-worker Figure 6 pairs: Qwen3-30B-A3B / GovReport (four L20, TP=4) 134.59→132.92 tok/s, first and full sequence 64/64 in round one; Qwen3-8B / GovReport 99.83→99.80 tok/s, first 62/64 and full 28/64. Four exact NCCL rank records were recovered even when stdout joined three complete objects onto one line. Overall target coverage 12/18.
