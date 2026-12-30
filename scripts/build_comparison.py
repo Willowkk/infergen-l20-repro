@@ -279,6 +279,16 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             n.setdefault('target_two_generated_arm_diagnostics', []).append({'evidence':rel,'run_id':x['run_id'],'arms':arms,'limitations':x['limitations']})
             n.update(matched_pair_ratio=None, matched_four_arm_comparison=None)
             note='Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.'
+        for rel in row['evidence']:
+            if not rel.endswith('-author-protocol.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['model'],x['environment'],x['scope'],x['matched_four_arm_comparison']) != (BASE,m,'target','author_protocol_unequal_arms',None):
+                raise ValueError(f'Invalid Figure 7 author protocol receipt: {rel}')
+            n=n or {}
+            n.setdefault('author_protocol_unequal_arms',[]).append(dict(evidence=rel,run_id=x['run_id'],arms=x['workloads'][w],
+                       clean_final_receipt=x['clean_final_receipt'],all_author_arms_observed=x['all_author_arms_observed'],limitations=x['limitations']))
+            note='The author-path observations retain unequal request counts and stopping rules; not a matched four-arm speedup.'
     elif fig=='fig9':
         if m=='Qwen3-8B' and w=='sharegpt_3turn': p={'auto_hits':92,'requests':96,'exact_hits':0,'prefill_speedup':1.70}
         y=author(f'fig9/{m}.json')['workloads'][w]
