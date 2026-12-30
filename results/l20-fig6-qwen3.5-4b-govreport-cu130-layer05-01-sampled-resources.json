@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "source": "sampled_independent_worker_telemetry",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01",
+  "model": "Qwen3.5-4B",
+  "workload": "govreport",
+  "accepted_pair_sha256": "f021304af7d8f033bc298ea2810d7d862da4d623347bbace0ec10993a092bb1c",
+  "private_evidence_sha256": {
+    "origin": "15bfb3318ba078a10faacbed00c761299b72b2e346a123359ac0fc42dc3e0ab7",
+    "pods": "481b43b8f1f25c4e1e6c3a33c6915d27aac1cf2e3f6fce3ee2f8b3fa40fb5150",
+    "tls": "36f9b0762a316d1be39218c8b31ce9c01fc7c2c72bd488189a1165a89190d69c",
+    "gpu": "eb21606e53dd5f50a64ebd2994e40e867906fb820d14e43a219bed5d75a2e375",
+    "host": "24664fc3ef98f04f2b1d96644de7d96091fd66bb2cf9f77a2584efcd8a6698ae"
+  },
+  "utc_clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+  "whole_run_or_instantaneous_peak": false,
+  "arms": {
+    "native_vllm": {
+      "window_duration_s": 204.454,
+      "metrics": {
+        "worker_gpu_memory_used": {
+          "sample_count": 14,
+          "source_median_sample_spacing_s": 15.0,
+          "peak_sample_bytes": 44429344768,
+          "relative_second_and_bytes": [
+            [
+              4.087,
+              43522260992
+            ],
+            [
+              19.087,
+              44063955353.6
+            ],
+            [
+              34.087,
+              44427247616
+            ],
+            [
+              49.087,
+              44427247616
+            ],
+            [
+              64.087,
+              44428010216.72727
+            ],
+            [
+              79.087,
+              44429344768
+            ],
+            [
+              94.087,
+              44429344768
+            ],
+            [
+              109.087,
+              44429344768
+            ],
+            [
+              124.087,
+              44429344768
+            ],
+            [
+              139.087,
+              44429344768
+            ],
+            [
+              154.087,
+              44429344768
+            ],
+            [
+              169.087,
+              44429344768
+            ],
+            [
+              184.087,
+              44429344768
+            ],
+            [
+              199.087,
+              44429344768
+            ]
+          ]
+        },
+        "container_rss": {
+          "sample_count": 7,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 4720386048,
+          "relative_second_and_bytes": [
+            [
+              4.087,
+              4717953024
+            ],
+            [
+              34.087,
+              4720386048
+            ],
+            [
+              64.087,
+              4717817856
+            ],
+            [
+              94.087,
+              4718899200
+            ],
+            [
+              124.087,
+              4718899200
+            ],
+            [
+              154.087,
+              4719034368
+            ],
+            [
+              184.087,
+              4719169536
+            ]
+          ]
+        },
+        "container_memory_used": {
+          "sample_count": 7,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 19793928192,
+          "relative_second_and_bytes": [
+            [
+              4.087,
+              19782668288
+            ],
+            [
+              34.087,
+              19793928192
+            ],
+            [
+              64.087,
+              19791134720
+            ],
+            [
+              94.087,
+              19791904768
+            ],
+            [
+              124.087,
+              19791974400
+            ],
+            [
+              154.087,
+              19792187392
+            ],
+            [
+              184.087,
+              19792371712
+            ]
+          ]
+        }
+      }
+    },
+    "infergen_vllm": {
+      "window_duration_s": 209.546,
+      "metrics": {
+        "worker_gpu_memory_used": {
+          "sample_count": 14,
+          "source_median_sample_spacing_s": 15.0,
+          "peak_sample_bytes": 44278349824,
+          "relative_second_and_bytes": [
+            [
+              4.19,
+              26968391680
+            ],
+            [
+              19.19,
+              44278349824
+            ],
+            [
+              34.19,
+              44278349824
+            ],
+            [
+              49.19,
+              44278349824
+            ],
+            [
+              64.19,
+              44278349824
+            ],
+            [
+              79.19,
+              44278349824
+            ],
+            [
+              94.19,
+              44278349824
+            ],
+            [
+              109.19,
+              44278349824
+            ],
+            [
+              124.19,
+              44278349824
+            ],
+            [
+              139.19,
+              44278349824
+            ],
+            [
+              154.19,
+              44278349824
+            ],
+            [
+              169.19,
+              44278349824
+            ],
+            [
+              184.19,
+              44278349824
+            ],
+            [
+              199.19,
+              44278349824
+            ]
+          ]
+        },
+        "container_rss": {
+          "sample_count": 7,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 4096720896,
+          "relative_second_and_bytes": [
+            [
+              19.19,
+              4091990016
+            ],
+            [
+              49.19,
+              4091854848
+            ],
+            [
+              79.19,
+              4092395520
+            ],
+            [
+              109.19,
+              4094152704
+            ],
+            [
+              139.19,
+              4094287872
+            ],
+            [
+              169.19,
+              4096720896
+            ],
+            [
+              199.19,
+              4095504384
+            ]
+          ]
+        },
+        "container_memory_used": {
+          "sample_count": 7,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 19371290624,
+          "relative_second_and_bytes": [
+            [
+              19.19,
+              19366227968
+            ],
+            [
+              49.19,
+              19365945344
+            ],
+            [
+              79.19,
+              19366817792
+            ],
+            [
+              109.19,
+              19368144896
+            ],
+            [
+              139.19,
+              19368210432
+            ],
+            [
+              169.19,
+              19371290624
+            ],
+            [
+              199.19,
+              19368853504
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks."
+}

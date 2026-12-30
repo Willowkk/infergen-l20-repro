@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "source": "sampled_independent_worker_telemetry",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-03",
+  "model": "Zamba2-2.7B",
+  "workload": "sharegpt",
+  "accepted_pair_sha256": "e6eb295570b088e920b08ec0f3b19bcde391018c70b5888d62dc4de18be5693e",
+  "private_evidence_sha256": {
+    "origin": "ef924f84b1c33e98f56497328f2c7e91707e200f5587aa2b22ef861e50ab2479",
+    "pods": "2bd8c1a511393628141ff8baaf39289fdcba396214b45000711f10b86fb121bd",
+    "tls": "c565c895b567f80d34facba26a4fe0e563e4a4f724beaa7a6fb8b3a06dd25ed3",
+    "gpu": "b571c73871923f13e0965503021b42c57707576a6e45c87c038166e53c7568ec",
+    "host": "fe38ef01186933ba05525f84345af4c07a8d6f52afb2f17a7ac6803400070251"
+  },
+  "utc_clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+  "whole_run_or_instantaneous_peak": false,
+  "arms": {
+    "native_vllm": {
+      "window_duration_s": 199.502,
+      "metrics": {
+        "worker_gpu_memory_used": {
+          "sample_count": 13,
+          "source_median_sample_spacing_s": 15,
+          "peak_sample_bytes": 45240942592,
+          "relative_second_and_bytes": [
+            [
+              8.018,
+              32170796646.4
+            ],
+            [
+              23.018,
+              44344174182.4
+            ],
+            [
+              38.018,
+              45238845440
+            ],
+            [
+              53.018,
+              45239474585.6
+            ],
+            [
+              68.018,
+              45240942592
+            ],
+            [
+              83.018,
+              45240942592
+            ],
+            [
+              98.018,
+              45240942592
+            ],
+            [
+              113.018,
+              45240942592
+            ],
+            [
+              128.018,
+              45240942592
+            ],
+            [
+              143.018,
+              45240942592
+            ],
+            [
+              158.018,
+              45240942592
+            ],
+            [
+              173.018,
+              45240942592
+            ],
+            [
+              188.018,
+              45240942592
+            ]
+          ]
+        },
+        "container_rss": {
+          "sample_count": 7,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 2302722048,
+          "relative_second_and_bytes": [
+            [
+              8.018,
+              2291638272
+            ],
+            [
+              38.018,
+              2298396672
+            ],
+            [
+              68.018,
+              2298667008
+            ],
+            [
+              98.018,
+              2297315328
+            ],
+            [
+              128.018,
+              2299072512
+            ],
+            [
+              158.018,
+              2301100032
+            ],
+            [
+              188.018,
+              2302722048
+            ]
+          ]
+        },
+        "container_memory_used": {
+          "sample_count": 7,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 13173837824,
+          "relative_second_and_bytes": [
+            [
+              8.018,
+              13153124352
+            ],
+            [
+              38.018,
+              13169344512
+            ],
+            [
+              68.018,
+              13169827840
+            ],
+            [
+              98.018,
+              13168504832
+            ],
+            [
+              128.018,
+              13170569216
+            ],
+            [
+              158.018,
+              13172568064
+            ],
+            [
+              188.018,
+              13173837824
+            ]
+          ]
+        }
+      }
+    },
+    "infergen_vllm": {
+      "window_duration_s": 193.972,
+      "metrics": {
+        "worker_gpu_memory_used": {
+          "sample_count": 13,
+          "source_median_sample_spacing_s": 15,
+          "peak_sample_bytes": 45301760000,
+          "relative_second_and_bytes": [
+            [
+              7.451,
+              35779575808
+            ],
+            [
+              22.451,
+              45299662848
+            ],
+            [
+              37.451,
+              45299662848
+            ],
+            [
+              52.451,
+              45301760000
+            ],
+            [
+              67.451,
+              45301760000
+            ],
+            [
+              82.451,
+              45301760000
+            ],
+            [
+              97.451,
+              45301760000
+            ],
+            [
+              112.451,
+              45301760000
+            ],
+            [
+              127.451,
+              45301760000
+            ],
+            [
+              142.451,
+              45301760000
+            ],
+            [
+              157.451,
+              45301760000
+            ],
+            [
+              172.451,
+              45301760000
+            ],
+            [
+              187.451,
+              45301760000
+            ]
+          ]
+        },
+        "container_rss": {
+          "sample_count": 6,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 3212132352,
+          "relative_second_and_bytes": [
+            [
+              22.451,
+              3209023488
+            ],
+            [
+              52.451,
+              3208347648
+            ],
+            [
+              82.451,
+              3204968448
+            ],
+            [
+              112.451,
+              3208617984
+            ],
+            [
+              142.451,
+              3209834496
+            ],
+            [
+              172.451,
+              3212132352
+            ]
+          ]
+        },
+        "container_memory_used": {
+          "sample_count": 6,
+          "source_median_sample_spacing_s": 30,
+          "peak_sample_bytes": 14293753856,
+          "relative_second_and_bytes": [
+            [
+              22.451,
+              14290874368
+            ],
+            [
+              52.451,
+              14290530304
+            ],
+            [
+              82.451,
+              14287314944
+            ],
+            [
+              112.451,
+              14291009536
+            ],
+            [
+              142.451,
+              14292639744
+            ],
+            [
+              172.451,
+              14293753856
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks."
+}

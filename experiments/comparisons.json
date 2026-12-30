@@ -2468,7 +2468,8 @@
           "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json",
           "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-pair.json",
           "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json",
-          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json"
+          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json",
+          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-sampled-resources.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -2663,6 +2664,608 @@
                 "device_memory_peak_bytes": null,
                 "host_memory_peak_bytes": null,
                 "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              },
+              "sampled_resources": {
+                "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-sampled-resources.json",
+                "schema_version": 1,
+                "source": "sampled_independent_worker_telemetry",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
+                "model": "Qwen3-8B",
+                "workload": "govreport",
+                "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+                "private_evidence_sha256": {
+                  "origin": "17458047c84801893192182f70314e481dd39feeef5e1f1cafc1d3cd757c14ef",
+                  "pods": "de48c897397442f5a3c1bd2cd55b9676e4b498751cf764979f1401b5f4e5b54c",
+                  "tls": "531896884b2ddf06d7e11134114b58ef98fb78b48de8709adb3ec1c5b5cc27da",
+                  "gpu": "3496fd7e7c216be9c8fbefdfbb0389cdaabf452feb8c11e7a26b247057e79b38",
+                  "host": "71e301246131b81dd30727e12beedac4b5124c86115767ef6ef7bf825d5f4202"
+                },
+                "utc_clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+                "whole_run_or_instantaneous_peak": false,
+                "arms": {
+                  "native_vllm": {
+                    "window_duration_s": 489.988,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 33,
+                        "source_median_sample_spacing_s": 15,
+                        "peak_sample_bytes": 43915542528,
+                        "relative_second_and_bytes": [
+                          [
+                            2.52,
+                            43612438528
+                          ],
+                          [
+                            17.52,
+                            43824611328
+                          ],
+                          [
+                            32.52,
+                            43915542528
+                          ],
+                          [
+                            47.52,
+                            43915542528
+                          ],
+                          [
+                            62.52,
+                            43915542528
+                          ],
+                          [
+                            77.52,
+                            43915542528
+                          ],
+                          [
+                            92.52,
+                            43915542528
+                          ],
+                          [
+                            107.52,
+                            43915542528
+                          ],
+                          [
+                            122.52,
+                            43915542528
+                          ],
+                          [
+                            137.52,
+                            43915542528
+                          ],
+                          [
+                            152.52,
+                            43915542528
+                          ],
+                          [
+                            167.52,
+                            43915542528
+                          ],
+                          [
+                            182.52,
+                            43915542528
+                          ],
+                          [
+                            197.52,
+                            43915542528
+                          ],
+                          [
+                            212.52,
+                            43915542528
+                          ],
+                          [
+                            227.52,
+                            43915542528
+                          ],
+                          [
+                            242.52,
+                            43915542528
+                          ],
+                          [
+                            257.52,
+                            43915542528
+                          ],
+                          [
+                            272.52,
+                            43915542528
+                          ],
+                          [
+                            287.52,
+                            43915542528
+                          ],
+                          [
+                            302.52,
+                            43915542528
+                          ],
+                          [
+                            317.52,
+                            43915542528
+                          ],
+                          [
+                            332.52,
+                            43915542528
+                          ],
+                          [
+                            347.52,
+                            43915542528
+                          ],
+                          [
+                            362.52,
+                            43915542528
+                          ],
+                          [
+                            377.52,
+                            43915542528
+                          ],
+                          [
+                            392.52,
+                            43915542528
+                          ],
+                          [
+                            407.52,
+                            43915542528
+                          ],
+                          [
+                            422.52,
+                            43915542528
+                          ],
+                          [
+                            437.52,
+                            43915542528
+                          ],
+                          [
+                            452.52,
+                            43915542528
+                          ],
+                          [
+                            467.52,
+                            43915542528
+                          ],
+                          [
+                            482.52,
+                            43915542528
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 16,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 2698088448,
+                        "relative_second_and_bytes": [
+                          [
+                            17.52,
+                            2693222400
+                          ],
+                          [
+                            47.52,
+                            2693763072
+                          ],
+                          [
+                            77.52,
+                            2693763072
+                          ],
+                          [
+                            107.52,
+                            2693763072
+                          ],
+                          [
+                            137.52,
+                            2688086016
+                          ],
+                          [
+                            167.52,
+                            2688086016
+                          ],
+                          [
+                            197.52,
+                            2688221184
+                          ],
+                          [
+                            227.52,
+                            2688221184
+                          ],
+                          [
+                            257.52,
+                            2688356352
+                          ],
+                          [
+                            287.52,
+                            2688356352
+                          ],
+                          [
+                            317.52,
+                            2697412608
+                          ],
+                          [
+                            347.52,
+                            2698088448
+                          ],
+                          [
+                            377.52,
+                            2695790592
+                          ],
+                          [
+                            407.52,
+                            2695790592
+                          ],
+                          [
+                            437.52,
+                            2693763072
+                          ],
+                          [
+                            467.52,
+                            2693898240
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 16,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 24924626944,
+                        "relative_second_and_bytes": [
+                          [
+                            17.52,
+                            24919777280
+                          ],
+                          [
+                            47.52,
+                            24920199168
+                          ],
+                          [
+                            77.52,
+                            24920240128
+                          ],
+                          [
+                            107.52,
+                            24920313856
+                          ],
+                          [
+                            137.52,
+                            24914526208
+                          ],
+                          [
+                            167.52,
+                            24914604032
+                          ],
+                          [
+                            197.52,
+                            24914923520
+                          ],
+                          [
+                            227.52,
+                            24914890752
+                          ],
+                          [
+                            257.52,
+                            24915152896
+                          ],
+                          [
+                            287.52,
+                            24915103744
+                          ],
+                          [
+                            317.52,
+                            24923922432
+                          ],
+                          [
+                            347.52,
+                            24924626944
+                          ],
+                          [
+                            377.52,
+                            24922562560
+                          ],
+                          [
+                            407.52,
+                            24922492928
+                          ],
+                          [
+                            437.52,
+                            24920481792
+                          ],
+                          [
+                            467.52,
+                            24920723456
+                          ]
+                        ]
+                      }
+                    }
+                  },
+                  "infergen_vllm": {
+                    "window_duration_s": 490.018,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 33,
+                        "source_median_sample_spacing_s": 15,
+                        "peak_sample_bytes": 43915542528,
+                        "relative_second_and_bytes": [
+                          [
+                            7.584,
+                            43612438528
+                          ],
+                          [
+                            22.584,
+                            43915542528
+                          ],
+                          [
+                            37.584,
+                            43915542528
+                          ],
+                          [
+                            52.584,
+                            43915542528
+                          ],
+                          [
+                            67.584,
+                            43915542528
+                          ],
+                          [
+                            82.584,
+                            43915542528
+                          ],
+                          [
+                            97.584,
+                            43915542528
+                          ],
+                          [
+                            112.584,
+                            43915542528
+                          ],
+                          [
+                            127.584,
+                            43915542528
+                          ],
+                          [
+                            142.584,
+                            43915542528
+                          ],
+                          [
+                            157.584,
+                            43915542528
+                          ],
+                          [
+                            172.584,
+                            43915542528
+                          ],
+                          [
+                            187.584,
+                            43915542528
+                          ],
+                          [
+                            202.584,
+                            43915542528
+                          ],
+                          [
+                            217.584,
+                            43915542528
+                          ],
+                          [
+                            232.584,
+                            43915542528
+                          ],
+                          [
+                            247.584,
+                            43915542528
+                          ],
+                          [
+                            262.584,
+                            43915542528
+                          ],
+                          [
+                            277.584,
+                            43915542528
+                          ],
+                          [
+                            292.584,
+                            43915542528
+                          ],
+                          [
+                            307.584,
+                            43915542528
+                          ],
+                          [
+                            322.584,
+                            43915542528
+                          ],
+                          [
+                            337.584,
+                            43915542528
+                          ],
+                          [
+                            352.584,
+                            43915542528
+                          ],
+                          [
+                            367.584,
+                            43915542528
+                          ],
+                          [
+                            382.584,
+                            43915542528
+                          ],
+                          [
+                            397.584,
+                            43915542528
+                          ],
+                          [
+                            412.584,
+                            43915542528
+                          ],
+                          [
+                            427.584,
+                            43915542528
+                          ],
+                          [
+                            442.584,
+                            43915542528
+                          ],
+                          [
+                            457.584,
+                            43915542528
+                          ],
+                          [
+                            472.584,
+                            43915542528
+                          ],
+                          [
+                            487.584,
+                            43915542528
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 17,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 3415830528,
+                        "relative_second_and_bytes": [
+                          [
+                            7.584,
+                            3414749184
+                          ],
+                          [
+                            37.584,
+                            3415154688
+                          ],
+                          [
+                            67.584,
+                            3415154688
+                          ],
+                          [
+                            97.584,
+                            3410558976
+                          ],
+                          [
+                            127.584,
+                            3410558976
+                          ],
+                          [
+                            157.584,
+                            3410558976
+                          ],
+                          [
+                            187.584,
+                            3410829312
+                          ],
+                          [
+                            217.584,
+                            3410829312
+                          ],
+                          [
+                            247.584,
+                            3410829312
+                          ],
+                          [
+                            277.584,
+                            3414749184
+                          ],
+                          [
+                            307.584,
+                            3414884352
+                          ],
+                          [
+                            337.584,
+                            3415019520
+                          ],
+                          [
+                            367.584,
+                            3415830528
+                          ],
+                          [
+                            397.584,
+                            3411099648
+                          ],
+                          [
+                            427.584,
+                            3411234816
+                          ],
+                          [
+                            457.584,
+                            3412180992
+                          ],
+                          [
+                            487.584,
+                            3412180992
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 17,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 25877893120,
+                        "relative_second_and_bytes": [
+                          [
+                            7.584,
+                            25876447232
+                          ],
+                          [
+                            37.584,
+                            25876975616
+                          ],
+                          [
+                            67.584,
+                            25877258240
+                          ],
+                          [
+                            97.584,
+                            25872269312
+                          ],
+                          [
+                            127.584,
+                            25872412672
+                          ],
+                          [
+                            157.584,
+                            25872289792
+                          ],
+                          [
+                            187.584,
+                            25872523264
+                          ],
+                          [
+                            217.584,
+                            25872580608
+                          ],
+                          [
+                            247.584,
+                            25872625664
+                          ],
+                          [
+                            277.584,
+                            25877422080
+                          ],
+                          [
+                            307.584,
+                            25877598208
+                          ],
+                          [
+                            337.584,
+                            25877630976
+                          ],
+                          [
+                            367.584,
+                            25877893120
+                          ],
+                          [
+                            397.584,
+                            25873354752
+                          ],
+                          [
+                            427.584,
+                            25873575936
+                          ],
+                          [
+                            457.584,
+                            25873489920
+                          ],
+                          [
+                            487.584,
+                            25873727488
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                "scope": "Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks."
               }
             }
           ],
@@ -4253,7 +4856,8 @@
       "independent": {
         "evidence": [
           "results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-pair.json",
-          "results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-divergence.json"
+          "results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-divergence.json",
+          "results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-sampled-resources.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -4406,6 +5010,304 @@
                 "same_output_length": 62,
                 "both_reach_output_cap": 55,
                 "overlap_divergence_prefix_tokens_median": 39
+              },
+              "sampled_resources": {
+                "evidence": "results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-sampled-resources.json",
+                "schema_version": 1,
+                "source": "sampled_independent_worker_telemetry",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "run_id": "l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01",
+                "model": "Qwen3.5-4B",
+                "workload": "govreport",
+                "accepted_pair_sha256": "f021304af7d8f033bc298ea2810d7d862da4d623347bbace0ec10993a092bb1c",
+                "private_evidence_sha256": {
+                  "origin": "15bfb3318ba078a10faacbed00c761299b72b2e346a123359ac0fc42dc3e0ab7",
+                  "pods": "481b43b8f1f25c4e1e6c3a33c6915d27aac1cf2e3f6fce3ee2f8b3fa40fb5150",
+                  "tls": "36f9b0762a316d1be39218c8b31ce9c01fc7c2c72bd488189a1165a89190d69c",
+                  "gpu": "eb21606e53dd5f50a64ebd2994e40e867906fb820d14e43a219bed5d75a2e375",
+                  "host": "24664fc3ef98f04f2b1d96644de7d96091fd66bb2cf9f77a2584efcd8a6698ae"
+                },
+                "utc_clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+                "whole_run_or_instantaneous_peak": false,
+                "arms": {
+                  "native_vllm": {
+                    "window_duration_s": 204.454,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 14,
+                        "source_median_sample_spacing_s": 15.0,
+                        "peak_sample_bytes": 44429344768,
+                        "relative_second_and_bytes": [
+                          [
+                            4.087,
+                            43522260992
+                          ],
+                          [
+                            19.087,
+                            44063955353.6
+                          ],
+                          [
+                            34.087,
+                            44427247616
+                          ],
+                          [
+                            49.087,
+                            44427247616
+                          ],
+                          [
+                            64.087,
+                            44428010216.72727
+                          ],
+                          [
+                            79.087,
+                            44429344768
+                          ],
+                          [
+                            94.087,
+                            44429344768
+                          ],
+                          [
+                            109.087,
+                            44429344768
+                          ],
+                          [
+                            124.087,
+                            44429344768
+                          ],
+                          [
+                            139.087,
+                            44429344768
+                          ],
+                          [
+                            154.087,
+                            44429344768
+                          ],
+                          [
+                            169.087,
+                            44429344768
+                          ],
+                          [
+                            184.087,
+                            44429344768
+                          ],
+                          [
+                            199.087,
+                            44429344768
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 7,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 4720386048,
+                        "relative_second_and_bytes": [
+                          [
+                            4.087,
+                            4717953024
+                          ],
+                          [
+                            34.087,
+                            4720386048
+                          ],
+                          [
+                            64.087,
+                            4717817856
+                          ],
+                          [
+                            94.087,
+                            4718899200
+                          ],
+                          [
+                            124.087,
+                            4718899200
+                          ],
+                          [
+                            154.087,
+                            4719034368
+                          ],
+                          [
+                            184.087,
+                            4719169536
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 7,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 19793928192,
+                        "relative_second_and_bytes": [
+                          [
+                            4.087,
+                            19782668288
+                          ],
+                          [
+                            34.087,
+                            19793928192
+                          ],
+                          [
+                            64.087,
+                            19791134720
+                          ],
+                          [
+                            94.087,
+                            19791904768
+                          ],
+                          [
+                            124.087,
+                            19791974400
+                          ],
+                          [
+                            154.087,
+                            19792187392
+                          ],
+                          [
+                            184.087,
+                            19792371712
+                          ]
+                        ]
+                      }
+                    }
+                  },
+                  "infergen_vllm": {
+                    "window_duration_s": 209.546,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 14,
+                        "source_median_sample_spacing_s": 15.0,
+                        "peak_sample_bytes": 44278349824,
+                        "relative_second_and_bytes": [
+                          [
+                            4.19,
+                            26968391680
+                          ],
+                          [
+                            19.19,
+                            44278349824
+                          ],
+                          [
+                            34.19,
+                            44278349824
+                          ],
+                          [
+                            49.19,
+                            44278349824
+                          ],
+                          [
+                            64.19,
+                            44278349824
+                          ],
+                          [
+                            79.19,
+                            44278349824
+                          ],
+                          [
+                            94.19,
+                            44278349824
+                          ],
+                          [
+                            109.19,
+                            44278349824
+                          ],
+                          [
+                            124.19,
+                            44278349824
+                          ],
+                          [
+                            139.19,
+                            44278349824
+                          ],
+                          [
+                            154.19,
+                            44278349824
+                          ],
+                          [
+                            169.19,
+                            44278349824
+                          ],
+                          [
+                            184.19,
+                            44278349824
+                          ],
+                          [
+                            199.19,
+                            44278349824
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 7,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 4096720896,
+                        "relative_second_and_bytes": [
+                          [
+                            19.19,
+                            4091990016
+                          ],
+                          [
+                            49.19,
+                            4091854848
+                          ],
+                          [
+                            79.19,
+                            4092395520
+                          ],
+                          [
+                            109.19,
+                            4094152704
+                          ],
+                          [
+                            139.19,
+                            4094287872
+                          ],
+                          [
+                            169.19,
+                            4096720896
+                          ],
+                          [
+                            199.19,
+                            4095504384
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 7,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 19371290624,
+                        "relative_second_and_bytes": [
+                          [
+                            19.19,
+                            19366227968
+                          ],
+                          [
+                            49.19,
+                            19365945344
+                          ],
+                          [
+                            79.19,
+                            19366817792
+                          ],
+                          [
+                            109.19,
+                            19368144896
+                          ],
+                          [
+                            139.19,
+                            19368210432
+                          ],
+                          [
+                            169.19,
+                            19371290624
+                          ],
+                          [
+                            199.19,
+                            19368853504
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                "scope": "Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks."
               }
             }
           ],
@@ -4440,7 +5342,8 @@
           "results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json",
           "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-pair.json",
           "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-divergence.json",
-          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-startup.json"
+          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-startup.json",
+          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-sampled-resources.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -4635,6 +5538,288 @@
                 "device_memory_peak_bytes": null,
                 "host_memory_peak_bytes": null,
                 "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              },
+              "sampled_resources": {
+                "evidence": "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-sampled-resources.json",
+                "schema_version": 1,
+                "source": "sampled_independent_worker_telemetry",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-03",
+                "model": "Zamba2-2.7B",
+                "workload": "sharegpt",
+                "accepted_pair_sha256": "e6eb295570b088e920b08ec0f3b19bcde391018c70b5888d62dc4de18be5693e",
+                "private_evidence_sha256": {
+                  "origin": "ef924f84b1c33e98f56497328f2c7e91707e200f5587aa2b22ef861e50ab2479",
+                  "pods": "2bd8c1a511393628141ff8baaf39289fdcba396214b45000711f10b86fb121bd",
+                  "tls": "c565c895b567f80d34facba26a4fe0e563e4a4f724beaa7a6fb8b3a06dd25ed3",
+                  "gpu": "b571c73871923f13e0965503021b42c57707576a6e45c87c038166e53c7568ec",
+                  "host": "fe38ef01186933ba05525f84345af4c07a8d6f52afb2f17a7ac6803400070251"
+                },
+                "utc_clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+                "whole_run_or_instantaneous_peak": false,
+                "arms": {
+                  "native_vllm": {
+                    "window_duration_s": 199.502,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 13,
+                        "source_median_sample_spacing_s": 15,
+                        "peak_sample_bytes": 45240942592,
+                        "relative_second_and_bytes": [
+                          [
+                            8.018,
+                            32170796646.4
+                          ],
+                          [
+                            23.018,
+                            44344174182.4
+                          ],
+                          [
+                            38.018,
+                            45238845440
+                          ],
+                          [
+                            53.018,
+                            45239474585.6
+                          ],
+                          [
+                            68.018,
+                            45240942592
+                          ],
+                          [
+                            83.018,
+                            45240942592
+                          ],
+                          [
+                            98.018,
+                            45240942592
+                          ],
+                          [
+                            113.018,
+                            45240942592
+                          ],
+                          [
+                            128.018,
+                            45240942592
+                          ],
+                          [
+                            143.018,
+                            45240942592
+                          ],
+                          [
+                            158.018,
+                            45240942592
+                          ],
+                          [
+                            173.018,
+                            45240942592
+                          ],
+                          [
+                            188.018,
+                            45240942592
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 7,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 2302722048,
+                        "relative_second_and_bytes": [
+                          [
+                            8.018,
+                            2291638272
+                          ],
+                          [
+                            38.018,
+                            2298396672
+                          ],
+                          [
+                            68.018,
+                            2298667008
+                          ],
+                          [
+                            98.018,
+                            2297315328
+                          ],
+                          [
+                            128.018,
+                            2299072512
+                          ],
+                          [
+                            158.018,
+                            2301100032
+                          ],
+                          [
+                            188.018,
+                            2302722048
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 7,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 13173837824,
+                        "relative_second_and_bytes": [
+                          [
+                            8.018,
+                            13153124352
+                          ],
+                          [
+                            38.018,
+                            13169344512
+                          ],
+                          [
+                            68.018,
+                            13169827840
+                          ],
+                          [
+                            98.018,
+                            13168504832
+                          ],
+                          [
+                            128.018,
+                            13170569216
+                          ],
+                          [
+                            158.018,
+                            13172568064
+                          ],
+                          [
+                            188.018,
+                            13173837824
+                          ]
+                        ]
+                      }
+                    }
+                  },
+                  "infergen_vllm": {
+                    "window_duration_s": 193.972,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 13,
+                        "source_median_sample_spacing_s": 15,
+                        "peak_sample_bytes": 45301760000,
+                        "relative_second_and_bytes": [
+                          [
+                            7.451,
+                            35779575808
+                          ],
+                          [
+                            22.451,
+                            45299662848
+                          ],
+                          [
+                            37.451,
+                            45299662848
+                          ],
+                          [
+                            52.451,
+                            45301760000
+                          ],
+                          [
+                            67.451,
+                            45301760000
+                          ],
+                          [
+                            82.451,
+                            45301760000
+                          ],
+                          [
+                            97.451,
+                            45301760000
+                          ],
+                          [
+                            112.451,
+                            45301760000
+                          ],
+                          [
+                            127.451,
+                            45301760000
+                          ],
+                          [
+                            142.451,
+                            45301760000
+                          ],
+                          [
+                            157.451,
+                            45301760000
+                          ],
+                          [
+                            172.451,
+                            45301760000
+                          ],
+                          [
+                            187.451,
+                            45301760000
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 6,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 3212132352,
+                        "relative_second_and_bytes": [
+                          [
+                            22.451,
+                            3209023488
+                          ],
+                          [
+                            52.451,
+                            3208347648
+                          ],
+                          [
+                            82.451,
+                            3204968448
+                          ],
+                          [
+                            112.451,
+                            3208617984
+                          ],
+                          [
+                            142.451,
+                            3209834496
+                          ],
+                          [
+                            172.451,
+                            3212132352
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 6,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 14293753856,
+                        "relative_second_and_bytes": [
+                          [
+                            22.451,
+                            14290874368
+                          ],
+                          [
+                            52.451,
+                            14290530304
+                          ],
+                          [
+                            82.451,
+                            14287314944
+                          ],
+                          [
+                            112.451,
+                            14291009536
+                          ],
+                          [
+                            142.451,
+                            14292639744
+                          ],
+                          [
+                            172.451,
+                            14293753856
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                "scope": "Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks."
               }
             }
           ],
@@ -4860,7 +6045,8 @@
           "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json",
           "results/l20-fig6-zamba2-govreport-cu130-layer05-02-pair.json",
           "results/l20-fig6-zamba2-govreport-cu130-layer05-02-divergence.json",
-          "results/l20-fig6-zamba2-govreport-cu130-layer05-02-startup.json"
+          "results/l20-fig6-zamba2-govreport-cu130-layer05-02-startup.json",
+          "results/l20-fig6-zamba2-govreport-cu130-layer05-02-sampled-resources.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -5055,6 +6241,240 @@
                 "device_memory_peak_bytes": null,
                 "host_memory_peak_bytes": null,
                 "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              },
+              "sampled_resources": {
+                "evidence": "results/l20-fig6-zamba2-govreport-cu130-layer05-02-sampled-resources.json",
+                "schema_version": 1,
+                "source": "sampled_independent_worker_telemetry",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-02",
+                "model": "Zamba2-2.7B",
+                "workload": "govreport",
+                "accepted_pair_sha256": "79e807f9b07ad439d52096103b215641587e5ab0941d606ae8d5970238e67ab2",
+                "private_evidence_sha256": {
+                  "origin": "d5008a74b13af17d4ee7c4cffdc457fbc5dc36eff40711d87611aadfcfeff0c1",
+                  "pods": "5333c74cf75e08f9996ae1dc0e8eccc1a7c4062763864fa8e001a88382ea3f05",
+                  "tls": "3b85f8dc65fd20221a0a7cb394db7a76d537fd446dc76fb34109f516a44a665c",
+                  "gpu": "f581f63398cae271416117ae05bc2124ea38dcc53a1b6e426f2ddf6d8fe88549",
+                  "host": "a1551f7b8e093897cf7bb4260669f777d2feb9fc697266893052d2da78c39c53"
+                },
+                "utc_clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+                "whole_run_or_instantaneous_peak": false,
+                "arms": {
+                  "native_vllm": {
+                    "window_duration_s": 143.487,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 10,
+                        "source_median_sample_spacing_s": 15.0,
+                        "peak_sample_bytes": 44576145408,
+                        "relative_second_and_bytes": [
+                          [
+                            8.339,
+                            44355706135.27273
+                          ],
+                          [
+                            23.339,
+                            44576145408
+                          ],
+                          [
+                            38.339,
+                            44576145408
+                          ],
+                          [
+                            53.339,
+                            44576145408
+                          ],
+                          [
+                            68.339,
+                            44576145408
+                          ],
+                          [
+                            83.339,
+                            44576145408
+                          ],
+                          [
+                            98.339,
+                            44576145408
+                          ],
+                          [
+                            113.339,
+                            44576145408
+                          ],
+                          [
+                            128.339,
+                            44576145408
+                          ],
+                          [
+                            143.339,
+                            44576145408
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 5,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 2340569088,
+                        "relative_second_and_bytes": [
+                          [
+                            23.339,
+                            2340569088
+                          ],
+                          [
+                            53.339,
+                            2337189888
+                          ],
+                          [
+                            83.339,
+                            2337865728
+                          ],
+                          [
+                            113.339,
+                            2338000896
+                          ],
+                          [
+                            143.339,
+                            2338541568
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 5,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 13212225536,
+                        "relative_second_and_bytes": [
+                          [
+                            23.339,
+                            13212225536
+                          ],
+                          [
+                            53.339,
+                            13208371200
+                          ],
+                          [
+                            83.339,
+                            13208973312
+                          ],
+                          [
+                            113.339,
+                            13209264128
+                          ],
+                          [
+                            143.339,
+                            13209784320
+                          ]
+                        ]
+                      }
+                    }
+                  },
+                  "infergen_vllm": {
+                    "window_duration_s": 142.991,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 10,
+                        "source_median_sample_spacing_s": 15.0,
+                        "peak_sample_bytes": 44630671360,
+                        "relative_second_and_bytes": [
+                          [
+                            7.84,
+                            34137696442.18182
+                          ],
+                          [
+                            22.84,
+                            44520451723.63636
+                          ],
+                          [
+                            37.84,
+                            44630671360
+                          ],
+                          [
+                            52.84,
+                            44630671360
+                          ],
+                          [
+                            67.84,
+                            44630671360
+                          ],
+                          [
+                            82.84,
+                            44630671360
+                          ],
+                          [
+                            97.84,
+                            44630671360
+                          ],
+                          [
+                            112.84,
+                            44630671360
+                          ],
+                          [
+                            127.84,
+                            44630671360
+                          ],
+                          [
+                            142.84,
+                            44630671360
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 5,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 3214295040,
+                        "relative_second_and_bytes": [
+                          [
+                            22.84,
+                            3212673024
+                          ],
+                          [
+                            52.84,
+                            3212808192
+                          ],
+                          [
+                            82.84,
+                            3211321344
+                          ],
+                          [
+                            112.84,
+                            3211321344
+                          ],
+                          [
+                            142.84,
+                            3214295040
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 5,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 14299344896,
+                        "relative_second_and_bytes": [
+                          [
+                            22.84,
+                            14297014272
+                          ],
+                          [
+                            52.84,
+                            14297473024
+                          ],
+                          [
+                            82.84,
+                            14296088576
+                          ],
+                          [
+                            112.84,
+                            14295912448
+                          ],
+                          [
+                            142.84,
+                            14299344896
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                "scope": "Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks."
               }
             }
           ],
@@ -13490,6 +14910,608 @@
                 "device_memory_peak_bytes": null,
                 "host_memory_peak_bytes": null,
                 "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              },
+              "sampled_resources": {
+                "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-sampled-resources.json",
+                "schema_version": 1,
+                "source": "sampled_independent_worker_telemetry",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
+                "model": "Qwen3-8B",
+                "workload": "govreport",
+                "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+                "private_evidence_sha256": {
+                  "origin": "17458047c84801893192182f70314e481dd39feeef5e1f1cafc1d3cd757c14ef",
+                  "pods": "de48c897397442f5a3c1bd2cd55b9676e4b498751cf764979f1401b5f4e5b54c",
+                  "tls": "531896884b2ddf06d7e11134114b58ef98fb78b48de8709adb3ec1c5b5cc27da",
+                  "gpu": "3496fd7e7c216be9c8fbefdfbb0389cdaabf452feb8c11e7a26b247057e79b38",
+                  "host": "71e301246131b81dd30727e12beedac4b5124c86115767ef6ef7bf825d5f4202"
+                },
+                "utc_clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+                "whole_run_or_instantaneous_peak": false,
+                "arms": {
+                  "native_vllm": {
+                    "window_duration_s": 489.988,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 33,
+                        "source_median_sample_spacing_s": 15,
+                        "peak_sample_bytes": 43915542528,
+                        "relative_second_and_bytes": [
+                          [
+                            2.52,
+                            43612438528
+                          ],
+                          [
+                            17.52,
+                            43824611328
+                          ],
+                          [
+                            32.52,
+                            43915542528
+                          ],
+                          [
+                            47.52,
+                            43915542528
+                          ],
+                          [
+                            62.52,
+                            43915542528
+                          ],
+                          [
+                            77.52,
+                            43915542528
+                          ],
+                          [
+                            92.52,
+                            43915542528
+                          ],
+                          [
+                            107.52,
+                            43915542528
+                          ],
+                          [
+                            122.52,
+                            43915542528
+                          ],
+                          [
+                            137.52,
+                            43915542528
+                          ],
+                          [
+                            152.52,
+                            43915542528
+                          ],
+                          [
+                            167.52,
+                            43915542528
+                          ],
+                          [
+                            182.52,
+                            43915542528
+                          ],
+                          [
+                            197.52,
+                            43915542528
+                          ],
+                          [
+                            212.52,
+                            43915542528
+                          ],
+                          [
+                            227.52,
+                            43915542528
+                          ],
+                          [
+                            242.52,
+                            43915542528
+                          ],
+                          [
+                            257.52,
+                            43915542528
+                          ],
+                          [
+                            272.52,
+                            43915542528
+                          ],
+                          [
+                            287.52,
+                            43915542528
+                          ],
+                          [
+                            302.52,
+                            43915542528
+                          ],
+                          [
+                            317.52,
+                            43915542528
+                          ],
+                          [
+                            332.52,
+                            43915542528
+                          ],
+                          [
+                            347.52,
+                            43915542528
+                          ],
+                          [
+                            362.52,
+                            43915542528
+                          ],
+                          [
+                            377.52,
+                            43915542528
+                          ],
+                          [
+                            392.52,
+                            43915542528
+                          ],
+                          [
+                            407.52,
+                            43915542528
+                          ],
+                          [
+                            422.52,
+                            43915542528
+                          ],
+                          [
+                            437.52,
+                            43915542528
+                          ],
+                          [
+                            452.52,
+                            43915542528
+                          ],
+                          [
+                            467.52,
+                            43915542528
+                          ],
+                          [
+                            482.52,
+                            43915542528
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 16,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 2698088448,
+                        "relative_second_and_bytes": [
+                          [
+                            17.52,
+                            2693222400
+                          ],
+                          [
+                            47.52,
+                            2693763072
+                          ],
+                          [
+                            77.52,
+                            2693763072
+                          ],
+                          [
+                            107.52,
+                            2693763072
+                          ],
+                          [
+                            137.52,
+                            2688086016
+                          ],
+                          [
+                            167.52,
+                            2688086016
+                          ],
+                          [
+                            197.52,
+                            2688221184
+                          ],
+                          [
+                            227.52,
+                            2688221184
+                          ],
+                          [
+                            257.52,
+                            2688356352
+                          ],
+                          [
+                            287.52,
+                            2688356352
+                          ],
+                          [
+                            317.52,
+                            2697412608
+                          ],
+                          [
+                            347.52,
+                            2698088448
+                          ],
+                          [
+                            377.52,
+                            2695790592
+                          ],
+                          [
+                            407.52,
+                            2695790592
+                          ],
+                          [
+                            437.52,
+                            2693763072
+                          ],
+                          [
+                            467.52,
+                            2693898240
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 16,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 24924626944,
+                        "relative_second_and_bytes": [
+                          [
+                            17.52,
+                            24919777280
+                          ],
+                          [
+                            47.52,
+                            24920199168
+                          ],
+                          [
+                            77.52,
+                            24920240128
+                          ],
+                          [
+                            107.52,
+                            24920313856
+                          ],
+                          [
+                            137.52,
+                            24914526208
+                          ],
+                          [
+                            167.52,
+                            24914604032
+                          ],
+                          [
+                            197.52,
+                            24914923520
+                          ],
+                          [
+                            227.52,
+                            24914890752
+                          ],
+                          [
+                            257.52,
+                            24915152896
+                          ],
+                          [
+                            287.52,
+                            24915103744
+                          ],
+                          [
+                            317.52,
+                            24923922432
+                          ],
+                          [
+                            347.52,
+                            24924626944
+                          ],
+                          [
+                            377.52,
+                            24922562560
+                          ],
+                          [
+                            407.52,
+                            24922492928
+                          ],
+                          [
+                            437.52,
+                            24920481792
+                          ],
+                          [
+                            467.52,
+                            24920723456
+                          ]
+                        ]
+                      }
+                    }
+                  },
+                  "infergen_vllm": {
+                    "window_duration_s": 490.018,
+                    "metrics": {
+                      "worker_gpu_memory_used": {
+                        "sample_count": 33,
+                        "source_median_sample_spacing_s": 15,
+                        "peak_sample_bytes": 43915542528,
+                        "relative_second_and_bytes": [
+                          [
+                            7.584,
+                            43612438528
+                          ],
+                          [
+                            22.584,
+                            43915542528
+                          ],
+                          [
+                            37.584,
+                            43915542528
+                          ],
+                          [
+                            52.584,
+                            43915542528
+                          ],
+                          [
+                            67.584,
+                            43915542528
+                          ],
+                          [
+                            82.584,
+                            43915542528
+                          ],
+                          [
+                            97.584,
+                            43915542528
+                          ],
+                          [
+                            112.584,
+                            43915542528
+                          ],
+                          [
+                            127.584,
+                            43915542528
+                          ],
+                          [
+                            142.584,
+                            43915542528
+                          ],
+                          [
+                            157.584,
+                            43915542528
+                          ],
+                          [
+                            172.584,
+                            43915542528
+                          ],
+                          [
+                            187.584,
+                            43915542528
+                          ],
+                          [
+                            202.584,
+                            43915542528
+                          ],
+                          [
+                            217.584,
+                            43915542528
+                          ],
+                          [
+                            232.584,
+                            43915542528
+                          ],
+                          [
+                            247.584,
+                            43915542528
+                          ],
+                          [
+                            262.584,
+                            43915542528
+                          ],
+                          [
+                            277.584,
+                            43915542528
+                          ],
+                          [
+                            292.584,
+                            43915542528
+                          ],
+                          [
+                            307.584,
+                            43915542528
+                          ],
+                          [
+                            322.584,
+                            43915542528
+                          ],
+                          [
+                            337.584,
+                            43915542528
+                          ],
+                          [
+                            352.584,
+                            43915542528
+                          ],
+                          [
+                            367.584,
+                            43915542528
+                          ],
+                          [
+                            382.584,
+                            43915542528
+                          ],
+                          [
+                            397.584,
+                            43915542528
+                          ],
+                          [
+                            412.584,
+                            43915542528
+                          ],
+                          [
+                            427.584,
+                            43915542528
+                          ],
+                          [
+                            442.584,
+                            43915542528
+                          ],
+                          [
+                            457.584,
+                            43915542528
+                          ],
+                          [
+                            472.584,
+                            43915542528
+                          ],
+                          [
+                            487.584,
+                            43915542528
+                          ]
+                        ]
+                      },
+                      "container_rss": {
+                        "sample_count": 17,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 3415830528,
+                        "relative_second_and_bytes": [
+                          [
+                            7.584,
+                            3414749184
+                          ],
+                          [
+                            37.584,
+                            3415154688
+                          ],
+                          [
+                            67.584,
+                            3415154688
+                          ],
+                          [
+                            97.584,
+                            3410558976
+                          ],
+                          [
+                            127.584,
+                            3410558976
+                          ],
+                          [
+                            157.584,
+                            3410558976
+                          ],
+                          [
+                            187.584,
+                            3410829312
+                          ],
+                          [
+                            217.584,
+                            3410829312
+                          ],
+                          [
+                            247.584,
+                            3410829312
+                          ],
+                          [
+                            277.584,
+                            3414749184
+                          ],
+                          [
+                            307.584,
+                            3414884352
+                          ],
+                          [
+                            337.584,
+                            3415019520
+                          ],
+                          [
+                            367.584,
+                            3415830528
+                          ],
+                          [
+                            397.584,
+                            3411099648
+                          ],
+                          [
+                            427.584,
+                            3411234816
+                          ],
+                          [
+                            457.584,
+                            3412180992
+                          ],
+                          [
+                            487.584,
+                            3412180992
+                          ]
+                        ]
+                      },
+                      "container_memory_used": {
+                        "sample_count": 17,
+                        "source_median_sample_spacing_s": 30,
+                        "peak_sample_bytes": 25877893120,
+                        "relative_second_and_bytes": [
+                          [
+                            7.584,
+                            25876447232
+                          ],
+                          [
+                            37.584,
+                            25876975616
+                          ],
+                          [
+                            67.584,
+                            25877258240
+                          ],
+                          [
+                            97.584,
+                            25872269312
+                          ],
+                          [
+                            127.584,
+                            25872412672
+                          ],
+                          [
+                            157.584,
+                            25872289792
+                          ],
+                          [
+                            187.584,
+                            25872523264
+                          ],
+                          [
+                            217.584,
+                            25872580608
+                          ],
+                          [
+                            247.584,
+                            25872625664
+                          ],
+                          [
+                            277.584,
+                            25877422080
+                          ],
+                          [
+                            307.584,
+                            25877598208
+                          ],
+                          [
+                            337.584,
+                            25877630976
+                          ],
+                          [
+                            367.584,
+                            25877893120
+                          ],
+                          [
+                            397.584,
+                            25873354752
+                          ],
+                          [
+                            427.584,
+                            25873575936
+                          ],
+                          [
+                            457.584,
+                            25873489920
+                          ],
+                          [
+                            487.584,
+                            25873727488
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                "scope": "Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks."
               }
             }
           ],
