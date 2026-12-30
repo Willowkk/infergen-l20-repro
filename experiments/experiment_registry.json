@@ -666,7 +666,8 @@
         "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json",
         "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json",
         "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-pair.json",
-        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json"
+        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json",
+        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-govreport-compat-04",
@@ -709,7 +710,8 @@
         "results/l20-tp4-smoke-03.json",
         "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-pair.json",
-        "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-divergence.json"
+        "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-divergence.json",
+        "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-startup.json"
       ],
       "reason": "Same host four L20 TP=4, exact four ranks and 16 shard hashes; three rounds per arm and Pod 0. First-round outputs often diverge despite similar throughput.",
       "active_compatibility_attempt": {
@@ -801,7 +803,8 @@
         "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json",
         "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json",
         "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair.json",
-        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json"
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json",
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json"
       ],
       "reason": "Same L20 allocation and clean termination; three verified rounds per arm. Token metrics are from the first timed round only.",
       "active_compatibility_attempt": {
@@ -955,7 +958,8 @@
         "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json",
         "results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json",
         "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-pair.json",
-        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-divergence.json"
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-divergence.json",
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-startup.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-03",
@@ -1203,7 +1207,8 @@
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json",
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json",
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-pair.json",
-        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-divergence.json"
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-divergence.json",
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-startup.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-03",
@@ -1255,7 +1260,8 @@
         "results/l20-gemma3n-humaneval-01-cu130-interruption.json",
         "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json",
         "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json",
-        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json"
+        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json",
+        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-startup.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-03",

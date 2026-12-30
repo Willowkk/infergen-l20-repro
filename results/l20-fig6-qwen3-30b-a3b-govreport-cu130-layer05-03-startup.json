@@ -1,0 +1,84 @@
+{
+  "source": "derived_from_independent_terminal_stdout",
+  "environment": "target",
+  "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-30B-A3B",
+  "workload": "govreport",
+  "accepted_pair_sha256": "6053562ce4c009dcfb3b14b711bfb0fb3c6db7b8acc858f3d234c68cafbf0122",
+  "private_stdout_sha256": "036b7f8130c1bd8fc11fea9fe7a4bcd81b7c360640ad872d8ae3da3339a577a9",
+  "arms": {
+    "native_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 8.812502,
+          "backbone_compile_s": 21.64,
+          "kv_budget_gib_reported": 24.91,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        },
+        "1": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 8.11171,
+          "backbone_compile_s": 21.85,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        },
+        "2": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 8.721723,
+          "backbone_compile_s": 21.89,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        },
+        "3": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 8.873963,
+          "backbone_compile_s": 22.91,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        }
+      },
+      "max_rank_backbone_compile_s": 22.91
+    },
+    "infergen_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 9.636233,
+          "backbone_compile_s": 59.52,
+          "kv_budget_gib_reported": 24.91,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        },
+        "1": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 9.503421,
+          "backbone_compile_s": 59.81,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        },
+        "2": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 9.554669,
+          "backbone_compile_s": 57.81,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        },
+        "3": {
+          "model_loading_gib": 14.25,
+          "model_loading_s": 9.569493,
+          "backbone_compile_s": 58.04,
+          "cuda_graph_s_rounded": 10.0,
+          "cuda_graph_gib": 1.21
+        }
+      },
+      "max_rank_backbone_compile_s": 59.81
+    }
+  },
+  "infergen_export_codegen_wall_s": null,
+  "device_memory_peak_bytes": null,
+  "host_memory_peak_bytes": null,
+  "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+}

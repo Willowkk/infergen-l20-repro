@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Added six Figure 6 startup audits from hash-bound successful Workers. Native → generated backbone compilation (maximum rank): Qwen3-8B GovReport 19.48→47.64 s; TP=4 GovReport 22.91→59.81 s and ShareGPT 23.54→60.54 s; Gemma3n HumanEval 102.75→95.64 s and ShareGPT 101.85→91.72 s; Zamba2 ShareGPT 10.39→32.17 s. These are not controlled cold compile measurements, InferGen-only emission, or memory peaks. The checked Qwen3.5 GovReport log lacked a complete set of startup markers and was not admitted.
+
 - Both Figure 10 observed-concurrency budgets and the Qwen3-8B Figure 9 phase run have accepted platform receipts; the diagnostics remain separate from throughput. Ouro verified its official snapshot inside an active L20 job and has real in-flight recompute observations, but no clean four-arm result yet.
 
 - Figure 6 reaches 16/18 on the target stack. Gemma3n ShareGPT native→generated measured 3682.88→3643.99 tok/s (0.98944×), first token 254/256, full sequence 50/256, mean common-prefix proportion 38.37%; clean same-Pod result and exactly 30 audited excluded keys. Only Gemma3n GovReport and Qwen3.5 ShareGPT remain. The HTML now generates a throughput plot directly from accepted pairs and shows missing rows as unmeasured. [Pair](results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-pair.json).

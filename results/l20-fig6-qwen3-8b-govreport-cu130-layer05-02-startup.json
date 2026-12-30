@@ -1,0 +1,42 @@
+{
+  "source": "derived_from_independent_terminal_stdout",
+  "environment": "target",
+  "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-8B",
+  "workload": "govreport",
+  "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+  "private_stdout_sha256": "64c1c3a6d21cdbd028eba89fdd62132f93410b7907fbb3d898a140a134ad7681",
+  "arms": {
+    "native_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 15.27,
+          "model_loading_s": 5.098948,
+          "backbone_compile_s": 19.48,
+          "kv_budget_gib_reported": 23.42,
+          "cuda_graph_s_rounded": 4.0,
+          "cuda_graph_gib": 0.33
+        }
+      },
+      "max_rank_backbone_compile_s": 19.48
+    },
+    "infergen_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 15.27,
+          "model_loading_s": 5.593746,
+          "backbone_compile_s": 47.64,
+          "kv_budget_gib_reported": 23.42,
+          "cuda_graph_s_rounded": 4.0,
+          "cuda_graph_gib": 0.33
+        }
+      },
+      "max_rank_backbone_compile_s": 47.64
+    }
+  },
+  "infergen_export_codegen_wall_s": null,
+  "device_memory_peak_bytes": null,
+  "host_memory_peak_bytes": null,
+  "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+}

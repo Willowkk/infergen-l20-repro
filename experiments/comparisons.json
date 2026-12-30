@@ -2306,7 +2306,8 @@
           "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json",
           "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json",
           "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-pair.json",
-          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json"
+          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json",
+          "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -2442,7 +2443,50 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -1.02,
-              "ratio_delta_vs_author_pct": -0.02
+              "ratio_delta_vs_author_pct": -0.02,
+              "startup_observation": {
+                "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json",
+                "source": "derived_from_independent_terminal_stdout",
+                "environment": "target",
+                "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "model": "Qwen3-8B",
+                "workload": "govreport",
+                "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+                "private_stdout_sha256": "64c1c3a6d21cdbd028eba89fdd62132f93410b7907fbb3d898a140a134ad7681",
+                "arms": {
+                  "native_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 15.27,
+                        "model_loading_s": 5.098948,
+                        "backbone_compile_s": 19.48,
+                        "kv_budget_gib_reported": 23.42,
+                        "cuda_graph_s_rounded": 4.0,
+                        "cuda_graph_gib": 0.33
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 19.48
+                  },
+                  "infergen_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 15.27,
+                        "model_loading_s": 5.593746,
+                        "backbone_compile_s": 47.64,
+                        "kv_budget_gib_reported": 23.42,
+                        "cuda_graph_s_rounded": 4.0,
+                        "cuda_graph_gib": 0.33
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 47.64
+                  }
+                },
+                "infergen_export_codegen_wall_s": null,
+                "device_memory_peak_bytes": null,
+                "host_memory_peak_bytes": null,
+                "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -2530,7 +2574,8 @@
           "results/l20-tp4-smoke-03.json",
           "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
           "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-pair.json",
-          "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-divergence.json"
+          "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-divergence.json",
+          "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-startup.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -2706,7 +2751,92 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -4.64,
-              "ratio_delta_vs_author_pct": 0.09
+              "ratio_delta_vs_author_pct": 0.09,
+              "startup_observation": {
+                "evidence": "results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-startup.json",
+                "source": "derived_from_independent_terminal_stdout",
+                "environment": "target",
+                "run_id": "l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "model": "Qwen3-30B-A3B",
+                "workload": "sharegpt",
+                "accepted_pair_sha256": "ec81e9cc79c561b98917952a9e28341efadb1be4a742b8ad312ccf3eaf9b8064",
+                "private_stdout_sha256": "609520594d65c8e65f0dc864d27cecefaf61179176e9fd405d655b41caa70aa9",
+                "arms": {
+                  "native_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.160359,
+                        "backbone_compile_s": 23.34,
+                        "kv_budget_gib_reported": 24.91,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "1": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 8.682235,
+                        "backbone_compile_s": 23.54,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "2": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 8.797464,
+                        "backbone_compile_s": 23.45,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "3": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 8.705975,
+                        "backbone_compile_s": 23.37,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 23.54
+                  },
+                  "infergen_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.337489,
+                        "backbone_compile_s": 60.54,
+                        "kv_budget_gib_reported": 24.91,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "1": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.549078,
+                        "backbone_compile_s": 60.54,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "2": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.661254,
+                        "backbone_compile_s": 60.22,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "3": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.493901,
+                        "backbone_compile_s": 60.12,
+                        "cuda_graph_s_rounded": 11.0,
+                        "cuda_graph_gib": 1.21
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 60.54
+                  }
+                },
+                "infergen_export_codegen_wall_s": null,
+                "device_memory_peak_bytes": null,
+                "host_memory_peak_bytes": null,
+                "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -3264,7 +3394,8 @@
           "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json",
           "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json",
           "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair.json",
-          "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json"
+          "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json",
+          "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -3440,7 +3571,92 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -1.24,
-              "ratio_delta_vs_author_pct": -1.17
+              "ratio_delta_vs_author_pct": -1.17,
+              "startup_observation": {
+                "evidence": "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json",
+                "source": "derived_from_independent_terminal_stdout",
+                "environment": "target",
+                "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "model": "Qwen3-30B-A3B",
+                "workload": "govreport",
+                "accepted_pair_sha256": "6053562ce4c009dcfb3b14b711bfb0fb3c6db7b8acc858f3d234c68cafbf0122",
+                "private_stdout_sha256": "036b7f8130c1bd8fc11fea9fe7a4bcd81b7c360640ad872d8ae3da3339a577a9",
+                "arms": {
+                  "native_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 8.812502,
+                        "backbone_compile_s": 21.64,
+                        "kv_budget_gib_reported": 24.91,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "1": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 8.11171,
+                        "backbone_compile_s": 21.85,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "2": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 8.721723,
+                        "backbone_compile_s": 21.89,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "3": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 8.873963,
+                        "backbone_compile_s": 22.91,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 22.91
+                  },
+                  "infergen_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.636233,
+                        "backbone_compile_s": 59.52,
+                        "kv_budget_gib_reported": 24.91,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "1": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.503421,
+                        "backbone_compile_s": 59.81,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "2": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.554669,
+                        "backbone_compile_s": 57.81,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      },
+                      "3": {
+                        "model_loading_gib": 14.25,
+                        "model_loading_s": 9.569493,
+                        "backbone_compile_s": 58.04,
+                        "cuda_graph_s_rounded": 10.0,
+                        "cuda_graph_gib": 1.21
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 59.81
+                  }
+                },
+                "infergen_export_codegen_wall_s": null,
+                "device_memory_peak_bytes": null,
+                "host_memory_peak_bytes": null,
+                "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -3949,7 +4165,8 @@
           "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json",
           "results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json",
           "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-pair.json",
-          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-divergence.json"
+          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-divergence.json",
+          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-startup.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -4085,7 +4302,50 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -4.73,
-              "ratio_delta_vs_author_pct": -0.65
+              "ratio_delta_vs_author_pct": -0.65,
+              "startup_observation": {
+                "evidence": "results/l20-fig6-zamba2-sharegpt-cu130-layer05-03-startup.json",
+                "source": "derived_from_independent_terminal_stdout",
+                "environment": "target",
+                "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-03",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "model": "Zamba2-2.7B",
+                "workload": "sharegpt",
+                "accepted_pair_sha256": "e6eb295570b088e920b08ec0f3b19bcde391018c70b5888d62dc4de18be5693e",
+                "private_stdout_sha256": "191a54b44baf50747ebefdcf51fc93c938c361bbc4e0624a7af789700e4ad190",
+                "arms": {
+                  "native_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 5.07,
+                        "model_loading_s": 3.48491,
+                        "backbone_compile_s": 10.39,
+                        "kv_budget_gib_reported": 34.09,
+                        "cuda_graph_s_rounded": 8.0,
+                        "cuda_graph_gib": 0.43
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 10.39
+                  },
+                  "infergen_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 5.07,
+                        "model_loading_s": 3.600414,
+                        "backbone_compile_s": 32.17,
+                        "kv_budget_gib_reported": 34.01,
+                        "cuda_graph_s_rounded": 8.0,
+                        "cuda_graph_gib": 0.46
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 32.17
+                  }
+                },
+                "infergen_export_codegen_wall_s": null,
+                "device_memory_peak_bytes": null,
+                "host_memory_peak_bytes": null,
+                "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -5655,7 +5915,8 @@
           "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json",
           "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json",
           "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-pair.json",
-          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-divergence.json"
+          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-divergence.json",
+          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-startup.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -5793,7 +6054,50 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -3.94,
-              "ratio_delta_vs_author_pct": -2.42
+              "ratio_delta_vs_author_pct": -2.42,
+              "startup_observation": {
+                "evidence": "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-startup.json",
+                "source": "derived_from_independent_terminal_stdout",
+                "environment": "target",
+                "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-03",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "model": "Gemma3n-E2B",
+                "workload": "sharegpt",
+                "accepted_pair_sha256": "f9da093526a7def9465af394eae0429b9bffa717615ab94aa86521a3a20b4d60",
+                "private_stdout_sha256": "3aaa7d21468ff8e4bbbbd0266ca14c798302f21ba73aad25f1776a153dd0f61c",
+                "arms": {
+                  "native_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 10.25,
+                        "model_loading_s": 6.73882,
+                        "backbone_compile_s": 101.85,
+                        "kv_budget_gib_reported": 23.79,
+                        "cuda_graph_s_rounded": 5.0,
+                        "cuda_graph_gib": 0.58
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 101.85
+                  },
+                  "infergen_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 8.29,
+                        "model_loading_s": 4.49467,
+                        "backbone_compile_s": 91.72,
+                        "kv_budget_gib_reported": 27.68,
+                        "cuda_graph_s_rounded": 4.0,
+                        "cuda_graph_gib": 0.6
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 91.72
+                  }
+                },
+                "infergen_export_codegen_wall_s": null,
+                "device_memory_peak_bytes": null,
+                "host_memory_peak_bytes": null,
+                "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -5828,7 +6132,8 @@
           "results/l20-gemma3n-humaneval-01-cu130-interruption.json",
           "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json",
           "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json",
-          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json"
+          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json",
+          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-startup.json"
         ],
         "values": {
           "target_stack_pairs": [
@@ -5966,7 +6271,50 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 0.03,
-              "ratio_delta_vs_author_pct": -1.23
+              "ratio_delta_vs_author_pct": -1.23,
+              "startup_observation": {
+                "evidence": "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-startup.json",
+                "source": "derived_from_independent_terminal_stdout",
+                "environment": "target",
+                "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-03",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "model": "Gemma3n-E2B",
+                "workload": "humaneval",
+                "accepted_pair_sha256": "09cecbf2e9e4846fd9a213a2dee869c9abd290d0463dd33d63eaf04a6ab29c00",
+                "private_stdout_sha256": "9452f5f4d33fce92aa14adbd09a9e353c6915e994a23fb376e19ef81ac519f41",
+                "arms": {
+                  "native_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 10.25,
+                        "model_loading_s": 7.08684,
+                        "backbone_compile_s": 102.75,
+                        "kv_budget_gib_reported": 23.79,
+                        "cuda_graph_s_rounded": 5.0,
+                        "cuda_graph_gib": 0.58
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 102.75
+                  },
+                  "infergen_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 8.29,
+                        "model_loading_s": 4.703934,
+                        "backbone_compile_s": 95.64,
+                        "kv_budget_gib_reported": 27.68,
+                        "cuda_graph_s_rounded": 4.0,
+                        "cuda_graph_gib": 0.6
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 95.64
+                  }
+                },
+                "infergen_export_codegen_wall_s": null,
+                "device_memory_peak_bytes": null,
+                "host_memory_peak_bytes": null,
+                "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              }
             }
           ],
           "compatibility_stack_pairs": [],
@@ -11616,7 +11964,50 @@
                 "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": -1.02,
-              "ratio_delta_vs_author_pct": -0.02
+              "ratio_delta_vs_author_pct": -0.02,
+              "startup_observation": {
+                "evidence": "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-startup.json",
+                "source": "derived_from_independent_terminal_stdout",
+                "environment": "target",
+                "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
+                "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+                "model": "Qwen3-8B",
+                "workload": "govreport",
+                "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+                "private_stdout_sha256": "64c1c3a6d21cdbd028eba89fdd62132f93410b7907fbb3d898a140a134ad7681",
+                "arms": {
+                  "native_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 15.27,
+                        "model_loading_s": 5.098948,
+                        "backbone_compile_s": 19.48,
+                        "kv_budget_gib_reported": 23.42,
+                        "cuda_graph_s_rounded": 4.0,
+                        "cuda_graph_gib": 0.33
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 19.48
+                  },
+                  "infergen_vllm": {
+                    "ranks": {
+                      "0": {
+                        "model_loading_gib": 15.27,
+                        "model_loading_s": 5.593746,
+                        "backbone_compile_s": 47.64,
+                        "kv_budget_gib_reported": 23.42,
+                        "cuda_graph_s_rounded": 4.0,
+                        "cuda_graph_gib": 0.33
+                      }
+                    },
+                    "max_rank_backbone_compile_s": 47.64
+                  }
+                },
+                "infergen_export_codegen_wall_s": null,
+                "device_memory_peak_bytes": null,
+                "host_memory_peak_bytes": null,
+                "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+              }
             }
           ],
           "compatibility_stack_pairs": []
