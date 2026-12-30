@@ -21,7 +21,10 @@ BENCH = 'db8672573a28bc7218a22150ae84e36bc5c8e388359328b028cc6e334c4c2ddd'
 MODELS = {
     'LFM2-2.6B': ('LiquidAI/LFM2-2.6B','36ed799f7024ef169ba92ffe184821835e15cc66',266,1,10277089280,'lfm2'),
     'Zamba2-2.7B': ('Zyphra/Zamba2-2.7B','31afeeac4c66b4851a54290ba57c995a68c87861',531,121,10648858240,'zamba2'),
+    'Ouro-2.6B': ('ByteDance/Ouro-2.6B','1ed04250da1a9936042725d302e81c8fa2ab5abd',533,0,10671898628,'ouro'),
 }
+OURO_SOURCE = {'configuration_ouro.py':'950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb',
+               'modeling_ouro.py':'c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413'}
 CHUNK = 8 * 2**20
 RESERVE_KIB = 1536 * 1024
 
@@ -41,18 +44,30 @@ def worker(a):
         raise ValueError('unexpected runtime versions')
 
     _, _, tensor_count, tie_count, expected_bytes, family = MODELS[a.model]
+    ouro = family=='ouro'
+    if ouro:
+        if any(sha(a.snapshot/name)!=digest for name,digest in OURO_SOURCE.items()):
+            raise ValueError('Ouro source must match the pinned public checkpoint')
+        from bench_fig7_ouro import _install_transformers5_ouro_shims
+        compat_ccm=_install_transformers5_ouro_shims()
 
     def load(model_key, ckpt, trust_remote_code):
-        if model_key != a.model or ckpt != str(a.snapshot) or trust_remote_code:
+        if model_key != a.model or ckpt != str(a.snapshot) or bool(trust_remote_code)!=ouro:
             raise ValueError('loader is restricted to the pinned local model')
-        conf = transformers.AutoConfig.from_pretrained(ckpt, local_files_only=True)
+        conf = transformers.AutoConfig.from_pretrained(ckpt, local_files_only=True,trust_remote_code=ouro)
         if conf.model_type != family:
             raise ValueError('unexpected model family')
+        if ouro and not hasattr(conf,'pad_token_id'):
+            conf.pad_token_id=None
+        if ouro and (conf.num_hidden_layers,conf.total_ut_steps)!=(48,4):
+            raise ValueError('unexpected Ouro topology')
         with torch.device('meta'):
-            model = transformers.AutoModelForCausalLM.from_config(conf, attn_implementation='eager', dtype=torch.float32)
+            model = transformers.AutoModelForCausalLM.from_config(conf, attn_implementation='eager', dtype=torch.float32,trust_remote_code=ouro)
+        if ouro:
+            sys.modules[type(model).__module__].create_causal_mask=compat_ccm
         keys = dict(model.named_parameters(remove_duplicate=False))
         ties = model.all_tied_weights_keys
-        if len(ties)!=tie_count or ties.get('lm_head.weight')!='model.embed_tokens.weight' or any(
+        if len(ties)!=tie_count or (not ouro and ties.get('lm_head.weight')!='model.embed_tokens.weight') or any(
                 ref not in keys or keys.get(alias) is not keys[ref] for alias,ref in ties.items()):
             raise ValueError('unexpected model weight-sharing topology')
         file_weights=os.environ.get('INFERGEN_TABLE5_FP32_MAPPING')
@@ -103,14 +118,23 @@ def worker(a):
             raise ValueError('declared parameter sharing was not restored')
         if family=='lfm2':
             model.model.rotary_emb = Lfm2RotaryEmbedding(conf)
+        elif ouro:
+            buf=list(model.named_buffers())
+            if len(buf)!=1 or (buf[0][0],tuple(buf[0][1].shape),buf[0][1].device.type)!=('model.rotary_emb.inv_freq',(64,),'meta'):
+                raise ValueError('unexpected Ouro RoPE buffers')
+            model.model.rotary_emb=type(model.model.rotary_emb)(config=conf)
+            if not torch.isfinite(model.model.rotary_emb.inv_freq).all():
+                raise ValueError('invalid reconstructed Ouro RoPE')
         elif list(model.named_buffers()):
             raise ValueError('unexpected buffers in pinned Zamba2 model')
         if any(p.device.type!='cpu' or p.dtype!=torch.float32 for p in model.parameters()) or any(b.device.type!='cpu' for b in model.buffers()):
             raise ValueError('model contains non-CPU state or non-FP32 parameters')
         data = {'tensors':len(seen),'source_bf16_payload_bytes':bytes_read,
               'source_payload_sha256':digest.hexdigest(),'unique_fp32_parameter_bytes':backing,
-              'tied_embedding':True,'declared_tied_parameters_verified':len(ties),
-              'rotary_initialized_with_official_constructor':family=='lfm2'}
+              'tied_embedding':not ouro,'declared_tied_parameters_verified':len(ties),
+              'rotary_initialized_with_official_constructor':family in ('lfm2','ouro')}
+        if ouro:
+            data.update(ouro_author_transformers5_shims=True,model_layers=48,model_loops=4)
         if mapped is not None:
             with backing_file.open('rb') as f:
                 os.fsync(f.fileno())
@@ -119,7 +143,7 @@ def worker(a):
         return model.eval(), int(conf.vocab_size), False
 
     bench._load_model = load
-    bench._run_one(argparse.Namespace(model=a.model, ckpt=str(a.snapshot), trust_remote_code=False,
+    bench._run_one(argparse.Namespace(model=a.model, ckpt=str(a.snapshot), trust_remote_code=ouro,
                    threads=8, target=a.worker[0], run_idx=int(a.worker[1])-1, max_length=16384))
 
 
@@ -138,7 +162,8 @@ def trial(a, target, number):
     peak, stop, triggering_sample = 0, None, None
     with tempfile.TemporaryDirectory(prefix='lfm2-table5-stream-', dir=a.output.resolve().parent if a.file_backed else None) as cache:
         env = dict(os.environ, CUDA_VISIBLE_DEVICES='', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
-                   OMP_NUM_THREADS='8', MKL_NUM_THREADS='8', TORCHINDUCTOR_CACHE_DIR=cache+'/inductor', TRITON_CACHE_DIR=cache+'/triton')
+                      HF_MODULES_CACHE=cache+'/hf-modules', TMPDIR=cache,
+                      OMP_NUM_THREADS='8', MKL_NUM_THREADS='8', TORCHINDUCTOR_CACHE_DIR=cache+'/inductor', TRITON_CACHE_DIR=cache+'/triton')
         flags=[]
         if a.file_backed:
             if shutil.disk_usage(cache).free < 14*2**30:
