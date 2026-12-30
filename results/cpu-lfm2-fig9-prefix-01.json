@@ -1,0 +1,72 @@
+{
+  "source": "independent_cpu_tokenizer_trace",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "transformers": "5.22.2",
+  "tokenizer_sha256": "89f0c8a6a1a96dd707d2efd06d815aa86123aaaad8328dda13188fcad6e25592",
+  "workload_sha256": {
+    "sharegpt.json": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+    "govreport.json": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70"
+  },
+  "page_tokens": 16,
+  "scope": "Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.",
+  "workloads": {
+    "sharegpt_3turn": {
+      "requests": 96,
+      "input_tokens": 28851,
+      "exact_prior_matches": 0,
+      "lexical_nonempty_prefix_matches": 95,
+      "block_eligible_prior_matches": 57,
+      "block_eligible_tokens": 14704,
+      "observed_gpu_hits_by_round": [
+        21,
+        21,
+        21
+      ],
+      "observed_gpu_cached_tokens_by_round": [
+        5344,
+        5344,
+        5344
+      ]
+    },
+    "overlap_50": {
+      "requests": 64,
+      "input_tokens": 131072,
+      "exact_prior_matches": 0,
+      "lexical_nonempty_prefix_matches": 60,
+      "block_eligible_prior_matches": 60,
+      "block_eligible_tokens": 61440,
+      "observed_gpu_hits_by_round": [
+        60,
+        60,
+        60
+      ],
+      "observed_gpu_cached_tokens_by_round": [
+        61440,
+        61440,
+        61440
+      ]
+    },
+    "overlap_75": {
+      "requests": 64,
+      "input_tokens": 131072,
+      "exact_prior_matches": 0,
+      "lexical_nonempty_prefix_matches": 60,
+      "block_eligible_prior_matches": 60,
+      "block_eligible_tokens": 92160,
+      "observed_gpu_hits_by_round": [
+        60,
+        60,
+        60
+      ],
+      "observed_gpu_cached_tokens_by_round": [
+        92160,
+        92160,
+        92160
+      ]
+    }
+  },
+  "run_id": "cpu-lfm2-fig9-prefix-01",
+  "analysis_script_sha256": "6350f73f2ad4f8bfc7c2cad10fd142da4238dfa7545d83d7f12ac0311babd483",
+  "gpu_reference_evidence": "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
+}

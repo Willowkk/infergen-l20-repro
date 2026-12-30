@@ -1280,7 +1280,8 @@
       "status": "Partial",
       "evidence": [
         "results/l20-lfm2-fig9-legacy-01.json",
-        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
+        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
+        "results/cpu-lfm2-fig9-prefix-01.json"
       ],
       "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured.",
       "active_compatibility_attempt": {
@@ -1308,7 +1309,8 @@
       "status": "Partial",
       "evidence": [
         "results/l20-lfm2-fig9-legacy-01.json",
-        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
+        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
+        "results/cpu-lfm2-fig9-prefix-01.json"
       ],
       "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured.",
       "active_compatibility_attempt": {
@@ -1336,7 +1338,8 @@
       "status": "Partial",
       "evidence": [
         "results/l20-lfm2-fig9-legacy-01.json",
-        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
+        "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
+        "results/cpu-lfm2-fig9-prefix-01.json"
       ],
       "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured.",
       "active_compatibility_attempt": {

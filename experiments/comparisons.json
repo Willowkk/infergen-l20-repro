@@ -4728,7 +4728,8 @@
       "independent": {
         "evidence": [
           "results/l20-lfm2-fig9-legacy-01.json",
-          "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
+          "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
+          "results/cpu-lfm2-fig9-prefix-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -4985,7 +4986,27 @@
                 21
               ]
             }
-          ]
+          ],
+          "cpu_input_analysis": {
+            "evidence": "results/cpu-lfm2-fig9-prefix-01.json",
+            "scope": "Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.",
+            "requests": 96,
+            "input_tokens": 28851,
+            "exact_prior_matches": 0,
+            "lexical_nonempty_prefix_matches": 95,
+            "block_eligible_prior_matches": 57,
+            "block_eligible_tokens": 14704,
+            "observed_gpu_hits_by_round": [
+              21,
+              21,
+              21
+            ],
+            "observed_gpu_cached_tokens_by_round": [
+              5344,
+              5344,
+              5344
+            ]
+          }
         }
       },
       "interpretation": "The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured."
@@ -5029,7 +5050,8 @@
       "independent": {
         "evidence": [
           "results/l20-lfm2-fig9-legacy-01.json",
-          "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
+          "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
+          "results/cpu-lfm2-fig9-prefix-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5286,7 +5308,27 @@
                 60
               ]
             }
-          ]
+          ],
+          "cpu_input_analysis": {
+            "evidence": "results/cpu-lfm2-fig9-prefix-01.json",
+            "scope": "Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.",
+            "requests": 64,
+            "input_tokens": 131072,
+            "exact_prior_matches": 0,
+            "lexical_nonempty_prefix_matches": 60,
+            "block_eligible_prior_matches": 60,
+            "block_eligible_tokens": 61440,
+            "observed_gpu_hits_by_round": [
+              60,
+              60,
+              60
+            ],
+            "observed_gpu_cached_tokens_by_round": [
+              61440,
+              61440,
+              61440
+            ]
+          }
         }
       },
       "interpretation": "The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured."
@@ -5330,7 +5372,8 @@
       "independent": {
         "evidence": [
           "results/l20-lfm2-fig9-legacy-01.json",
-          "results/l20-lfm2-fig9-8gib-compat-02-repeated.json"
+          "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
+          "results/cpu-lfm2-fig9-prefix-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5587,7 +5630,27 @@
                 60
               ]
             }
-          ]
+          ],
+          "cpu_input_analysis": {
+            "evidence": "results/cpu-lfm2-fig9-prefix-01.json",
+            "scope": "Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.",
+            "requests": 64,
+            "input_tokens": 131072,
+            "exact_prior_matches": 0,
+            "lexical_nonempty_prefix_matches": 60,
+            "block_eligible_prior_matches": 60,
+            "block_eligible_tokens": 92160,
+            "observed_gpu_hits_by_round": [
+              60,
+              60,
+              60
+            ],
+            "observed_gpu_cached_tokens_by_round": [
+              92160,
+              92160,
+              92160
+            ]
+          }
         }
       },
       "interpretation": "The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured."
