@@ -1162,6 +1162,10 @@
               },
               "paired_ratio": 4.236007420478712,
               "upstream_early_stop_disabled": true,
+              "arm_order": [
+                "recompute_torch_compile",
+                "infergen_incremental_native"
+              ],
               "delta_vs_paper_pct": {
                 "recompute": 83.93,
                 "incremental": 104.64
@@ -1337,6 +1341,10 @@
               },
               "paired_ratio": 4.202486678507993,
               "upstream_early_stop_disabled": false,
+              "arm_order": [
+                "recompute_torch_compile",
+                "infergen_incremental_native"
+              ],
               "delta_vs_paper_pct": {
                 "recompute": 81.01,
                 "incremental": 87.67
@@ -1372,6 +1380,10 @@
               },
               "paired_ratio": 4.1933249370277075,
               "upstream_early_stop_disabled": false,
+              "arm_order": [
+                "recompute_torch_compile",
+                "infergen_incremental_native"
+              ],
               "delta_vs_paper_pct": {
                 "recompute": 81.94,
                 "incremental": 89.05
@@ -1458,6 +1470,10 @@
               },
               "paired_ratio": 13.446053246146661,
               "upstream_early_stop_disabled": false,
+              "arm_order": [
+                "recompute_torch_compile",
+                "infergen_incremental_native"
+              ],
               "delta_vs_paper_pct": {
                 "recompute": 84.24,
                 "incremental": 90.31
@@ -1493,6 +1509,10 @@
               },
               "paired_ratio": 13.360069645966338,
               "upstream_early_stop_disabled": false,
+              "arm_order": [
+                "recompute_torch_compile",
+                "infergen_incremental_native"
+              ],
               "delta_vs_paper_pct": {
                 "recompute": 84.16,
                 "incremental": 91.44
@@ -1580,6 +1600,10 @@
               },
               "paired_ratio": 43.32051612903226,
               "upstream_early_stop_disabled": true,
+              "arm_order": [
+                "recompute_torch_compile",
+                "infergen_incremental_native"
+              ],
               "delta_vs_paper_pct": {
                 "recompute": 83.26,
                 "incremental": 90.57

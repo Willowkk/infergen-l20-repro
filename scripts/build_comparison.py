@@ -187,6 +187,7 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             bucket='target_stack_pairs' if target else 'compatibility_stack_pairs'
             pairs[bucket].append({'evidence':rel,'run_id':x.get('run_id'),'recompute':rec,'incremental':inc,'paired_ratio':x['paired_ratio'],
                           'upstream_early_stop_disabled':x.get('upstream_early_stop_disabled',False),
+                          'arm_order':x.get('arm_order',['recompute_torch_compile','infergen_incremental_native']),
                           'delta_vs_paper_pct':{k:round(100*(v['median_latency_s']/p[k+'_s']-1),2) for k,v in [('recompute',rec),('incremental',inc)]},
                           'delta_vs_author_pct':{k:round(100*(v['median_latency_s']/a[k]['median_latency_s']-1),2) if a[k] else None
                                                  for k,v in [('recompute',rec),('incremental',inc)]}})

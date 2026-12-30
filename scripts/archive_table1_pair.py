@@ -55,8 +55,15 @@ def extract(raw, run_id, pod_exit, model, length, project_sha, runner_sha):
           'peak_allocator_allocated_bytes','peak_allocator_reserved_bytes')
     disabled = x.get('upstream_early_stop_disabled',False)
     require(type(disabled) is bool, 'invalid early-stop disclosure')
+    order = x.get('arm_order',list(ARMS))
+    require(order in (list(ARMS),list(reversed(ARMS))), 'invalid arm order')
+    if 'arm_order' in x:
+        markers = [s for s in lines if s.startswith(('[recompute]','[infergen-inc]'))]
+        arm_tags = dict(zip(ARMS, ('[recompute]','[infergen-inc]')))
+        require(len(markers)==6 and all(s.startswith(arm_tags[arm]) for s,arm in zip(markers,[order[0]]*3+[order[1]]*3)),
+                'timed log order differs from receipt')
     return dict({k:x[k] for k in keep}, run_id=run_id,pod_exit_code=0,project_sha=project_sha,runner_sha256=runner_sha,
-                reference_result=data,paired_ratio=ratio,upstream_early_stop_disabled=disabled,
+                reference_result=data,paired_ratio=ratio,upstream_early_stop_disabled=disabled,arm_order=order,
                 driver_user_mode_compatibility={'driver_api':driver[0]['driver_api'],'host_driver_changed':False},
                 private_stdout_sha256=hashlib.sha256(raw).hexdigest(),token_equivalence_measured=False,
                 memory_scope='Maximum PyTorch allocator use over both arms; not per-arm or NVML peak.')

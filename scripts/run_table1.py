@@ -20,6 +20,19 @@ def digest(path):
     return h.hexdigest()
 
 
+def reverse_table1_arms(source):
+    """Move whole pinned blocks; leave every warm-up and timed statement unchanged."""
+    a = '    recompute_res = {}\n'
+    b = '    # 2. InferGen incremental (native single-sequence program on CUDA BF16)\n'
+    c = '    return {\n        "recompute_torch_compile": recompute_res,\n'
+    if any(source.count(x) != 1 for x in (a, b, c)):
+        raise ValueError('unexpected pinned Table 1 arm boundaries')
+    j, k, end = (source.index(x) for x in (a, b, c))
+    if not j < k < end:
+        raise ValueError('unexpected original Table 1 arm order')
+    return source[:j] + a + source[k:end] + source[j + len(a):k] + source[end:]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--upstream', required=True, type=Path)
@@ -31,6 +44,7 @@ def main():
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--length', type=int, choices=[512, 2048, 8192], required=True)
     p.add_argument('--require-three-rounds', action='store_true', help='Disable only the upstream 200-second early break; fail if either arm has fewer than three rounds')
+    p.add_argument('--incremental-first', action='store_true', help='Run both original arms in reverse order to retain the short arm if the worker is interrupted')
     p.add_argument('--compatibility-python311', action='store_true', help='Enable the process-local Python 3.11 dataclass shim')
     a = p.parse_args()
     if a.compatibility_python311:
@@ -72,16 +86,20 @@ def main():
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
     sys.path[:0] = [str(upstream), str(upstream / 'paper-repro/scripts')]
-    if a.require_three_rounds:
+    if a.require_three_rounds or a.incremental_first:
         import types
         script = upstream / 'paper-repro/scripts/bench_table1_fig8.py'
         source = script.read_text()
-        early_break = '                    if wall > 200.0 and r == 0:\n                        break\n'
-        if source.count(early_break) != 1:
-            raise ValueError('unexpected upstream recompute guard')
-        module = types.ModuleType('infergen_table1_three_rounds')
+        if a.require_three_rounds:
+            early_break = '                    if wall > 200.0 and r == 0:\n                        break\n'
+            if source.count(early_break) != 1:
+                raise ValueError('unexpected upstream recompute guard')
+            source = source.replace(early_break, '')
+        if a.incremental_first:
+            source = reverse_table1_arms(source)
+        module = types.ModuleType('infergen_table1_pinned')
         module.__file__ = str(script)
-        exec(compile(source.replace(early_break, ''), str(script), 'exec'), module.__dict__)
+        exec(compile(source, str(script), 'exec'), module.__dict__)
         bench_table1_and_fig8ab = module.bench_table1_and_fig8ab
     else:
         from bench_table1_fig8 import bench_table1_and_fig8ab
@@ -111,6 +129,7 @@ def main():
                    inputs={'requests':8,'prompt_tokens':a.length,'output_tokens':128,'batch':1,'dtype':'BF16'},
                    rounds=counts, paired_ratio=med[0]/med[1] if min(counts.values())==3 else None,
                    upstream_early_stop_disabled=a.require_three_rounds,
+                   arm_order=list(reversed(arms)) if a.incremental_first else list(arms),
                    checkpoint_manifest_sha256=digest(a.snapshot_manifest), reference_result=measured,
                    upstream_native_allows_unverified_numerics=True,
                    recompute_attention='sdpa', synthesis_input_attention='eager',
