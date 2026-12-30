@@ -71,6 +71,10 @@ def matrix(registry, index, project):
     t=c['target']; comparable=t['excluding_author_path_asymmetry_denominator']
     if comparable and comparable < t['geomean_denominator']:
         output.append(f'<p>去掉作者多模态／文本不对称路径后，目标栈几何平均 {t["excluding_author_path_asymmetry_geomean"]:.4f}×（分母 {comparable}）。</p>')
+    agreement=t.get('first_round_agreement')
+    if agreement and agreement['requests']:
+        r=agreement
+        output.append(f'<p>目标栈首轮共 {r["requests"]} 个请求：首 token 一致 {r["first_matches"]}/{r["requests"]}，完整序列一致 {r["exact_matches"]}/{r["requests"]}（{100*r["exact_match_fraction"]:.2f}%）。按请求加权，非准确率，也不代表三轮输出一致。</p>')
     output.append(figure6_plot(index))
     for stage in dict.fromkeys(row['stage'] for row in rows):
         output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])

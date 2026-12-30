@@ -10,6 +10,25 @@
       "geomean_ratio": 1.0093046879844063,
       "excluding_author_path_asymmetry_denominator": 15,
       "excluding_author_path_asymmetry_geomean": 0.9955193378879409,
+      "first_round_agreement": {
+        "accepted_points": 17,
+        "requests": 2648,
+        "first_matches": 2618,
+        "exact_matches": 956,
+        "first_match_fraction": 0.9886706948640483,
+        "exact_match_fraction": 0.3610271903323263,
+        "request_weighted_mean_prefix": 0.5182277809667674
+      },
+      "first_round_agreement_excluding_author_path_asymmetry": {
+        "accepted_points": 15,
+        "requests": 2420,
+        "first_matches": 2390,
+        "exact_matches": 825,
+        "first_match_fraction": 0.987603305785124,
+        "exact_match_fraction": 0.3409090909090909,
+        "request_weighted_mean_prefix": 0.502162320661157
+      },
+      "agreement_scope": "Request-weighted first-round comparison of one validated pair per point; not independent repeats, correctness accuracy or cross-stack aggregation.",
       "point_ids": [
         "fig6-gemma3n-e2b-govreport",
         "fig6-gemma3n-e2b-humaneval",
@@ -36,6 +55,25 @@
       "geomean_ratio": 1.000407966766362,
       "excluding_author_path_asymmetry_denominator": 5,
       "excluding_author_path_asymmetry_geomean": 1.000407966766362,
+      "first_round_agreement": {
+        "accepted_points": 5,
+        "requests": 812,
+        "first_matches": 804,
+        "exact_matches": 232,
+        "first_match_fraction": 0.9901477832512315,
+        "exact_match_fraction": 0.2857142857142857,
+        "request_weighted_mean_prefix": 0.5036854532019704
+      },
+      "first_round_agreement_excluding_author_path_asymmetry": {
+        "accepted_points": 5,
+        "requests": 812,
+        "first_matches": 804,
+        "exact_matches": 232,
+        "first_match_fraction": 0.9901477832512315,
+        "exact_match_fraction": 0.2857142857142857,
+        "request_weighted_mean_prefix": 0.5036854532019704
+      },
+      "agreement_scope": "Request-weighted first-round comparison of one validated pair per point; not independent repeats, correctness accuracy or cross-stack aggregation.",
       "point_ids": [
         "fig6-lfm2-2.6b-govreport",
         "fig6-lfm2-2.6b-humaneval",

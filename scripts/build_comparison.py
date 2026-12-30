@@ -535,6 +535,8 @@ def figure6_coverage(comparisons):
         # does not silently increase the denominator or double-weight a model.
         ratios = {}
         controlled = {}
+        agreement_rows = []
+        symmetric_agreement_rows = []
         for row in comparisons:
             if row['id'] not in ids:
                 continue
@@ -542,14 +544,29 @@ def figure6_coverage(comparisons):
             if paired:
                 last=paired[-1]
                 ratios[row['id']] = last['matched_pair_ratio']
+                match=last['greedy_agreement']; requests, first, exact=(match[k] for k in ('requests','first_token_matches','exact_sequence_matches'))
+                prefix=match['mean_prefix_match_ratio']
+                if not (match['token_round']==1 and all(type(k) is int for k in (requests,first,exact))
+                        and 0<=exact<=first<=requests and requests>0 and 0<=prefix<=1):
+                    raise ValueError(f'Invalid first-round Figure 6 agreement: {row["id"]}')
+                agreement_rows.append((requests,first,exact,prefix))
                 if last['configuration'].get('qwen35_author_path_asymmetry') is not True:
                     controlled[row['id']]=last['matched_pair_ratio']
+                    symmetric_agreement_rows.append((requests,first,exact,prefix))
+        def agreement_stats(rows):
+            req=sum(x[0] for x in rows); first=sum(x[1] for x in rows); exact=sum(x[2] for x in rows)
+            return dict(accepted_points=len(rows),requests=req,first_matches=first,exact_matches=exact,
+                        first_match_fraction=first/req if req else None,exact_match_fraction=exact/req if req else None,
+                        request_weighted_mean_prefix=sum(x[0]*x[3] for x in rows)/req if req else None)
         unions.update(ratios)
         geomean=lambda vals: exp(sum(log(r) for r in vals.values())/len(vals)) if vals else None
         coverage[scope] = {'accepted_points':len(ratios), 'geomean_denominator':len(ratios),
                            'geomean_ratio':geomean(ratios),
                            'excluding_author_path_asymmetry_denominator':len(controlled),
                            'excluding_author_path_asymmetry_geomean':geomean(controlled),
+                           'first_round_agreement':agreement_stats(agreement_rows),
+                           'first_round_agreement_excluding_author_path_asymmetry':agreement_stats(symmetric_agreement_rows),
+                           'agreement_scope':'Request-weighted first-round comparison of one validated pair per point; not independent repeats, correctness accuracy or cross-stack aggregation.',
                            'point_ids':sorted(ratios)}
     return {'registered_points':len(ids), 'distinct_accepted_points':len(unions), **coverage}
 
