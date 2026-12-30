@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Add a Figure 8(c–d) proxy archiver, verified against all 12 timed rows of the existing LFM2 stdout; the comparison builder now preserves target and compatibility receipts independently.
+
 - Record the designated CPU's independent input-tokenization audit for all 18 Figure 6 workloads. Validate the optional archival input gate on ten accepted L20 pairs and on mismatching hashes.
 
 - Queue two additional target Figure 6 points with hash-verified transport, align the Zamba2 registry to the 4096-token protocol, and archive a cross-stack first-round token comparison of three accepted points (no additional benchmark coverage).

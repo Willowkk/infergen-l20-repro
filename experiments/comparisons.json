@@ -6993,25 +6993,30 @@
           "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json"
         ],
         "values": {
-          "compatibility_proxy_only": true,
-          "evidence": "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json",
-          "hf_dynamic_cache": {
-            "median_latency_s": 24.548,
-            "round_latency_s": [
-              24.67,
-              24.31,
-              24.548
-            ]
-          },
-          "infergen_vllm": {
-            "median_latency_s": 22.249,
-            "round_latency_s": [
-              22.284,
-              22.245,
-              22.249
-            ]
-          },
-          "proxy_speedup": 1.1033304867634501
+          "target_cross_framework_proxies": [],
+          "compatibility_cross_framework_proxies": [
+            {
+              "evidence": "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json",
+              "run_id": "l20-lfm2-fig8cd-proxy-compat-01",
+              "hf_dynamic_cache": {
+                "median_latency_s": 24.548,
+                "round_latency_s": [
+                  24.67,
+                  24.31,
+                  24.548
+                ]
+              },
+              "infergen_vllm": {
+                "median_latency_s": 22.249,
+                "round_latency_s": [
+                  22.284,
+                  22.245,
+                  22.249
+                ]
+              },
+              "proxy_speedup": 1.1033304867634501
+            }
+          ]
         }
       },
       "interpretation": "Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion."
@@ -7054,25 +7059,30 @@
           "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json"
         ],
         "values": {
-          "compatibility_proxy_only": true,
-          "evidence": "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json",
-          "hf_dynamic_cache": {
-            "median_latency_s": 3.677,
-            "round_latency_s": [
-              3.674,
-              3.68,
-              3.677
-            ]
-          },
-          "infergen_vllm": {
-            "median_latency_s": 3.04,
-            "round_latency_s": [
-              3.552,
-              3.012,
-              3.04
-            ]
-          },
-          "proxy_speedup": 1.2095394736842104
+          "target_cross_framework_proxies": [],
+          "compatibility_cross_framework_proxies": [
+            {
+              "evidence": "results/l20-lfm2-fig8cd-proxy-compat-01-pair.json",
+              "run_id": "l20-lfm2-fig8cd-proxy-compat-01",
+              "hf_dynamic_cache": {
+                "median_latency_s": 3.677,
+                "round_latency_s": [
+                  3.674,
+                  3.68,
+                  3.677
+                ]
+              },
+              "infergen_vllm": {
+                "median_latency_s": 3.04,
+                "round_latency_s": [
+                  3.552,
+                  3.012,
+                  3.04
+                ]
+              },
+              "proxy_speedup": 1.2095394736842104
+            }
+          ]
         }
       },
       "interpretation": "Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion."

@@ -2,6 +2,7 @@
 """Join the local registry and independent CPU receipts with separately labeled reference data."""
 import argparse
 import json
+import math
 from pathlib import Path
 from math import exp, log
 from statistics import median
@@ -176,13 +177,23 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         y=author(f'table1_fig8/{m}-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')['fig8cd_kernel_ablation']
         a={'off_hf':y['off_hf_dynamic_cache_eager'][k], 'on_vllm':y['on_infergen_vllm_eager'][k],
            'proxy_speedup': y.get('speedup_'+k)};note='Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.'
+        proxies={'target':[], 'compatibility':[]}
         for rel in row['evidence']:
             if '-fig8cd-proxy-' not in rel or not rel.endswith('-pair.json'):
                 continue
             x=json.loads((project/rel).read_text()); z=x['batch'][b]
-            if (x['upstream_sha'],x['model'],x['pod_exit_code'],x['comparison'],x['same_worker']) != (BASE,m,0,'cross_framework_proxy',True):
+            if (x['upstream_sha'],x['model'],x['pod_exit_code'],x['comparison'],x['same_worker']) != (BASE,m,0,'cross_framework_proxy',True) or x['environment'] not in proxies:
                 raise ValueError(f'Invalid Figure 8 proxy: {rel}')
-            n={'compatibility_proxy_only':True,'evidence':rel,**z}
+            for arm in ('hf_dynamic_cache','infergen_vllm'):
+                times=z[arm]['round_latency_s']
+                if len(times)!=3 or any(not math.isfinite(t) or t<=0 for t in times) or median(times)!=z[arm]['median_latency_s']:
+                    raise ValueError(f'Invalid Figure 8 proxy rounds: {rel}')
+            expected=z['hf_dynamic_cache']['median_latency_s']/z['infergen_vllm']['median_latency_s']
+            if not math.isclose(expected,z['proxy_speedup'],rel_tol=1e-8):
+                raise ValueError(f'Invalid Figure 8 proxy ratio: {rel}')
+            proxies[x['environment']].append({'evidence':rel,'run_id':x['run_id'],**z})
+        if any(proxies.values()):
+            n={'target_cross_framework_proxies':proxies['target'], 'compatibility_cross_framework_proxies':proxies['compatibility']}
             note='Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.'
     elif fig=='fig7':
         y=author(f'fig7/{m}.json'); a={k:v.get(w) for k,v in y.get('systems',{}).items() if isinstance(v,dict)}

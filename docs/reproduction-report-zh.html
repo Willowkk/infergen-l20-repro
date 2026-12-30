@@ -5203,25 +5203,30 @@
   },
   &quot;proxy_speedup&quot;: 1.39
 }</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/LFM2-2.6B-fig8d.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
-  &quot;compatibility_proxy_only&quot;: true,
-  &quot;evidence&quot;: &quot;results/l20-lfm2-fig8cd-proxy-compat-01-pair.json&quot;,
-  &quot;hf_dynamic_cache&quot;: {
-    &quot;median_latency_s&quot;: 24.548,
-    &quot;round_latency_s&quot;: [
-      24.67,
-      24.31,
-      24.548
-    ]
-  },
-  &quot;infergen_vllm&quot;: {
-    &quot;median_latency_s&quot;: 22.249,
-    &quot;round_latency_s&quot;: [
-      22.284,
-      22.245,
-      22.249
-    ]
-  },
-  &quot;proxy_speedup&quot;: 1.1033304867634501
+  &quot;target_cross_framework_proxies&quot;: [],
+  &quot;compatibility_cross_framework_proxies&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-lfm2-fig8cd-proxy-compat-01-pair.json&quot;,
+      &quot;run_id&quot;: &quot;l20-lfm2-fig8cd-proxy-compat-01&quot;,
+      &quot;hf_dynamic_cache&quot;: {
+        &quot;median_latency_s&quot;: 24.548,
+        &quot;round_latency_s&quot;: [
+          24.67,
+          24.31,
+          24.548
+        ]
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;median_latency_s&quot;: 22.249,
+        &quot;round_latency_s&quot;: [
+          22.284,
+          22.245,
+          22.249
+        ]
+      },
+      &quot;proxy_speedup&quot;: 1.1033304867634501
+    }
+  ]
 }</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Author cross-framework proxy measured; strict within-engine ablation not measured.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig8cd-proxy-compat-01-pair.json">l20-lfm2-fig8cd-proxy-compat-01-pair</a></td></tr>
 <tr><td>fig8cd-lfm2-2.6b-govreport-b16<br><b>部分完成</b></td><td>ratio：9.17<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;off_hf&quot;: {
@@ -5242,25 +5247,30 @@
   },
   &quot;proxy_speedup&quot;: 1.34
 }</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/LFM2-2.6B-fig8d.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
-  &quot;compatibility_proxy_only&quot;: true,
-  &quot;evidence&quot;: &quot;results/l20-lfm2-fig8cd-proxy-compat-01-pair.json&quot;,
-  &quot;hf_dynamic_cache&quot;: {
-    &quot;median_latency_s&quot;: 3.677,
-    &quot;round_latency_s&quot;: [
-      3.674,
-      3.68,
-      3.677
-    ]
-  },
-  &quot;infergen_vllm&quot;: {
-    &quot;median_latency_s&quot;: 3.04,
-    &quot;round_latency_s&quot;: [
-      3.552,
-      3.012,
-      3.04
-    ]
-  },
-  &quot;proxy_speedup&quot;: 1.2095394736842104
+  &quot;target_cross_framework_proxies&quot;: [],
+  &quot;compatibility_cross_framework_proxies&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-lfm2-fig8cd-proxy-compat-01-pair.json&quot;,
+      &quot;run_id&quot;: &quot;l20-lfm2-fig8cd-proxy-compat-01&quot;,
+      &quot;hf_dynamic_cache&quot;: {
+        &quot;median_latency_s&quot;: 3.677,
+        &quot;round_latency_s&quot;: [
+          3.674,
+          3.68,
+          3.677
+        ]
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;median_latency_s&quot;: 3.04,
+        &quot;round_latency_s&quot;: [
+          3.552,
+          3.012,
+          3.04
+        ]
+      },
+      &quot;proxy_speedup&quot;: 1.2095394736842104
+    }
+  ]
 }</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Author cross-framework proxy measured; strict within-engine ablation not measured.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig8cd-proxy-compat-01-pair.json">l20-lfm2-fig8cd-proxy-compat-01-pair</a></td></tr>
 <tr><td>fig11ab-l20-extension-lfm2-2.6b-govreport<br><b>待运行</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.</td></tr>
 <tr><td>fig11ab-original-lfm2-2.6b-govreport-rtx-5090<br><b>本次未测</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-5090.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
