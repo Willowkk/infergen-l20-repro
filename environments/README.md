@@ -59,4 +59,6 @@ python3.12 -m venv .venv-sglang
 .venv-sglang/bin/python -m pip check
 ```
 
+The second [image build](../results/sglang-cu130-image-02-diagnostic.json) timed out in the dependency-download step despite the built-in Dockerfile frontend fix. For an offline replay use `bash scripts/install_sglang_offline.sh PYTHON3.12 NEW_VENV LOCK WHEELHOUSE VERIFIED_UPSTREAM_COPY`, with the exact existing lock and a disposable copy of the fixed upstream source. This installs the InferGen SGLang entry point without enabling model fallback or contaminating the vLLM stack. Run `sglang_model_smoke.py` separately for native and generated modes before counting any GPU model result.
+
 Recomputing can choose newer transitive packages; use the checked-in lock to reconstruct this candidate. Before benchmarking, record hardware, CUDA and package versions; verify health including ECC; save package lock/list and check `pip check`; record HF weight/tokenizer revisions and dataset hashes. Supply model snapshots and dataset JSON via approved local caches; never commit either. Validate persistence from another process or after the job exits. Benchmarks run only after these checks.

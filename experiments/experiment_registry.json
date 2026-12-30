@@ -507,8 +507,8 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "run_id": "l20-lfm2-table1-8192-cu130-layer05-02",
-        "status": "Failed"
+        "run_id": "l20-lfm2-table1-8192-cu130-layer05-03",
+        "status": "Queued"
       }
     },
     {
@@ -535,7 +535,7 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json"
       ],
@@ -543,7 +543,11 @@
         "run_id": "l20-fig6-qwen3-8b-compat-01",
         "status": "Partial"
       },
-      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured."
+      "reason": "Compatibility run received SIGTERM and exited without an accepted matched pair. Logged rounds and model/collective gates are preserved separately; the target stack is still unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02",
+        "status": "Queued"
+      }
     },
     {
       "id": "fig6-qwen3-8b-humaneval",
@@ -706,8 +710,8 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01",
-        "status": "Failed"
+        "run_id": "l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02",
+        "status": "Queued"
       }
     },
     {
@@ -1073,8 +1077,8 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "status": "Failed",
-        "run_id": "l20-fig6-lfm2-govreport-cu130-layer05-04"
+        "run_id": "l20-fig6-lfm2-govreport-cu130-layer05-07",
+        "status": "Queued"
       }
     },
     {
@@ -1398,8 +1402,8 @@
         "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json"
       ],
       "active_compatibility_attempt": {
-        "run_id": "l20-fig10ab-gemma3n-compat-1024-02",
-        "status": "Failed"
+        "run_id": "l20-fig10ab-gemma3n-compat-1024-03",
+        "status": "Queued"
       },
       "reason": "The automatic retry reached application startup and passed checkpoint verification, but the normalized workload was missing after the local staging windows expired. No timed arms."
     },
