@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Figure 11 LFM2 SGLang performance attempt 01 never created a Worker: the service rejected a 275,131-byte entrypoint against a 262,144-byte cap, and exact-name readback found no run. The revised launcher is 28,107 bytes: it transfers the existing SHA-256-pinned lockfile separately and retains the same dependency versions and inputs. This is a launch fix, not a new performance result.
+
 - Zamba2 ShareGPT accepted: target L20 2045.64→2026.94 tok/s, first token 251/256 and complete 89/256. Figure 6 reaches 14/18; both remaining Gemma3n workloads have new guarded receipts. SGLang LFM2 isolated 0.5.23 emitted a real token on both paths, with generated forward proven and Pod 0; first real generated smoke, not a performance measurement. [Smoke](results/l20-sglang-lfm2-offline-smoke-03-passed.json).
 
 - Gemma3n HumanEval passed on one target-stack L20 after the guarded FX fix, 2707.52→2654.23 tok/s, first token 164/164, full sequence 137/164, first-round mean common prefix 87.62%. Exactly 30 audited shared-KV keys were excluded, and there was no FP32 declaration retry. Three rounds per arm and clean Pod; Figure 6 is 13/18. [Receipt](results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json).
