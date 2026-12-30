@@ -389,6 +389,15 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         n['estimated_logical_reduction']=n['estimated_full_history_bytes']/(n['bounded_state_bytes']+n['growing_state_bytes'])
         n['bounded_mib_delta_vs_author_rounded']=round(n['bounded_state_bytes']/2**20-raw['bounded_mib'],6)
         note='L20 compatibility-stack prefill. Shape-derived logical retention and corrected counterfactual match the author’s audited BF16 values to rounding. Paper nominal convolution state differs; software/precision/accounting contributions are not isolated. Physical backing storage and allocator peaks are separate, not I/O.'
+        for rel in row['evidence']:
+            if not rel.endswith('-target-retention.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['source'],x['environment'],x['model'],x['pod_exit_code'],x['observations_per_length']) != (BASE,'independent_measurement','target',m,0,1):
+                raise ValueError(f'Invalid Figure 10(c) target state receipt: {rel}')
+            z,=[r for r in x['rows'] if r['input_tokens']==int(L)]
+            n['target_retention_observation']={'evidence':rel,'run_id':x['run_id'],**{k:z[k] for k in ('bounded_state_bytes','growing_state_bytes','estimated_full_history_bytes','retained_unique_storage_bytes','allocator_peak_bytes')}}
+            note+=' Target CUDA 13 additionally verified the same reported byte counts at all lengths, as a single state observation per length, not a throughput or token-parity benchmark.'
     elif fig=='fig11ab-original':
         hw=row['hardware']; suffix={'RTX 5090':'5090','A100 80 GB':'A100','H200':'H200'}[hw];p={'ratio':P11[m]['original'][('RTX 5090','A100 80 GB','H200').index(hw)]}
         y=author(f'fig11/{m}-{suffix}.json'); a={'ratio':y.get('ratio_infergen_vs_native',{}).get(w)} if y else None

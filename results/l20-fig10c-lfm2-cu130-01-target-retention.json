@@ -1,0 +1,497 @@
+{
+  "source": "independent_measurement",
+  "kind": "target_fig10c_measurement",
+  "gpu": "NVIDIA L20",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.22.2",
+  "mode": "derived",
+  "rows": [
+    {
+      "input_tokens": 512,
+      "bounded_state_bytes": 270336,
+      "growing_state_bytes": 8421376,
+      "estimated_full_history_bytes": 54558720,
+      "row_rings": [
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        }
+      ],
+      "tensor_shapes": [
+        {
+          "shape": [
+            1,
+            8,
+            1,
+            512,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 16
+        },
+        {
+          "shape": [
+            1,
+            32,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 8
+        },
+        {
+          "shape": [
+            1,
+            2048,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 66
+        }
+      ],
+      "retained_unique_storage_bytes": 134520832,
+      "allocator_before_bytes": 7416904704,
+      "allocator_after_bytes": 7417207808,
+      "allocator_peak_bytes": 7510912512
+    },
+    {
+      "input_tokens": 2048,
+      "bounded_state_bytes": 270336,
+      "growing_state_bytes": 33587200,
+      "estimated_full_history_bytes": 218136576,
+      "row_rings": [
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        }
+      ],
+      "tensor_shapes": [
+        {
+          "shape": [
+            1,
+            8,
+            1,
+            2048,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 16
+        },
+        {
+          "shape": [
+            1,
+            32,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 8
+        },
+        {
+          "shape": [
+            1,
+            2048,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 66
+        }
+      ],
+      "retained_unique_storage_bytes": 134520832,
+      "allocator_before_bytes": 7417207808,
+      "allocator_after_bytes": 7417207808,
+      "allocator_peak_bytes": 7788969472
+    },
+    {
+      "input_tokens": 8192,
+      "bounded_state_bytes": 270336,
+      "growing_state_bytes": 134250496,
+      "estimated_full_history_bytes": 872448000,
+      "row_rings": [
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        },
+        {
+          "span": 3,
+          "retained_bytes": 12288,
+          "row_bytes": 4096
+        }
+      ],
+      "tensor_shapes": [
+        {
+          "shape": [
+            1,
+            8,
+            1,
+            8192,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 16
+        },
+        {
+          "shape": [
+            1,
+            32,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 8
+        },
+        {
+          "shape": [
+            1,
+            2048,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "item_bytes": 2,
+          "count": 66
+        }
+      ],
+      "retained_unique_storage_bytes": 134520832,
+      "allocator_before_bytes": 7417207808,
+      "allocator_after_bytes": 7417207808,
+      "allocator_peak_bytes": 7822851584
+    }
+  ],
+  "limits": "Logical state and unique allocation are distinct; full history is a counterfactual estimate, not actual storage I/O.",
+  "environment": "target",
+  "run_id": "l20-fig10c-lfm2-cu130-01",
+  "model": "LFM2-2.6B",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "pod_exit_code": 0,
+  "platform_state": "done",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "workload_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "probe_sha256": "c671a2b0366bf845665a8a596b0caf6f072fb25f7e76ffbc1677a900912ed9cc",
+  "private_stdout_sha256": "fb6764fd03bceaa3f7776b22b24bf3856df7075ea6480dd344d23f5df5a49429",
+  "start_at_utc": "2026-12-30T07:22:26.000Z",
+  "stop_at_utc": "2026-12-30T07:25:25.000Z",
+  "numerical_policy": "allow_unverified_numerics as in the compatibility probe; no token-correctness conclusion",
+  "observations_per_length": 1
+}

@@ -1682,15 +1682,16 @@
       "params": {
         "prompt_tokens": 512
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
-        "results/l20-lfm2-retention-01.json"
+        "results/l20-lfm2-retention-01.json",
+        "results/l20-fig10c-lfm2-cu130-01-target-retention.json"
       ],
-      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13.",
+      "reason": "CUDA 13 target and compatibility both measured actual retained state. Observed byte counts and counterfactual estimates are kept distinct.",
       "active_target_attempt": {
         "run_id": "l20-fig10c-lfm2-cu130-01",
-        "status": "Queued",
-        "scope": "Three-length target-stack state probe; existing compatibility receipt remains separate."
+        "status": "Completed",
+        "scope": "Target-stack retained tensor/allocator observation (one per length), not timing or token parity."
       }
     },
     {
@@ -1707,15 +1708,16 @@
       "params": {
         "prompt_tokens": 2048
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
-        "results/l20-lfm2-retention-01.json"
+        "results/l20-lfm2-retention-01.json",
+        "results/l20-fig10c-lfm2-cu130-01-target-retention.json"
       ],
-      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13.",
+      "reason": "CUDA 13 target and compatibility both measured actual retained state. Observed byte counts and counterfactual estimates are kept distinct.",
       "active_target_attempt": {
         "run_id": "l20-fig10c-lfm2-cu130-01",
-        "status": "Queued",
-        "scope": "Three-length target-stack state probe; existing compatibility receipt remains separate."
+        "status": "Completed",
+        "scope": "Target-stack retained tensor/allocator observation (one per length), not timing or token parity."
       }
     },
     {
@@ -1732,15 +1734,16 @@
       "params": {
         "prompt_tokens": 8192
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
-        "results/l20-lfm2-retention-01.json"
+        "results/l20-lfm2-retention-01.json",
+        "results/l20-fig10c-lfm2-cu130-01-target-retention.json"
       ],
-      "reason": "Measured plan and real tensor state after prefill; logical counterfactual corrected by measured three-row windows. Compatibility stack, not target CUDA 13.",
+      "reason": "CUDA 13 target and compatibility both measured actual retained state. Observed byte counts and counterfactual estimates are kept distinct.",
       "active_target_attempt": {
         "run_id": "l20-fig10c-lfm2-cu130-01",
-        "status": "Queued",
-        "scope": "Three-length target-stack state probe; existing compatibility receipt remains separate."
+        "status": "Completed",
+        "scope": "Target-stack retained tensor/allocator observation (one per length), not timing or token parity."
       }
     },
     {
@@ -1894,7 +1897,12 @@
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
         }
-      ]
+      ],
+      "active_author_scope_four_arm_attempt": {
+        "run_id": "l20-fig7-nanogpt41-author-four-arm-cu130-01",
+        "status": "Queued",
+        "scope": "Author serial subsets, unequal stopping policies and capped recompute repetitions remain; no fair ratio claimed."
+      }
     },
     {
       "id": "fig7-nanogpt41-humaneval",
@@ -1933,7 +1941,12 @@
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
         }
-      ]
+      ],
+      "active_author_scope_four_arm_attempt": {
+        "run_id": "l20-fig7-nanogpt41-author-four-arm-cu130-01",
+        "status": "Queued",
+        "scope": "Author serial subsets, unequal stopping policies and capped recompute repetitions remain; no fair ratio claimed."
+      }
     },
     {
       "id": "fig7-nanogpt41-govreport",
@@ -1972,7 +1985,12 @@
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
         }
-      ]
+      ],
+      "active_author_scope_four_arm_attempt": {
+        "run_id": "l20-fig7-nanogpt41-author-four-arm-cu130-01",
+        "status": "Queued",
+        "scope": "Author serial subsets, unequal stopping policies and capped recompute repetitions remain; no fair ratio claimed."
+      }
     },
     {
       "id": "fig7-nanogpt85-sharegpt",
@@ -2008,7 +2026,12 @@
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
         }
-      ]
+      ],
+      "active_author_scope_four_arm_attempt": {
+        "run_id": "l20-fig7-nanogpt85-author-four-arm-cu130-01",
+        "status": "Queued",
+        "scope": "Author serial subsets, unequal stopping policies and capped recompute repetitions remain; no fair ratio claimed."
+      }
     },
     {
       "id": "fig7-nanogpt85-humaneval",
@@ -2044,7 +2067,12 @@
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
         }
-      ]
+      ],
+      "active_author_scope_four_arm_attempt": {
+        "run_id": "l20-fig7-nanogpt85-author-four-arm-cu130-01",
+        "status": "Queued",
+        "scope": "Author serial subsets, unequal stopping policies and capped recompute repetitions remain; no fair ratio claimed."
+      }
     },
     {
       "id": "fig7-nanogpt85-govreport",
@@ -2080,7 +2108,12 @@
           "status": "Failed",
           "scope": "Author-path diagnostic; timing, size and alignment gates remain."
         }
-      ]
+      ],
+      "active_author_scope_four_arm_attempt": {
+        "run_id": "l20-fig7-nanogpt85-author-four-arm-cu130-01",
+        "status": "Queued",
+        "scope": "Author serial subsets, unequal stopping policies and capped recompute repetitions remain; no fair ratio claimed."
+      }
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",

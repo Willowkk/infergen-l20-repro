@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Figure 10(c) target CUDA 13 now measured all three LFM2 input lengths. Actual bounded state is 270,336 B (22 three-row rings) at 512/2048/8192; unique backing 134,520,832 B and allocator peaks 6.995/7.254/7.286 GiB. The logical full-history counterfactual (not allocated) is 6.277×/6.443×/6.486× the measured logical plan. No storage I/O or throughput claim. [Receipt](results/l20-fig10c-lfm2-cu130-01-target-retention.json). Both NanoGPT author-scope four-arm follow-ups have accepted launch receipts.
+
 - Five follow-ups have independently read back as accepted: LFM2 8192 on alternate placement, Gemma3n timed three-arm jobs split by 256/1024 MiB, and Qwen3-8B Transformers split by ShareGPT/GovReport. Workload settings remain fixed; submission is not a result.
 
 - Qwen3-30B-A3B ShareGPT accepted: 2205.17→2208.01 tok/s on the same four NVIDIA L20 cards, TP=4, three repeats per arm and clean Pod. First token 250/256, full sequence 96/256 in the first round. All three Qwen3-30B-A3B target workloads are now accepted; Figure 6 coverage reaches 15/18. [Receipt](results/l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01-pair.json).
