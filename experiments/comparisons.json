@@ -3083,7 +3083,7 @@
     },
     {
       "id": "fig6-zamba2-2.7b-sharegpt",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -7685,7 +7685,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-sharegpt",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -7736,7 +7736,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-humaneval",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -7787,7 +7787,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-govreport",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -7833,7 +7833,7 @@
     },
     {
       "id": "fig7-nanogpt41-sharegpt",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -7903,7 +7903,7 @@
     },
     {
       "id": "fig7-nanogpt41-humaneval",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -7973,7 +7973,7 @@
     },
     {
       "id": "fig7-nanogpt41-govreport",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -8043,7 +8043,7 @@
     },
     {
       "id": "fig7-nanogpt85-sharegpt",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -8110,7 +8110,7 @@
     },
     {
       "id": "fig7-nanogpt85-humaneval",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -8177,7 +8177,7 @@
     },
     {
       "id": "fig7-nanogpt85-govreport",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -8707,7 +8707,7 @@
     },
     {
       "id": "fig11cd-qwen3-8b-sharegpt-transformers",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -8733,7 +8733,7 @@
     },
     {
       "id": "fig11cd-qwen3-8b-govreport-transformers",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -9626,7 +9626,7 @@
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -9748,7 +9748,7 @@
           ]
         }
       },
-      "interpretation": "Same-worker compatibility measurement using the author workload subset. Requested SDPA configuration is recorded; the kernel dispatch and token equality were not measured."
+      "interpretation": "Same-worker measurement using the author workload subset. Target and compatibility stacks are separate. Requested SDPA is recorded; kernel dispatch and token equality were not measured."
     }
   ]
 }

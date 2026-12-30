@@ -362,9 +362,12 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             if abs(ratio-x['infergen_hf']['median_tok_s']/x['native_hf']['median_tok_s'])>1e-8:
                 raise ValueError(f'Invalid Figure 11 paired ratio: {rel}')
             if n is None:
-                n={'compatibility_pairs':[]}
-            n['compatibility_pairs'].append({**x,'evidence':rel,'delta_vs_paper_pct':round((ratio/p['ratio']-1)*100,2)})
-            note='Same-worker compatibility measurement using the author workload subset. Requested SDPA configuration is recorded; the kernel dispatch and token equality were not measured.'
+                n={}
+            scope=x['environment']
+            if scope not in ('target','compatibility') or (scope=='target' and (x['torch'],x['transformers'])!=('2.14.0+cu130','5.22.2')):
+                raise ValueError(f'Invalid Figure 11 runtime classification: {rel}')
+            n.setdefault(scope+'_pairs',[]).append({**x,'evidence':rel,'delta_vs_paper_pct':round((ratio/p['ratio']-1)*100,2)})
+            note='Same-worker measurement using the author workload subset. Target and compatibility stacks are separate. Requested SDPA is recorded; kernel dispatch and token equality were not measured.'
     elif fig=='sec74':
         p={'model_families':186,'derived':149,'relative_tolerance':1e-4}; a=author('sec74_sample_audit.json'); n=cpu['section74'];note='Only the 12 fixtures were rerun. Two Replay rows are not derived plans; rejected non-causal fixtures have no comparable numeric results.'
     elif fig=='mechanism':

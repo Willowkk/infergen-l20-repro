@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Added verified submission receipts for the alternate-placement Zamba2 and SGLang retries, both NanoGPT diagnostics and the author Ouro run, both target Transformers benchmarks, and the separate Gemma3n live scheduler probe. No timing is inferred from submission. The Transformers archiver reproduced the prior actual compatibility receipt and rejected non-clean or cross-worker metadata.
+
 - LFM2 8192 retry is submitted with the incremental arm first, unchanged prompts and three rounds each. Zamba2/ShareGPT attempt 02 was independently preempted during image pull. [Lifecycle evidence](results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json). The public Transformers wrapper runs the pinned author serial subsets (32 ShareGPT and 16 GovReport) with requested SDPA on both paths; no target timing is claimed until actual execution.
 
 - The nine remaining Figure 6 points now have separately submitted target attempts, including the two remaining same-host TP=4 workloads. Two additional Figure 11 L20 experiments fix KV budget at 8 GiB; these are not Figure 6 results and cannot be counted towards Figure 6. Figure 11(c–d) now links eligible vLLM runs to the original Figure 6 evidence without double-counting.
