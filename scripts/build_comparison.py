@@ -41,6 +41,19 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 raise ValueError(f'Unexpected Table 5 memory observation: {rel}')
             n={'valid_timed_rounds':0,'memory_observations':x['worker_runs']}
             note='Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed.'
+        for rel in row['evidence']:
+            if not rel.endswith('-table5-lfm2-stream-load-01.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (m,x['model'],x['source'],x['upstream_sha'],x['dtype'],x['threads'],x['prompt_tokens'],x['model_load_in_timing'])!=(
+                    'LFM2-2.6B','LFM2-2.6B','independent_cpu_table5_loader_variant',BASE,'FP32',8,16,False):
+                raise ValueError(f'Invalid Table 5 bounded loader experiment: {rel}')
+            if [(z['target'],z['round']) for z in x['rows']] != [('native',1),('vllm',1)] or any(
+                    z['status']!='host_safety_reserve' or z['returncode']!=-15 or z['timing'] is not None or
+                    z['model_load']['unique_fp32_parameter_bytes']!=10277089280 or not z['model_load']['tied_embedding'] for z in x['rows']):
+                raise ValueError(f'Bounded loader result not on the verified memory-fence path: {rel}')
+            n=n or {};n['supplemental_bounded_fp32_loader']={'evidence':rel,'number_of_accepted_rounds':0,'rows':x['rows'],'scope':x['scope']}
+            note+=' A separate bounded loader materialized the full FP32 model in both arms, but both workers crossed the unchanged host reserve before a valid cold-compile result.'
         if m in cpu['table5']:
             rounds={k:[r['total_s'] for r in rr if r['ok']] for k,rr in cpu['table5'][m].items()}
             n={k:{'seconds':v,'median':median(v) if len(v)>=3 else None} for k,v in rounds.items()}

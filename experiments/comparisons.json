@@ -932,7 +932,8 @@
       "independent": {
         "evidence": [
           "results/cpu-lfm2-fp32-guarded-01.json",
-          "results/cpu-lfm2-table5-observed-memory-02.json"
+          "results/cpu-lfm2-table5-observed-memory-02.json",
+          "results/cpu-table5-lfm2-stream-load-01.json"
         ],
         "values": {
           "valid_timed_rounds": 0,
@@ -965,10 +966,55 @@
               "reserve_kib": 1572864,
               "timing": null
             }
-          ]
+          ],
+          "supplemental_bounded_fp32_loader": {
+            "evidence": "results/cpu-table5-lfm2-stream-load-01.json",
+            "number_of_accepted_rounds": 0,
+            "rows": [
+              {
+                "target": "native",
+                "round": 1,
+                "preflight_available_kib": 12039912,
+                "status": "host_safety_reserve",
+                "returncode": -15,
+                "sampled_min_available_kib": 1629316,
+                "sampled_peak_worker_rss_kib": 10496016,
+                "model_load": {
+                  "tensors": 266,
+                  "source_bf16_payload_bytes": 5138544640,
+                  "source_payload_sha256": "590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015",
+                  "unique_fp32_parameter_bytes": 10277089280,
+                  "tied_embedding": true,
+                  "rotary_initialized_with_official_constructor": true
+                },
+                "timing": null,
+                "diagnostics_hash": "92d9318271347b461ca8a95fd1e8e80c4320c0f63419c39d102e408a5a06dab0"
+              },
+              {
+                "target": "vllm",
+                "round": 1,
+                "preflight_available_kib": 12068360,
+                "status": "host_safety_reserve",
+                "returncode": -15,
+                "sampled_min_available_kib": 1596308,
+                "sampled_peak_worker_rss_kib": 10610472,
+                "model_load": {
+                  "tensors": 266,
+                  "source_bf16_payload_bytes": 5138544640,
+                  "source_payload_sha256": "590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015",
+                  "unique_fp32_parameter_bytes": 10277089280,
+                  "tied_embedding": true,
+                  "rotary_initialized_with_official_constructor": true
+                },
+                "timing": null,
+                "diagnostics_hash": "d9c2615bf4a277fea46337589d04b57c2ecad2504edf7831c5a6eaab510f302e"
+              }
+            ],
+            "scope": "Full pinned BF16 checkpoint promoted to FP32 into preallocated parameters; only loader replaced. Exact coverage, dtype, tensor shapes and tied embeddings checked. Separate loader variant, not the author default or proof of complete mathematical parity."
+          }
         }
       },
-      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed."
+      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. A separate bounded loader materialized the full FP32 model in both arms, but both workers crossed the unchanged host reserve before a valid cold-compile result."
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",

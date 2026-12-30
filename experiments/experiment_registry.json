@@ -239,9 +239,10 @@
       "status": "Failed",
       "evidence": [
         "results/cpu-lfm2-fp32-guarded-01.json",
-        "results/cpu-lfm2-table5-observed-memory-02.json"
+        "results/cpu-lfm2-table5-observed-memory-02.json",
+        "results/cpu-table5-lfm2-stream-load-01.json"
       ],
-      "reason": "Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM."
+      "reason": "Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM. The bounded full-FP32 streaming loader materialized all parameters but also crossed the same unchanged host reserve before a valid compile result."
     },
     {
       "id": "table5-gemma3n-e2b-cold-compile",

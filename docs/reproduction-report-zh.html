@@ -628,8 +628,53 @@
       &quot;reserve_kib&quot;: 1572864,
       &quot;timing&quot;: null
     }
-  ]
-}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed.<br>Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fp32-guarded-01.json">cpu-lfm2-fp32-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-table5-observed-memory-02.json">cpu-lfm2-table5-observed-memory-02</a></td></tr>
+  ],
+  &quot;supplemental_bounded_fp32_loader&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-table5-lfm2-stream-load-01.json&quot;,
+    &quot;number_of_accepted_rounds&quot;: 0,
+    &quot;rows&quot;: [
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12039912,
+        &quot;status&quot;: &quot;host_safety_reserve&quot;,
+        &quot;returncode&quot;: -15,
+        &quot;sampled_min_available_kib&quot;: 1629316,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10496016,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true
+        },
+        &quot;timing&quot;: null,
+        &quot;diagnostics_hash&quot;: &quot;92d9318271347b461ca8a95fd1e8e80c4320c0f63419c39d102e408a5a06dab0&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12068360,
+        &quot;status&quot;: &quot;host_safety_reserve&quot;,
+        &quot;returncode&quot;: -15,
+        &quot;sampled_min_available_kib&quot;: 1596308,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10610472,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 266,
+          &quot;source_bf16_payload_bytes&quot;: 5138544640,
+          &quot;source_payload_sha256&quot;: &quot;590e3ea5de9a43c748d8a415b32bcddc0c3d555e80f2742368863ba7ba768015&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10277089280,
+          &quot;tied_embedding&quot;: true,
+          &quot;rotary_initialized_with_official_constructor&quot;: true
+        },
+        &quot;timing&quot;: null,
+        &quot;diagnostics_hash&quot;: &quot;d9c2615bf4a277fea46337589d04b57c2ecad2504edf7831c5a6eaab510f302e&quot;
+      }
+    ],
+    &quot;scope&quot;: &quot;Full pinned BF16 checkpoint promoted to FP32 into preallocated parameters; only loader replaced. Exact coverage, dtype, tensor shapes and tied embeddings checked. Separate loader variant, not the author default or proof of complete mathematical parity.&quot;
+  }
+}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. A separate bounded loader materialized the full FP32 model in both arms, but both workers crossed the unchanged host reserve before a valid cold-compile result.<br>Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM. The bounded full-FP32 streaming loader materialized all parameters but also crossed the same unchanged host reserve before a valid compile result.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fp32-guarded-01.json">cpu-lfm2-fp32-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-table5-observed-memory-02.json">cpu-lfm2-table5-observed-memory-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-stream-load-01.json">cpu-table5-lfm2-stream-load-01</a></td></tr>
 <tr><td>table5-gemma3n-e2b-cold-compile<br><b>已证实阻塞</b></td><td>native_s：13.7<br>vllm_codegen_s：10.6<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：25.934<br>vllm：30.133<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/Gemma3n-E2B.json">作者来源 1</a></td><td>—</td><td>The pinned FP32 model resolves to Gemma3nForConditionalGeneration; unique parameters alone require 21673856768 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing.<br>The pinned FP32 model resolves to Gemma3nForConditionalGeneration; unique parameters alone require 21673856768 B, exceeding 16534245376 B on the designated no-swap host. No checkpoint load or compile timing.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">cpu-table5-parameter-guard-01</a></td></tr>
 <tr><td>table5-ouro-2.6b-cold-compile<br><b>已证实阻塞</b></td><td>native_s：21.4<br>vllm_codegen_s：26.2<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：—<br>vllm：12.304<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/Ouro-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;valid_timed_rounds&quot;: 0,

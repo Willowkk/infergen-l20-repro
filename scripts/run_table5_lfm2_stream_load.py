@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Table 5 supplemental LFM2 run with an explicitly different, bounded FP32 loader."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+
+from verify_snapshot import verify
+
+BASE = 'e2a69855bb0de3663abef45b182dbc20e01dac01'
+BENCH = 'db8672573a28bc7218a22150ae84e36bc5c8e388359328b028cc6e334c4c2ddd'
+MODEL = 'LFM2-2.6B'
+REVISION = '36ed799f7024ef169ba92ffe184821835e15cc66'
+CHUNK = 8 * 2**20
+RESERVE_KIB = 1536 * 1024
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def worker(a):
+    sys.path[:0] = [str(a.upstream), str(a.upstream / 'paper-repro/scripts')]
+    import torch
+    import transformers
+    from transformers.models.lfm2.modeling_lfm2 import Lfm2RotaryEmbedding
+    import bench_table5_compile as bench
+    if torch.__version__ != '2.14.0+cpu' or transformers.__version__ != '5.22.2':
+        raise ValueError('unexpected runtime versions')
+
+    def load(model_key, ckpt, trust_remote_code):
+        if model_key != MODEL or ckpt != str(a.snapshot) or trust_remote_code:
+            raise ValueError('loader is restricted to the pinned LFM2 model')
+        conf = transformers.AutoConfig.from_pretrained(ckpt, local_files_only=True)
+        with torch.device('meta'):
+            model = transformers.AutoModelForCausalLM.from_config(conf, attn_implementation='eager', dtype=torch.float32)
+        keys = dict(model.named_parameters(remove_duplicate=False))
+        ties = model.all_tied_weights_keys
+        if ties != {'lm_head.weight': 'model.embed_tokens.weight'}:
+            raise ValueError('unexpected tied weights')
+        fpath = a.snapshot / 'model.safetensors'
+        with fpath.open('rb', buffering=0) as f:
+            hlen = struct.unpack('<Q', f.read(8))[0]
+            if not 0 < hlen <= 2**20:
+                raise ValueError('unexpected safetensors header')
+            header = json.loads(f.read(hlen)); header.pop('__metadata__', None)
+            if set(header) != set(keys) - set(ties) or len(header) != 266:
+                raise ValueError('safetensors keys do not match the official model')
+            backing = bytes_read = 0
+            digest = hashlib.sha256()
+            for name, ent in sorted(header.items(), key=lambda p: p[1]['data_offsets'][0]):
+                orig = keys[name]
+                start, end = ent['data_offsets']
+                if (ent['dtype'], tuple(ent['shape']), end-start, start) != ('BF16', tuple(orig.shape), 2*orig.numel(), bytes_read):
+                    raise ValueError('invalid source dtype, shape or on-disk coverage')
+                buf = torch.empty(orig.shape, dtype=torch.float32)
+                dst = buf.view(-1)
+                for off in range(0, orig.numel(), CHUNK // 2):
+                    count = min(CHUNK // 2, orig.numel()-off)
+                    raw = bytearray(2*count)
+                    if f.readinto(raw) != len(raw):
+                        raise ValueError('truncated streamed weights')
+                    digest.update(raw)
+                    dst[off:off+count].copy_(torch.frombuffer(raw, dtype=torch.bfloat16))
+                owner, _, attr = name.rpartition('.')
+                setattr(model.get_submodule(owner), attr, torch.nn.Parameter(buf, requires_grad=orig.requires_grad))
+                backing += orig.numel()*4
+                bytes_read += end-start
+            if len(f.read(1)) or bytes_read != backing//2 or f.tell() != fpath.stat().st_size:
+                raise ValueError('source byte coverage is not exact')
+        model.tie_weights()
+        if model.get_output_embeddings().weight is not model.get_input_embeddings().weight:
+            raise ValueError('tied embedding not restored')
+        model.model.rotary_emb = Lfm2RotaryEmbedding(conf)
+        if any(p.device.type!='cpu' or p.dtype!=torch.float32 for p in model.parameters()) or any(b.device.type!='cpu' for b in model.buffers()):
+            raise ValueError('model contains non-CPU state or non-FP32 parameters')
+        print('STREAM_LOAD=' + json.dumps({'tensors':len(header),'source_bf16_payload_bytes':bytes_read,
+              'source_payload_sha256':digest.hexdigest(),'unique_fp32_parameter_bytes':backing,
+              'tied_embedding':True,'rotary_initialized_with_official_constructor':True}), flush=True)
+        return model.eval(), int(conf.vocab_size), False
+
+    bench._load_model = load
+    bench._run_one(argparse.Namespace(model=MODEL, ckpt=str(a.snapshot), trust_remote_code=False,
+                   threads=8, target=a.worker[0], run_idx=int(a.worker[1])-1, max_length=16384))
+
+
+def mem(key, file):
+    try:
+        return next(int(line.split()[1]) for line in Path(file).read_text().splitlines() if line.startswith(key+':'))
+    except (FileNotFoundError, ProcessLookupError, StopIteration):
+        return None
+
+
+def trial(a, target, number):
+    minimum = mem('MemAvailable', '/proc/meminfo')
+    row = {'target':target,'round':number,'preflight_available_kib':minimum}
+    if minimum is None or minimum < 11300*1024:
+        return dict(row, status='insufficient_preflight_memory', timing=None)
+    peak, stop = 0, None
+    with tempfile.TemporaryDirectory(prefix='lfm2-table5-stream-') as cache:
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES='', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
+                   OMP_NUM_THREADS='8', MKL_NUM_THREADS='8', TORCHINDUCTOR_CACHE_DIR=cache+'/inductor', TRITON_CACHE_DIR=cache+'/triton')
+        with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+            proc = subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),str(a.upstream),str(a.snapshot),str(a.manifest),
+                                    str(a.output), '--worker', target,str(number)], env=env, stdout=out, stderr=err, start_new_session=True)
+            deadline = time.monotonic()+240
+            try:
+                while proc.poll() is None:
+                    now = mem('MemAvailable','/proc/meminfo')
+                    if now is None or now < RESERVE_KIB:
+                        stop = 'host_safety_reserve'; break
+                    minimum = min(minimum,now)
+                    peak = max(peak,mem('VmHWM',f'/proc/{proc.pid}/status') or 0)
+                    if time.monotonic()>deadline:
+                        stop = 'time_limit'; break
+                    time.sleep(.05)
+            finally:
+                if proc.poll() is None:
+                    try:
+                        os.killpg(proc.pid,signal.SIGTERM)
+                        proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(proc.pid,signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                proc.wait()
+            out.seek(0); stdout=out.read().decode(errors='replace'); err.seek(0); stderr=err.read()
+    loads=[json.loads(l.split('=',1)[1]) for l in stdout.splitlines() if l.startswith('STREAM_LOAD=')]
+    results=[json.loads(l.split('=',1)[1]) for l in stdout.splitlines() if l.startswith('RESULT_JSON=')]
+    ok=proc.returncode==0 and stop is None and len(loads)==len(results)==1 and results[0].get('ok') is True
+    timing={k:v for k,v in results[0].items() if k in ('ok','total_s','mode','cap_s','plan_s','lower_s','emit_s','render_validate_s')} if ok else None
+    failure='model_or_compiler_error' if results and not results[-1].get('ok') else 'worker_exited_without_accepted_result'
+    return dict(row,status='accepted' if ok else (stop or failure),returncode=proc.returncode,
+                sampled_min_available_kib=minimum,sampled_peak_worker_rss_kib=peak,
+                model_load=loads[0] if len(loads)==1 else None,timing=timing,
+                diagnostics_hash=hashlib.sha256(stdout.encode()+b'\0'+stderr).hexdigest())
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ('upstream','snapshot','manifest','output'):
+        p.add_argument(k,type=Path)
+    p.add_argument('--worker',nargs=2,metavar=('ARM','ROUND'))
+    a=p.parse_args()
+    for k in ('upstream','snapshot','manifest'):
+        setattr(a,k,getattr(a,k).resolve(strict=True))
+    if sys.platform!='linux' or sys.byteorder!='little' or a.output.exists() or a.upstream in a.output.resolve().parents or sha(a.upstream/'paper-repro/scripts/bench_table5_compile.py')!=BENCH:
+        p.error('requires a new receipt, Linux little endian and pinned benchmark')
+    if a.worker:
+        worker(a);return
+    if subprocess.check_output(['git','-C',str(a.upstream),'rev-parse','HEAD'],text=True).strip()!=BASE or subprocess.check_output(['git','-C',str(a.upstream),'status','--porcelain','--untracked-files=no']):
+        p.error('upstream tree differs')
+    verified=verify(a.manifest,a.snapshot)
+    if (verified['model'],verified['revision'])!=('LiquidAI/LFM2-2.6B',REVISION):
+        p.error('unexpected checkpoint')
+    rows=[]
+    for target in ('native','vllm'):
+        for i in range(1,4):
+            r=trial(a,target,i); rows.append(r)
+            print(target,i,r['status'],r.get('model_load') is not None,flush=True)
+            if r['timing'] is None:
+                break
+    date=dict(source='independent_cpu_table5_loader_variant',run_id='cpu-table5-lfm2-stream-load-01',upstream_sha=BASE,
+              benchmark_sha256=BENCH,script_sha256=sha(Path(__file__)),model=MODEL,model_revision=REVISION,
+              manifest_sha256=sha(a.manifest),torch='2.14.0+cpu',transformers='5.22.2',dtype='FP32',threads=8,batch=1,
+              prompt_tokens=16,model_load_in_timing=False,chunk_bytes=CHUNK,reserve_kib=RESERVE_KIB,rows=rows,
+              scope='Full pinned BF16 checkpoint promoted to FP32 into preallocated parameters; only loader replaced. Exact coverage, dtype, tensor shapes and tied embeddings checked. Separate loader variant, not the author default or proof of complete mathematical parity.')
+    with a.output.open('x') as f:
+        json.dump(date,f,indent=2,allow_nan=False);f.write('\n')
+
+
+if __name__=='__main__':
+    main()
