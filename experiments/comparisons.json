@@ -9879,7 +9879,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-sharegpt",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9933,7 +9933,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-humaneval",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9987,7 +9987,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-govreport",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null

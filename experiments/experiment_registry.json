@@ -1350,6 +1350,11 @@
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
         "status": "Completed"
+      },
+      "active_phase_slot_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-phase-default-cu130-01",
+        "status": "Queued",
+        "scope": "Actual Rust GPU phase diagnostics at default capacity, not an uninstrumented comparison."
       }
     },
     {
@@ -1388,6 +1393,11 @@
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
         "status": "Completed"
+      },
+      "active_phase_slot_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-phase-default-cu130-01",
+        "status": "Queued",
+        "scope": "Actual Rust GPU phase diagnostics at default capacity, not an uninstrumented comparison."
       }
     },
     {
@@ -1426,6 +1436,11 @@
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
         "status": "Completed"
+      },
+      "active_phase_slot_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-phase-default-cu130-01",
+        "status": "Queued",
+        "scope": "Actual Rust GPU phase diagnostics at default capacity, not an uninstrumented comparison."
       }
     },
     {
@@ -1597,15 +1612,20 @@
       },
       "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
-        "run_id": "l20-gemma3n-fig10-trace-cu130-02",
-        "status": "Partial",
-        "scope": "SIGTERM; only 256 MiB shared cohort arrived; not a completed scheduler comparison."
+        "run_id": "l20-fig10ab-gemma3n-target-256-scheduler-03",
+        "status": "Queued",
+        "scope": "One budget, three untimed scheduler cohorts; never a timing repeat."
       },
       "terminal_attempts": [
         {
           "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
           "status": "Failed",
           "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
+        },
+        {
+          "run_id": "l20-gemma3n-fig10-trace-cu130-02",
+          "status": "Partial",
+          "scope": "SIGTERM; only 256 MiB shared cohort arrived; not a completed scheduler comparison."
         }
       ],
       "active_target_attempt": {
@@ -1653,15 +1673,20 @@
       },
       "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
-        "run_id": "l20-gemma3n-fig10-trace-cu130-02",
-        "status": "Failed",
-        "scope": "SIGTERM; only 256 MiB shared cohort arrived; not a completed scheduler comparison."
+        "run_id": "l20-fig10ab-gemma3n-target-1024-scheduler-03",
+        "status": "Queued",
+        "scope": "One budget, three untimed scheduler cohorts; never a timing repeat."
       },
       "terminal_attempts": [
         {
           "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
           "status": "Failed",
           "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
+        },
+        {
+          "run_id": "l20-gemma3n-fig10-trace-cu130-02",
+          "status": "Failed",
+          "scope": "SIGTERM; only 256 MiB shared cohort arrived; not a completed scheduler comparison."
         }
       ],
       "active_target_attempt": {
@@ -1762,15 +1787,15 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
         "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig7-ouro-cu130-03",
-        "status": "Queued",
-        "scope": "Privately transfer nine existing verified snapshot files; pending Worker hash checks."
+        "status": "Running",
+        "scope": "Fixed snapshot verified and author recompute timing observed; no full four-arm result yet."
       },
       "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
       "terminal_attempts": [
@@ -1800,15 +1825,15 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
         "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig7-ouro-cu130-03",
-        "status": "Queued",
-        "scope": "Privately transfer nine existing verified snapshot files; pending Worker hash checks."
+        "status": "Running",
+        "scope": "Fixed snapshot verified and author recompute timing observed; no full four-arm result yet."
       },
       "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
       "terminal_attempts": [
@@ -1838,15 +1863,15 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
         "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig7-ouro-cu130-03",
-        "status": "Queued",
-        "scope": "Privately transfer nine existing verified snapshot files; pending Worker hash checks."
+        "status": "Running",
+        "scope": "Fixed snapshot verified and author recompute timing observed; no full four-arm result yet."
       },
       "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
       "terminal_attempts": [
