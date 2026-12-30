@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Prepare separate LFM2 Figure 9 snapshot-capacity treatments and validate that the archival parser rejects mixed or wrongly reported slot counts without changing the existing 27 measured arm rows. No capacity-intervention GPU timing has been collected.
+
 - Add a Figure 8(c–d) proxy archiver, verified against all 12 timed rows of the existing LFM2 stdout; the comparison builder now preserves target and compatibility receipts independently.
 
 - Record the designated CPU's independent input-tokenization audit for all 18 Figure 6 workloads. Validate the optional archival input gate on ten accepted L20 pairs and on mismatching hashes.

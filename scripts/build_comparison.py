@@ -212,6 +212,7 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                'auto_vs_author_hit_delta':auto['prefix_stats']['hits']-a['auto_stats']['hits']}
             note='Partial: one timed run per arm on L20 with confirmed Rust scheduling. Count and endpoint wall time are comparable to the author archive as reported, not a matched paper prefill comparison. ShareGPT token counts differ; hardware and software effects are not isolated. The dense arm changes both cache and layout.'
         repeats=[]
+        slot_trials=[]
         for rel in row['evidence']:
             if not rel.endswith('-repeated.json'):
                 continue
@@ -221,6 +222,13 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             v=x['workloads'][w]
             if set(v['arms']) != {'none_paged','auto_cow_paged','none_dense_copy'} or any(len(z)!=3 for z in v['arms'].values()):
                 raise ValueError(f'Figure 9 incomplete repeats: {rel}')
+            assigned=x.get('snapshot_slot_intervention')
+            if assigned is not None:
+                if m!='LFM2-2.6B' or assigned not in (32,128) or x.get('comparison_scope')!='supplemental_snapshot_sensitivity' or any(z['backing']['snapshot_slots']!=assigned for z in v['arms']['auto_cow_paged']):
+                    raise ValueError(f'Invalid snapshot intervention: {rel}')
+                slot_trials.append({'evidence':rel,'run_id':x['run_id'],'snapshot_slots':assigned,'torch':x['torch'],
+                                    'transformers':x['transformers'],'kv_planner_budget_bytes':x['kv_planner_budget_bytes'],**v})
+                continue
             author_delta = (a['auto_e2e_s'] / a['no_cache_e2e_s'] - 1) * 100
             observed_delta = v['auto_vs_no_cache_wall_delta_pct']
             repeats.append({'evidence':rel,'run_id':x['run_id'],'kv_planner_budget_bytes':x['kv_planner_budget_bytes'],
@@ -231,6 +239,9 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         if repeats:
             n={'prior_single_round_compatibility':n,'instrumented_repeated_attempts':repeats}
             note='The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.'
+        if slot_trials:
+            n = n or {}
+            n['supplemental_snapshot_sensitivity'] = slot_trials
         for rel in row['evidence']:
             if not rel.endswith('-fig9-prefix-01.json'):
                 continue

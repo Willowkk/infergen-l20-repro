@@ -24,6 +24,7 @@ def extract(text, run_id, pod_exit):
     require(len(source) == 3, 'expected three completed round markers')
     out = {key:{'arms':{mode:[] for mode in MODES}} for key in WORKLOADS}
     signature = None
+    slot_levels = set()
     for sequence, rec in enumerate(source, 1):
         meta, result = rec['metadata'],rec['result']
         sig = tuple(meta[k] for k in ('model','gpu','torch','transformers'))
@@ -33,6 +34,11 @@ def extract(text, run_id, pod_exit):
         require(signature is None or sig == signature, 'software/model changed between rounds')
         require(all(isinstance(x,str) and re.fullmatch(r'[A-Za-z0-9.+-]{1,90}',x) for x in sig[2:]), 'invalid versions')
         signature = sig
+        intervention = meta.get('snapshot_slot_intervention')
+        require(intervention is None or (sig[0] == 'LFM2-2.6B' and type(intervention) is int and intervention in (32, 128)),
+                'unsupported snapshot sensitivity level')
+        slot_levels.add(intervention)
+        require(len(slot_levels) == 1, 'cannot combine differing snapshot intervention levels')
         pools = iter(meta['pools_in_upstream_order'])
         require(len(meta['pools_in_upstream_order'])==9 and set(result['workloads'])==set(WORKLOADS), 'workload or pool coverage')
         for name, wl in result['workloads'].items():
@@ -52,6 +58,8 @@ def extract(text, run_id, pod_exit):
                         max(b['active_backing_bytes'],b['snapshot_backing_bytes'])<=b['combined_backing_bytes']<=b['active_backing_bytes']+b['snapshot_backing_bytes'], 'invalid state pool accounting')
                 row = {'round':sequence,'wall_s':sec,'output_tokens':toks,'tok_per_s':toks/sec,
                        'snapshot_d2d_helper_bytes':copy_bytes,'backing':b}
+                if active and intervention is not None:
+                    require(b['snapshot_slots'] == intervention, 'observed snapshot slots differ from treatment')
                 if active:
                     stats = {k:arm['prefix_stats'][k] for k in COUNTERS}
                     require(all(type(v) is int and v>=0 for v in stats.values()) and stats['requests']==n and stats['hits']<=n and
@@ -65,7 +73,9 @@ def extract(text, run_id, pod_exit):
         stats = bucket['summary']
         bucket['auto_vs_no_cache_wall_delta_pct']=(stats['auto_cow_paged']['median_wall_s']/stats['none_paged']['median_wall_s']-1)*100
     model,gpu,torch,transformers=signature
+    intervention, = slot_levels
     return {'source':'independent_measurement','run_id':run_id,'upstream_sha':BASE,'model':model,'gpu':gpu,
+            **({'snapshot_slot_intervention':intervention,'comparison_scope':'supplemental_snapshot_sensitivity'} if intervention is not None else {}),
             'torch':torch,'transformers':transformers,'pod_exit_code':pod_exit,'timed_repeats_per_arm':3,
             'kv_planner_budget_bytes':8*2**30,'workloads':out,
             'limits':'Snapshots are outside the stated active KV planner budget. Logical bytes at the snapshot D2D helper only; not interconnect traffic, all COW bytes, or physical storage I/O. Warmup and upstream numerical policy unchanged.'}

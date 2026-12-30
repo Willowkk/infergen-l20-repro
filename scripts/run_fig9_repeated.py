@@ -52,7 +52,11 @@ def main():
                    help='Original SHA-pinned upstream tarball; its extracted tree may differ only by the Python 3.11 patch')
     p.add_argument('--isolated-round', type=int, choices=(1, 2, 3),
                    help='Run one numbered round in this process. Start three independent child processes on the same GPU to avoid retaining previous-round GPU allocations.')
+    p.add_argument('--snapshot-slots', type=int, choices=(32, 128),
+                   help='Separate LFM2 sensitivity test; set only for one isolated round, never for the reference run.')
     a = p.parse_args()
+    if a.snapshot_slots is not None and (a.model != 'LFM2-2.6B' or a.isolated_round is None):
+        p.error('--snapshot-slots requires the LFM2 model and a single isolated round')
     base = a.upstream.resolve(strict=True)
     import tarfile
     archive_sha = '2d1cc7f12c913c7e93d958e808f4ead2588bd3a6dc3ea92dc11e1792477218e0'
@@ -110,8 +114,15 @@ def main():
 
         @functools.wraps(ctor)
         def configured(engine, *args, **kwargs):
-            ctor(engine, *args, **kwargs, scheduler='rust', kv_cache_memory_bytes=BUDGET)
-            pools.append({'prefix_enabled': engine.prefix_cache_enabled, 'backing': capture_pool(engine), 'calls': []})
+            opts = {'scheduler': 'rust', 'kv_cache_memory_bytes': BUDGET}
+            if a.snapshot_slots is not None:
+                if kwargs.get('enable_prefix_cache'):
+                    opts['prefix_snapshot_slots'] = a.snapshot_slots
+            ctor(engine, *args, **kwargs, **opts)
+            backing = capture_pool(engine)
+            if a.snapshot_slots is not None and engine.prefix_cache_enabled and backing['snapshot_slots'] != a.snapshot_slots:
+                raise RuntimeError('actual snapshot pool did not use the requested slot count')
+            pools.append({'prefix_enabled': engine.prefix_cache_enabled, 'backing': backing, 'calls': []})
 
         @functools.wraps(generate)
         def measured(engine, *args, **kwargs):
@@ -148,6 +159,7 @@ def main():
         receipt = {'upstream_sha': UPSTREAM_SHA, 'model': a.model, 'round': round_idx, 'valid': valid,
                    'torch': torch.__version__, 'transformers': transformers.__version__, 'gpu': torch.cuda.get_device_name(),
                    'kv_planner_budget_bytes': BUDGET, 'pools_in_upstream_order': pools,
+                   'snapshot_slot_intervention': a.snapshot_slots,
                    'scope': 'KV planner cap only; snapshot pool is separate. Counts logical payload of explicit snapshot D2D helper calls, not all COW, memcpy traffic, or device I/O.'}
         (out / f'round-{round_idx:02}-pools.json').write_text(json.dumps(receipt, indent=2)+'\n')
         print('INFERGEN_FIG9_ROUND='+json.dumps({'metadata': receipt, 'result': rows}), flush=True)
