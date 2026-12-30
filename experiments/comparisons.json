@@ -4729,7 +4729,8 @@
         "evidence": [
           "results/l20-lfm2-fig9-legacy-01.json",
           "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
-          "results/cpu-lfm2-fig9-prefix-01.json"
+          "results/cpu-lfm2-fig9-prefix-01.json",
+          "results/cpu-lfm2-fig9-rust-replay-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5051,7 +5052,8 @@
         "evidence": [
           "results/l20-lfm2-fig9-legacy-01.json",
           "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
-          "results/cpu-lfm2-fig9-prefix-01.json"
+          "results/cpu-lfm2-fig9-prefix-01.json",
+          "results/cpu-lfm2-fig9-rust-replay-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5373,7 +5375,8 @@
         "evidence": [
           "results/l20-lfm2-fig9-legacy-01.json",
           "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
-          "results/cpu-lfm2-fig9-prefix-01.json"
+          "results/cpu-lfm2-fig9-prefix-01.json",
+          "results/cpu-lfm2-fig9-rust-replay-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {

@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- The real Rust host scheduler on the designated CPU reproduced seven LFM2 Figure 9 cache counters for all three workloads against all three L20 rounds at 32 snapshot slots. In the scheduler-only ShareGPT trace, increasing only snapshot slots from 32 to 128 raised hits from 21 to 57 and eliminated all 66 snapshot evictions. Placeholder decode tokens and snapshot metadata were used; no model forward, CUDA timing or storage I/O was measured. [Replay evidence](results/cpu-lfm2-fig9-rust-replay-01.json).
+
+
 - The same designated-CPU tokenization audit for LFM2 found 57/96 page-eligible ShareGPT requests, but the L20 engine observed 21/96 hits in all three rounds. Both 50% and 75% synthetic overlap cases still matched the earlier-input analysis at 60/64. The ShareGPT gap is specific to runtime availability or eligibility beyond the lexical metric; the relative effects of snapshots, scheduler and eviction have not been isolated. [LFM2 evidence](results/cpu-lfm2-fig9-prefix-01.json).
 
 - Qwen3-8B Figure 9 input audit on the designated CPU: the fixed 96 prompts contain 69 requests with any prior lexical prefix, of which 54 are eligible at a 16-token page boundary under the prior-visible/no-eviction analytical model. The L20 engine observed 53/96 hits in all three rounds. At 50%/75% overlap both eligibility and measured hits are 60/64. This constrains the input explanation for the paper's 92/96; it does not identify which paper input or hit semantics differed. [CPU trace and comparison](results/cpu-qwen3-fig9-prefix-01.json).
