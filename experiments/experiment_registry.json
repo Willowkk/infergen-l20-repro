@@ -1813,17 +1813,18 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Running",
+      "status": "Partial",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
-        "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
+        "results/l20-fig7-ouro-cu130-02-terminal-failure.json",
+        "results/l20-fig7-ouro-cu130-03-author-protocol.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig7-ouro-cu130-03",
-        "status": "Running",
-        "scope": "Fixed snapshot verified and author recompute timing observed; no full four-arm result yet."
+        "status": "Failed",
+        "scope": "Verified pinned snapshot; six author recompute observations and direct emission. Outer 3200 s deadline reached in handwritten phase before any handwritten result."
       },
-      "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
+      "reason": "Pinned checkpoint ran on the target stack. Observed two recompute rounds per workload; no matched four-arm result. Official checkpoint topology is 48×4, not the paper’s 24×4 description.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig7-ouro-cu130-01",
@@ -1851,17 +1852,18 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Running",
+      "status": "Partial",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
-        "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
+        "results/l20-fig7-ouro-cu130-02-terminal-failure.json",
+        "results/l20-fig7-ouro-cu130-03-author-protocol.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig7-ouro-cu130-03",
-        "status": "Running",
-        "scope": "Fixed snapshot verified and author recompute timing observed; no full four-arm result yet."
+        "status": "Failed",
+        "scope": "Verified pinned snapshot; six author recompute observations and direct emission. Outer 3200 s deadline reached in handwritten phase before any handwritten result."
       },
-      "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
+      "reason": "Pinned checkpoint ran on the target stack. Observed two recompute rounds per workload; no matched four-arm result. Official checkpoint topology is 48×4, not the paper’s 24×4 description.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig7-ouro-cu130-01",
@@ -1889,17 +1891,18 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Running",
+      "status": "Partial",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
-        "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
+        "results/l20-fig7-ouro-cu130-02-terminal-failure.json",
+        "results/l20-fig7-ouro-cu130-03-author-protocol.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig7-ouro-cu130-03",
-        "status": "Running",
-        "scope": "Fixed snapshot verified and author recompute timing observed; no full four-arm result yet."
+        "status": "Failed",
+        "scope": "Verified pinned snapshot; six author recompute observations and direct emission. Outer 3200 s deadline reached in handwritten phase before any handwritten result."
       },
-      "reason": "Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.",
+      "reason": "Pinned checkpoint ran on the target stack. Observed two recompute rounds per workload; no matched four-arm result. Official checkpoint topology is 48×4, not the paper’s 24×4 description.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig7-ouro-cu130-01",

@@ -45,7 +45,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 35 · 部分完成 29 · 排队 3 · 运行中 4 · 有失败回执 2 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 35 · 部分完成 32 · 排队 3 · 运行中 1 · 有失败回执 2 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 16/18，吞吐比几何平均 1.0096×（分母 16）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 16/18。两栈不合并计算。</p>
 <p>去掉作者多模态／文本不对称路径后，目标栈几何平均 0.9949×（分母 14）。</p>
 <figure style="margin:1em 0"><div style="overflow-x:auto"><svg viewBox="0 0 780 432" width="780" height="432" role="img" aria-label="图6目标栈逐项吞吐比；虚线为原生和生成吞吐相同"><path d="M 310.0 14 V 402" stroke="#64748b" stroke-dasharray="4 4"/><text x="310.0" y="423" text-anchor="middle" fill="#475569" font-size="12">1.00×</text><text x="8" y="24" fill="#182b43" font-size="13">Qwen3-8B / sharegpt</text><path d="M 310.0 20 H 308.1" stroke="#09647c" stroke-width="4"/><circle cx="308.1" cy="20" r="4" fill="#09647c"/><text x="685" y="24" fill="#09647c" font-size="12">0.9983×</text><text x="8" y="45" fill="#182b43" font-size="13">Qwen3-8B / humaneval</text><path d="M 310.0 41 H 309.8" stroke="#09647c" stroke-width="4"/><circle cx="309.8" cy="41" r="4" fill="#09647c"/><text x="685" y="45" fill="#09647c" font-size="12">0.9998×</text><text x="8" y="66" fill="#182b43" font-size="13">Qwen3-8B / govreport</text><path d="M 310.0 62 H 309.6" stroke="#09647c" stroke-width="4"/><circle cx="309.6" cy="62" r="4" fill="#09647c"/><text x="685" y="66" fill="#09647c" font-size="12">0.9997×</text><text x="8" y="87" fill="#182b43" font-size="13">Qwen3-30B-A3B / sharegpt</text><path d="M 310.0 83 H 311.5" stroke="#09647c" stroke-width="4"/><circle cx="311.5" cy="83" r="4" fill="#09647c"/><text x="685" y="87" fill="#09647c" font-size="12">1.0013×</text><text x="8" y="108" fill="#182b43" font-size="13">Qwen3-30B-A3B / humaneval</text><path d="M 310.0 104 H 311.4" stroke="#09647c" stroke-width="4"/><circle cx="311.4" cy="104" r="4" fill="#09647c"/><text x="685" y="108" fill="#09647c" font-size="12">1.0012×</text><text x="8" y="129" fill="#182b43" font-size="13">Qwen3-30B-A3B / govreport</text><path d="M 310.0 125 H 295.5" stroke="#09647c" stroke-width="4"/><circle cx="295.5" cy="125" r="4" fill="#09647c"/><text x="685" y="129" fill="#09647c" font-size="12">0.9876×</text><text x="8" y="150" fill="#182b43" font-size="13">Qwen3.5-4B / sharegpt</text><text x="685" y="150" fill="#64748b" font-size="12">未验收</text><text x="8" y="171" fill="#182b43" font-size="13">Qwen3.5-4B / humaneval</text><path d="M 310.0 167 H 614.3" stroke="#b45309" stroke-width="4"/><circle cx="614.3" cy="167" r="4" fill="#b45309"/><text x="685" y="171" fill="#b45309" font-size="12">1.2609×</text><text x="8" y="192" fill="#182b43" font-size="13">Qwen3.5-4B / govreport</text><path d="M 310.0 188 H 301.9" stroke="#b45309" stroke-width="4"/><circle cx="301.9" cy="188" r="4" fill="#b45309"/><text x="685" y="192" fill="#b45309" font-size="12">0.9930×</text><text x="8" y="213" fill="#182b43" font-size="13">Zamba2-2.7B / sharegpt</text><path d="M 310.0 209 H 299.3" stroke="#09647c" stroke-width="4"/><circle cx="299.3" cy="209" r="4" fill="#09647c"/><text x="685" y="213" fill="#09647c" font-size="12">0.9909×</text><text x="8" y="234" fill="#182b43" font-size="13">Zamba2-2.7B / humaneval</text><path d="M 310.0 230 H 297.8" stroke="#09647c" stroke-width="4"/><circle cx="297.8" cy="230" r="4" fill="#09647c"/><text x="685" y="234" fill="#09647c" font-size="12">0.9895×</text><text x="8" y="255" fill="#182b43" font-size="13">Zamba2-2.7B / govreport</text><path d="M 310.0 251 H 282.9" stroke="#09647c" stroke-width="4"/><circle cx="282.9" cy="251" r="4" fill="#09647c"/><text x="685" y="255" fill="#09647c" font-size="12">0.9768×</text><text x="8" y="276" fill="#182b43" font-size="13">LFM2-2.6B / sharegpt</text><path d="M 310.0 272 H 312.1" stroke="#09647c" stroke-width="4"/><circle cx="312.1" cy="272" r="4" fill="#09647c"/><text x="685" y="276" fill="#09647c" font-size="12">1.0018×</text><text x="8" y="297" fill="#182b43" font-size="13">LFM2-2.6B / humaneval</text><path d="M 310.0 293 H 326.0" stroke="#09647c" stroke-width="4"/><circle cx="326.0" cy="293" r="4" fill="#09647c"/><text x="685" y="297" fill="#09647c" font-size="12">1.0137×</text><text x="8" y="318" fill="#182b43" font-size="13">LFM2-2.6B / govreport</text><path d="M 310.0 314 H 309.0" stroke="#09647c" stroke-width="4"/><circle cx="309.0" cy="314" r="4" fill="#09647c"/><text x="685" y="318" fill="#09647c" font-size="12">0.9991×</text><text x="8" y="339" fill="#182b43" font-size="13">Gemma3n-E2B / sharegpt</text><path d="M 310.0 335 H 297.7" stroke="#09647c" stroke-width="4"/><circle cx="297.7" cy="335" r="4" fill="#09647c"/><text x="685" y="339" fill="#09647c" font-size="12">0.9894×</text><text x="8" y="360" fill="#182b43" font-size="13">Gemma3n-E2B / humaneval</text><path d="M 310.0 356 H 287.0" stroke="#09647c" stroke-width="4"/><circle cx="287.0" cy="356" r="4" fill="#09647c"/><text x="685" y="360" fill="#09647c" font-size="12">0.9803×</text><text x="8" y="381" fill="#182b43" font-size="13">Gemma3n-E2B / govreport</text><text x="685" y="381" fill="#64748b" font-size="12">未验收</text></svg></div><figcaption>目标栈 InferGen-vLLM ÷ 原生 vLLM，以两侧三轮吞吐中位数计算。橙色为作者的多模态／纯文本不对称路径；空项不计入汇总。</figcaption></figure>
@@ -8880,7 +8880,7 @@
 </tbody></table></div>
 <h3>P3</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
-<tr><td>fig7-ouro-2.6b-sharegpt<br><b>运行中</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>fig7-ouro-2.6b-sharegpt<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 26.79
   },
@@ -8911,8 +8911,41 @@
       108381
     ]
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing.<br>Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.<br>目标栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-02-terminal-failure.json">l20-fig7-ouro-cu130-02-terminal-failure</a></td></tr>
-<tr><td>fig7-ouro-2.6b-humaneval<br><b>运行中</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;author_protocol_unequal_arms&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig7-ouro-cu130-03-author-protocol.json&quot;,
+      &quot;run_id&quot;: &quot;l20-fig7-ouro-cu130-03&quot;,
+      &quot;arms&quot;: {
+        &quot;recompute_torch_compile&quot;: {
+          &quot;configured_request_limit&quot;: 8,
+          &quot;configured_output_limit&quot;: 128,
+          &quot;observations&quot;: [
+            {
+              &quot;round&quot;: 1,
+              &quot;output_tokens&quot;: 1017,
+              &quot;wall_s_log&quot;: 90.09,
+              &quot;tok_s&quot;: 11.29
+            },
+            {
+              &quot;round&quot;: 2,
+              &quot;output_tokens&quot;: 1017,
+              &quot;wall_s_log&quot;: 91.59,
+              &quot;tok_s&quot;: 11.1
+            }
+          ],
+          &quot;author_scope_complete&quot;: false,
+          &quot;median_tok_s&quot;: null,
+          &quot;required_author_observations&quot;: 2
+        }
+      },
+      &quot;clean_final_receipt&quot;: false,
+      &quot;all_author_arms_observed&quot;: false,
+      &quot;limitations&quot;: &quot;Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup. Direct emission is not GPU token generation; no timed result for any other arm.&quot;
+    }
+  ]
+}</pre></details></td><td>The author-path observations retain unequal request counts and stopping rules; not a matched four-arm speedup.<br>Pinned checkpoint ran on the target stack. Observed two recompute rounds per workload; no matched four-arm result. Official checkpoint topology is 48×4, not the paper’s 24×4 description.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-02-terminal-failure.json">l20-fig7-ouro-cu130-02-terminal-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-03-author-protocol.json">l20-fig7-ouro-cu130-03-author-protocol</a></td></tr>
+<tr><td>fig7-ouro-2.6b-humaneval<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 26.79
   },
@@ -8943,8 +8976,41 @@
       31869
     ]
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing.<br>Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.<br>目标栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-02-terminal-failure.json">l20-fig7-ouro-cu130-02-terminal-failure</a></td></tr>
-<tr><td>fig7-ouro-2.6b-govreport<br><b>运行中</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;author_protocol_unequal_arms&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig7-ouro-cu130-03-author-protocol.json&quot;,
+      &quot;run_id&quot;: &quot;l20-fig7-ouro-cu130-03&quot;,
+      &quot;arms&quot;: {
+        &quot;recompute_torch_compile&quot;: {
+          &quot;configured_request_limit&quot;: 8,
+          &quot;configured_output_limit&quot;: 128,
+          &quot;observations&quot;: [
+            {
+              &quot;round&quot;: 1,
+              &quot;output_tokens&quot;: 135,
+              &quot;wall_s_log&quot;: 7.27,
+              &quot;tok_s&quot;: 18.57
+            },
+            {
+              &quot;round&quot;: 2,
+              &quot;output_tokens&quot;: 135,
+              &quot;wall_s_log&quot;: 7.26,
+              &quot;tok_s&quot;: 18.59
+            }
+          ],
+          &quot;author_scope_complete&quot;: false,
+          &quot;median_tok_s&quot;: null,
+          &quot;required_author_observations&quot;: 2
+        }
+      },
+      &quot;clean_final_receipt&quot;: false,
+      &quot;all_author_arms_observed&quot;: false,
+      &quot;limitations&quot;: &quot;Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup. Direct emission is not GPU token generation; no timed result for any other arm.&quot;
+    }
+  ]
+}</pre></details></td><td>The author-path observations retain unequal request counts and stopping rules; not a matched four-arm speedup.<br>Pinned checkpoint ran on the target stack. Observed two recompute rounds per workload; no matched four-arm result. Official checkpoint topology is 48×4, not the paper’s 24×4 description.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-02-terminal-failure.json">l20-fig7-ouro-cu130-02-terminal-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-03-author-protocol.json">l20-fig7-ouro-cu130-03-author-protocol</a></td></tr>
+<tr><td>fig7-ouro-2.6b-govreport<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 0.23
   },
@@ -8970,7 +9036,40 @@
     ],
     &quot;note&quot;: &quot;1 full round (64/64 prompts); stopped before round 2 due to single-run time limit&quot;
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing.<br>Official fixed-revision Hugging Face endpoint connection timed out from the Worker; 0/9 files verified. No inference.<br>目标栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-02-terminal-failure.json">l20-fig7-ouro-cu130-02-terminal-failure</a></td></tr>
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/Ouro-2.6B-native.json">作者来源 2</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;author_protocol_unequal_arms&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig7-ouro-cu130-03-author-protocol.json&quot;,
+      &quot;run_id&quot;: &quot;l20-fig7-ouro-cu130-03&quot;,
+      &quot;arms&quot;: {
+        &quot;recompute_torch_compile&quot;: {
+          &quot;configured_request_limit&quot;: 4,
+          &quot;configured_output_limit&quot;: 128,
+          &quot;observations&quot;: [
+            {
+              &quot;round&quot;: 1,
+              &quot;output_tokens&quot;: 129,
+              &quot;wall_s_log&quot;: 914.38,
+              &quot;tok_s&quot;: 0.14
+            },
+            {
+              &quot;round&quot;: 2,
+              &quot;output_tokens&quot;: 129,
+              &quot;wall_s_log&quot;: 914.34,
+              &quot;tok_s&quot;: 0.14
+            }
+          ],
+          &quot;author_scope_complete&quot;: false,
+          &quot;median_tok_s&quot;: null,
+          &quot;required_author_observations&quot;: 2
+        }
+      },
+      &quot;clean_final_receipt&quot;: false,
+      &quot;all_author_arms_observed&quot;: false,
+      &quot;limitations&quot;: &quot;Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup. Direct emission is not GPU token generation; no timed result for any other arm.&quot;
+    }
+  ]
+}</pre></details></td><td>The author-path observations retain unequal request counts and stopping rules; not a matched four-arm speedup.<br>Pinned checkpoint ran on the target stack. Observed two recompute rounds per workload; no matched four-arm result. Official checkpoint topology is 48×4, not the paper’s 24×4 description.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json">l20-fig7-ouro-cu130-01-checkpoint-source-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-02-terminal-failure.json">l20-fig7-ouro-cu130-02-terminal-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-ouro-cu130-03-author-protocol.json">l20-fig7-ouro-cu130-03-author-protocol</a></td></tr>
 <tr><td>fig7-nanogpt41-sharegpt<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 804.23,

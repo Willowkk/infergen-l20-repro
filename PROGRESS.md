@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Ouro target Figure 7 attempt 03 verified the official snapshot and measured two recompute rounds per workload. GovReport: 129 tokens in 914.38/914.34 s, with the author’s per-round time guard only checked between requests. Direct emission completed in 64.74 s (not token generation). The 3200-second wrapper expired during the handwritten phase before its first printed round, code 124 / Pod 1. No paired speedup. [Receipt](results/l20-fig7-ouro-cu130-03-author-protocol.json).
+
 - L20 fixed 8 GiB extension, LFM2/GovReport target stack: 284.90→285.44 tok/s (1.0019×), three rounds per arm and clean exact Pod. First token 64/64, full sequence 32/64, common prefix 65.62% in round one; actual outputs 11,450 versus 11,339 per round. Not counted in Figure 6. [Evidence](results/l20-fig11ab-lfm2-govreport-cu130-layer05-02-pair.json).
 
 - Gemma3n GovReport has passed both real-token gates and entered the Figure 6 timing pipeline. The fixed-8-GiB LFM2 extension has three native GovReport observations and is not yet an accepted pair. LFM2 Table 1 / 8192 retry 06 has a verified receipt on the placement where the 2048 run completed.

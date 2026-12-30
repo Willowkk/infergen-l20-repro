@@ -10286,7 +10286,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-sharegpt",
-      "status": "Running",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -10332,15 +10332,49 @@
       "independent": {
         "evidence": [
           "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
-          "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
+          "results/l20-fig7-ouro-cu130-02-terminal-failure.json",
+          "results/l20-fig7-ouro-cu130-03-author-protocol.json"
         ],
-        "values": null
+        "values": {
+          "author_protocol_unequal_arms": [
+            {
+              "evidence": "results/l20-fig7-ouro-cu130-03-author-protocol.json",
+              "run_id": "l20-fig7-ouro-cu130-03",
+              "arms": {
+                "recompute_torch_compile": {
+                  "configured_request_limit": 8,
+                  "configured_output_limit": 128,
+                  "observations": [
+                    {
+                      "round": 1,
+                      "output_tokens": 1017,
+                      "wall_s_log": 90.09,
+                      "tok_s": 11.29
+                    },
+                    {
+                      "round": 2,
+                      "output_tokens": 1017,
+                      "wall_s_log": 91.59,
+                      "tok_s": 11.1
+                    }
+                  ],
+                  "author_scope_complete": false,
+                  "median_tok_s": null,
+                  "required_author_observations": 2
+                }
+              },
+              "clean_final_receipt": false,
+              "all_author_arms_observed": false,
+              "limitations": "Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup. Direct emission is not GPU token generation; no timed result for any other arm."
+            }
+          ]
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing."
+      "interpretation": "The author-path observations retain unequal request counts and stopping rules; not a matched four-arm speedup."
     },
     {
       "id": "fig7-ouro-2.6b-humaneval",
-      "status": "Running",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -10386,15 +10420,49 @@
       "independent": {
         "evidence": [
           "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
-          "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
+          "results/l20-fig7-ouro-cu130-02-terminal-failure.json",
+          "results/l20-fig7-ouro-cu130-03-author-protocol.json"
         ],
-        "values": null
+        "values": {
+          "author_protocol_unequal_arms": [
+            {
+              "evidence": "results/l20-fig7-ouro-cu130-03-author-protocol.json",
+              "run_id": "l20-fig7-ouro-cu130-03",
+              "arms": {
+                "recompute_torch_compile": {
+                  "configured_request_limit": 8,
+                  "configured_output_limit": 128,
+                  "observations": [
+                    {
+                      "round": 1,
+                      "output_tokens": 135,
+                      "wall_s_log": 7.27,
+                      "tok_s": 18.57
+                    },
+                    {
+                      "round": 2,
+                      "output_tokens": 135,
+                      "wall_s_log": 7.26,
+                      "tok_s": 18.59
+                    }
+                  ],
+                  "author_scope_complete": false,
+                  "median_tok_s": null,
+                  "required_author_observations": 2
+                }
+              },
+              "clean_final_receipt": false,
+              "all_author_arms_observed": false,
+              "limitations": "Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup. Direct emission is not GPU token generation; no timed result for any other arm."
+            }
+          ]
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing."
+      "interpretation": "The author-path observations retain unequal request counts and stopping rules; not a matched four-arm speedup."
     },
     {
       "id": "fig7-ouro-2.6b-govreport",
-      "status": "Running",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -10435,11 +10503,45 @@
       "independent": {
         "evidence": [
           "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json",
-          "results/l20-fig7-ouro-cu130-02-terminal-failure.json"
+          "results/l20-fig7-ouro-cu130-02-terminal-failure.json",
+          "results/l20-fig7-ouro-cu130-03-author-protocol.json"
         ],
-        "values": null
+        "values": {
+          "author_protocol_unequal_arms": [
+            {
+              "evidence": "results/l20-fig7-ouro-cu130-03-author-protocol.json",
+              "run_id": "l20-fig7-ouro-cu130-03",
+              "arms": {
+                "recompute_torch_compile": {
+                  "configured_request_limit": 4,
+                  "configured_output_limit": 128,
+                  "observations": [
+                    {
+                      "round": 1,
+                      "output_tokens": 129,
+                      "wall_s_log": 914.38,
+                      "tok_s": 0.14
+                    },
+                    {
+                      "round": 2,
+                      "output_tokens": 129,
+                      "wall_s_log": 914.34,
+                      "tok_s": 0.14
+                    }
+                  ],
+                  "author_scope_complete": false,
+                  "median_tok_s": null,
+                  "required_author_observations": 2
+                }
+              },
+              "clean_final_receipt": false,
+              "all_author_arms_observed": false,
+              "limitations": "Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup. Direct emission is not GPU token generation; no timed result for any other arm."
+            }
+          ]
+        }
       },
-      "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent matched four-arm timing."
+      "interpretation": "The author-path observations retain unequal request counts and stopping rules; not a matched four-arm speedup."
     },
     {
       "id": "fig7-nanogpt41-sharegpt",

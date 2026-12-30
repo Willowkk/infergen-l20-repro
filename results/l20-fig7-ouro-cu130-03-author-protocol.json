@@ -1,0 +1,103 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig7-ouro-cu130-03",
+  "model": "Ouro-2.6B",
+  "gpu": "NVIDIA L20",
+  "platform_state": "failed",
+  "pod_exit_code": 1,
+  "stdout_sha256": "1becee79eef872e9b8cebdd18abab0ebd4a9ffd8a9dd2583057a048223c94a35",
+  "scope": "author_protocol_unequal_arms",
+  "clean_final_receipt": false,
+  "all_author_arms_observed": false,
+  "matched_four_arm_comparison": null,
+  "sequence_agreement": null,
+  "model_protocol": {
+    "layers": 48,
+    "loop_steps": 4,
+    "unrolled_attention_sites": 192,
+    "direct_emit_s": 64.74,
+    "direct_emit_ok": true
+  },
+  "workloads": {
+    "sharegpt": {
+      "recompute_torch_compile": {
+        "configured_request_limit": 8,
+        "configured_output_limit": 128,
+        "observations": [
+          {
+            "round": 1,
+            "output_tokens": 1017,
+            "wall_s_log": 90.09,
+            "tok_s": 11.29
+          },
+          {
+            "round": 2,
+            "output_tokens": 1017,
+            "wall_s_log": 91.59,
+            "tok_s": 11.1
+          }
+        ],
+        "author_scope_complete": false,
+        "median_tok_s": null,
+        "required_author_observations": 2
+      }
+    },
+    "humaneval": {
+      "recompute_torch_compile": {
+        "configured_request_limit": 8,
+        "configured_output_limit": 128,
+        "observations": [
+          {
+            "round": 1,
+            "output_tokens": 135,
+            "wall_s_log": 7.27,
+            "tok_s": 18.57
+          },
+          {
+            "round": 2,
+            "output_tokens": 135,
+            "wall_s_log": 7.26,
+            "tok_s": 18.59
+          }
+        ],
+        "author_scope_complete": false,
+        "median_tok_s": null,
+        "required_author_observations": 2
+      }
+    },
+    "govreport": {
+      "recompute_torch_compile": {
+        "configured_request_limit": 4,
+        "configured_output_limit": 128,
+        "observations": [
+          {
+            "round": 1,
+            "output_tokens": 129,
+            "wall_s_log": 914.38,
+            "tok_s": 0.14
+          },
+          {
+            "round": 2,
+            "output_tokens": 129,
+            "wall_s_log": 914.34,
+            "tok_s": 0.14
+          }
+        ],
+        "author_scope_complete": false,
+        "median_tok_s": null,
+        "required_author_observations": 2
+      }
+    }
+  },
+  "limitations": "Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup. Direct emission is not GPU token generation; no timed result for any other arm.",
+  "termination": {
+    "stage": "authors handwritten decoder before first printed round",
+    "wrapper_exit_code": 124,
+    "outer_time_limit_s": 3200,
+    "private_terminal_archive_sha256": "cbe19205e96c86e757680e6ac8cc96119aaef29d6a38d270fa41f276a71f7d10",
+    "started_utc": "2026-12-30T07:13:00.000Z",
+    "finished_utc": "2026-12-30T08:09:45.000Z"
+  }
+}
