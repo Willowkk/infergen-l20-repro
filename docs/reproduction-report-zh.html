@@ -3694,6 +3694,479 @@
         &quot;device_memory_peak_bytes&quot;: null,
         &quot;host_memory_peak_bytes&quot;: null,
         &quot;scope&quot;: &quot;Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory.&quot;
+      },
+      &quot;sampled_resources&quot;: {
+        &quot;evidence&quot;: &quot;results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-sampled-resources.json&quot;,
+        &quot;schema_version&quot;: 1,
+        &quot;source&quot;: &quot;sampled_independent_worker_telemetry&quot;,
+        &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+        &quot;gpus&quot;: 4,
+        &quot;gpu_memory_scope&quot;: &quot;sum_across_allocated_worker_gpus&quot;,
+        &quot;gpu_memory_capacity_bytes&quot;: 193223196672,
+        &quot;run_id&quot;: &quot;l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03&quot;,
+        &quot;model&quot;: &quot;Qwen3-30B-A3B&quot;,
+        &quot;workload&quot;: &quot;govreport&quot;,
+        &quot;accepted_pair_sha256&quot;: &quot;6053562ce4c009dcfb3b14b711bfb0fb3c6db7b8acc858f3d234c68cafbf0122&quot;,
+        &quot;private_evidence_sha256&quot;: {
+          &quot;origin&quot;: &quot;a38a2f60a37791db641936118dce75d394f6d9b663a80ca35e2899734da7563e&quot;,
+          &quot;pods&quot;: &quot;3ce6a51b7066cf1cfc311f83b8b1017d5d2f103f0762002a12273377bfd6741a&quot;,
+          &quot;tls&quot;: &quot;0fc5d8297b5ed271d35d7b68a7477f9cfa0bd32ea2af118318972df442f7413a&quot;,
+          &quot;gpu&quot;: &quot;00d61f167cd7b8691d22d06e3b529b20ee0f0dccdef6c81fcc547df784d15838&quot;,
+          &quot;host&quot;: &quot;3276008397b00ee30f5087119e154a7fcbf5179ae860579013c2ea8442e90b24&quot;
+        },
+        &quot;utc_clock_encoding&quot;: &quot;epoch_milliseconds_rendered_as_seconds_corrected&quot;,
+        &quot;whole_run_or_instantaneous_peak&quot;: false,
+        &quot;arms&quot;: {
+          &quot;native_vllm&quot;: {
+            &quot;window_duration_s&quot;: 359.986,
+            &quot;metrics&quot;: {
+              &quot;worker_gpu_memory_used&quot;: {
+                &quot;sample_count&quot;: 24,
+                &quot;source_median_sample_spacing_s&quot;: 15,
+                &quot;peak_sample_bytes&quot;: 173704282112,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    0.016,
+                    173401178112
+                  ],
+                  [
+                    15.016,
+                    173613350912
+                  ],
+                  [
+                    30.016,
+                    173704282112
+                  ],
+                  [
+                    45.016,
+                    173704282112
+                  ],
+                  [
+                    60.016,
+                    173704282112
+                  ],
+                  [
+                    75.016,
+                    173704282112
+                  ],
+                  [
+                    90.016,
+                    173704282112
+                  ],
+                  [
+                    105.016,
+                    173704282112
+                  ],
+                  [
+                    120.016,
+                    173704282112
+                  ],
+                  [
+                    135.016,
+                    173704282112
+                  ],
+                  [
+                    150.016,
+                    173704282112
+                  ],
+                  [
+                    165.016,
+                    173704282112
+                  ],
+                  [
+                    180.016,
+                    173704282112
+                  ],
+                  [
+                    195.016,
+                    173704282112
+                  ],
+                  [
+                    210.016,
+                    173704282112
+                  ],
+                  [
+                    225.016,
+                    173704282112
+                  ],
+                  [
+                    240.016,
+                    173704282112
+                  ],
+                  [
+                    255.016,
+                    173704282112
+                  ],
+                  [
+                    270.016,
+                    173704282112
+                  ],
+                  [
+                    285.016,
+                    173704282112
+                  ],
+                  [
+                    300.016,
+                    173704282112
+                  ],
+                  [
+                    315.016,
+                    173704282112
+                  ],
+                  [
+                    330.016,
+                    173704282112
+                  ],
+                  [
+                    345.016,
+                    173704282112
+                  ]
+                ]
+              },
+              &quot;container_rss&quot;: {
+                &quot;sample_count&quot;: 12,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 9533939712,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    15.016,
+                    9519611904
+                  ],
+                  [
+                    45.016,
+                    9520152576
+                  ],
+                  [
+                    75.016,
+                    9520828416
+                  ],
+                  [
+                    105.016,
+                    9530290176
+                  ],
+                  [
+                    135.016,
+                    9533399040
+                  ],
+                  [
+                    165.016,
+                    9533939712
+                  ],
+                  [
+                    195.016,
+                    9532317696
+                  ],
+                  [
+                    225.016,
+                    9532588032
+                  ],
+                  [
+                    255.016,
+                    9530560512
+                  ],
+                  [
+                    285.016,
+                    9530560512
+                  ],
+                  [
+                    315.016,
+                    9525153792
+                  ],
+                  [
+                    345.016,
+                    9525559296
+                  ]
+                ]
+              },
+              &quot;container_memory_used&quot;: {
+                &quot;sample_count&quot;: 12,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 78088409088,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    15.016,
+                    78070165504
+                  ],
+                  [
+                    45.016,
+                    78070345728
+                  ],
+                  [
+                    75.016,
+                    78071275520
+                  ],
+                  [
+                    105.016,
+                    78081437696
+                  ],
+                  [
+                    135.016,
+                    78087749632
+                  ],
+                  [
+                    165.016,
+                    78088409088
+                  ],
+                  [
+                    195.016,
+                    78086692864
+                  ],
+                  [
+                    225.016,
+                    78087364608
+                  ],
+                  [
+                    255.016,
+                    78084554752
+                  ],
+                  [
+                    285.016,
+                    78084571136
+                  ],
+                  [
+                    315.016,
+                    78078959616
+                  ],
+                  [
+                    345.016,
+                    78079975424
+                  ]
+                ]
+              }
+            }
+          },
+          &quot;infergen_vllm&quot;: {
+            &quot;window_duration_s&quot;: 369.998,
+            &quot;metrics&quot;: {
+              &quot;worker_gpu_memory_used&quot;: {
+                &quot;sample_count&quot;: 25,
+                &quot;source_median_sample_spacing_s&quot;: 15,
+                &quot;peak_sample_bytes&quot;: 173704282112,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    4.989,
+                    173401178112
+                  ],
+                  [
+                    19.989,
+                    173621617384.72726
+                  ],
+                  [
+                    34.989,
+                    173704282112
+                  ],
+                  [
+                    49.989,
+                    173704282112
+                  ],
+                  [
+                    64.989,
+                    173704282112
+                  ],
+                  [
+                    79.989,
+                    173704282112
+                  ],
+                  [
+                    94.989,
+                    173704282112
+                  ],
+                  [
+                    109.989,
+                    173704282112
+                  ],
+                  [
+                    124.989,
+                    173704282112
+                  ],
+                  [
+                    139.989,
+                    173704282112
+                  ],
+                  [
+                    154.989,
+                    173704282112
+                  ],
+                  [
+                    169.989,
+                    173704282112
+                  ],
+                  [
+                    184.989,
+                    173704282112
+                  ],
+                  [
+                    199.989,
+                    173704282112
+                  ],
+                  [
+                    214.989,
+                    173704282112
+                  ],
+                  [
+                    229.989,
+                    173704282112
+                  ],
+                  [
+                    244.989,
+                    173704282112
+                  ],
+                  [
+                    259.989,
+                    173704282112
+                  ],
+                  [
+                    274.989,
+                    173704282112
+                  ],
+                  [
+                    289.989,
+                    173704282112
+                  ],
+                  [
+                    304.989,
+                    173704282112
+                  ],
+                  [
+                    319.989,
+                    173704282112
+                  ],
+                  [
+                    334.989,
+                    173704282112
+                  ],
+                  [
+                    349.989,
+                    173704282112
+                  ],
+                  [
+                    364.989,
+                    173704282112
+                  ]
+                ]
+              },
+              &quot;container_rss&quot;: {
+                &quot;sample_count&quot;: 13,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 66259353600,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    4.989,
+                    66231508992
+                  ],
+                  [
+                    34.989,
+                    66254217216
+                  ],
+                  [
+                    64.989,
+                    66254757888
+                  ],
+                  [
+                    94.989,
+                    66255163392
+                  ],
+                  [
+                    124.989,
+                    66257866752
+                  ],
+                  [
+                    154.989,
+                    66258812928
+                  ],
+                  [
+                    184.989,
+                    66259083264
+                  ],
+                  [
+                    214.989,
+                    66259353600
+                  ],
+                  [
+                    244.989,
+                    66257055744
+                  ],
+                  [
+                    274.989,
+                    66258137088
+                  ],
+                  [
+                    304.989,
+                    66258542592
+                  ],
+                  [
+                    334.989,
+                    66256379904
+                  ],
+                  [
+                    364.989,
+                    66256379904
+                  ]
+                ]
+              },
+              &quot;container_memory_used&quot;: {
+                &quot;sample_count&quot;: 13,
+                &quot;source_median_sample_spacing_s&quot;: 30,
+                &quot;peak_sample_bytes&quot;: 136127754240,
+                &quot;relative_second_and_bytes&quot;: [
+                  [
+                    4.989,
+                    136090529792
+                  ],
+                  [
+                    34.989,
+                    136122413056
+                  ],
+                  [
+                    64.989,
+                    136122470400
+                  ],
+                  [
+                    94.989,
+                    136123252736
+                  ],
+                  [
+                    124.989,
+                    136125886464
+                  ],
+                  [
+                    154.989,
+                    136126799872
+                  ],
+                  [
+                    184.989,
+                    136127299584
+                  ],
+                  [
+                    214.989,
+                    136127754240
+                  ],
+                  [
+                    244.989,
+                    136126332928
+                  ],
+                  [
+                    274.989,
+                    136126504960
+                  ],
+                  [
+                    304.989,
+                    136125890560
+                  ],
+                  [
+                    334.989,
+                    136122843136
+                  ],
+                  [
+                    364.989,
+                    136122138624
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        &quot;scope&quot;: &quot;Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks.&quot;
       }
     }
   ],
@@ -3806,7 +4279,7 @@
       ]
     }
   ]
-}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.<br>Same L20 allocation and clean termination; three verified rounds per arm. Token metrics are from the first timed round only.<br>目标栈尝试：完成<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-01-failure.json">l20-tp4-smoke-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-02-failure.json">l20-tp4-smoke-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-03.json">l20-tp4-smoke-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json">l20-fig6-qwen3-30b-a3b-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup</a></td></tr>
+}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated.<br>Same L20 allocation and clean termination; three verified rounds per arm. Token metrics are from the first timed round only.<br>目标栈尝试：完成<br>兼容栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-01-failure.json">l20-tp4-smoke-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-02-failure.json">l20-tp4-smoke-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-tp4-smoke-03.json">l20-tp4-smoke-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json">l20-fig6-qwen3-30b-a3b-compat-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-sampled-resources.json">l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-sampled-resources</a></td></tr>
 <tr><td>fig6-qwen3.5-4b-sharegpt<br><b>部分完成</b></td><td>ratio：1.03<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：5452.86<br>infergen_vllm：6660.32<br>ratio：1.2214<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3.5-4B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [],
   &quot;compatibility_stack_pairs&quot;: [],

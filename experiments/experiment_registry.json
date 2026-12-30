@@ -819,7 +819,8 @@
         "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json",
         "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair.json",
         "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json",
-        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json"
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-startup.json",
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-sampled-resources.json"
       ],
       "reason": "Same L20 allocation and clean termination; three verified rounds per arm. Token metrics are from the first timed round only.",
       "active_compatibility_attempt": {

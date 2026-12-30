@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Qwen3-30B-A3B GovReport TP=4: both timed arms reached the same four-L20 aggregate sampled GPU-memory maximum (161.775 GiB); exact-worker container RSS samples instead stayed near 8.87–8.88 GiB in native versus 61.68–61.71 GiB in generated. Container `used` also rose, but is a different counter. The native arm runs before parent-process FP32 emission, making retention in the orchestration process one testable hypothesis, not a demonstrated cause; the telemetry does not identify which process owns this RSS. [Evidence](results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-sampled-resources.json).
+
 - Added exact-worker timed-window resource samples for Qwen3-8B GovReport, Zamba2 GovReport and ShareGPT, and Qwen3.5 GovReport (author's asymmetric model paths). Together with Gemma3n GovReport this covers five Figure 6 points. The unmodified historical 15-second GPU and 30-second host collection did not leave enough interior samples for Gemma3n HumanEval and ShareGPT; those resource comparisons remain absent rather than inferred or counted as zero. These are observational supplements, not new timing pairs.
 
 - Recovered sampled GPU used memory and host container RSS for both timed arms of accepted Gemma3n/GovReport. The sampled maxima were 39,027,081,216→41,428,320,256 bytes of one-L20 framebuffer use and 4,879,564,800→5,091,237,888 bytes RSS. Samples are exact-worker, within the reset-to-final-round log boundary (GPU 15-second cadence, RSS 30-second cadence). These are not instantaneous or startup peaks and do not explain the memory difference. [Evidence](results/l20-fig6-gemma3n-govreport-cu130-layer05-02-sampled-resources.json).

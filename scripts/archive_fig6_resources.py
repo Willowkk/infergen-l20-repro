@@ -99,8 +99,11 @@ def main():
     a = p.parse_args()
     read = lambda path: json.loads(path.read_bytes())
     pair, origin, tls = (read(x) for x in (a.pair, a.origin, a.tls))
-    need((pair['source'], pair['upstream_sha'], pair['environment'], pair['gpus'], pair['pod_exit_code'], pair['same_worker_verified'])
-         == ('independent_measurement', BASE, 'target', 1, 0, True), 'this recipe requires an accepted single-L20 target pair')
+    need((pair['source'], pair['upstream_sha'], pair['environment'], pair['pod_exit_code'], pair['same_worker_verified'])
+         == ('independent_measurement', BASE, 'target', 0, True) and pair['gpu']=='NVIDIA L20', 'requires an accepted L20 target pair')
+    gpus=pair['gpus']
+    need(gpus==1 or (gpus==4 and pair['model']=='Qwen3-30B-A3B' and pair['tp4_verified']['tp']==4
+         and pair['tp4_verified']['checked_ranks']==[0,1,2,3]), 'requires single L20 or separately verified TP=4')
     need(all(str(origin[k]) == str(tls[k]) for k in ('trial', 'pod')), 'TLS is not from the accepted pair origin')
     pod, = [r for r in read(a.pods)['data'] if str(r['sid']) == str(origin['pod'])]
     need((str(pod['trial_sid']), str(pod['job_run_sid'])) == (str(origin['trial']), str(origin['run'])), 'Pod response differs from accepted run or trial')
@@ -111,7 +114,12 @@ def main():
         'container_rss': get_series(host, 'tce.container.mem_usage.mt', 'rss', pod['pod_name'], '_pod_name'),
         'container_memory_used': get_series(host, 'tce.container.mem_usage.mt', 'used', pod['pod_name'], '_pod_name'),
     }
-    receipt = dict(schema_version=1, source='sampled_independent_worker_telemetry', upstream_sha=BASE,
+    capacity = {v for _, v in get_series(gpu, 'lab.arnold.instance_monitor.gpu_mem_total', None, pod['pod_name'], 'pod_name')}
+    need(len(capacity)==1 and 44*2**30*gpus<=next(iter(capacity))<=48*2**30*gpus,
+         'worker framebuffer capacity does not match allocation')
+    need(max(v for _,v in series['worker_gpu_memory_used'])<=next(iter(capacity)), 'GPU usage exceeds worker capacity')
+    receipt = dict(schema_version=1, source='sampled_independent_worker_telemetry', upstream_sha=BASE, gpus=gpus,
+                   gpu_memory_scope='sum_across_allocated_worker_gpus', gpu_memory_capacity_bytes=next(iter(capacity)),
                    run_id=pair['run_id'], model=pair['model'], workload=pair['workload'], accepted_pair_sha256=file_sha(a.pair),
                    private_evidence_sha256={k: file_sha(getattr(a, k)) for k in ('origin', 'pods', 'tls', 'gpu', 'host')},
                    utc_clock_encoding=clock, whole_run_or_instantaneous_peak=False, arms={
