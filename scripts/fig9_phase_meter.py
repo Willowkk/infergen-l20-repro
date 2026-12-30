@@ -47,8 +47,10 @@ def measure_phases(engine):
                 return fn(session, admitted)
             for _, _, length, retry, *prefix in admitted:
                 matched = int(prefix[0]) if with_prefix else 0
-                if not 0 <= matched <= length or (matched and prefix[1] is None):
-                    raise RuntimeError('invalid admitted prefix snapshot')
+                if not 0 <= matched <= length:
+                    raise RuntimeError('invalid admitted prefix length')
+                if matched and session._prefix_pool.requires_snapshot and prefix[1] is None:
+                    raise RuntimeError('stateful prefix admission is missing its snapshot')
                 stats['admitted_requests'] += 1
                 stats['retry_admissions'] += int(retry)
                 stats['admitted_tokens'] += length

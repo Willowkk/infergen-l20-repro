@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Verify the Figure 9 phase meter on attention-only KV reuse and on the real BF16 LFM2 weights with Rust prefix restoration on CPU. Both are mechanism diagnostics, not GPU timings.
+
 - Observe the NanoGPT overwritten-history Prefill mask in both author transcriptions on the designated CPU, and verify an opt-in patch against the captured attention shapes and mask counts. Record actual model sizes; do not promote the diagnostic to Figure 7 GPU coverage.
 
 - Add an opt-in Figure 9 Rust phase probe. The designated CPU verified that hooks preserve outputs and distinguish zero decode steps from repeated decode. New diagnostic rows cannot enter the regular Figure 9 timing archive. No L20 phase timing is claimed.

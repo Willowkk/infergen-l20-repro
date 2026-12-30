@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "run_id": "cpu-fig9-lfm2-full-weight-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "source": "independent_cpu_model_diagnostic",
+  "model": "LiquidAI/LFM2-2.6B",
+  "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "weight_bytes": 5138574880,
+  "manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+  "datasets_sha256": {
+    "sharegpt.json": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+    "govreport.json": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70"
+  },
+  "script_sha256": "dfa7a949f2c241e8d3cb2bc46f8696b62f6baa864c18dfc5c359467691cae362",
+  "phase_meter_sha256": "267a21903a7d5567f8c6fda4ad058a9325b8e7236388f0647fdf0997fe90f90d",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.22.2",
+  "threads": 8,
+  "dtype": "BF16",
+  "prefix_snapshot_stride": 16,
+  "prefix_snapshot_slots": 32,
+  "block_size": 16,
+  "max_batch_size": 1,
+  "requests": 4,
+  "input_lengths": [
+    35,
+    111,
+    160,
+    160
+  ],
+  "output_tokens_per_request": 4,
+  "input_sha256": "2da60c927a119a4f02dca5e04610d944ee49d36897dfb7d97cb48ade39a4b6f7",
+  "rows": {
+    "no_cache": {
+      "phase_counts": {
+        "admitted_requests": 4,
+        "retry_admissions": 0,
+        "admitted_tokens": 466,
+        "restored_tokens": 0,
+        "scheduled_suffix_tokens": 466,
+        "phase_samples": {
+          "prefill_uncached": {
+            "calls": 4,
+            "cuda_stream_ms": null
+          },
+          "prefill_prefix": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          },
+          "decode_forward": {
+            "calls": 12,
+            "cuda_stream_ms": null
+          },
+          "decode_chunk": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          }
+        }
+      },
+      "cache_stats": null
+    },
+    "auto_cow": {
+      "phase_counts": {
+        "admitted_requests": 4,
+        "retry_admissions": 0,
+        "admitted_tokens": 466,
+        "restored_tokens": 32,
+        "scheduled_suffix_tokens": 434,
+        "phase_samples": {
+          "prefill_uncached": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          },
+          "prefill_prefix": {
+            "calls": 4,
+            "cuda_stream_ms": null
+          },
+          "decode_forward": {
+            "calls": 12,
+            "cuda_stream_ms": null
+          },
+          "decode_chunk": {
+            "calls": 0,
+            "cuda_stream_ms": null
+          }
+        }
+      },
+      "cache_stats": {
+        "requests": 4,
+        "hits": 1,
+        "hit_rate": 0.25,
+        "cached_prompt_tokens": 32,
+        "total_prompt_tokens": 466,
+        "token_hit_rate": 0.06866952789699571,
+        "savepoints_sealed": 18,
+        "cow_restores": 1,
+        "evictions_blocks": 14,
+        "evictions_snapshots": 9,
+        "cached_blocks": 10,
+        "cached_snapshots": 9,
+        "free_snapshots": 23,
+        "suffix_captures": 0,
+        "suffix_replays": 0,
+        "suffix_capture_seconds": 0.0
+      }
+    }
+  },
+  "first_token_matches": 4,
+  "complete_sequence_matches": 4,
+  "allow_unverified_numerics": true,
+  "scope": "Two selected real ShareGPT sessions and four requests; capped input and decode; reference CPU convolution, separate from Figure 9 L20 performance and physical I/O.",
+  "rust_wheel_sha256": "43b3351b9309370b3c74ec85b5f499e2797f0afd40c86f738bd264d26bc55cdb"
+}

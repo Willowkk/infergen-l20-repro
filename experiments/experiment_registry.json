@@ -1208,7 +1208,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
         "results/cpu-qwen3-fig9-prefix-01.json",
-        "results/cpu-fig9-phase-meter-01.json"
+        "results/cpu-fig9-phase-meter-01.json",
+        "results/cpu-fig9-phase-meter-attention-01.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
@@ -1240,7 +1241,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
         "results/cpu-qwen3-fig9-prefix-01.json",
-        "results/cpu-fig9-phase-meter-01.json"
+        "results/cpu-fig9-phase-meter-01.json",
+        "results/cpu-fig9-phase-meter-attention-01.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
@@ -1272,7 +1274,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
         "results/cpu-qwen3-fig9-prefix-01.json",
-        "results/cpu-fig9-phase-meter-01.json"
+        "results/cpu-fig9-phase-meter-01.json",
+        "results/cpu-fig9-phase-meter-attention-01.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
@@ -1304,7 +1307,8 @@
         "results/cpu-lfm2-fig9-prefix-01.json",
         "results/cpu-lfm2-fig9-rust-replay-01.json",
         "results/cpu-fig9-rust-wheel-cp312-01.json",
-        "results/cpu-fig9-phase-meter-01.json"
+        "results/cpu-fig9-phase-meter-01.json",
+        "results/cpu-fig9-lfm2-full-weight-01.json"
       ],
       "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
       "active_compatibility_attempt": {

@@ -9,7 +9,7 @@ import sys
 from fig9_phase_meter import measure_phases
 
 
-def main(upstream: Path):
+def main(upstream: Path, with_conv: bool = True):
     sys.path.insert(0, str(upstream))
     import torch
     from infergen.planning import synthesize_forward
@@ -23,7 +23,7 @@ def main(upstream: Path):
     suite = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(suite)
     torch.manual_seed(7)
-    model = suite._TinyHybridLM(vocab=64, dim=32, heads=2, with_conv=True).eval()
+    model = suite._TinyHybridLM(vocab=64, dim=32, heads=2, with_conv=with_conv).eval()
     example = torch.arange(1, 9, dtype=torch.long)
     root = list(range(10, 34))
     prompts = [root + [38 + i, 50 - i, 40] for i in range(6)]
@@ -36,6 +36,9 @@ def main(upstream: Path):
         engine = NativeBatchEngine(plan.clone(), model.lm_head, max_batch_size=2, max_seq_len=64,
                                   use_cudagraph=False, kv_layout='paged', block_size=8,
                                   scheduler='rust', enable_prefix_cache=enabled, **kwargs)
+        assert engine.prefix_cache_enabled == enabled
+        if enabled:
+            assert engine._prefix_pool.requires_snapshot == with_conv
         def run():
             if enabled:
                 engine.reset_prefix_cache()
@@ -63,8 +66,13 @@ def main(upstream: Path):
     print(json.dumps({'source':'independent_cpu_instrumentation_test', 'torch':torch.__version__,
                       'python':sys.version.split()[0], 'upstream_fixture_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),
                       'scope':'Runtime hook validation on the designated CPU, tiny upstream fixture with synthetic input; no L20 timing.',
-                      'modes':modes}, indent=2))
+                      'fixture_has_convolution':with_conv, 'modes':modes}, indent=2))
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1]).resolve(strict=True))
+    import argparse
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('upstream',type=Path)
+    p.add_argument('--attention-only',action='store_true')
+    a=p.parse_args()
+    main(a.upstream.resolve(strict=True), with_conv=not a.attention_only)
