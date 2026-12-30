@@ -30,7 +30,14 @@ case "$model" in
         model_flags=(--ignore-extra-ckpt-keys --strip-mrope);;
     Zamba2-2.7B) tp=1; manifest=zamba2-2.7b; context=4096;;
     LFM2-2.6B) tp=1; manifest=lfm2-2.6b;;
-    Gemma3n-E2B) tp=1; manifest=gemma3n-e2b;;
+    Gemma3n-E2B)
+        tp=1; manifest=gemma3n-e2b
+        [[ ${INFERGEN_GEMMA3N_AUTHOR_PROTOCOL:-0} = 1 ]] || {
+            printf 'Gemma3n Figure 6 requires explicit INFERGEN_GEMMA3N_AUTHOR_PROTOCOL=1 (audited shared-KV keys).\n' >&2
+            exit 2
+        }
+        extra_ckpt_keys=30
+        model_flags=(--ignore-extra-ckpt-keys);;
     *) printf 'Model is not in the six-model Fig. 6 set\n' >&2; exit 2;;
 esac
 mkdir "$out"
@@ -62,19 +69,33 @@ patch -d "$source_tree" -p1 < "$root/patches/fig6-keep-arms-and-check-reset.patc
 export PYTHONPATH="$source_tree:$source_tree/paper-repro/scripts${PYTHONPATH:+:$PYTHONPATH}"
 export INFERGEN_KEEP_FIG6_ARMS=1
 arch="InferGen${model//[^[:alnum:]]/}"
-"$py" - "$ckpt" "$out/smoke-emitted" "$arch" "$context" "$extra_ckpt_keys" > "$out/generated-emission.log" 2>&1 <<'PY'
+"$py" - "$ckpt" "$out/smoke-emitted" "$arch" "$context" "$extra_ckpt_keys" "$root/results/cpu-gemma3n-fig6-keys-01.json" > "$out/generated-emission.log" 2>&1 <<'PY'
+import json
 from pathlib import Path
 import sys
 from bench_fig6_vllm import _emit_infergen_model
-ckpt, output, arch, context, extra = sys.argv[1:]
+ckpt, output, arch, context, extra, audit = sys.argv[1:]
 n = int(extra)
+if n == 30:
+    from transformers import AutoConfig, AutoModelForCausalLM
+    import torch
+    cfg = AutoConfig.from_pretrained(ckpt, local_files_only=True)
+    with torch.device('meta'):
+        model = AutoModelForCausalLM.from_config(cfg, attn_implementation='eager').eval()
+    keys = set(model.state_dict())
+    wm = json.loads(Path(ckpt, 'model.safetensors.index.json').read_text())['weight_map']
+    extras = sorted(k for k in wm if k not in keys and k.replace('model.language_model.', 'model.', 1) not in keys
+                    and ('model.language_model.' + k[len('model.'):] if k.startswith('model.') else k) not in keys)
+    if extras != json.loads(Path(audit).read_text())['extra_key_names']:
+        raise RuntimeError('Gemma3n worker extra-key set differs from the independent audited shared-KV keys')
+    del model
 r = _emit_infergen_model(ckpt, Path(output), arch, int(context), True, False, ignore_extra_ckpt_keys=bool(n))
 if r[2] != n:
     raise RuntimeError(f'expected {n} explicitly permitted excluded checkpoint keys, got {r[2]}')
 print(r, flush=True)
 PY
 smoke_flags=()
-[[ $extra_ckpt_keys = 0 ]] || smoke_flags=(--strip-mrope)
+if [[ $model = Qwen3.5-4B ]]; then smoke_flags=(--strip-mrope); fi
 PYTHONPATH="$out/smoke-emitted:$PYTHONPATH" "$py" "$root/scripts/vllm_model_smoke.py" "$ckpt" --tp "$tp" --generated-arch "$arch" "${smoke_flags[@]+${smoke_flags[@]}}" > "$out/generated-smoke.log" 2>&1
 bench="$source_tree/paper-repro/scripts/bench_fig6_vllm.py"
 opts=(--mode both --model-label "$model" --ckpt "$ckpt" --tp "$tp" --workloads "$workloads"

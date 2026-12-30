@@ -120,6 +120,11 @@ def capture(summary, workers, tokens, meta, workload):
         need(g['required_unused_checkpoint_keys_count']==312 and meta.get('qwen35_author_path_asymmetry') is True,
              'Qwen3.5 requires explicitly disclosed multimodal/text-only author-path comparison')
         model_path_scope={'qwen35_author_path_asymmetry':True}
+    elif model=='Gemma3n-E2B':
+        need(g['required_unused_checkpoint_keys_count']==30 and meta.get('gemma3n_shared_kv_unused_keys_sha256')==
+             '3af234267719dd1d5560b77f21e2b9718b2c8b6728e42cd201c1df7192c9778e',
+             'Gemma3n requires the author protocol, with the exact 30 shared-KV checkpoint keys audited')
+        model_path_scope={'gemma3n_shared_kv_unused_keys_sha256':meta['gemma3n_shared_kv_unused_keys_sha256']}
     for key in ('emit_s','required_declared_fp32_agreement','required_unused_checkpoint_keys_count'):
         ig[key] = g[key]
     ratio = ig['median_tok_s'] / na['median_tok_s']

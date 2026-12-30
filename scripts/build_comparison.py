@@ -111,6 +111,10 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 if any(v['configuration'].get('qwen35_author_path_asymmetry') is not True for pset in pairs.values() for v in pset):
                     raise ValueError('Qwen3.5 architecture-path asymmetry must be disclosed')
                 note+=' The published protocol compares a multimodal native path with a text-only generated path (312 excluded keys); not a like-for-like performance ablation.'
+            if m=='Gemma3n-E2B':
+                if any(v['configuration'].get('gemma3n_shared_kv_unused_keys_sha256')!='3af234267719dd1d5560b77f21e2b9718b2c8b6728e42cd201c1df7192c9778e' or v['infergen_vllm']['required_unused_checkpoint_keys_count']!=30 for pset in pairs.values() for v in pset):
+                    raise ValueError('Gemma3n shared-KV checkpoint key evidence is required')
+                note+=' The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement.'
         if interrupted:
             if n is None:
                 n={'target_stack_pairs':[],'compatibility_stack_pairs':[]}
