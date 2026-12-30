@@ -9394,8 +9394,89 @@
       },
       &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
-  ]
-}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a></td></tr>
+  ],
+  &quot;cpu_synthetic_multistep_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig7-nanogpt-window-decode-01.json&quot;,
+    &quot;scope&quot;: &quot;Fixed random-weight transcriptions on CPU. Free-running greedy against eager full-prefix; synthetic tokens; no GPU, throughput or model-accuracy conclusion.&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 127,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 128,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 129,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 256,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 1025,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      }
+    ]
+  }
+}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-window-decode-01.json">cpu-fig7-nanogpt-window-decode-01</a></td></tr>
 <tr><td>fig7-nanogpt41-humaneval<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 797.73,
@@ -9535,8 +9616,89 @@
       },
       &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
-  ]
-}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a></td></tr>
+  ],
+  &quot;cpu_synthetic_multistep_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig7-nanogpt-window-decode-01.json&quot;,
+    &quot;scope&quot;: &quot;Fixed random-weight transcriptions on CPU. Free-running greedy against eager full-prefix; synthetic tokens; no GPU, throughput or model-accuracy conclusion.&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 127,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 128,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 129,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 256,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 1025,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      }
+    ]
+  }
+}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-window-decode-01.json">cpu-fig7-nanogpt-window-decode-01</a></td></tr>
 <tr><td>fig7-nanogpt41-govreport<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 14.14,
@@ -9676,8 +9838,89 @@
       },
       &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
-  ]
-}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a></td></tr>
+  ],
+  &quot;cpu_synthetic_multistep_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig7-nanogpt-window-decode-01.json&quot;,
+    &quot;scope&quot;: &quot;Fixed random-weight transcriptions on CPU. Free-running greedy against eager full-prefix; synthetic tokens; no GPU, throughput or model-accuracy conclusion.&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 127,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 128,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 129,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 256,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT41&quot;,
+        &quot;parameters&quot;: 268665620,
+        &quot;input_tokens&quot;: 1025,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      }
+    ]
+  }
+}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-window-decode-01.json">cpu-fig7-nanogpt-window-decode-01</a></td></tr>
 <tr><td>fig7-nanogpt85-sharegpt<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 1127.41,
@@ -9817,8 +10060,89 @@
       },
       &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
-  ]
-}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a></td></tr>
+  ],
+  &quot;cpu_synthetic_multistep_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig7-nanogpt-window-decode-01.json&quot;,
+    &quot;scope&quot;: &quot;Fixed random-weight transcriptions on CPU. Free-running greedy against eager full-prefix; synthetic tokens; no GPU, throughput or model-accuracy conclusion.&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 127,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 128,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 129,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: false,
+          &quot;common_prefix_tokens&quot;: 7
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 256,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 1025,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      }
+    ]
+  }
+}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-window-decode-01.json">cpu-fig7-nanogpt-window-decode-01</a></td></tr>
 <tr><td>fig7-nanogpt85-humaneval<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 1059.43,
@@ -9958,8 +10282,89 @@
       },
       &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
-  ]
-}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a></td></tr>
+  ],
+  &quot;cpu_synthetic_multistep_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig7-nanogpt-window-decode-01.json&quot;,
+    &quot;scope&quot;: &quot;Fixed random-weight transcriptions on CPU. Free-running greedy against eager full-prefix; synthetic tokens; no GPU, throughput or model-accuracy conclusion.&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 127,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 128,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 129,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: false,
+          &quot;common_prefix_tokens&quot;: 7
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 256,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 1025,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      }
+    ]
+  }
+}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-window-decode-01.json">cpu-fig7-nanogpt-window-decode-01</a></td></tr>
 <tr><td>fig7-nanogpt85-govreport<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute_torch_compile&quot;: {
     &quot;median_tok_s&quot;: 14.16,
@@ -10099,8 +10504,89 @@
       },
       &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
-  ]
-}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a></td></tr>
+  ],
+  &quot;cpu_synthetic_multistep_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-fig7-nanogpt-window-decode-01.json&quot;,
+    &quot;scope&quot;: &quot;Fixed random-weight transcriptions on CPU. Free-running greedy against eager full-prefix; synthetic tokens; no GPU, throughput or model-accuracy conclusion.&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 127,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 128,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 129,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: false,
+          &quot;common_prefix_tokens&quot;: 7
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 256,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      },
+      {
+        &quot;model&quot;: &quot;NanoGPT85&quot;,
+        &quot;parameters&quot;: 346134413,
+        &quot;input_tokens&quot;: 1025,
+        &quot;original&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        },
+        &quot;patched&quot;: {
+          &quot;first_equal&quot;: true,
+          &quot;complete_equal&quot;: true,
+          &quot;common_prefix_tokens&quot;: 8
+        }
+      }
+    ]
+  }
+}</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br>作者四路径：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-window-decode-01.json">cpu-fig7-nanogpt-window-decode-01</a></td></tr>
 <tr><td>fig8cd-qwen3-8b-govreport-b1<br><b>部分完成</b></td><td>ratio：1.34<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;off_hf&quot;: {
     &quot;median_latency_s&quot;: 33.666,

@@ -1978,7 +1978,8 @@
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
         "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
         "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
-        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json"
+        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json",
+        "results/cpu-fig7-nanogpt-window-decode-01.json"
       ],
       "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
@@ -2022,7 +2023,8 @@
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
         "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
         "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
-        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json"
+        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json",
+        "results/cpu-fig7-nanogpt-window-decode-01.json"
       ],
       "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
@@ -2066,7 +2068,8 @@
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
         "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
         "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
-        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json"
+        "results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json",
+        "results/cpu-fig7-nanogpt-window-decode-01.json"
       ],
       "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
@@ -2107,7 +2110,8 @@
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
-        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json"
+        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json",
+        "results/cpu-fig7-nanogpt-window-decode-01.json"
       ],
       "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
@@ -2148,7 +2152,8 @@
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
-        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json"
+        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json",
+        "results/cpu-fig7-nanogpt-window-decode-01.json"
       ],
       "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {
@@ -2189,7 +2194,8 @@
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
-        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json"
+        "results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json",
+        "results/cpu-fig7-nanogpt-window-decode-01.json"
       ],
       "reason": "The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.",
       "active_target_attempt": {

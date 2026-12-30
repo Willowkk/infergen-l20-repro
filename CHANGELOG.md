@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Test the exact Prefill window patch with eight decoded tokens on the designated CPU; confirm the #85 129-token regression and preserve the narrow diagnostic scope.
+
 - Gemma3n GovReport accepted with same-worker medians 93.17→93.54 tok/s, 61/64 first-token and 52/64 exact first-round sequences, and mean common prefix 85.38%. The independent input audit, the audited 30-key exclusion and exact clean Pod all passed. Figure 6 target coverage is 17/18; Qwen3.5 ShareGPT remains in flight. Ouro handwritten and generated author paths have separate verified launch receipts. No cross-worker speedup.
 
 - Accept the target LFM2 Figure 11 fixed-8-GiB pair; keep its actual output counts and sequence mismatch outside Figure 6 statistics.

@@ -1,0 +1,173 @@
+{
+    "schema_version": 1,
+    "source": "independent_cpu_model_diagnostic",
+    "run_id": "cpu-fig7-nanogpt-window-decode-01",
+    "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+    "source_hashes": {
+        "bench_fig7_unsupported.py": "32ffb5e0eeb20ca9ede75dd98da0f993f1013c3af4f70d0ee7b1685ac81fb373",
+        "nanogpt_models.py": "8a49dd98a9406d60393f80da0619edfa53cbe7bd90e0ada13d6a87bf3138408b"
+    },
+    "patch_sha256": "a1c1a02dadfa8aea3a982bc189b066a9fdcade24ecbae4b99cb125ffcc947aab",
+    "dtype": "FP32",
+    "threads": 4,
+    "versions": {
+        "torch": "2.14.0+cpu",
+        "python": "3.12.16"
+    },
+    "model_seed": 42,
+    "synthetic_seed": 1157,
+    "generated_tokens": 8,
+    "scope": "Fixed random-weight transcriptions on CPU. Free-running greedy against eager full-prefix; synthetic tokens; no GPU, throughput or model-accuracy conclusion.",
+    "rows": [
+        {
+            "model": "NanoGPT41",
+            "parameters": 268665620,
+            "input_tokens": 127,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT41",
+            "parameters": 268665620,
+            "input_tokens": 128,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT41",
+            "parameters": 268665620,
+            "input_tokens": 129,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT41",
+            "parameters": 268665620,
+            "input_tokens": 256,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT41",
+            "parameters": 268665620,
+            "input_tokens": 1025,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT85",
+            "parameters": 346134413,
+            "input_tokens": 127,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT85",
+            "parameters": 346134413,
+            "input_tokens": 128,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT85",
+            "parameters": 346134413,
+            "input_tokens": 129,
+            "original": {
+                "first_equal": true,
+                "complete_equal": false,
+                "common_prefix_tokens": 7
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT85",
+            "parameters": 346134413,
+            "input_tokens": 256,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        },
+        {
+            "model": "NanoGPT85",
+            "parameters": 346134413,
+            "input_tokens": 1025,
+            "original": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            },
+            "patched": {
+                "first_equal": true,
+                "complete_equal": true,
+                "common_prefix_tokens": 8
+            }
+        }
+    ]
+}

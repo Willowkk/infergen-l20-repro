@@ -301,6 +301,13 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             n.update(matched_pair_ratio=None, matched_four_arm_comparison=None)
             note='Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.'
         for rel in row['evidence']:
+            if not rel.endswith('-nanogpt-window-decode-01.json'):
+                continue
+            x=json.loads((project/rel).read_text()); cohort=[q for q in x['rows'] if q['model']==m]
+            if (x['upstream_sha'],x['source'],x['dtype'],x['generated_tokens'])!=(BASE,'independent_cpu_model_diagnostic','FP32',8) or [q['input_tokens'] for q in cohort]!=[127,128,129,256,1025]:
+                raise ValueError(f'Invalid CPU multi-step NanoGPT diagnostic: {rel}')
+            n=n or {};n['cpu_synthetic_multistep_diagnostic']={'evidence':rel,'scope':x['scope'],'rows':cohort}
+        for rel in row['evidence']:
             if not rel.endswith('-author-protocol.json'):
                 continue
             x=json.loads((project/rel).read_text())
