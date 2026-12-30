@@ -1262,16 +1262,17 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
         "results/cpu-qwen3-fig9-prefix-01.json",
         "results/cpu-fig9-phase-meter-01.json",
-        "results/cpu-fig9-phase-meter-attention-01.json"
+        "results/cpu-fig9-phase-meter-attention-01.json",
+        "results/l20-qwen3-8b-fig9-8gib-cu130-layer05-01-repeated.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
         "status": "Completed"
       },
-      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "reason": "Target and compatibility endpoint pairs both measured on L20: three Rust arms, three isolated rounds each. Paper Prefill timing and independent GPU phase split are not measured.",
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1299,16 +1300,17 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
         "results/cpu-qwen3-fig9-prefix-01.json",
         "results/cpu-fig9-phase-meter-01.json",
-        "results/cpu-fig9-phase-meter-attention-01.json"
+        "results/cpu-fig9-phase-meter-attention-01.json",
+        "results/l20-qwen3-8b-fig9-8gib-cu130-layer05-01-repeated.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
         "status": "Completed"
       },
-      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "reason": "Target and compatibility endpoint pairs both measured on L20: three Rust arms, three isolated rounds each. Paper Prefill timing and independent GPU phase split are not measured.",
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1336,16 +1338,17 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
         "results/cpu-qwen3-fig9-prefix-01.json",
         "results/cpu-fig9-phase-meter-01.json",
-        "results/cpu-fig9-phase-meter-attention-01.json"
+        "results/cpu-fig9-phase-meter-attention-01.json",
+        "results/l20-qwen3-8b-fig9-8gib-cu130-layer05-01-repeated.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
         "status": "Completed"
       },
-      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "reason": "Target and compatibility endpoint pairs both measured on L20: three Rust arms, three isolated rounds each. Paper Prefill timing and independent GPU phase split are not measured.",
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {

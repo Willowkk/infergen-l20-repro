@@ -1,0 +1,621 @@
+{
+  "source": "independent_measurement",
+  "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.22.2",
+  "pod_exit_code": 0,
+  "timed_repeats_per_arm": 3,
+  "kv_planner_budget_bytes": 8589934592,
+  "workloads": {
+    "sharegpt_3turn": {
+      "arms": {
+        "none_paged": [
+          {
+            "round": 1,
+            "wall_s": 27.607,
+            "output_tokens": 12288,
+            "tok_per_s": 445.10450248125477,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 27.384,
+            "output_tokens": 12288,
+            "tok_per_s": 448.72918492550394,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 26.235,
+            "output_tokens": 12288,
+            "tok_per_s": 468.38193253287596,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          }
+        ],
+        "auto_cow_paged": [
+          {
+            "round": 1,
+            "wall_s": 25.982,
+            "output_tokens": 12288,
+            "tok_per_s": 472.94280655838656,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 96,
+              "hits": 53,
+              "cached_prompt_tokens": 13776,
+              "total_prompt_tokens": 27200,
+              "savepoints_sealed": 77,
+              "cow_restores": 0,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 786,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 25.275,
+            "output_tokens": 12288,
+            "tok_per_s": 486.17210682492583,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 96,
+              "hits": 53,
+              "cached_prompt_tokens": 13776,
+              "total_prompt_tokens": 27200,
+              "savepoints_sealed": 77,
+              "cow_restores": 0,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 786,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 23.796,
+            "output_tokens": 12288,
+            "tok_per_s": 516.3893091275845,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 96,
+              "hits": 53,
+              "cached_prompt_tokens": 13776,
+              "total_prompt_tokens": 27200,
+              "savepoints_sealed": 77,
+              "cow_restores": 0,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 786,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          }
+        ],
+        "none_dense_copy": [
+          {
+            "round": 1,
+            "wall_s": 30.395,
+            "output_tokens": 12288,
+            "tok_per_s": 404.27701924658663,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 29.958,
+            "output_tokens": 12288,
+            "tok_per_s": 410.17424394151817,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 29.002,
+            "output_tokens": 12288,
+            "tok_per_s": 423.6949175918902,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          }
+        ]
+      },
+      "exact_input_repeats": 0,
+      "summary": {
+        "none_paged": {
+          "median_wall_s": 27.384,
+          "median_tok_per_s": 448.72918492550394,
+          "median_snapshot_d2d_helper_bytes": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 25.275,
+          "median_tok_per_s": 486.17210682492583,
+          "median_snapshot_d2d_helper_bytes": 0
+        },
+        "none_dense_copy": {
+          "median_wall_s": 29.958,
+          "median_tok_per_s": 410.17424394151817,
+          "median_snapshot_d2d_helper_bytes": 0
+        }
+      },
+      "auto_vs_no_cache_wall_delta_pct": -7.701577563540763
+    },
+    "overlap_50": {
+      "arms": {
+        "none_paged": [
+          {
+            "round": 1,
+            "wall_s": 35.043,
+            "output_tokens": 8192,
+            "tok_per_s": 233.76993978826013,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 34.873,
+            "output_tokens": 8192,
+            "tok_per_s": 234.90952886187023,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 34.883,
+            "output_tokens": 8192,
+            "tok_per_s": 234.84218673852592,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          }
+        ],
+        "auto_cow_paged": [
+          {
+            "round": 1,
+            "wall_s": 26.421,
+            "output_tokens": 8192,
+            "tok_per_s": 310.05639453465045,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 61440,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 64,
+              "cow_restores": 0,
+              "evictions_blocks": 792,
+              "evictions_snapshots": 0,
+              "cached_blocks": 3496,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 26.349,
+            "output_tokens": 8192,
+            "tok_per_s": 310.90363960681617,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 61440,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 64,
+              "cow_restores": 0,
+              "evictions_blocks": 792,
+              "evictions_snapshots": 0,
+              "cached_blocks": 3496,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 26.315,
+            "output_tokens": 8192,
+            "tok_per_s": 311.3053391601748,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 61440,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 64,
+              "cow_restores": 0,
+              "evictions_blocks": 792,
+              "evictions_snapshots": 0,
+              "cached_blocks": 3496,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          }
+        ],
+        "none_dense_copy": [
+          {
+            "round": 1,
+            "wall_s": 38.493,
+            "output_tokens": 8192,
+            "tok_per_s": 212.8179149455745,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 38.596,
+            "output_tokens": 8192,
+            "tok_per_s": 212.24997409057934,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 38.268,
+            "output_tokens": 8192,
+            "tok_per_s": 214.0691961952545,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          }
+        ]
+      },
+      "exact_input_repeats": 0,
+      "summary": {
+        "none_paged": {
+          "median_wall_s": 34.883,
+          "median_tok_per_s": 234.84218673852592,
+          "median_snapshot_d2d_helper_bytes": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 26.349,
+          "median_tok_per_s": 310.90363960681617,
+          "median_snapshot_d2d_helper_bytes": 0
+        },
+        "none_dense_copy": {
+          "median_wall_s": 38.493,
+          "median_tok_per_s": 212.8179149455745,
+          "median_snapshot_d2d_helper_bytes": 0
+        }
+      },
+      "auto_vs_no_cache_wall_delta_pct": -24.464638935871342
+    },
+    "overlap_75": {
+      "arms": {
+        "none_paged": [
+          {
+            "round": 1,
+            "wall_s": 34.959,
+            "output_tokens": 8192,
+            "tok_per_s": 234.33164564203778,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 34.922,
+            "output_tokens": 8192,
+            "tok_per_s": 234.57992096672587,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 34.921,
+            "output_tokens": 8192,
+            "tok_per_s": 234.5866384124166,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            }
+          }
+        ],
+        "auto_cow_paged": [
+          {
+            "round": 1,
+            "wall_s": 21.144,
+            "output_tokens": 8192,
+            "tok_per_s": 387.43851683692776,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 92160,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 64,
+              "cow_restores": 0,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 2368,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 21.201,
+            "output_tokens": 8192,
+            "tok_per_s": 386.39686807226076,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 92160,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 64,
+              "cow_restores": 0,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 2368,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 21.11,
+            "output_tokens": 8192,
+            "tok_per_s": 388.06252960682144,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8587837440,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8587837440,
+              "slots": 16,
+              "snapshot_slots": 0
+            },
+            "cache_counters": {
+              "requests": 64,
+              "hits": 60,
+              "cached_prompt_tokens": 92160,
+              "total_prompt_tokens": 131072,
+              "savepoints_sealed": 64,
+              "cow_restores": 0,
+              "evictions_blocks": 0,
+              "evictions_snapshots": 0,
+              "cached_blocks": 2368,
+              "cached_snapshots": 0,
+              "free_snapshots": 0,
+              "suffix_captures": 0,
+              "suffix_replays": 0
+            }
+          }
+        ],
+        "none_dense_copy": [
+          {
+            "round": 1,
+            "wall_s": 38.495,
+            "output_tokens": 8192,
+            "tok_per_s": 212.80685803351085,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 2,
+            "wall_s": 38.592,
+            "output_tokens": 8192,
+            "tok_per_s": 212.27197346600332,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          },
+          {
+            "round": 3,
+            "wall_s": 38.304,
+            "output_tokens": 8192,
+            "tok_per_s": 213.86800334168754,
+            "snapshot_d2d_helper_bytes": 0,
+            "backing": {
+              "active_backing_bytes": 8455716864,
+              "snapshot_backing_bytes": 0,
+              "combined_backing_bytes": 8455716864,
+              "slots": 14,
+              "snapshot_slots": 0
+            }
+          }
+        ]
+      },
+      "exact_input_repeats": 0,
+      "summary": {
+        "none_paged": {
+          "median_wall_s": 34.922,
+          "median_tok_per_s": 234.57992096672587,
+          "median_snapshot_d2d_helper_bytes": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 21.144,
+          "median_tok_per_s": 387.43851683692776,
+          "median_snapshot_d2d_helper_bytes": 0
+        },
+        "none_dense_copy": {
+          "median_wall_s": 38.495,
+          "median_tok_per_s": 212.80685803351085,
+          "median_snapshot_d2d_helper_bytes": 0
+        }
+      },
+      "auto_vs_no_cache_wall_delta_pct": -39.45363953954527
+    }
+  },
+  "limits": "Snapshots are outside the stated active KV planner budget. Logical bytes at the snapshot D2D helper only; not interconnect traffic, all COW bytes, or physical storage I/O. Warmup and upstream numerical policy unchanged.",
+  "terminal": {
+    "platform_state": "done",
+    "pod_start_at_utc": "2026-12-30T06:13:10.000Z",
+    "pod_stop_at_utc": "2026-12-30T06:37:28.000Z",
+    "private_stdout_sha256": "dc9c3ed89c189d3d05f4a3ef1953fbf4e8fc925ab3207c4d182536dab86fa1b5"
+  }
+}
