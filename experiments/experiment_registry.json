@@ -416,14 +416,14 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-02",
-        "status": "Queued",
-        "scope": "Created after successful precheck; no valid timing yet."
+        "status": "Running",
+        "scope": "In-flight on L20 with actual timing; no complete terminal result yet."
       },
       "reason": "SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing.",
       "terminal_attempts": [
@@ -1197,7 +1197,7 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json",
@@ -1205,8 +1205,8 @@
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-03",
-        "status": "Queued",
-        "scope": "Submitted to an alternate authorized placement; no measurement yet."
+        "status": "Running",
+        "scope": "In-flight on L20 with actual timing; no complete terminal result yet."
       },
       "reason": "preempted during image pulling; no application logs or performance.",
       "terminal_attempts": [
@@ -2187,16 +2187,23 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01",
-        "status": "Failed",
-        "scope": "Submitted; no accepted measurement yet."
+        "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02",
+        "status": "Queued",
+        "scope": "Accepted and independently read back; no benchmark receipt yet."
       },
-      "reason": "The final Trial exited at source staging before a verified archive or CUDA smoke; no model timing. A previous Trial auto-requeued; do not confuse these attempts."
+      "reason": "The final Trial exited at source staging before a verified archive or CUDA smoke; no model timing. A previous Trial auto-requeued; do not confuse these attempts.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01",
+          "status": "Failed",
+          "scope": "Submitted; no accepted measurement yet."
+        }
+      ]
     },
     {
       "id": "fig11ab-original-qwen3-8b-govreport-rtx-5090",
@@ -2297,11 +2304,16 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/sglang-cu130-image-02-diagnostic.json",
         "results/sglang-linux-offline-plugin-02.json"
-      ]
+      ],
+      "active_target_attempt": {
+        "run_id": "l20-fig11cd-qwen3-8b-sglang-cu130-01",
+        "status": "Queued",
+        "scope": "Accepted and independently read back; no benchmark receipt yet."
+      }
     },
     {
       "id": "fig11cd-qwen3-8b-govreport-sglang",
@@ -2315,11 +2327,16 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/sglang-cu130-image-02-diagnostic.json",
         "results/sglang-linux-offline-plugin-02.json"
-      ]
+      ],
+      "active_target_attempt": {
+        "run_id": "l20-fig11cd-qwen3-8b-sglang-cu130-01",
+        "status": "Queued",
+        "scope": "Accepted and independently read back; no benchmark receipt yet."
+      }
     },
     {
       "id": "fig11cd-qwen3-8b-sharegpt-transformers",
@@ -2407,7 +2424,12 @@
         "run_id": "l20-lfm2-fig8cd-proxy-compat-01",
         "status": "Completed"
       },
-      "reason": "Author cross-framework proxy measured; strict within-engine ablation not measured."
+      "reason": "Author cross-framework proxy measured; strict within-engine ablation not measured.",
+      "active_target_proxy_attempt": {
+        "run_id": "l20-lfm2-fig8cd-proxy-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Accepted and independently read back; no benchmark receipt yet."
+      }
     },
     {
       "id": "fig8cd-lfm2-2.6b-govreport-b16",
@@ -2435,7 +2457,12 @@
         "run_id": "l20-lfm2-fig8cd-proxy-compat-01",
         "status": "Completed"
       },
-      "reason": "Author cross-framework proxy measured; strict within-engine ablation not measured."
+      "reason": "Author cross-framework proxy measured; strict within-engine ablation not measured.",
+      "active_target_proxy_attempt": {
+        "run_id": "l20-lfm2-fig8cd-proxy-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Accepted and independently read back; no benchmark receipt yet."
+      }
     },
     {
       "id": "fig11ab-l20-extension-lfm2-2.6b-govreport",
@@ -2453,16 +2480,23 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig11ab-lfm2-govreport-cu130-layer05-01",
-        "status": "Failed",
-        "scope": "Submitted; no accepted measurement yet."
+        "run_id": "l20-fig11ab-lfm2-govreport-cu130-layer05-02",
+        "status": "Queued",
+        "scope": "Accepted and independently read back; no benchmark receipt yet."
       },
-      "reason": "Target-scope L20 extension interrupted by SIGTERM during environment preparation; no model timings. Issuer not established."
+      "reason": "Target-scope L20 extension interrupted by SIGTERM during environment preparation; no model timings. Issuer not established.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig11ab-lfm2-govreport-cu130-layer05-01",
+          "status": "Failed",
+          "scope": "Submitted; no accepted measurement yet."
+        }
+      ]
     },
     {
       "id": "fig11ab-original-lfm2-2.6b-govreport-rtx-5090",

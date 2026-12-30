@@ -1274,7 +1274,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -5631,7 +5631,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-sharegpt",
-      "status": "Queued",
+      "status": "Running",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -11023,7 +11023,7 @@
     },
     {
       "id": "fig11ab-l20-extension-qwen3-8b-govreport",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -11482,7 +11482,7 @@
     },
     {
       "id": "fig11cd-qwen3-8b-sharegpt-sglang",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -11511,7 +11511,7 @@
     },
     {
       "id": "fig11cd-qwen3-8b-govreport-sglang",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -11728,7 +11728,7 @@
     },
     {
       "id": "fig11ab-l20-extension-lfm2-2.6b-govreport",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null

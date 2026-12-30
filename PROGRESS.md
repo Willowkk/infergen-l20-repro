@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Fixed 8 GiB L20 extension for both models, Qwen3-8B SGLang, and CUDA 13 LFM2 Figure 8(d) proxy all have actual launch receipts. Gemma3n ShareGPT and the Qwen3-8B 8192 pair have real in-flight timing; the latter has three incremental rounds and one completed recompute observation (1909.410 s). No ratio is valid until the same-run protocol closes.
+
 - Figure 10(c) target CUDA 13 now measured all three LFM2 input lengths. Actual bounded state is 270,336 B (22 three-row rings) at 512/2048/8192; unique backing 134,520,832 B and allocator peaks 6.995/7.254/7.286 GiB. The logical full-history counterfactual (not allocated) is 6.277×/6.443×/6.486× the measured logical plan. No storage I/O or throughput claim. [Receipt](results/l20-fig10c-lfm2-cu130-01-target-retention.json). Both NanoGPT author-scope four-arm follow-ups have accepted launch receipts.
 
 - Five follow-ups have independently read back as accepted: LFM2 8192 on alternate placement, Gemma3n timed three-arm jobs split by 256/1024 MiB, and Qwen3-8B Transformers split by ShareGPT/GovReport. Workload settings remain fixed; submission is not a result.
