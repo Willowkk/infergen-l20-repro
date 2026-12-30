@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- Independently built a pinned Python 3.12 Rust wheel on the designated Linux CPU and imported its scheduler in an isolated overlay. A separate LFM2 Figure 9 single-L20 target-stack run with three isolated rounds is submitted; no target GPU timing is claimed. [Build and import receipt](results/cpu-fig9-rust-wheel-cp312-01.json).
+
+
 - The real Rust host scheduler on the designated CPU reproduced seven LFM2 Figure 9 cache counters for all three workloads against all three L20 rounds at 32 snapshot slots. In the scheduler-only ShareGPT trace, increasing only snapshot slots from 32 to 128 raised hits from 21 to 57 and eliminated all 66 snapshot evictions. Placeholder decode tokens and snapshot metadata were used; no model forward, CUDA timing or storage I/O was measured. [Replay evidence](results/cpu-lfm2-fig9-rust-replay-01.json).
 
 

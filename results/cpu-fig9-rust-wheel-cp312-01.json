@@ -1,0 +1,18 @@
+{
+  "source": "independent_environment_check",
+  "run_id": "cpu-fig9-rust-wheel-cp312-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "build_machine": "designated Linux x86_64 CPU development host",
+  "python": "3.12.16",
+  "rustc": "1.100.1",
+  "cargo": "1.100.1",
+  "maturin": "1.17.0",
+  "cargo_net_offline": true,
+  "wheel": "infergen_rt-0.1.0-cp312-cp312-manylinux_2_34_x86_64.whl",
+  "bytes": 343962,
+  "sha256": "43b3351b9309370b3c74ec85b5f499e2797f0afd40c86f738bd264d26bc55cdb",
+  "installed_with_no_index_no_deps": true,
+  "cpu_runtime_import": true,
+  "scheduler_initial_free_blocks": 8,
+  "scope": "Target Python ABI only; no CUDA runtime or Figure 9 timing validated here."
+}

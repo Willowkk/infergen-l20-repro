@@ -17,6 +17,8 @@ mkdir -p run-records
 bash scripts/run_cpu.sh "$UPSTREAM" "$(command -v python)" run-records/cpu-01
 ```
 
+The designated Linux CPU host additionally built and verified a [Python 3.12 Rust wheel](../results/cpu-fig9-rust-wheel-cp312-01.json) from a disposable archive of the fixed upstream commit using Rust/Cargo 1.100.1 and maturin 1.17.0. `CARGO_NET_OFFLINE=true maturin build --release --manifest-path "$UPSTREAM/rust/infergen_rt/Cargo.toml" --interpreter "$(command -v python)" --out dist` requires the exact crates in the Cargo cache. CPU import and scheduler initialization are verified; the L20 run still needs to prove GPU execution. No binary wheel is published in this repository.
+
 GPU main candidate (L20 BF16, Triton and extension and LFM2/HumanEval verified): Python 3.12, torch 2.14.0+cu130, Transformers 5.22.2, vLLM 0.34.0 and an ABI-compatible vLLM wheel built for that Torch/CUDA combination. Use separate SGLang environment (Python 3.12, torch 2.14.1+cu130, Transformers 5.19.0, SGLang 0.5.23). Verify the actual host driver and check native extensions in the exact environment used for inference. A CUDA smoke in a different environment tests provisioning only.
 
 `Dockerfile.cu130-candidate` pins the public amd64 vLLM base by digest and checks the three core package versions. It is a separate candidate from the 202-package offline lock. Its remaining packages are resolved at build time, so use its image digest and freeze output to record any run; do not claim byte-for-byte parity with the offline lock. A successful build does not prove driver compatibility, a working CUDA kernel, or a working model request.
