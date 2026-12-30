@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Show median batch wall time and generated-token volume beside throughput for all accepted Figure 6 pairs. Distinguish fluctuating output counts from unmeasured token-level repeatability.
+
 - Verify the Figure 9 phase meter on attention-only KV reuse and on the real BF16 LFM2 weights with Rust prefix restoration on CPU. Both are mechanism diagnostics, not GPU timings.
 
 - Observe the NanoGPT overwritten-history Prefill mask in both author transcriptions on the designated CPU, and verify an opt-in patch against the captured attention shapes and mask counts. Record actual model sizes; do not promote the diagnostic to Figure 7 GPU coverage.

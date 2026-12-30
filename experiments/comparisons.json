@@ -1753,6 +1753,17 @@
                 "native_toks": "5873ce897ddddfafe83decca70d947cc50bf7fb7c3b79a461815170647802b0f",
                 "infergen_toks": "7dfdef7f868337a63c3c0f51dde146cd92f2a86b039f7dedeedef6966d559d88"
               },
+              "observed_work": {
+                "native_batch_median_s": 18.9277,
+                "generated_batch_median_s": 18.9315,
+                "generated_batch_wall_change_pct": 0.02007639596992572,
+                "native_median_output_tokens": 41984,
+                "generated_median_output_tokens": 41984,
+                "generated_output_count_change_pct": 0.0,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
               "ratio_delta_vs_paper_pct": -0.02,
               "ratio_delta_vs_author_pct": 0.16
             }
@@ -1869,6 +1880,17 @@
                 "infergen": "996857de81f8ef588440f7dde8b7a9f0adbe650cdfcddf3790d384fcf80c6ee1",
                 "native_toks": "27a43f31d3901d33b7b21e46bc2412ca92052fc686ff15073e79bce55c40ffba",
                 "infergen_toks": "7fa27077df8a06dec985626b8a343156039e45d774edece40426a1add144b77f"
+              },
+              "observed_work": {
+                "native_batch_median_s": 19.0432,
+                "generated_batch_median_s": 19.0694,
+                "generated_batch_wall_change_pct": 0.1375819190052141,
+                "native_median_output_tokens": 41984,
+                "generated_median_output_tokens": 41984,
+                "generated_output_count_change_pct": 0.0,
+                "native_output_count_constant_across_timed_rounds": false,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 0.04,
               "ratio_delta_vs_author_pct": 0.22
@@ -2265,6 +2287,17 @@
               ],
               "checkpoint_weight_shards_verified": 16,
               "nccl_p2p_disabled": true,
+              "observed_work": {
+                "native_batch_median_s": 22.8044,
+                "generated_batch_median_s": 22.6268,
+                "generated_batch_wall_change_pct": -0.7787970742488382,
+                "native_median_output_tokens": 41859,
+                "generated_median_output_tokens": 41818,
+                "generated_output_count_change_pct": -0.09794787261998561,
+                "native_output_count_constant_across_timed_rounds": false,
+                "generated_output_count_constant_across_timed_rounds": false,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
               "ratio_delta_vs_paper_pct": 0.69,
               "ratio_delta_vs_author_pct": 0.74
             }
@@ -2595,6 +2628,17 @@
                 "native_toks": "1934fb2628e6c7527f723fba615c0adb9bee501371067ccc1f1ceb7e6a8412db",
                 "infergen_toks": "fc0131090071a5283f55692d08b51442c3604a1b878d5fbabd09f66f938f42c5"
               },
+              "observed_work": {
+                "native_batch_median_s": 15.7389,
+                "generated_batch_median_s": 12.7083,
+                "generated_batch_wall_change_pct": -19.25547528734537,
+                "native_median_output_tokens": 36957,
+                "generated_median_output_tokens": 37625,
+                "generated_output_count_change_pct": 1.8075060205103188,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
               "ratio_delta_vs_paper_pct": 29.99,
               "ratio_delta_vs_author_pct": 5.6
             }
@@ -2802,6 +2846,17 @@
               "cutlass_dsl": "4.8.0",
               "triton": "3.8.0",
               "classification_note": "Paper core software on L20 with isolated NVIDIA user-mode driver and explicit CUTLASS lookup. Zamba2 uses the author 4096-token context.",
+              "observed_work": {
+                "native_batch_median_s": 17.1474,
+                "generated_batch_median_s": 17.3289,
+                "generated_batch_wall_change_pct": 1.0584695055810167,
+                "native_median_output_tokens": 41984,
+                "generated_median_output_tokens": 41984,
+                "generated_output_count_change_pct": 0.0,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
               "ratio_delta_vs_paper_pct": -1.05,
               "ratio_delta_vs_author_pct": -3.77
             }
@@ -2986,6 +3041,17 @@
                 "native_toks": "dcbe2b58e35b6e461a428953302e45a76e934832a1aaab6f4c07ebd99670e23f",
                 "infergen_toks": "939ab5d8c8343d531bfe0df21a2659da2924cded8137a59b3306c03f72ecaf54"
               },
+              "observed_work": {
+                "native_batch_median_s": 17.9236,
+                "generated_batch_median_s": 17.8025,
+                "generated_batch_wall_change_pct": -0.6756455176415543,
+                "native_median_output_tokens": 104196,
+                "generated_median_output_tokens": 103696,
+                "generated_output_count_change_pct": -0.47986487005259315,
+                "native_output_count_constant_across_timed_rounds": false,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
               "ratio_delta_vs_paper_pct": 3.28,
               "ratio_delta_vs_author_pct": -1.17
             }
@@ -3102,6 +3168,17 @@
                 "infergen": "4db60f11d134589002f322e7d9eca2e16fc186e4f82551b4556c717841952b7e",
                 "native_toks": "782dfb928ecc4b19e7e6d6c70741e3193623bde9d4d4f13672dd65a07ce7f7be",
                 "infergen_toks": "45ebade41e0ca75da2ebdbd30630c04a2f2344bffabf3ee0bc69a881d4e47a5e"
+              },
+              "observed_work": {
+                "native_batch_median_s": 18.0272,
+                "generated_batch_median_s": 18.2341,
+                "generated_batch_wall_change_pct": 1.1477101269193213,
+                "native_median_output_tokens": 102752,
+                "generated_median_output_tokens": 104242,
+                "generated_output_count_change_pct": 1.4500934288383727,
+                "native_output_count_constant_across_timed_rounds": false,
+                "generated_output_count_constant_across_timed_rounds": false,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 2.34,
               "ratio_delta_vs_author_pct": -2.06
@@ -3314,6 +3391,17 @@
               "cutlass_dsl": "4.8.0",
               "triton": "3.8.0",
               "classification_note": "Paper core software versions; L20 hardware, isolated NVIDIA user-mode driver compatibility and explicit CUTLASS lookup differ from the authors runtime.",
+              "observed_work": {
+                "native_batch_median_s": 6.4168,
+                "generated_batch_median_s": 6.3301,
+                "generated_batch_wall_change_pct": -1.3511407555167776,
+                "native_median_output_tokens": 41984,
+                "generated_median_output_tokens": 41984,
+                "generated_output_count_change_pct": 0.0,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
               "ratio_delta_vs_paper_pct": 2.39,
               "ratio_delta_vs_author_pct": -0.31
             }
@@ -3430,6 +3518,17 @@
                 "infergen": "21fe5ba4cc8892a7a94fbe6142d5530896e5d23f5513502684f40402587a9703",
                 "native_toks": "b33f73c4d6b494a433e088e1712d344191b3776a3c58d640e2cd3ed7fad1b772",
                 "infergen_toks": "e2bf59747172d12b6d0c20c5ed152f77504343f168c9ef33c9e5e5cbcb8e76d5"
+              },
+              "observed_work": {
+                "native_batch_median_s": 6.5222,
+                "generated_batch_median_s": 6.4198,
+                "generated_batch_wall_change_pct": -1.5700223850847794,
+                "native_median_output_tokens": 41984,
+                "generated_median_output_tokens": 41984,
+                "generated_output_count_change_pct": 0.0,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
               },
               "ratio_delta_vs_paper_pct": 2.62,
               "ratio_delta_vs_author_pct": -0.09
@@ -3687,6 +3786,17 @@
                 },
                 "both_at_max_output": 37
               },
+              "observed_work": {
+                "native_batch_median_s": 39.734,
+                "generated_batch_median_s": 39.4085,
+                "generated_batch_wall_change_pct": -0.8191976644687293,
+                "native_median_output_tokens": 11468,
+                "generated_median_output_tokens": 11219,
+                "generated_output_count_change_pct": -2.1712591559121086,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": true,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
               "ratio_delta_vs_paper_pct": 0.65,
               "ratio_delta_vs_author_pct": -3.5
             }
@@ -3885,7 +3995,9 @@
           "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
           "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
           "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
-          "results/cpu-qwen3-fig9-prefix-01.json"
+          "results/cpu-qwen3-fig9-prefix-01.json",
+          "results/cpu-fig9-phase-meter-01.json",
+          "results/cpu-fig9-phase-meter-attention-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": null,
@@ -4169,7 +4281,9 @@
           "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
           "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
           "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
-          "results/cpu-qwen3-fig9-prefix-01.json"
+          "results/cpu-qwen3-fig9-prefix-01.json",
+          "results/cpu-fig9-phase-meter-01.json",
+          "results/cpu-fig9-phase-meter-attention-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": null,
@@ -4453,7 +4567,9 @@
           "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
           "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
           "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
-          "results/cpu-qwen3-fig9-prefix-01.json"
+          "results/cpu-qwen3-fig9-prefix-01.json",
+          "results/cpu-fig9-phase-meter-01.json",
+          "results/cpu-fig9-phase-meter-attention-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": null,
@@ -4737,7 +4853,9 @@
           "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
           "results/cpu-lfm2-fig9-prefix-01.json",
           "results/cpu-lfm2-fig9-rust-replay-01.json",
-          "results/cpu-fig9-rust-wheel-cp312-01.json"
+          "results/cpu-fig9-rust-wheel-cp312-01.json",
+          "results/cpu-fig9-phase-meter-01.json",
+          "results/cpu-fig9-lfm2-full-weight-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5061,7 +5179,8 @@
           "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
           "results/cpu-lfm2-fig9-prefix-01.json",
           "results/cpu-lfm2-fig9-rust-replay-01.json",
-          "results/cpu-fig9-rust-wheel-cp312-01.json"
+          "results/cpu-fig9-rust-wheel-cp312-01.json",
+          "results/cpu-fig9-phase-meter-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5385,7 +5504,8 @@
           "results/l20-lfm2-fig9-8gib-compat-02-repeated.json",
           "results/cpu-lfm2-fig9-prefix-01.json",
           "results/cpu-lfm2-fig9-rust-replay-01.json",
-          "results/cpu-fig9-rust-wheel-cp312-01.json"
+          "results/cpu-fig9-rust-wheel-cp312-01.json",
+          "results/cpu-fig9-phase-meter-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -6318,7 +6438,8 @@
         "evidence": [
           "results/l20-nanogpt41-fig7-compat-03-failure.json",
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-          "results/cpu-fig7-nanogpt-inputs-01.json"
+          "results/cpu-fig7-nanogpt-inputs-01.json",
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
         ],
         "values": null
       },
@@ -6385,7 +6506,8 @@
         "evidence": [
           "results/l20-nanogpt41-fig7-compat-03-failure.json",
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-          "results/cpu-fig7-nanogpt-inputs-01.json"
+          "results/cpu-fig7-nanogpt-inputs-01.json",
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
         ],
         "values": null
       },
@@ -6452,7 +6574,8 @@
         "evidence": [
           "results/l20-nanogpt41-fig7-compat-03-failure.json",
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-          "results/cpu-fig7-nanogpt-inputs-01.json"
+          "results/cpu-fig7-nanogpt-inputs-01.json",
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
         ],
         "values": null
       },
@@ -6518,7 +6641,8 @@
       "independent": {
         "evidence": [
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-          "results/cpu-fig7-nanogpt-inputs-01.json"
+          "results/cpu-fig7-nanogpt-inputs-01.json",
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
         ],
         "values": null
       },
@@ -6584,7 +6708,8 @@
       "independent": {
         "evidence": [
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-          "results/cpu-fig7-nanogpt-inputs-01.json"
+          "results/cpu-fig7-nanogpt-inputs-01.json",
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
         ],
         "values": null
       },
@@ -6650,7 +6775,8 @@
       "independent": {
         "evidence": [
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-          "results/cpu-fig7-nanogpt-inputs-01.json"
+          "results/cpu-fig7-nanogpt-inputs-01.json",
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
         ],
         "values": null
       },

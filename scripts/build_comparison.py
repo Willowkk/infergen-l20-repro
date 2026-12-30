@@ -86,7 +86,20 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 ratio = generated['median_tok_s']/native['median_tok_s']
                 if (native['prompt_token_sha256'],native['input_tokens']) != (generated['prompt_token_sha256'],generated['input_tokens']) or abs(x['matched_pair_ratio']-ratio)>1e-8:
                     raise ValueError(f'Invalid pairing or ratio: {rel}')
-                pairs[x['environment']].append({'evidence':rel, **x,
+                # These are separate arm medians, not a median of matched rounds.
+                # Under EOS stopping a faster batch need not generate as many tokens.
+                med_seconds = [median(v['round_wall_s']) for v in (native,generated)]
+                med_tokens = [median(v['round_out_tokens']) for v in (native,generated)]
+                observed_work = {
+                    'native_batch_median_s': med_seconds[0], 'generated_batch_median_s': med_seconds[1],
+                    'generated_batch_wall_change_pct': (med_seconds[1]/med_seconds[0]-1)*100,
+                    'native_median_output_tokens': med_tokens[0], 'generated_median_output_tokens': med_tokens[1],
+                    'generated_output_count_change_pct': (med_tokens[1]/med_tokens[0]-1)*100,
+                    'native_output_count_constant_across_timed_rounds': len(set(native['round_out_tokens'])) == 1,
+                    'generated_output_count_constant_across_timed_rounds': len(set(generated['round_out_tokens'])) == 1,
+                    'scope': 'Independent medians and token-count stability, not token equality or a fixed-output latency comparison.',
+                }
+                pairs[x['environment']].append({'evidence':rel, **x, 'observed_work':observed_work,
                     'ratio_delta_vs_paper_pct':round((ratio/p['ratio']-1)*100,2),
                     'ratio_delta_vs_author_pct':round((ratio/a['ratio']-1)*100,2) if a['ratio'] else None})
                 continue
