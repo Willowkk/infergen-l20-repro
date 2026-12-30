@@ -12,9 +12,43 @@ import sys
 import time
 
 from fig6_divergence import summarize
+from verify_snapshot import verify
 
 WORKLOADS = {'sharegpt': (256, 512), 'govreport': (64, 256)}
+DATA_SHA = {'sharegpt': '1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76',
+            'govreport': '359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70'}
 UPSTREAM = 'e2a69855bb0de3663abef45b182dbc20e01dac01'
+UPSTREAM_TARBALL = '2d1cc7f12c913c7e93d958e808f4ead2588bd3a6dc3ea92dc11e1792477218e0'
+
+
+def digest(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def verify_inputs(a):
+    if a.upstream_archive:
+        import tarfile
+        if digest(a.upstream_archive) != UPSTREAM_TARBALL:
+            raise ValueError('wrong fixed upstream archive')
+        with tarfile.open(a.upstream_archive) as tar:
+            for x in tar:
+                if x.isfile() and '/paper-repro/results/' not in x.name:
+                    relative = x.name.split('/',1)[1]
+                    if (a.upstream/relative).read_bytes() != tar.extractfile(x).read():
+                        raise ValueError(f'upstream source differs: {relative}')
+    else:
+        cmd=['git','-C',str(a.upstream)]
+        sha=subprocess.check_output(cmd+['rev-parse','HEAD'],text=True).strip()
+        if sha != UPSTREAM or subprocess.check_output(cmd+['status','--porcelain','--untracked-files=no']):
+            raise ValueError('need the pinned, unmodified upstream source')
+    for w in a.workloads:
+        if digest(a.datasets/f'{w}.json') != DATA_SHA[w]:
+            raise ValueError(f'pinned workload digest mismatch: {w}')
+    snap=verify(a.snapshot_manifest,a.ckpt)
+    if snap['model'] not in ('Qwen/Qwen3-8B','LiquidAI/LFM2-2.6B'):
+        raise ValueError('model not in Figure 11')
+    return snap
 
 
 def digest_json(value):
@@ -102,6 +136,8 @@ def run_arm(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--upstream', type=Path, required=True)
+    p.add_argument('--upstream-archive', type=Path)
+    p.add_argument('--snapshot-manifest', type=Path, required=True)
     p.add_argument('--ckpt', type=Path, required=True)
     p.add_argument('--datasets', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
@@ -115,6 +151,7 @@ def main():
     if a.arm:
         run_arm(a)
         return
+    snap=verify_inputs(a)
     a.out.mkdir(mode=0o700)
     for arm in ('native','infergen'):
         subprocess.run([sys.executable, str(Path(__file__).resolve()), *sys.argv[1:], '--arm', arm], check=True)
@@ -124,7 +161,9 @@ def main():
         assert left['prompt_sha256'] == right['prompt_sha256']
         assert [x['generated_forward_observed'] for x in (left,right)] == [False,True]
         a_tokens,b_tokens = [json.loads((a.out/arm/f'{w}-tokens-private.json').read_text()) for arm in records]
-        result = dict(upstream_sha=UPSTREAM, gpu='NVIDIA L20', workload=w,
+        result = dict(upstream_sha=UPSTREAM, gpu='NVIDIA L20', workload=w, model=snap['model'],
+                      model_revision=snap['revision'], checkpoint_manifest_sha256=digest(a.snapshot_manifest),
+                      workload_sha256=DATA_SHA[w],
                       software=dict(torch='2.14.1+cu130',transformers='5.19.0',sglang='0.5.23'),
                       arms=records, throughput_ratio=right['median_tok_s']/left['median_tok_s'],
                       greedy_agreement=summarize(a_tokens,b_tokens,w),
