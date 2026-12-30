@@ -525,8 +525,9 @@
         "status": "Completed"
       },
       "active_target_attempt": {
-        "run_id": "l20-lfm2-table1-8192-cu130-layer05-03",
-        "status": "Failed"
+        "run_id": "l20-lfm2-table1-8192-cu130-layer05-04",
+        "status": "Queued",
+        "scope": "Full protocol, reverse arm order explicitly recorded."
       }
     },
     {
@@ -906,14 +907,16 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Failed",
       "evidence": [
-        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json"
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json",
+        "results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-02",
-        "status": "Queued"
-      }
+        "status": "Failed"
+      },
+      "reason": "Preempted while pulling the image, before benchmark execution; keep the retry on a separately validated placement."
     },
     {
       "id": "fig6-zamba2-2.7b-humaneval",

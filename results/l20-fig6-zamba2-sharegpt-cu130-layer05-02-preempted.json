@@ -1,0 +1,12 @@
+{
+  "source": "independent_attempt",
+  "model": "Zamba2-2.7B",
+  "workload": "sharegpt",
+  "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-02",
+  "environment": "target",
+  "pod_status_code": -25535,
+  "scheduler_preempted": true,
+  "kubelet_image_pull_canceled": true,
+  "timed_rounds": 0,
+  "private_evidence_sha256": "e0ffcd057e53465593ca603393aff6dac221dfeb929ee1770fefa67e19fff027"
+}

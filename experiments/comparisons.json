@@ -3083,7 +3083,7 @@
     },
     {
       "id": "fig6-zamba2-2.7b-sharegpt",
-      "status": "Queued",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -3102,11 +3102,12 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json"
+          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json",
+          "results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json"
         ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Preempted while pulling the image, before benchmark execution; keep the retry on a separately validated placement."
     },
     {
       "id": "fig6-zamba2-2.7b-humaneval",
