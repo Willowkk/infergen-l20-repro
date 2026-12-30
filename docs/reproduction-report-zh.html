@@ -44,7 +44,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 16 · 部分完成 18 · 待运行 31 · 排队 2 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 16 · 部分完成 18 · 待运行 29 · 排队 4 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 5/18，吞吐比几何平均 1.0484×（分母 5）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 7/18。两栈不合并计算。</p>
 <p>去掉作者多模态／文本不对称路径后，目标栈几何平均 1.0012×（分母 4）。</p>
 <h3>P0</h3>
@@ -5136,7 +5136,7 @@
     ]
   }
 }</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/NanoGPT85.json">作者来源 1</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.</td></tr>
-<tr><td>fig8cd-qwen3-8b-govreport-b1<br><b>待运行</b></td><td>ratio：1.34<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>fig8cd-qwen3-8b-govreport-b1<br><b>排队</b></td><td>ratio：1.34<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;off_hf&quot;: {
     &quot;median_latency_s&quot;: 33.666,
     &quot;round_latency_s&quot;: [
@@ -5154,8 +5154,8 @@
     ]
   },
   &quot;proxy_speedup&quot;: 1.34
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td>—</td><td>Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.</td></tr>
-<tr><td>fig8cd-qwen3-8b-govreport-b16<br><b>待运行</b></td><td>ratio：7.52<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td>—</td><td>Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.<br>Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation.<br>目标栈尝试：排队</td></tr>
+<tr><td>fig8cd-qwen3-8b-govreport-b16<br><b>排队</b></td><td>ratio：7.52<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;off_hf&quot;: {
     &quot;median_latency_s&quot;: 5.951,
     &quot;round_latency_s&quot;: [
@@ -5173,7 +5173,7 @@
     ]
   },
   &quot;proxy_speedup&quot;: 1.39
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td>—</td><td>Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.</td></tr>
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td>—</td><td>Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.<br>Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation.<br>目标栈尝试：排队</td></tr>
 <tr><td>fig11ab-l20-extension-qwen3-8b-govreport<br><b>待运行</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-rtx-5090<br><b>本次未测</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-5090.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-a100-80-gb<br><b>本次未测</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>

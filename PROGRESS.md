@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- Qwen3-8B Figure 8(c) author-protocol proxy submitted to a separate authorized L20 queue. Both batch sizes retain 16 fixed 2048-token prompts and 128 output tokens. The HF DynamicCache versus generated vLLM comparison is not a within-engine kernel-only ablation; no timing is claimed before the worker starts.
+
+
 - Independently built a pinned Python 3.12 Rust wheel on the designated Linux CPU and imported its scheduler in an isolated overlay. A separate LFM2 Figure 9 single-L20 target-stack run with three isolated rounds is submitted; no target GPU timing is claimed. [Build and import receipt](results/cpu-fig9-rust-wheel-cp312-01.json).
 
 

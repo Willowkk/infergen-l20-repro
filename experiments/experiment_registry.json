@@ -1676,8 +1676,13 @@
         "batch": 1,
         "public_off_path": "Transformers proxy only"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Queued",
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-fig8c-qwen3-8b-cu130-proxy-01",
+        "status": "Queued"
+      },
+      "reason": "Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation."
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b16",
@@ -1697,8 +1702,13 @@
         "batch": 16,
         "public_off_path": "Transformers proxy only"
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Queued",
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-fig8c-qwen3-8b-cu130-proxy-01",
+        "status": "Queued"
+      },
+      "reason": "Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation."
     },
     {
       "id": "fig11ab-l20-extension-qwen3-8b-govreport",

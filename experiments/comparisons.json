@@ -6637,7 +6637,7 @@
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -6676,7 +6676,7 @@
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b16",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
