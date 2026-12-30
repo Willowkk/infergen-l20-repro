@@ -1,0 +1,29 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "target",
+  "platform_state": "failed",
+  "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "kv_cache_memory_bytes": 8589934592,
+  "pod_exit_code": null,
+  "nonstandard_platform_pod_status": -25535,
+  "diagnosis": "Preemption while pulling the image; no signed application stream, TLS rows, or benchmark timing.",
+  "observed_events": [
+    {
+      "event": "Pulling",
+      "epoch_microseconds": 1798617092000000
+    },
+    {
+      "event": "ImagePullCanceled",
+      "epoch_microseconds": 1798617303000000
+    },
+    {
+      "event": "Preempted",
+      "epoch_microseconds": 1798617303291889
+    }
+  ],
+  "valid_timed_rounds": 0,
+  "private_lifecycle_evidence_sha256": "f55d707fef30c806dac0baf0df01da5d7f114b101e72dd6b4184b97f9051ff7d"
+}

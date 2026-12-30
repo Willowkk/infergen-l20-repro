@@ -1,0 +1,48 @@
+{
+  "source": "independent_attempt",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "environment": "target",
+  "platform_state": "failed",
+  "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-02",
+  "model": "Qwen3-8B",
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 1,
+  "start_at_utc": "2026-12-30T06:49:15.000Z",
+  "stop_at_utc": "2026-12-30T07:56:26.000Z",
+  "failure_stage": "after the complete incremental arm and recompute round one",
+  "diagnosis": "Platform wrapper received SIGTERM while recompute was incomplete; initiating cause not established. Wrapper 0 does not override actual Pod 1.",
+  "valid_timed_rounds": 4,
+  "input_tokens": 8192,
+  "matched_pair_ratio": null,
+  "incremental_timed_rounds": 3,
+  "incremental_rounds": [
+    {
+      "round": 1,
+      "wall_s": 34.467,
+      "output_tokens": 1024,
+      "printed_tok_s": 29.71
+    },
+    {
+      "round": 2,
+      "wall_s": 34.079,
+      "output_tokens": 1024,
+      "printed_tok_s": 30.05
+    },
+    {
+      "round": 3,
+      "wall_s": 34.126,
+      "output_tokens": 1024,
+      "printed_tok_s": 30.01
+    }
+  ],
+  "recompute_rounds": [
+    {
+      "round": 1,
+      "wall_s": 1909.41,
+      "output_tokens": 1024,
+      "printed_tok_s": 0.54
+    }
+  ],
+  "private_terminal_archive_sha256": "a8b23a8e91e5ffaedbeec8c3ebad8ce5a6df9b7119acb19d47d8dee0ed5a953a",
+  "private_stdout_sha256": "4234ea99e6e53257f575bf61b2ee4f20659da27c1639e135f5474181600b66f3"
+}

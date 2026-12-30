@@ -1293,7 +1293,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",
-      "status": "Running",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1328,11 +1328,50 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json"
+          "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json",
+          "results/l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted.json"
         ],
-        "values": null
+        "values": {
+          "partial_target_attempts": [
+            {
+              "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-02",
+              "evidence": "results/l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted.json",
+              "recompute_rounds": [
+                {
+                  "round": 1,
+                  "wall_s": 1909.41,
+                  "output_tokens": 1024,
+                  "printed_tok_s": 0.54
+                }
+              ],
+              "incremental_timed_rounds": 3,
+              "matched_pair_ratio": null,
+              "termination": "Platform wrapper received SIGTERM while recompute was incomplete; initiating cause not established. Wrapper 0 does not override actual Pod 1.",
+              "incremental_rounds": [
+                {
+                  "round": 1,
+                  "wall_s": 34.467,
+                  "output_tokens": 1024,
+                  "printed_tok_s": 29.71
+                },
+                {
+                  "round": 2,
+                  "wall_s": 34.079,
+                  "output_tokens": 1024,
+                  "printed_tok_s": 30.05
+                },
+                {
+                  "round": 3,
+                  "wall_s": 34.126,
+                  "output_tokens": 1024,
+                  "printed_tok_s": 30.01
+                }
+              ]
+            }
+          ]
+        }
       },
-      "interpretation": "SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing."
+      "interpretation": "Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair."
     },
     {
       "id": "table1-fig8ab-lfm2-2.6b-govreport-512",
@@ -11534,7 +11573,7 @@
     },
     {
       "id": "fig11ab-l20-extension-qwen3-8b-govreport",
-      "status": "Queued",
+      "status": "Failed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -11547,7 +11586,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json"
+          "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json",
+          "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02-placement-failure.json"
         ],
         "values": null
       },

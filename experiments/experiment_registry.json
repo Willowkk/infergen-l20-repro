@@ -418,16 +418,17 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
+      "status": "Partial",
       "evidence": [
-        "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json"
+        "results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json",
+        "results/l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-02",
-        "status": "Running",
-        "scope": "In-flight on L20 with actual timing; no complete terminal result yet."
+        "status": "Failed",
+        "scope": "Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair."
       },
-      "reason": "SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing.",
+      "reason": "Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair.",
       "terminal_attempts": [
         {
           "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-01",
@@ -2228,16 +2229,17 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Queued",
+      "status": "Failed",
       "evidence": [
-        "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json"
+        "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json",
+        "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02-placement-failure.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02",
-        "status": "Queued",
-        "scope": "Accepted and independently read back; no benchmark receipt yet."
+        "status": "Failed",
+        "scope": "Attempt 02 was preempted during image pull before any benchmark timing. No independent comparison."
       },
-      "reason": "The final Trial exited at source staging before a verified archive or CUDA smoke; no model timing. A previous Trial auto-requeued; do not confuse these attempts.",
+      "reason": "Attempt 02 was preempted during image pull before any benchmark timing. No independent comparison.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01",

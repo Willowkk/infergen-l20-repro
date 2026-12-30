@@ -201,12 +201,16 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             if (x.get('source'),x.get('environment'),x.get('model'),x.get('input_tokens'),x.get('platform_state')) == (
                     'independent_attempt','target',m,int(L),'failed') and 'recompute_rounds' in x:
                 rounds=x['recompute_rounds']
-                if (x.get('paired_ratio') is not None or x['incremental_timed_rounds'] != 0 or
-                    not rounds or any(type(q['round']) is not int or q['round']!=i or not math.isfinite(q['wall_s']) or
-                         q['wall_s']<=0 for i,q in enumerate(rounds,1))):
+                incremental=x.get('incremental_rounds',[])
+                if (x.get('paired_ratio') is not None or x.get('matched_pair_ratio') is not None
+                    or x['incremental_timed_rounds'] != len(incremental) or not rounds
+                    or any(len(arm)>3 or any(type(q['round']) is not int or q['round']!=i or not math.isfinite(q['wall_s']) or
+                         q['wall_s']<=0 for i,q in enumerate(arm,1)) for arm in (rounds,incremental))
+                    or (incremental and (x['pod_exit_code']!=1 or x.get('valid_timed_rounds')!=len(rounds)+len(incremental)))):
                     raise ValueError(f'Invalid partial Table 1 target run: {rel}')
-                partial_target[x['run_id']]={'evidence':rel,'recompute_rounds':rounds,'incremental_timed_rounds':0,
+                partial_target[x['run_id']]={'evidence':rel,'recompute_rounds':rounds,'incremental_timed_rounds':len(incremental),
                                             'matched_pair_ratio':None,'termination':x['diagnosis']}
+                if incremental: partial_target[x['run_id']]['incremental_rounds']=incremental
                 continue
             kind=x.get('kind')
             if (kind not in ('legacy_stack_table1_protocol', 'target_stack_table1_protocol') or

@@ -45,7 +45,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 34 · 部分完成 28 · 排队 5 · 运行中 4 · 有失败回执 2 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 34 · 部分完成 29 · 排队 4 · 运行中 3 · 有失败回执 3 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 16/18，吞吐比几何平均 1.0096×（分母 16）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 16/18。两栈不合并计算。</p>
 <p>去掉作者多模态／文本不对称路径后，目标栈几何平均 0.9949×（分母 14）。</p>
 <figure style="margin:1em 0"><div style="overflow-x:auto"><svg viewBox="0 0 780 432" width="780" height="432" role="img" aria-label="图6目标栈逐项吞吐比；虚线为原生和生成吞吐相同"><path d="M 310.0 14 V 402" stroke="#64748b" stroke-dasharray="4 4"/><text x="310.0" y="423" text-anchor="middle" fill="#475569" font-size="12">1.00×</text><text x="8" y="24" fill="#182b43" font-size="13">Qwen3-8B / sharegpt</text><path d="M 310.0 20 H 308.1" stroke="#09647c" stroke-width="4"/><circle cx="308.1" cy="20" r="4" fill="#09647c"/><text x="685" y="24" fill="#09647c" font-size="12">0.9983×</text><text x="8" y="45" fill="#182b43" font-size="13">Qwen3-8B / humaneval</text><path d="M 310.0 41 H 309.8" stroke="#09647c" stroke-width="4"/><circle cx="309.8" cy="41" r="4" fill="#09647c"/><text x="685" y="45" fill="#09647c" font-size="12">0.9998×</text><text x="8" y="66" fill="#182b43" font-size="13">Qwen3-8B / govreport</text><path d="M 310.0 62 H 309.6" stroke="#09647c" stroke-width="4"/><circle cx="309.6" cy="62" r="4" fill="#09647c"/><text x="685" y="66" fill="#09647c" font-size="12">0.9997×</text><text x="8" y="87" fill="#182b43" font-size="13">Qwen3-30B-A3B / sharegpt</text><path d="M 310.0 83 H 311.5" stroke="#09647c" stroke-width="4"/><circle cx="311.5" cy="83" r="4" fill="#09647c"/><text x="685" y="87" fill="#09647c" font-size="12">1.0013×</text><text x="8" y="108" fill="#182b43" font-size="13">Qwen3-30B-A3B / humaneval</text><path d="M 310.0 104 H 311.4" stroke="#09647c" stroke-width="4"/><circle cx="311.4" cy="104" r="4" fill="#09647c"/><text x="685" y="108" fill="#09647c" font-size="12">1.0012×</text><text x="8" y="129" fill="#182b43" font-size="13">Qwen3-30B-A3B / govreport</text><path d="M 310.0 125 H 295.5" stroke="#09647c" stroke-width="4"/><circle cx="295.5" cy="125" r="4" fill="#09647c"/><text x="685" y="129" fill="#09647c" font-size="12">0.9876×</text><text x="8" y="150" fill="#182b43" font-size="13">Qwen3.5-4B / sharegpt</text><text x="685" y="150" fill="#64748b" font-size="12">未验收</text><text x="8" y="171" fill="#182b43" font-size="13">Qwen3.5-4B / humaneval</text><path d="M 310.0 167 H 614.3" stroke="#b45309" stroke-width="4"/><circle cx="614.3" cy="167" r="4" fill="#b45309"/><text x="685" y="171" fill="#b45309" font-size="12">1.2609×</text><text x="8" y="192" fill="#182b43" font-size="13">Qwen3.5-4B / govreport</text><path d="M 310.0 188 H 301.9" stroke="#b45309" stroke-width="4"/><circle cx="301.9" cy="188" r="4" fill="#b45309"/><text x="685" y="192" fill="#b45309" font-size="12">0.9930×</text><text x="8" y="213" fill="#182b43" font-size="13">Zamba2-2.7B / sharegpt</text><path d="M 310.0 209 H 299.3" stroke="#09647c" stroke-width="4"/><circle cx="299.3" cy="209" r="4" fill="#09647c"/><text x="685" y="213" fill="#09647c" font-size="12">0.9909×</text><text x="8" y="234" fill="#182b43" font-size="13">Zamba2-2.7B / humaneval</text><path d="M 310.0 230 H 297.8" stroke="#09647c" stroke-width="4"/><circle cx="297.8" cy="230" r="4" fill="#09647c"/><text x="685" y="234" fill="#09647c" font-size="12">0.9895×</text><text x="8" y="255" fill="#182b43" font-size="13">Zamba2-2.7B / govreport</text><path d="M 310.0 251 H 282.9" stroke="#09647c" stroke-width="4"/><circle cx="282.9" cy="251" r="4" fill="#09647c"/><text x="685" y="255" fill="#09647c" font-size="12">0.9768×</text><text x="8" y="276" fill="#182b43" font-size="13">LFM2-2.6B / sharegpt</text><path d="M 310.0 272 H 312.1" stroke="#09647c" stroke-width="4"/><circle cx="312.1" cy="272" r="4" fill="#09647c"/><text x="685" y="276" fill="#09647c" font-size="12">1.0018×</text><text x="8" y="297" fill="#182b43" font-size="13">LFM2-2.6B / humaneval</text><path d="M 310.0 293 H 326.0" stroke="#09647c" stroke-width="4"/><circle cx="326.0" cy="293" r="4" fill="#09647c"/><text x="685" y="297" fill="#09647c" font-size="12">1.0137×</text><text x="8" y="318" fill="#182b43" font-size="13">LFM2-2.6B / govreport</text><path d="M 310.0 314 H 309.0" stroke="#09647c" stroke-width="4"/><circle cx="309.0" cy="314" r="4" fill="#09647c"/><text x="685" y="318" fill="#09647c" font-size="12">0.9991×</text><text x="8" y="339" fill="#182b43" font-size="13">Gemma3n-E2B / sharegpt</text><path d="M 310.0 335 H 297.7" stroke="#09647c" stroke-width="4"/><circle cx="297.7" cy="335" r="4" fill="#09647c"/><text x="685" y="339" fill="#09647c" font-size="12">0.9894×</text><text x="8" y="360" fill="#182b43" font-size="13">Gemma3n-E2B / humaneval</text><path d="M 310.0 356 H 287.0" stroke="#09647c" stroke-width="4"/><circle cx="287.0" cy="356" r="4" fill="#09647c"/><text x="685" y="360" fill="#09647c" font-size="12">0.9803×</text><text x="8" y="381" fill="#182b43" font-size="13">Gemma3n-E2B / govreport</text><text x="685" y="381" fill="#64748b" font-size="12">未验收</text></svg></div><figcaption>目标栈 InferGen-vLLM ÷ 原生 vLLM，以两侧三轮吞吐中位数计算。橙色为作者的多模态／纯文本不对称路径；空项不计入汇总。</figcaption></figure>
@@ -847,7 +847,7 @@
     }
   ]
 }</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Target L20, three verified same-worker rounds per arm, full eight-input protocol, 14.6330x from median latency. Independent token equality and per-arm peak memory remain unmeasured.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-2048-cu130-layer05-01-pair.json">l20-qwen3-8b-table1-2048-cu130-layer05-01-pair</a></td></tr>
-<tr><td>table1-fig8ab-qwen3-8b-govreport-8192<br><b>运行中</b></td><td>recompute_s：1136.9<br>incremental_s：17.4<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>table1-fig8ab-qwen3-8b-govreport-8192<br><b>部分完成</b></td><td>recompute_s：1136.9<br>incremental_s：17.4<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute&quot;: {
     &quot;median_latency_s&quot;: 1105.603,
     &quot;throughput_tok_s&quot;: 0.93,
@@ -865,7 +865,45 @@
     ],
     &quot;speedup_over_recompute&quot;: null
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-recompute.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-inc-and-fig8c.json">作者来源 2</a></td><td>—</td><td>SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing.<br>SIGTERM; issuer not established. Wrapper zero does not override platform failure and Pod exit 1. No formal timing.<br>目标栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json">l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted</a></td></tr>
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-recompute.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-inc-and-fig8c.json">作者来源 2</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;partial_target_attempts&quot;: [
+    {
+      &quot;run_id&quot;: &quot;l20-qwen3-8b-table1-8192-cu130-layer05-02&quot;,
+      &quot;evidence&quot;: &quot;results/l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted.json&quot;,
+      &quot;recompute_rounds&quot;: [
+        {
+          &quot;round&quot;: 1,
+          &quot;wall_s&quot;: 1909.41,
+          &quot;output_tokens&quot;: 1024,
+          &quot;printed_tok_s&quot;: 0.54
+        }
+      ],
+      &quot;incremental_timed_rounds&quot;: 3,
+      &quot;matched_pair_ratio&quot;: null,
+      &quot;termination&quot;: &quot;Platform wrapper received SIGTERM while recompute was incomplete; initiating cause not established. Wrapper 0 does not override actual Pod 1.&quot;,
+      &quot;incremental_rounds&quot;: [
+        {
+          &quot;round&quot;: 1,
+          &quot;wall_s&quot;: 34.467,
+          &quot;output_tokens&quot;: 1024,
+          &quot;printed_tok_s&quot;: 29.71
+        },
+        {
+          &quot;round&quot;: 2,
+          &quot;wall_s&quot;: 34.079,
+          &quot;output_tokens&quot;: 1024,
+          &quot;printed_tok_s&quot;: 30.05
+        },
+        {
+          &quot;round&quot;: 3,
+          &quot;wall_s&quot;: 34.126,
+          &quot;output_tokens&quot;: 1024,
+          &quot;printed_tok_s&quot;: 30.01
+        }
+      ]
+    }
+  ]
+}</pre></details></td><td>Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair.<br>Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted.json">l20-qwen3-8b-table1-8192-cu130-layer05-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted.json">l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted</a></td></tr>
 <tr><td>table1-fig8ab-lfm2-2.6b-govreport-512<br><b>完成</b></td><td>recompute_s：18.3<br>incremental_s：4.2<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute&quot;: {
     &quot;median_latency_s&quot;: 18.083,
@@ -9867,7 +9905,7 @@
   ],
   &quot;compatibility_cross_framework_proxies&quot;: []
 }</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Three target-stack timing repeats per arm reproduce the author cross-framework proxy. Strict within-vLLM kernel-only ablation remains unmeasured.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json">l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair</a></td></tr>
-<tr><td>fig11ab-l20-extension-qwen3-8b-govreport<br><b>排队</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.<br>The final Trial exited at source staging before a verified archive or CUDA smoke; no model timing. A previous Trial auto-requeued; do not confuse these attempts.<br>目标栈尝试：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json">l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure</a></td></tr>
+<tr><td>fig11ab-l20-extension-qwen3-8b-govreport<br><b>有失败回执</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.<br>Attempt 02 was preempted during image pull before any benchmark timing. No independent comparison.<br>目标栈尝试：有失败回执<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json">l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02-placement-failure.json">l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02-placement-failure</a></td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-rtx-5090<br><b>本次未测</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-5090.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-a100-80-gb<br><b>本次未测</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-h200<br><b>本次未测</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-H200.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
