@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- First-round token audit for the four newly accepted Figure 6 points: 34 LFM2/GovReport, 228 Qwen3-8B/ShareGPT, 140 TP4/HumanEval, and 63 Zamba2/GovReport sequences differed. Every difference included a mismatching token inside the shared output length; no strict-prefix-only difference. Median common-prefix positions at divergence: 34.5, 54, 88, and 14 tokens. This rules out a pure stopping-position explanation for those rows, but does not identify the numerical cause. The separate Figure 9 phase × snapshot-slot intervention was submitted.
+
 - Added verified submission receipts for the alternate-placement Zamba2 and SGLang retries, both NanoGPT diagnostics and the author Ouro run, both target Transformers benchmarks, and the separate Gemma3n live scheduler probe. No timing is inferred from submission. The Transformers archiver reproduced the prior actual compatibility receipt and rejected non-clean or cross-worker metadata.
 
 - LFM2 8192 retry is submitted with the incremental arm first, unchanged prompts and three rounds each. Zamba2/ShareGPT attempt 02 was independently preempted during image pull. [Lifecycle evidence](results/l20-fig6-zamba2-sharegpt-cu130-layer05-02-preempted.json). The public Transformers wrapper runs the pinned author serial subsets (32 ShareGPT and 16 GovReport) with requested SDPA on both paths; no target timing is claimed until actual execution.

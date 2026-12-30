@@ -387,11 +387,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [],
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-table1-2048-cu130-layer05-01",
-        "status": "Queued",
+        "status": "Running",
         "scope": "Accepted; three full repeats explicitly requested, not a timing result."
       }
     },
@@ -413,11 +413,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [],
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-01",
-        "status": "Queued",
+        "status": "Running",
         "scope": "Accepted; three full repeats explicitly requested, not a timing result."
       }
     },
@@ -557,7 +557,8 @@
       "status": "Completed",
       "evidence": [
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
-        "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json"
+        "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json",
+        "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
@@ -650,7 +651,7 @@
       "reason": "Target stack ran native and generated smoke, then 3 native and 1 generated GovReport rounds before interruption; no accepted pair.",
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -727,7 +728,8 @@
         "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json",
         "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json",
         "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json",
-        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json"
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json",
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-divergence.json"
       ],
       "reason": "Clean exact Worker; corresponding target pair accepted, with full-sequence agreement separately reported.",
       "active_compatibility_attempt": {
@@ -779,7 +781,7 @@
       },
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -876,11 +878,11 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Running",
       "evidence": [],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen35-4b-govreport-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -986,7 +988,8 @@
       "status": "Completed",
       "evidence": [
         "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json",
-        "results/l20-fig6-zamba2-govreport-cu130-layer05-02-pair.json"
+        "results/l20-fig6-zamba2-govreport-cu130-layer05-02-pair.json",
+        "results/l20-fig6-zamba2-govreport-cu130-layer05-02-divergence.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-02",
@@ -1113,7 +1116,8 @@
         "results/l20-lfm2-fig6-compat-04-partial.json",
         "results/l20-fig6-lfm2-govreport-compat-05-pair.json",
         "results/l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic.json",
-        "results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json"
+        "results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json",
+        "results/l20-fig6-lfm2-govreport-cu130-layer05-07-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig6-compat-05",
@@ -1263,7 +1267,7 @@
       "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1300,7 +1304,7 @@
       "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1337,7 +1341,7 @@
       "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
-        "status": "Queued"
+        "status": "Running"
       }
     },
     {
@@ -1376,6 +1380,11 @@
       "active_target_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
         "status": "Completed"
+      },
+      "active_phase_slot_attempt": {
+        "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
+        "status": "Queued",
+        "scope": "Separate instrumented 32/128 slot cohorts, three repeats per level. No result until same-Pod verification."
       }
     },
     {
@@ -1413,6 +1422,11 @@
       "active_target_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
         "status": "Completed"
+      },
+      "active_phase_slot_attempt": {
+        "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
+        "status": "Queued",
+        "scope": "Separate instrumented 32/128 slot cohorts, three repeats per level. No result until same-Pod verification."
       }
     },
     {
@@ -1450,6 +1464,11 @@
       "active_target_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
         "status": "Completed"
+      },
+      "active_phase_slot_attempt": {
+        "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
+        "status": "Queued",
+        "scope": "Separate instrumented 32/128 slot cohorts, three repeats per level. No result until same-Pod verification."
       }
     },
     {
