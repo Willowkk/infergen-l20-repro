@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Observe the NanoGPT overwritten-history Prefill mask in both author transcriptions on the designated CPU, and verify an opt-in patch against the captured attention shapes and mask counts. Record actual model sizes; do not promote the diagnostic to Figure 7 GPU coverage.
+
 - Add an opt-in Figure 9 Rust phase probe. The designated CPU verified that hooks preserve outputs and distinguish zero decode steps from repeated decode. New diagnostic rows cannot enter the regular Figure 9 timing archive. No L20 phase timing is claimed.
 
 - Lock each model snapshot staging directory across worker processes and retain the lock in an in-flight curl child. Verified on the designated Linux CPU that concurrent writers are refused until the inheriting process exits. Existing verified files remain read-only and older launch configurations should not write to the same directory concurrently.

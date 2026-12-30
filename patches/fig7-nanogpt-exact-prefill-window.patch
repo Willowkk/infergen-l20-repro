@@ -1,0 +1,66 @@
+--- a/paper-repro/scripts/bench_fig7_unsupported.py
++++ b/paper-repro/scripts/bench_fig7_unsupported.py
+@@ -86,14 +86,16 @@
+                             v = sal[0] * v + sal[1] * ve[i].view(T, att.num_heads, att.head_dim)
+                         else:
+                             v = sal[0] * v
++                        # Apply the sliding mask per query before truncating retained KV.
++                        # Cropping all keys first drops valid history for earlier queries.
+                         if i in kv_caches:
+                             pk, pv = kv_caches[i]
+-                            k_all = torch.cat([pk, k], dim=0)[-att.window_size:]
+-                            v_all = torch.cat([pv, v], dim=0)[-att.window_size:]
++                            k_all = torch.cat([pk, k], dim=0)
++                            v_all = torch.cat([pv, v], dim=0)
+                         else:
+-                            k_all = k[-att.window_size:]
+-                            v_all = v[-att.window_size:]
+-                        kv_caches[i] = (k_all.detach(), v_all.detach())
++                            k_all, v_all = k, v
++                        kv_caches[i] = (k_all[-att.window_size:].detach().clone(),
++                                        v_all[-att.window_size:].detach().clone())
+                         qh = q.transpose(0, 1).unsqueeze(0)
+                         kh = k_all.transpose(0, 1).unsqueeze(0)
+                         vh = v_all.transpose(0, 1).unsqueeze(0)
+@@ -104,7 +106,8 @@
+                             mask = (q_pos[:, None] >= k_pos[None, :]) & ((q_pos[:, None] - k_pos[None, :]) < att.window_size)
+                             y = F.scaled_dot_product_attention(qh, kh, vh, attn_mask=mask.unsqueeze(0).unsqueeze(0), scale=self.base.attn_scale)
+                         else:
+-                            y = F.scaled_dot_product_attention(qh, kh, vh, scale=self.base.attn_scale)
++                            y = F.scaled_dot_product_attention(qh, kh[..., -att.window_size:, :],
++                                                               vh[..., -att.window_size:, :], scale=self.base.attn_scale)
+                         y = y.squeeze(0).transpose(0, 1)
+                         gate = torch.sigmoid(att.attn_gate(nx[:, :12])).unsqueeze(-1)
+                         x = x + att.out_proj((y * gate).reshape(T, att.dim))
+@@ -191,14 +194,16 @@
+                             k = torch.cat([k_rot, k_sh], dim=-1)
+                         if aux_v is not None:
+                             v = v + aux_v.view(T, att.num_heads, att.head_dim)
++                        # Apply the sliding mask per query before truncating retained KV.
++                        # Cropping all keys first drops valid history for earlier queries.
+                         if i in kv_caches:
+                             pk, pv = kv_caches[i]
+-                            k_all = torch.cat([pk, k], dim=0)[-att.window_size:]
+-                            v_all = torch.cat([pv, v], dim=0)[-att.window_size:]
++                            k_all = torch.cat([pk, k], dim=0)
++                            v_all = torch.cat([pv, v], dim=0)
+                         else:
+-                            k_all = k[-att.window_size:]
+-                            v_all = v[-att.window_size:]
+-                        kv_caches[i] = (k_all.detach(), v_all.detach())
++                            k_all, v_all = k, v
++                        kv_caches[i] = (k_all[-att.window_size:].detach().clone(),
++                                        v_all[-att.window_size:].detach().clone())
+                         qh, kh, vh = q.transpose(0, 1).unsqueeze(0), k_all.transpose(0, 1).unsqueeze(0), v_all.transpose(0, 1).unsqueeze(0)
+                         if T > 1:
+                             L_k = k_all.shape[0]
+@@ -207,7 +212,8 @@
+                             mask = (q_pos[:, None] >= k_pos[None, :]) & ((q_pos[:, None] - k_pos[None, :]) < att.window_size)
+                             y = F.scaled_dot_product_attention(qh, kh, vh, attn_mask=mask.unsqueeze(0).unsqueeze(0), scale=self.base.attn_scale)
+                         else:
+-                            y = F.scaled_dot_product_attention(qh, kh, vh, scale=self.base.attn_scale)
++                            y = F.scaled_dot_product_attention(qh, kh[..., -att.window_size:, :],
++                                                               vh[..., -att.window_size:, :], scale=self.base.attn_scale)
+                         y = y.squeeze(0).transpose(0, 1)
+                         if att.has_dc:
+                             w1 = F.rms_norm(post_gate[:, 29:35].float(), (att.num_heads,), eps=1e-6).to(y.dtype)

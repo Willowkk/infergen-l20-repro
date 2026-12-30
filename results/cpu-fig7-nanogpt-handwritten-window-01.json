@@ -1,0 +1,952 @@
+{
+  "schema_version": 1,
+  "run_id": "cpu-fig7-nanogpt-handwritten-window-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "source": "independent_cpu_model_diagnostic",
+  "scope": "Original standalone random-weight author models and original or explicitly patched handwritten Prefill, CPU FP32. Synthetic input only; not timing or L20.",
+  "torch": "2.14.0+cpu",
+  "threads": 4,
+  "model_seed": 42,
+  "input_seed": 1157,
+  "source_files": {
+    "bench_fig7_unsupported.py": "32ffb5e0eeb20ca9ede75dd98da0f993f1013c3af4f70d0ee7b1685ac81fb373",
+    "nanogpt_models.py": "8a49dd98a9406d60393f80da0619edfa53cbe7bd90e0ada13d6a87bf3138408b"
+  },
+  "models": [
+    {
+      "model": "NanoGPT41",
+      "parameters": 268665620,
+      "results": [
+        {
+          "input_tokens": 127,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 128,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 129,
+          "attention_layers": 10,
+          "differing_attention_calls": [
+            {
+              "attention_ordinal": 0,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 1,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 2,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 4,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 5,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 6,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 7,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 8,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            }
+          ],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 256,
+          "attention_layers": 10,
+          "differing_attention_calls": [
+            {
+              "attention_ordinal": 0,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 1,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 2,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 4,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 5,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 6,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 7,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 8,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            }
+          ],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 1025,
+          "attention_layers": 10,
+          "differing_attention_calls": [
+            {
+              "attention_ordinal": 0,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 1,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 2,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 3,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 1024,
+                "penultimate_keys": 1024
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 1024,
+                "last_keys": 1024,
+                "penultimate_keys": 1023
+              }
+            },
+            {
+              "attention_ordinal": 4,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 5,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 6,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 7,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 8,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 9,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 1024,
+                "penultimate_keys": 1024
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 1024,
+                "last_keys": 1024,
+                "penultimate_keys": 1023
+              }
+            }
+          ],
+          "prefill_argmax_equal": true
+        }
+      ]
+    },
+    {
+      "model": "NanoGPT85",
+      "parameters": 346134413,
+      "results": [
+        {
+          "input_tokens": 127,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 128,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 129,
+          "attention_layers": 10,
+          "differing_attention_calls": [
+            {
+              "attention_ordinal": 0,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 1,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 2,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 4,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 5,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 6,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 7,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 8,
+              "source": {
+                "q": 129,
+                "k": 129,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 129,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            }
+          ],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 256,
+          "attention_layers": 10,
+          "differing_attention_calls": [
+            {
+              "attention_ordinal": 0,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 1,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 2,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 4,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 5,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 6,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 7,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 8,
+              "source": {
+                "q": 256,
+                "k": 256,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 256,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            }
+          ],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 1025,
+          "attention_layers": 10,
+          "differing_attention_calls": [
+            {
+              "attention_ordinal": 0,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 1,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 2,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 3,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 1024,
+                "penultimate_keys": 1024
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 1024,
+                "last_keys": 1024,
+                "penultimate_keys": 1023
+              }
+            },
+            {
+              "attention_ordinal": 4,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 5,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 6,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 7,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 8,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 128,
+                "penultimate_keys": 128
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 128,
+                "last_keys": 128,
+                "penultimate_keys": 127
+              }
+            },
+            {
+              "attention_ordinal": 9,
+              "source": {
+                "q": 1025,
+                "k": 1025,
+                "last_keys": 1024,
+                "penultimate_keys": 1024
+              },
+              "handwritten": {
+                "q": 1025,
+                "k": 1024,
+                "last_keys": 1024,
+                "penultimate_keys": 1023
+              }
+            }
+          ],
+          "prefill_argmax_equal": true
+        }
+      ]
+    }
+  ],
+  "patch_sha256": "a1c1a02dadfa8aea3a982bc189b066a9fdcade24ecbae4b99cb125ffcc947aab",
+  "patched_models": [
+    {
+      "model": "NanoGPT41",
+      "parameters": 268665620,
+      "results": [
+        {
+          "input_tokens": 127,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 128,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 129,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 256,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 1025,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        }
+      ]
+    },
+    {
+      "model": "NanoGPT85",
+      "parameters": 346134413,
+      "results": [
+        {
+          "input_tokens": 127,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 128,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 129,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 256,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        },
+        {
+          "input_tokens": 1025,
+          "attention_layers": 10,
+          "differing_attention_calls": [],
+          "prefill_argmax_equal": true
+        }
+      ]
+    }
+  ],
+  "limits": "Shape and last-two query mask counts, plus first-token argmax. Not full FP32 logits, autoregressive equivalence, BF16 or CUDA performance.",
+  "audit_script_sha256": "d86290df29373f15317c99858da336897a58d0306767109d4961e1dfd1d78e15"
+}

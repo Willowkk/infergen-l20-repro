@@ -1588,9 +1588,10 @@
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-        "results/cpu-fig7-nanogpt-inputs-01.json"
+        "results/cpu-fig7-nanogpt-inputs-01.json",
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-01",
         "status": "Queued",
@@ -1615,9 +1616,10 @@
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-        "results/cpu-fig7-nanogpt-inputs-01.json"
+        "results/cpu-fig7-nanogpt-inputs-01.json",
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-01",
         "status": "Queued",
@@ -1642,9 +1644,10 @@
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-        "results/cpu-fig7-nanogpt-inputs-01.json"
+        "results/cpu-fig7-nanogpt-inputs-01.json",
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-01",
         "status": "Queued",
@@ -1668,8 +1671,10 @@
       "status": "Pending",
       "evidence": [
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-        "results/cpu-fig7-nanogpt-inputs-01.json"
-      ]
+        "results/cpu-fig7-nanogpt-inputs-01.json",
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+      ],
+      "reason": " The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result."
     },
     {
       "id": "fig7-nanogpt85-humaneval",
@@ -1688,8 +1693,10 @@
       "status": "Pending",
       "evidence": [
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-        "results/cpu-fig7-nanogpt-inputs-01.json"
-      ]
+        "results/cpu-fig7-nanogpt-inputs-01.json",
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+      ],
+      "reason": " The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result."
     },
     {
       "id": "fig7-nanogpt85-govreport",
@@ -1708,8 +1715,10 @@
       "status": "Pending",
       "evidence": [
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
-        "results/cpu-fig7-nanogpt-inputs-01.json"
-      ]
+        "results/cpu-fig7-nanogpt-inputs-01.json",
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+      ],
+      "reason": " The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result."
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",
