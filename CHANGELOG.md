@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- Accept target Qwen3-8B Figure 9 endpoint repeats and Qwen3.5/GovReport Figure 6; preserve software-stack and author-asymmetry labels. Archive vLLM compile observations without treating reported allocations as peak memory.
+
 - Add an isolated Figure 10 scheduler-concurrency diagnostic. Validate the callback on the designated CPU with real vLLM 0.34.0 classes and fixture inputs, with no live engine, model timing, or GPU concurrency result.
 
 - Show median batch wall time and generated-token volume beside throughput for all accepted Figure 6 pairs. Distinguish fluctuating output counts from unmeasured token-level repeatability.

@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Target Qwen3.5/GovReport accepted on one L20: 216.87→215.36 tok/s, three rounds each, first 64/64, full 37/64, mean common prefix 68.5242%. All 27 first-round divergences occur in the overlapping output. The authors’ asymmetric multimodal/text paths use 312 unused keys, stripped MRoPE for generated, and a declared FP32 validation retry. Figure 6 now has 10 target and 10 distinct of 18. [Pair](results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-pair.json).
+
 - Target Qwen3-8B Figure 9: three isolated repeats per mode on one L20, Rust, terminal Pod 0. No-cache paged → Auto COW endpoint medians: ShareGPT 27.384→25.275 s (−7.70%), overlap 50% 34.883→26.349 s (−24.46%), 75% 34.922→21.144 s (−39.45%). Hits 53/96, 60/64, 60/64. The 50% result is now close to the author’s public endpoint change (−24.31%), unlike the separate compatibility observation (+4.64%); the software and worker effects were not isolated. No Prefill timing or device I/O. [Clean three-round receipt](results/l20-qwen3-8b-fig9-8gib-cu130-layer05-01-repeated.json).
 
 - Audited four accepted target pairs' exact terminal stdout. Native → generated vLLM backbone compile reports (maximum rank, seconds): LFM2/GovReport 9.89→21.83; 8B/ShareGPT 19.08→47.03; 30B TP=4/HumanEval 24.26→61.52; Zamba2/GovReport 12.38→33.17. These are observed startup costs, not InferGen export/emission wall time or a controlled cold-cache study. Reported model-load memory, graph allocations and available KV budget are not peak device or host memory; those fields remain null.
