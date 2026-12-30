@@ -1117,7 +1117,9 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-gemma3n-fig6-keys-01.json"
+      ]
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
@@ -1144,7 +1146,14 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-gemma3n-fig6-keys-01.json"
+      ],
+      "active_target_attempt": {
+        "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-01",
+        "status": "Preparing",
+        "scope": "Precheck succeeded; not submitted. Await a verified L20 allocation candidate."
+      }
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",
@@ -1171,7 +1180,9 @@
         "cuda_graph": true
       },
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-gemma3n-fig6-keys-01.json"
+      ]
     },
     {
       "id": "fig9-qwen3-8b-sharegpt_3turn",

@@ -3777,7 +3777,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-gemma3n-fig6-keys-01.json"
+        ],
         "values": null
       },
       "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
@@ -3802,7 +3804,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-gemma3n-fig6-keys-01.json"
+        ],
         "values": null
       },
       "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
@@ -3827,7 +3831,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-gemma3n-fig6-keys-01.json"
+        ],
         "values": null
       },
       "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
