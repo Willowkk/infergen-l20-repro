@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "target",
+  "model": "Gemma3n-E2B",
+  "workload": "sharegpt",
+  "pair_run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-03",
+  "accepted_pair_sha256": "f9da093526a7def9465af394eae0429b9bffa717615ab94aa86521a3a20b4d60",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 256,
+    "first_token_matches": 254,
+    "exact_sequence_matches": 50,
+    "mean_prefix_match_ratio": 0.38370332052462847,
+    "token_round": 1,
+    "overlapping_token_divergences": 206,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 39,
+    "generated_output_longer": 34,
+    "same_output_length": 183,
+    "both_reach_output_cap": 138,
+    "overlap_divergence_prefix_tokens_median": 60.5
+  }
+}

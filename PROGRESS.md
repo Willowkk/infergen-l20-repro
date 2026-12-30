@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Figure 6 reaches 16/18 on the target stack. Gemma3n ShareGPT native→generated measured 3682.88→3643.99 tok/s (0.98944×), first token 254/256, full sequence 50/256, mean common-prefix proportion 38.37%; clean same-Pod result and exactly 30 audited excluded keys. Only Gemma3n GovReport and Qwen3.5 ShareGPT remain. The HTML now generates a throughput plot directly from accepted pairs and shows missing rows as unmeasured. [Pair](results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-pair.json).
+
 - Fixed 8 GiB L20 extension for both models, Qwen3-8B SGLang, and CUDA 13 LFM2 Figure 8(d) proxy all have actual launch receipts. Gemma3n ShareGPT and the Qwen3-8B 8192 pair have real in-flight timing; the latter has three incremental rounds and one completed recompute observation (1909.410 s). No ratio is valid until the same-run protocol closes.
 
 - Figure 10(c) target CUDA 13 now measured all three LFM2 input lengths. Actual bounded state is 270,336 B (22 three-row rings) at 512/2048/8192; unique backing 134,520,832 B and allocator peaks 6.995/7.254/7.286 GiB. The logical full-history counterfactual (not allocated) is 6.277×/6.443×/6.486× the measured logical plan. No storage I/O or throughput claim. [Receipt](results/l20-fig10c-lfm2-cu130-01-target-retention.json). Both NanoGPT author-scope four-arm follow-ups have accepted launch receipts.

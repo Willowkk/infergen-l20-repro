@@ -1197,18 +1197,20 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Running",
+      "status": "Completed",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json",
-        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json"
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json",
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-pair.json",
+        "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-divergence.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-03",
-        "status": "Running",
-        "scope": "In-flight on L20 with actual timing; no complete terminal result yet."
+        "status": "Completed",
+        "scope": "Exact same L20 worker, three rounds per arm, Pod 0; only the 30 audited shared-KV unused keys."
       },
-      "reason": "preempted during image pulling; no application logs or performance.",
+      "reason": "Target pair accepted after guarded FX fix and alternate placement. First-round greedy outputs remain unequal.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-01",

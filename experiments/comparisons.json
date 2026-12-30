@@ -3,15 +3,16 @@
   "null_means": "No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.",
   "figure6_coverage": {
     "registered_points": 18,
-    "distinct_accepted_points": 15,
+    "distinct_accepted_points": 16,
     "target": {
-      "accepted_points": 15,
-      "geomean_denominator": 15,
-      "geomean_ratio": 1.0110001126191241,
-      "excluding_author_path_asymmetry_denominator": 13,
-      "excluding_author_path_asymmetry_geomean": 0.9953410018318881,
+      "accepted_points": 16,
+      "geomean_denominator": 16,
+      "geomean_ratio": 1.0096389679654203,
+      "excluding_author_path_asymmetry_denominator": 14,
+      "excluding_author_path_asymmetry_geomean": 0.9949183607013284,
       "point_ids": [
         "fig6-gemma3n-e2b-humaneval",
+        "fig6-gemma3n-e2b-sharegpt",
         "fig6-lfm2-2.6b-govreport",
         "fig6-lfm2-2.6b-humaneval",
         "fig6-lfm2-2.6b-sharegpt",
@@ -5631,7 +5632,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-sharegpt",
-      "status": "Running",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -5652,11 +5653,154 @@
         "evidence": [
           "results/cpu-gemma3n-fig6-keys-01.json",
           "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-01-terminal-failure.json",
-          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json"
+          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-02-placement-failure.json",
+          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-pair.json",
+          "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-divergence.json"
         ],
-        "values": null
+        "values": {
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-gemma3n-sharegpt-cu130-layer05-03-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "Gemma3n-E2B",
+              "workload": "sharegpt",
+              "environment": "target",
+              "matched_pair_ratio": 0.9894403293074984,
+              "greedy_agreement": {
+                "requests": 256,
+                "first_token_matches": 254,
+                "exact_sequence_matches": 50,
+                "mean_prefix_match_ratio": 0.383703,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 16384,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false,
+                "gemma3n_shared_kv_unused_keys_sha256": "3af234267719dd1d5560b77f21e2b9718b2c8b6728e42cd201c1df7192c9778e"
+              },
+              "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cu130",
+                "cuda_build": "13.0",
+                "transformers": "5.22.2",
+                "vllm": "0.34.0",
+                "driver": "535.261.03"
+              },
+              "run_id": "l20-fig6-gemma3n-sharegpt-cu130-layer05-03",
+              "model_revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+              "project_sha": "67942e09e79ba4b9842209a0d78bbc25574bb26d",
+              "workload_sha256": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+              "checkpoint_manifest_sha256": "e25c5ef535a8b419077bf43371d78929085d49770f691c2ac09fb8a35ab48573",
+              "patches": {
+                "structured-getitem-nonsplit-guard.patch": "01b292ec882902de5a998699fbd7a833d2bb74920ddabcca4480efbf9b046ad4",
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 1,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 256,
+                "max_out": 512,
+                "round_wall_s": [
+                  25.7087,
+                  25.7549,
+                  25.7876
+                ],
+                "round_out_tokens": [
+                  94852,
+                  94852,
+                  94853
+                ],
+                "round_tok_s": [
+                  3689.49,
+                  3682.88,
+                  3678.24
+                ],
+                "median_tok_s": 3682.88,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "150cfcedbe7e0165dfcf7dc83bc3f5b55cd6810b1dfcdb9ca8ab42251676320e",
+                "input_tokens": 106583,
+                "load_s": 161.388
+              },
+              "infergen_vllm": {
+                "num_prompts": 256,
+                "max_out": 512,
+                "round_wall_s": [
+                  25.8313,
+                  25.8798,
+                  25.6491
+                ],
+                "round_out_tokens": [
+                  94129,
+                  94129,
+                  93631
+                ],
+                "round_tok_s": [
+                  3643.99,
+                  3637.17,
+                  3650.46
+                ],
+                "median_tok_s": 3643.99,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "150cfcedbe7e0165dfcf7dc83bc3f5b55cd6810b1dfcdb9ca8ab42251676320e",
+                "input_tokens": 106583,
+                "load_s": 130.081,
+                "emit_s": 33.595,
+                "required_declared_fp32_agreement": false,
+                "required_unused_checkpoint_keys_count": 30
+              },
+              "independent_input_audit": {
+                "sha256": "8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e",
+                "prompt_token_sha256": "150cfcedbe7e0165dfcf7dc83bc3f5b55cd6810b1dfcdb9ca8ab42251676320e"
+              },
+              "private_evidence_sha256": {
+                "summary": "ba47e7006288d271d881bfc2104abb2bd0c7b8c163f44088eb594731376ceaa4",
+                "native": "e00f2374a871a3132ac3eeb3c55a50493d03f0ad1d951987c9d7ddd77901ea26",
+                "infergen": "6bc7deba3e1485c2d1c0a088df35b1229aa3ad65b2a269f5c498a7a87d6756dd",
+                "native_toks": "1d9e368bf34619488de34b33e5dd2fe1470fbae3e0da7fad2f6c913f58496fe9",
+                "infergen_toks": "b4972367fc8fbdec4196b4cbee239b48815918f28768ae52ce4cbc13ffb8f484"
+              },
+              "launcher_sha256": "d7c01b38cbb38c0e27cd241777ad32531f130f618f78351433cd40d556a074db",
+              "terminal": {
+                "platform_state": "done",
+                "start_at_utc": "2026-12-30T07:22:26.000Z",
+                "stop_at_utc": "2026-12-30T07:36:44.000Z",
+                "business_exit": 0,
+                "private_stdout_sha256": "3aaa7d21468ff8e4bbbbd0266ca14c798302f21ba73aad25f1776a153dd0f61c"
+              },
+              "observed_work": {
+                "native_batch_median_s": 25.7549,
+                "generated_batch_median_s": 25.8313,
+                "generated_batch_wall_change_pct": 0.2966425806351314,
+                "native_median_output_tokens": 94852,
+                "generated_median_output_tokens": 94129,
+                "generated_output_count_change_pct": -0.7622401214523733,
+                "native_output_count_constant_across_timed_rounds": false,
+                "generated_output_count_constant_across_timed_rounds": false,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
+              "ratio_delta_vs_paper_pct": -3.94,
+              "ratio_delta_vs_author_pct": -2.42
+            }
+          ],
+          "compatibility_stack_pairs": [],
+          "compatibility_attempts": []
+        }
       },
-      "interpretation": "preempted during image pulling; no application logs or performance."
+      "interpretation": "Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement."
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",

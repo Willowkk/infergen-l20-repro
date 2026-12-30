@@ -23,6 +23,34 @@ def value(obj):
     return '<details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">' + escape(data) + '</pre></details>'
 
 
+def figure6_plot(index):
+    """Plot same-worker target ratios; gaps remain visible, never filled with zeros."""
+    rows = [r for r in index['comparisons'] if r['id'].startswith('fig6-')]
+    model_names = {'qwen3-8b':'Qwen3-8B', 'qwen3-30b-a3b':'Qwen3-30B-A3B', 'qwen3.5-4b':'Qwen3.5-4B',
+                   'lfm2-2.6b':'LFM2-2.6B', 'zamba2-2.7b':'Zamba2-2.7B', 'gemma3n-e2b':'Gemma3n-E2B'}
+    points = []
+    for r in rows:
+        model, workload = r['id'][5:].rsplit('-', 1)
+        points.append((model_names[model], workload, (r['independent']['values'] or {}).get('target_stack_pairs', [])))
+    low, high = min([.94]+[a[-1]['matched_pair_ratio'] for _,_,a in points if a]), max([1.30]+[a[-1]['matched_pair_ratio'] for _,_,a in points if a])
+    px = lambda k: 240 + 420*(k-low)/(high-low)
+    baseline = px(1.0)
+    box = ['<figure style="margin:1em 0"><div style="overflow-x:auto"><svg viewBox="0 0 780 432" width="780" height="432" role="img" aria-label="图6目标栈逐项吞吐比；虚线为原生和生成吞吐相同">',
+           f'<path d="M {baseline:.1f} 14 V 402" stroke="#64748b" stroke-dasharray="4 4"/>',
+           f'<text x="{baseline:.1f}" y="423" text-anchor="middle" fill="#475569" font-size="12">1.00×</text>']
+    for i,(model,workload,arms) in enumerate(points):
+        y = 20+21*i
+        box.append(f'<text x="8" y="{y+4}" fill="#182b43" font-size="13">{model} / {workload}</text>')
+        if not arms:
+            box.append(f'<text x="685" y="{y+4}" fill="#64748b" font-size="12">未验收</text>')
+            continue
+        a=arms[-1]; ratio=a['matched_pair_ratio']; x=px(ratio)
+        color='#b45309' if model=='Qwen3.5-4B' else '#09647c'
+        box.append(f'<path d="M {baseline:.1f} {y} H {x:.1f}" stroke="{color}" stroke-width="4"/><circle cx="{x:.1f}" cy="{y}" r="4" fill="{color}"/><text x="685" y="{y+4}" fill="{color}" font-size="12">{ratio:.4f}×</text>')
+    box.append('</svg></div><figcaption>目标栈 InferGen-vLLM ÷ 原生 vLLM，以两侧三轮吞吐中位数计算。橙色为作者的多模态／纯文本不对称路径；空项不计入汇总。</figcaption></figure>')
+    return ''.join(box)
+
+
 def matrix(registry, index, project):
     rows = registry['experiments']
     compared = {row['id']:row for row in index['comparisons']}
@@ -43,6 +71,7 @@ def matrix(registry, index, project):
     t=c['target']; comparable=t['excluding_author_path_asymmetry_denominator']
     if comparable and comparable < t['geomean_denominator']:
         output.append(f'<p>去掉作者多模态／文本不对称路径后，目标栈几何平均 {t["excluding_author_path_asymmetry_geomean"]:.4f}×（分母 {comparable}）。</p>')
+    output.append(figure6_plot(index))
     for stage in dict.fromkeys(row['stage'] for row in rows):
         output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])
         for row in (x for x in rows if x['stage']==stage):
@@ -57,7 +86,9 @@ def matrix(registry, index, project):
                 if re.fullmatch(r'results/[\w.-]+\.json', ref) and (project/ref).is_file():
                     cites.append(f'<a href="{REPOSITORY}{ref}">{escape(Path(ref).stem)}</a>')
             attempts = [f'{label}：{STATES[row[key]["status"]]}' for key,label in
-                        (('active_target_attempt','目标栈尝试'), ('active_compatibility_attempt','兼容栈尝试')) if key in row]
+                        (('active_target_attempt','目标栈尝试'), ('active_compatibility_attempt','兼容栈尝试'),
+                         ('active_phase_slot_attempt','分段插桩'), ('active_concurrency_attempt','并发诊断'),
+                         ('active_author_scope_four_arm_attempt','作者四路径'), ('active_target_proxy_attempt','目标栈代理')) if key in row]
             explain = '<br>'.join(escape(str(x)) for x in (comparison['interpretation'],row.get('reason')) if x)
             detail = '<br>'.join(filter(None,[explain,*attempts,' · '.join(cites)]))
             cells=[escape(row['id'])+'<br><b>'+STATES[row['status']]+'</b>',
