@@ -1537,16 +1537,17 @@
         "results/l20-fig10ab-gemma3n-compat-06-partial.json",
         "results/l20-fig10ab-gemma3n-compat-07-partial.json",
         "results/l20-fig10ab-gemma3n-compat-08-three-arm.json",
-        "results/cpu-fig10ab-scheduler-trace-01.json"
+        "results/cpu-fig10ab-scheduler-trace-01.json",
+        "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-08",
         "status": "Completed"
       },
-      "reason": "Three same-worker CUDA 12.8 compatibility arms and token agreement accepted at 256 MiB. No target software or measured scheduler concurrency.",
+      "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
         "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
       }
     },
@@ -1579,16 +1580,17 @@
         "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json",
         "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json",
         "results/cpu-fig10ab-scheduler-trace-01.json",
-        "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json"
+        "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json",
+        "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig10ab-gemma3n-compat-1024-03",
         "status": "Completed"
       },
-      "reason": "Three same-worker rounds per arm accepted. Observed scheduler concurrency remains unmeasured.",
+      "reason": "Both compatibility budgets measured. First target scheduler trace failed during generated emission; no live scheduler metrics yet.",
       "active_concurrency_attempt": {
         "run_id": "l20-fig10ab-gemma3n-target-scheduler-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Untimed scheduler-cohort probe; distinct from the accepted compatibility throughput."
       }
     },
@@ -1666,16 +1668,23 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig7-ouro-cu130-01",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        "run_id": "l20-fig7-ouro-cu130-02",
+        "status": "Queued",
+        "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
       },
-      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran."
+      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-ouro-cu130-01",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-ouro-2.6b-humaneval",
@@ -1691,16 +1700,23 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig7-ouro-cu130-01",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        "run_id": "l20-fig7-ouro-cu130-02",
+        "status": "Queued",
+        "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
       },
-      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran."
+      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-ouro-cu130-01",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-ouro-2.6b-govreport",
@@ -1716,16 +1732,23 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig7-ouro-cu130-01",
-        "status": "Failed",
-        "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        "run_id": "l20-fig7-ouro-cu130-02",
+        "status": "Queued",
+        "scope": "Same checkpoint hashes via official pinned source. No completed timing yet."
       },
-      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran."
+      "reason": "L20 was allocated and CUDA gates passed; the selected public download endpoint returned HTTP 404, so none of nine pinned snapshot files verified and no inference ran.",
+      "terminal_attempts": [
+        {
+          "run_id": "l20-fig7-ouro-cu130-01",
+          "status": "Failed",
+          "scope": "Author-path diagnostic; timing, size and alignment gates remain."
+        }
+      ]
     },
     {
       "id": "fig7-nanogpt41-sharegpt",
@@ -1741,19 +1764,20 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Partial",
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
-        "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
+        "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
+        "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
+      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-03",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Author-path diagnostic; timing, size and alignment gates remain."
       }
     },
@@ -1771,19 +1795,20 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Partial",
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
-        "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
+        "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
+        "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
+      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-03",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Author-path diagnostic; timing, size and alignment gates remain."
       }
     },
@@ -1801,19 +1826,20 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Partial",
       "evidence": [
         "results/l20-nanogpt41-fig7-compat-03-failure.json",
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
         "results/cpu-fig7-nanogpt-handwritten-window-01.json",
         "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
-        "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
+        "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
+        "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured. The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result. Target attempt 01 passed one-L20 CUDA smoke and staged input hashes, then exited in the shell before either model arm. The repaired launcher was checked separately.",
+      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt41-cu130-03",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Author-path diagnostic; timing, size and alignment gates remain."
       }
     },
@@ -1831,16 +1857,17 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Partial",
       "evidence": [
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
-        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+        "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
       ],
-      "reason": " The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
+      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt85-cu130-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Author-path diagnostic; timing, size and alignment gates remain."
       }
     },
@@ -1858,16 +1885,17 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Partial",
       "evidence": [
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
-        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+        "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
       ],
-      "reason": " The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
+      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt85-cu130-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Author-path diagnostic; timing, size and alignment gates remain."
       }
     },
@@ -1885,16 +1913,17 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
+      "status": "Partial",
       "evidence": [
         "results/cpu-fig7-nanogpt-bf16-capture-01.json",
         "results/cpu-fig7-nanogpt-inputs-01.json",
-        "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+        "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+        "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
       ],
-      "reason": " The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.",
+      "reason": "Author Native arm produced three L20 timing observations; generated-vLLM failed at a vocabulary-bound assertion. Four-arm and equal-input evidence missing.",
       "active_target_attempt": {
         "run_id": "l20-fig7-nanogpt85-cu130-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Author-path diagnostic; timing, size and alignment gates remain."
       }
     },

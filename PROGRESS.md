@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Both NanoGPT transcriptions emitted real Native GPU tokens in all three workloads, three observations each, but generated-vLLM hit the 50,304-item index bound before formal timing. The Native author entry has no separate warmup, and these failed worker receipts are not accepted pairs. Gemma3n target scheduler trace also failed with the already diagnosed non-split FX guard omission, before collecting any cohort. Ouro retry uses the official pinned checkpoint route and has a platform receipt.
+
 - Ouro Figure 7 attempt 01 passed target L20 CUDA gates but the ModelScope URL returned HTTP 404 (0 of 9 exact files verified, Pod 1, zero inference rounds). The official pinned Hugging Face config returned 200 and matched the manifest in a local check. The full checkpoint is required to match the same manifest in any retry. [Failure evidence](results/l20-fig7-ouro-cu130-01-checkpoint-source-failure.json).
 
 - LFM2 Table 1/8192 attempt 04 was interrupted before either timed arm during checkpoint staging (Pod 1). Preserve attempt 03 and the separate compatibility results unchanged. Figure 11 Qwen3-8B/GovReport now references the accepted Figure 6 pair without double-counting it as an independently repeated benchmark.

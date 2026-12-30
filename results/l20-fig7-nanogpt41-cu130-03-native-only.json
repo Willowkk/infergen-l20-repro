@@ -1,0 +1,96 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-fig7-nanogpt41-cu130-03",
+  "model": "NanoGPT41",
+  "gpu": "NVIDIA L20",
+  "pod_exit_code": 1,
+  "platform_state": "failed",
+  "private_terminal_archive_sha256": "1721fc4a2d3333d0e2493d5108f4e7fdd56c5d31debefd0062fda5ae75e8828f",
+  "start_at_utc": "2026-12-30T06:51:27.000Z",
+  "stop_at_utc": "2026-12-30T06:55:01.000Z",
+  "matched_pair_ratio": null,
+  "infergen_native": {
+    "sharegpt": {
+      "requests": 256,
+      "output_cap": 512,
+      "rounds": [
+        {
+          "round": 1,
+          "output_tokens": 131072,
+          "wall_s_rounded_2dp": 22.12,
+          "tok_s": 5924.87
+        },
+        {
+          "round": 2,
+          "output_tokens": 131072,
+          "wall_s_rounded_2dp": 4.97,
+          "tok_s": 26350.76
+        },
+        {
+          "round": 3,
+          "output_tokens": 131072,
+          "wall_s_rounded_2dp": 4.97,
+          "tok_s": 26377.04
+        }
+      ],
+      "median_tok_s": 26350.76
+    },
+    "humaneval": {
+      "requests": 164,
+      "output_cap": 256,
+      "rounds": [
+        {
+          "round": 1,
+          "output_tokens": 41984,
+          "wall_s_rounded_2dp": 1.82,
+          "tok_s": 23105.61
+        },
+        {
+          "round": 2,
+          "output_tokens": 41984,
+          "wall_s_rounded_2dp": 1.72,
+          "tok_s": 24431.13
+        },
+        {
+          "round": 3,
+          "output_tokens": 41984,
+          "wall_s_rounded_2dp": 1.72,
+          "tok_s": 24468.15
+        }
+      ],
+      "median_tok_s": 24431.13
+    },
+    "govreport": {
+      "requests": 64,
+      "output_cap": 256,
+      "rounds": [
+        {
+          "round": 1,
+          "output_tokens": 16384,
+          "wall_s_rounded_2dp": 6.33,
+          "tok_s": 2589.07
+        },
+        {
+          "round": 2,
+          "output_tokens": 16384,
+          "wall_s_rounded_2dp": 5.2,
+          "tok_s": 3149.91
+        },
+        {
+          "round": 3,
+          "output_tokens": 16384,
+          "wall_s_rounded_2dp": 5.21,
+          "tok_s": 3147.2
+        }
+      ],
+      "median_tok_s": 3147.2
+    }
+  },
+  "infergen_vllm_valid_rounds": 0,
+  "seed": 42,
+  "weights": "author transcribed model, random initialization",
+  "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+  "failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs."
+}

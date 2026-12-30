@@ -8594,7 +8594,8 @@
           "results/l20-fig10ab-gemma3n-compat-06-partial.json",
           "results/l20-fig10ab-gemma3n-compat-07-partial.json",
           "results/l20-fig10ab-gemma3n-compat-08-three-arm.json",
-          "results/cpu-fig10ab-scheduler-trace-01.json"
+          "results/cpu-fig10ab-scheduler-trace-01.json",
+          "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json"
         ],
         "values": {
           "schema_version": 1,
@@ -8802,7 +8803,8 @@
           "results/l20-fig10ab-gemma3n-compat-1024-01-diagnostic.json",
           "results/l20-fig10ab-gemma3n-compat-1024-02-diagnostic.json",
           "results/cpu-fig10ab-scheduler-trace-01.json",
-          "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json"
+          "results/l20-fig10ab-gemma3n-compat-1024-03-three-arm.json",
+          "results/l20-gemma3n-fig10-trace-cu130-01-emission-failure.json"
         ],
         "values": {
           "schema_version": 1,
@@ -9076,7 +9078,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-sharegpt",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9129,7 +9131,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-humaneval",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9182,7 +9184,7 @@
     },
     {
       "id": "fig7-ouro-2.6b-govreport",
-      "status": "Failed",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9230,7 +9232,7 @@
     },
     {
       "id": "fig7-nanogpt41-sharegpt",
-      "status": "Queued",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9292,7 +9294,8 @@
           "results/cpu-fig7-nanogpt-inputs-01.json",
           "results/cpu-fig7-nanogpt-handwritten-window-01.json",
           "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
-          "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
+          "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
+          "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
         ],
         "values": null
       },
@@ -9300,7 +9303,7 @@
     },
     {
       "id": "fig7-nanogpt41-humaneval",
-      "status": "Queued",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9362,7 +9365,8 @@
           "results/cpu-fig7-nanogpt-inputs-01.json",
           "results/cpu-fig7-nanogpt-handwritten-window-01.json",
           "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
-          "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
+          "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
+          "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
         ],
         "values": null
       },
@@ -9370,7 +9374,7 @@
     },
     {
       "id": "fig7-nanogpt41-govreport",
-      "status": "Queued",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9432,7 +9436,8 @@
           "results/cpu-fig7-nanogpt-inputs-01.json",
           "results/cpu-fig7-nanogpt-handwritten-window-01.json",
           "results/l20-fig7-nanogpt41-cu130-01-launch-failure.json",
-          "results/l20-fig7-nanogpt41-cu130-02-preempted.json"
+          "results/l20-fig7-nanogpt41-cu130-02-preempted.json",
+          "results/l20-fig7-nanogpt41-cu130-03-native-only.json"
         ],
         "values": null
       },
@@ -9440,7 +9445,7 @@
     },
     {
       "id": "fig7-nanogpt85-sharegpt",
-      "status": "Queued",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9499,7 +9504,8 @@
         "evidence": [
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
           "results/cpu-fig7-nanogpt-inputs-01.json",
-          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+          "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
         ],
         "values": null
       },
@@ -9507,7 +9513,7 @@
     },
     {
       "id": "fig7-nanogpt85-humaneval",
-      "status": "Queued",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9566,7 +9572,8 @@
         "evidence": [
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
           "results/cpu-fig7-nanogpt-inputs-01.json",
-          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+          "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
         ],
         "values": null
       },
@@ -9574,7 +9581,7 @@
     },
     {
       "id": "fig7-nanogpt85-govreport",
-      "status": "Queued",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": null
@@ -9633,7 +9640,8 @@
         "evidence": [
           "results/cpu-fig7-nanogpt-bf16-capture-01.json",
           "results/cpu-fig7-nanogpt-inputs-01.json",
-          "results/cpu-fig7-nanogpt-handwritten-window-01.json"
+          "results/cpu-fig7-nanogpt-handwritten-window-01.json",
+          "results/l20-fig7-nanogpt85-cu130-01-native-only.json"
         ],
         "values": null
       },
