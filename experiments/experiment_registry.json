@@ -215,9 +215,10 @@
       "evidence": [
         "results/cpu-table5-parameter-guard-01.json",
         "results/cpu-zamba2-table5-guarded-01.json",
-        "results/cpu-zamba2-table5-observed-memory-02.json"
+        "results/cpu-zamba2-table5-observed-memory-02.json",
+        "results/cpu-table5-zamba2-file-backed-01.json"
       ],
-      "reason": "Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM."
+      "reason": "Both original FP32 workers crossed the designated host safety reserve before timing; no uncapped kernel OOM was observed. A separate file-backed FP32 variant completed three cold timings per arm, preserving 121 parameter ties, but does not replace the original benchmark."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",

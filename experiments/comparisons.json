@@ -872,7 +872,8 @@
         "evidence": [
           "results/cpu-table5-parameter-guard-01.json",
           "results/cpu-zamba2-table5-guarded-01.json",
-          "results/cpu-zamba2-table5-observed-memory-02.json"
+          "results/cpu-zamba2-table5-observed-memory-02.json",
+          "results/cpu-table5-zamba2-file-backed-01.json"
         ],
         "values": {
           "valid_timed_rounds": 0,
@@ -905,10 +906,204 @@
               "reserve_kib": 1572864,
               "timing": null
             }
-          ]
+          ],
+          "supplemental_file_backed_fp32_loader": {
+            "evidence": "results/cpu-table5-zamba2-file-backed-01.json",
+            "arms": {
+              "native": {
+                "seconds": [
+                  12.834,
+                  11.97,
+                  12.916
+                ],
+                "valid_rounds": 3,
+                "median_s": 12.834
+              },
+              "vllm": {
+                "seconds": [
+                  75.487,
+                  54.52,
+                  48.064
+                ],
+                "valid_rounds": 3,
+                "median_s": 54.52
+              }
+            },
+            "rows": [
+              {
+                "target": "native",
+                "round": 1,
+                "preflight_available_kib": 12058788,
+                "status": "accepted",
+                "returncode": 0,
+                "sampled_min_available_kib": 9211816,
+                "safety_trigger_sample_kib": null,
+                "sampled_peak_worker_rss_kib": 7567684,
+                "model_load": {
+                  "tensors": 531,
+                  "source_bf16_payload_bytes": 5324429120,
+                  "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                  "unique_fp32_parameter_bytes": 10648858240,
+                  "tied_embedding": true,
+                  "declared_tied_parameters_verified": 121,
+                  "rotary_initialized_with_official_constructor": false,
+                  "private_file_backed_fp32": true
+                },
+                "timing": {
+                  "ok": true,
+                  "total_s": 12.834,
+                  "mode": "derived"
+                },
+                "diagnostics_hash": "d255ea808483a9e355eacb91cdf913debede3646d3488ab75276251de4236ed7"
+              },
+              {
+                "target": "native",
+                "round": 2,
+                "preflight_available_kib": 12053380,
+                "status": "accepted",
+                "returncode": 0,
+                "sampled_min_available_kib": 9193704,
+                "safety_trigger_sample_kib": null,
+                "sampled_peak_worker_rss_kib": 8353924,
+                "model_load": {
+                  "tensors": 531,
+                  "source_bf16_payload_bytes": 5324429120,
+                  "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                  "unique_fp32_parameter_bytes": 10648858240,
+                  "tied_embedding": true,
+                  "declared_tied_parameters_verified": 121,
+                  "rotary_initialized_with_official_constructor": false,
+                  "private_file_backed_fp32": true
+                },
+                "timing": {
+                  "ok": true,
+                  "total_s": 11.97,
+                  "mode": "derived"
+                },
+                "diagnostics_hash": "ac67549d958d12fe3cde0577dec5bb950a0b2e88bffe290476095ac1876a104b"
+              },
+              {
+                "target": "native",
+                "round": 3,
+                "preflight_available_kib": 12045928,
+                "status": "accepted",
+                "returncode": 0,
+                "sampled_min_available_kib": 9208020,
+                "safety_trigger_sample_kib": null,
+                "sampled_peak_worker_rss_kib": 8626200,
+                "model_load": {
+                  "tensors": 531,
+                  "source_bf16_payload_bytes": 5324429120,
+                  "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                  "unique_fp32_parameter_bytes": 10648858240,
+                  "tied_embedding": true,
+                  "declared_tied_parameters_verified": 121,
+                  "rotary_initialized_with_official_constructor": false,
+                  "private_file_backed_fp32": true
+                },
+                "timing": {
+                  "ok": true,
+                  "total_s": 12.916,
+                  "mode": "derived"
+                },
+                "diagnostics_hash": "97318b1f3e5abc1b3b24c1a4a999a9e4dace2b8a9834040e5226406f08ec2ee4"
+              },
+              {
+                "target": "vllm",
+                "round": 1,
+                "preflight_available_kib": 12062004,
+                "status": "accepted",
+                "returncode": 0,
+                "sampled_min_available_kib": 9370952,
+                "safety_trigger_sample_kib": null,
+                "sampled_peak_worker_rss_kib": 10678172,
+                "model_load": {
+                  "tensors": 531,
+                  "source_bf16_payload_bytes": 5324429120,
+                  "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                  "unique_fp32_parameter_bytes": 10648858240,
+                  "tied_embedding": true,
+                  "declared_tied_parameters_verified": 121,
+                  "rotary_initialized_with_official_constructor": false,
+                  "private_file_backed_fp32": true
+                },
+                "timing": {
+                  "ok": true,
+                  "total_s": 75.487,
+                  "cap_s": 0.0,
+                  "plan_s": 23.276,
+                  "lower_s": 23.276,
+                  "emit_s": 52.211,
+                  "render_validate_s": 8.566
+                },
+                "diagnostics_hash": "4dfad9b2c46b1aec81a3580d8df16a11a62e09db8f4f49693935621670e4740f"
+              },
+              {
+                "target": "vllm",
+                "round": 2,
+                "preflight_available_kib": 12031760,
+                "status": "accepted",
+                "returncode": 0,
+                "sampled_min_available_kib": 9360660,
+                "safety_trigger_sample_kib": null,
+                "sampled_peak_worker_rss_kib": 10743388,
+                "model_load": {
+                  "tensors": 531,
+                  "source_bf16_payload_bytes": 5324429120,
+                  "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                  "unique_fp32_parameter_bytes": 10648858240,
+                  "tied_embedding": true,
+                  "declared_tied_parameters_verified": 121,
+                  "rotary_initialized_with_official_constructor": false,
+                  "private_file_backed_fp32": true
+                },
+                "timing": {
+                  "ok": true,
+                  "total_s": 54.52,
+                  "cap_s": 0.0,
+                  "plan_s": 23.742,
+                  "lower_s": 23.742,
+                  "emit_s": 30.778,
+                  "render_validate_s": 4.814
+                },
+                "diagnostics_hash": "b6d794ad05ed97a166e9b046b2372da1deda2584ffe283857177e7161af1ac8e"
+              },
+              {
+                "target": "vllm",
+                "round": 3,
+                "preflight_available_kib": 12037976,
+                "status": "accepted",
+                "returncode": 0,
+                "sampled_min_available_kib": 9380524,
+                "safety_trigger_sample_kib": null,
+                "sampled_peak_worker_rss_kib": 10726700,
+                "model_load": {
+                  "tensors": 531,
+                  "source_bf16_payload_bytes": 5324429120,
+                  "source_payload_sha256": "b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2",
+                  "unique_fp32_parameter_bytes": 10648858240,
+                  "tied_embedding": true,
+                  "declared_tied_parameters_verified": 121,
+                  "rotary_initialized_with_official_constructor": false,
+                  "private_file_backed_fp32": true
+                },
+                "timing": {
+                  "ok": true,
+                  "total_s": 48.064,
+                  "cap_s": 0.0,
+                  "plan_s": 24.42,
+                  "lower_s": 24.42,
+                  "emit_s": 23.645,
+                  "render_validate_s": 5.465
+                },
+                "diagnostics_hash": "e49779347f8746d159cffe191e9f0ddc755284977418f42bce1452df6d2a0baa"
+              }
+            ],
+            "scope": "Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked."
+          }
         }
       },
-      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed."
+      "interpretation": "Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets."
     },
     {
       "id": "table5-lfm2-2.6b-cold-compile",

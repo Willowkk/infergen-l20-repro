@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Archive six file-backed Zamba2 FP32 cold-compile measurements and check two source shards plus 121 parameter ties; keep the official-protocol failure separate.
+
 - Archive three cold FP32 file-backed timings for each LFM2 Table 5 arm; keep the original anonymous-weight failure, and show the supplemental result separately in the comparison and Chinese report.
 
 - Test the exact Prefill window patch with eight decoded tokens on the designated CPU; confirm the #85 129-token regression and preserve the narrow diagnostic scope.

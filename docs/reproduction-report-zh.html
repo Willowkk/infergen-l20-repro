@@ -17,6 +17,7 @@
 <p class="foot">原始 CPU 回执：<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03.json</a>。Python 3.11 的 dataclass 失败和 Python 3.12 缺少 Triton 的导入失败均保留；最终组合未改上游源码，Rust 扩展实际导入，Rust 调度器同步测试 2/2。</p></section>
 <section id="compile"><h2>Table 5：CPU 冷编译</h2><p>Batch 1、输入长 16、8 线程，每轮独立子进程与空编译缓存；计时不含模型加载。</p>
 <p><strong>LFM2 独立替代实验：</strong>完整 FP32 参数改用可回收的文件映射页后，Native 三轮为 31.885、26.864、25.957 秒，中位 26.864 秒；vLLM 代码生成三轮为 25.735、25.763、25.828 秒，中位 25.763 秒。六轮都验证了权重并正常退出，未触发原有 1.5 GiB 内存保护线。论文对应 4.6、5.4 秒。文件页可能在计时期间被重新读取，本实验未测页读取量，不能据此解释差距，也不替代原协议的失败记录。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-lfm2-file-backed-01.json">六轮实测证据</a>。</p>
+<p><strong>Zamba2 独立替代实验：</strong>相同 CPU 和内存保护条件下，完整 FP32 权重映射自两份已验证分片，六轮均核对 121 个参数共享关系并正常退出。Native 三轮 12.834、11.970、12.916 秒（中位 12.834）；vLLM 代码生成 75.487、54.520、48.064 秒（中位 54.520）。论文为 6.3、12.9 秒，作者复跑为 6.287、25.315 秒。不能把波动或与论文的差距直接归因于磁盘读页。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-01.json">六轮实测证据</a>。</p>
 <div class="scroll"><table><thead><tr><th>模型 / 目标</th><th>论文（秒）</th><th>作者归档（秒）</th><th>本次中位数（秒）</th><th>本次三轮（秒）</th></tr></thead><tbody>
 <tr><td>#41 Native</td><td>3.0</td><td>3.702</td><td><b>4.549</b></td><td class="num">4.628 / 4.524 / 4.549</td></tr>
 <tr><td>#41 vLLM 代码生成</td><td>3.8</td><td>33.284</td><td><b>3.095</b></td><td class="num">2.912 / 3.095 / 3.175</td></tr>
@@ -596,8 +597,202 @@
       &quot;reserve_kib&quot;: 1572864,
       &quot;timing&quot;: null
     }
-  ]
-}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed.<br>Both original FP32 workers exhausted the designated host safety budget (sampled MemAvailable), zero timing. This is not an uncapped kernel OOM.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">cpu-table5-parameter-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-guarded-01.json">cpu-zamba2-table5-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-observed-memory-02.json">cpu-zamba2-table5-observed-memory-02</a></td></tr>
+  ],
+  &quot;supplemental_file_backed_fp32_loader&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-table5-zamba2-file-backed-01.json&quot;,
+    &quot;arms&quot;: {
+      &quot;native&quot;: {
+        &quot;seconds&quot;: [
+          12.834,
+          11.97,
+          12.916
+        ],
+        &quot;valid_rounds&quot;: 3,
+        &quot;median_s&quot;: 12.834
+      },
+      &quot;vllm&quot;: {
+        &quot;seconds&quot;: [
+          75.487,
+          54.52,
+          48.064
+        ],
+        &quot;valid_rounds&quot;: 3,
+        &quot;median_s&quot;: 54.52
+      }
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12058788,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 9211816,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 7567684,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 531,
+          &quot;source_bf16_payload_bytes&quot;: 5324429120,
+          &quot;source_payload_sha256&quot;: &quot;b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10648858240,
+          &quot;tied_embedding&quot;: true,
+          &quot;declared_tied_parameters_verified&quot;: 121,
+          &quot;rotary_initialized_with_official_constructor&quot;: false,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 12.834,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;d255ea808483a9e355eacb91cdf913debede3646d3488ab75276251de4236ed7&quot;
+      },
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 2,
+        &quot;preflight_available_kib&quot;: 12053380,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 9193704,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 8353924,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 531,
+          &quot;source_bf16_payload_bytes&quot;: 5324429120,
+          &quot;source_payload_sha256&quot;: &quot;b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10648858240,
+          &quot;tied_embedding&quot;: true,
+          &quot;declared_tied_parameters_verified&quot;: 121,
+          &quot;rotary_initialized_with_official_constructor&quot;: false,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 11.97,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;ac67549d958d12fe3cde0577dec5bb950a0b2e88bffe290476095ac1876a104b&quot;
+      },
+      {
+        &quot;target&quot;: &quot;native&quot;,
+        &quot;round&quot;: 3,
+        &quot;preflight_available_kib&quot;: 12045928,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 9208020,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 8626200,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 531,
+          &quot;source_bf16_payload_bytes&quot;: 5324429120,
+          &quot;source_payload_sha256&quot;: &quot;b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10648858240,
+          &quot;tied_embedding&quot;: true,
+          &quot;declared_tied_parameters_verified&quot;: 121,
+          &quot;rotary_initialized_with_official_constructor&quot;: false,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 12.916,
+          &quot;mode&quot;: &quot;derived&quot;
+        },
+        &quot;diagnostics_hash&quot;: &quot;97318b1f3e5abc1b3b24c1a4a999a9e4dace2b8a9834040e5226406f08ec2ee4&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 1,
+        &quot;preflight_available_kib&quot;: 12062004,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 9370952,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10678172,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 531,
+          &quot;source_bf16_payload_bytes&quot;: 5324429120,
+          &quot;source_payload_sha256&quot;: &quot;b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10648858240,
+          &quot;tied_embedding&quot;: true,
+          &quot;declared_tied_parameters_verified&quot;: 121,
+          &quot;rotary_initialized_with_official_constructor&quot;: false,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 75.487,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 23.276,
+          &quot;lower_s&quot;: 23.276,
+          &quot;emit_s&quot;: 52.211,
+          &quot;render_validate_s&quot;: 8.566
+        },
+        &quot;diagnostics_hash&quot;: &quot;4dfad9b2c46b1aec81a3580d8df16a11a62e09db8f4f49693935621670e4740f&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 2,
+        &quot;preflight_available_kib&quot;: 12031760,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 9360660,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10743388,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 531,
+          &quot;source_bf16_payload_bytes&quot;: 5324429120,
+          &quot;source_payload_sha256&quot;: &quot;b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10648858240,
+          &quot;tied_embedding&quot;: true,
+          &quot;declared_tied_parameters_verified&quot;: 121,
+          &quot;rotary_initialized_with_official_constructor&quot;: false,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 54.52,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 23.742,
+          &quot;lower_s&quot;: 23.742,
+          &quot;emit_s&quot;: 30.778,
+          &quot;render_validate_s&quot;: 4.814
+        },
+        &quot;diagnostics_hash&quot;: &quot;b6d794ad05ed97a166e9b046b2372da1deda2584ffe283857177e7161af1ac8e&quot;
+      },
+      {
+        &quot;target&quot;: &quot;vllm&quot;,
+        &quot;round&quot;: 3,
+        &quot;preflight_available_kib&quot;: 12037976,
+        &quot;status&quot;: &quot;accepted&quot;,
+        &quot;returncode&quot;: 0,
+        &quot;sampled_min_available_kib&quot;: 9380524,
+        &quot;safety_trigger_sample_kib&quot;: null,
+        &quot;sampled_peak_worker_rss_kib&quot;: 10726700,
+        &quot;model_load&quot;: {
+          &quot;tensors&quot;: 531,
+          &quot;source_bf16_payload_bytes&quot;: 5324429120,
+          &quot;source_payload_sha256&quot;: &quot;b65e296f1f2cb32202bdebe459dbfcfadbb7a3e6285379e5b14f52a263fbd8d2&quot;,
+          &quot;unique_fp32_parameter_bytes&quot;: 10648858240,
+          &quot;tied_embedding&quot;: true,
+          &quot;declared_tied_parameters_verified&quot;: 121,
+          &quot;rotary_initialized_with_official_constructor&quot;: false,
+          &quot;private_file_backed_fp32&quot;: true
+        },
+        &quot;timing&quot;: {
+          &quot;ok&quot;: true,
+          &quot;total_s&quot;: 48.064,
+          &quot;cap_s&quot;: 0.0,
+          &quot;plan_s&quot;: 24.42,
+          &quot;lower_s&quot;: 24.42,
+          &quot;emit_s&quot;: 23.645,
+          &quot;render_validate_s&quot;: 5.465
+        },
+        &quot;diagnostics_hash&quot;: &quot;e49779347f8746d159cffe191e9f0ddc755284977418f42bce1452df6d2a0baa&quot;
+      }
+    ],
+    &quot;scope&quot;: &quot;Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked.&quot;
+  }
+}</pre></details></td><td>Both FP32 workers crossed the designated host safety reserve, based on real available-memory and RSS samples. No timing or uncapped OOM was observed. The separately listed file-backed FP32 results do not replace the standard protocol: page reads can enter timing, and the parameter tensors share one backing storage with disjoint offsets.<br>Both original FP32 workers crossed the designated host safety reserve before timing; no uncapped kernel OOM was observed. A separate file-backed FP32 variant completed three cold timings per arm, preserving 121 parameter ties, but does not replace the original benchmark.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">cpu-table5-parameter-guard-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-guarded-01.json">cpu-zamba2-table5-guarded-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-observed-memory-02.json">cpu-zamba2-table5-observed-memory-02</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-zamba2-file-backed-01.json">cpu-table5-zamba2-file-backed-01</a></td></tr>
 <tr><td>table5-lfm2-2.6b-cold-compile<br><b>有失败回执</b></td><td>native_s：4.6<br>vllm_codegen_s：5.4<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：4.9<br>vllm：7.766<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/LFM2-2.6B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;valid_timed_rounds&quot;: 0,
   &quot;memory_observations&quot;: [
