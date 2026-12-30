@@ -367,7 +367,16 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             x=json.loads((project/rel).read_text())
             if (x['upstream_sha'],x['model'],x['budget_mib'],x['pod_exit_code'],x['same_worker']) != (BASE,m,int(b),0,True):
                 raise ValueError(f'Figure 10 receipt does not match registry: {rel}')
-            n={**x,'evidence':rel,'delta_vs_paper_throughput_pct':round(100*(x['shared_vs_independent_tok_s']/p['shared_vs_independent_throughput']-1),2)}
+            datum={**x,'evidence':rel,'delta_vs_paper_throughput_pct':round(100*(x['shared_vs_independent_tok_s']/p['shared_vs_independent_throughput']-1),2)}
+            if x.get('environment')=='target':
+                if (x['versions']['torch'],x['versions']['vllm'])!=('2.14.0+cu130','0.34.0'):
+                    raise ValueError(f'Wrong Figure 10 target stack: {rel}')
+                n=n or {}
+                n.setdefault('target_three_arm',[]).append(datum)
+            else:
+                target=(n or {}).get('target_three_arm')
+                n=datum
+                if target:n['target_three_arm']=target
             note='Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. The maximum concurrency in the timing receipt is an engine estimate.'
         for rel in row['evidence']:
             if not rel.endswith('-scheduler-concurrency.json'):

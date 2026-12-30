@@ -13,7 +13,9 @@ BUDGETS = (256, 1024)
 MARKER = 'INFERGEN_FIG10AB_CONCURRENCY='
 
 
-def capture(stdout, meta):
+def capture(stdout, meta, budget=None):
+    need(budget is None or budget in BUDGETS, 'unsupported cache budget')
+    budgets = BUDGETS if budget is None else (budget,)
     need((meta['upstream_sha'],meta['gpu'],meta['gpus'],meta['pod_exit_code'],
           meta['same_worker_verified'],meta['torch'],meta['vllm']) ==
          (BASE,'NVIDIA L20',1,0,True,'2.14.0+cu130','0.34.0') and
@@ -43,19 +45,20 @@ def capture(stdout, meta):
         data[b,a]={k:x[k] for k in ('prompt_token_sha256','requests','output_tokens','sharing_targets_observed',
                                     'scheduler_snapshots','peak_observed_running','peak_observed_waiting_including_deferred',
                                     'peak_observed_kv_utilization_fraction','running_count_histogram')}
-    need(set(data)=={(b,a) for b in BUDGETS for a in ARMS} and len({x['prompt_token_sha256'] for x in data.values()})==1,
-         'need all six cohorts and identical input hashes')
+    need(set(data)=={(b,a) for b in budgets for a in ARMS} and len({x['prompt_token_sha256'] for x in data.values()})==1,
+         'need three cohorts per requested budget and identical input hashes')
     return {'source':'independent_measurement','scope':'observed_scheduler_concurrency_untimed',
             'upstream_sha':BASE,'run_id':meta['run_id'],'model':'Gemma3n-E2B','gpu':'NVIDIA L20','gpus':1,
             'environment':'target','pod_exit_code':0,'private_stdout_sha256':file_sha(stdout),
-            'budgets':{str(b):{a:data[b,a] for a in ARMS} for b in BUDGETS},
+            'budgets':{str(b):{a:data[b,a] for a in ARMS} for b in budgets},
             'limits':'One untimed cohort per arm and budget; frontend scheduler snapshots, not theoretical capacity, kernel occupancy, or physical bytes.'}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stdout',type=Path);p.add_argument('metadata',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
-    row=capture(a.stdout,json.loads(a.metadata.read_text()))
+    p.add_argument('stdout',type=Path);p.add_argument('metadata',type=Path);p.add_argument('output',type=Path)
+    p.add_argument('--budget-mib',type=int,choices=BUDGETS,help='A single-budget worker must still supply all three arms')
+    a=p.parse_args(); row=capture(a.stdout,json.loads(a.metadata.read_text()),a.budget_mib)
     with a.output.open('x') as f:json.dump(row,f,indent=2,allow_nan=False);f.write('\n')
 
 
