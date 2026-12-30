@@ -3,14 +3,15 @@
   "null_means": "No directly transcribed or matched value, never zero or an inferred result. Paper figure link remains the original reference.",
   "figure6_coverage": {
     "registered_points": 18,
-    "distinct_accepted_points": 12,
+    "distinct_accepted_points": 13,
     "target": {
-      "accepted_points": 12,
-      "geomean_denominator": 12,
-      "geomean_ratio": 1.0161181552184952,
-      "excluding_author_path_asymmetry_denominator": 10,
-      "excluding_author_path_asymmetry_geomean": 0.9967120536396042,
+      "accepted_points": 13,
+      "geomean_denominator": 13,
+      "geomean_ratio": 1.0133184609912216,
+      "excluding_author_path_asymmetry_denominator": 11,
+      "excluding_author_path_asymmetry_geomean": 0.9952104042984139,
       "point_ids": [
+        "fig6-gemma3n-e2b-humaneval",
         "fig6-lfm2-2.6b-govreport",
         "fig6-lfm2-2.6b-humaneval",
         "fig6-lfm2-2.6b-sharegpt",
@@ -5336,7 +5337,7 @@
     },
     {
       "id": "fig6-gemma3n-e2b-humaneval",
-      "status": "Queued",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -5358,11 +5359,154 @@
           "results/cpu-gemma3n-fig6-keys-01.json",
           "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json",
           "results/l20-gemma3n-humaneval-01-cu130-interruption.json",
-          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json"
+          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json",
+          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json",
+          "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json"
         ],
-        "values": null
+        "values": {
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "model": "Gemma3n-E2B",
+              "workload": "humaneval",
+              "environment": "target",
+              "matched_pair_ratio": 0.980317781586101,
+              "greedy_agreement": {
+                "requests": 164,
+                "first_token_matches": 164,
+                "exact_sequence_matches": 137,
+                "mean_prefix_match_ratio": 0.876198,
+                "token_round": 1
+              },
+              "configuration": {
+                "dtype": "bfloat16",
+                "max_model_len": 16384,
+                "max_num_batched_tokens": 8192,
+                "max_num_seqs": 128,
+                "gpu_memory_utilization": 0.9,
+                "greedy": true,
+                "eos_stopping": true,
+                "cuda_graph": true,
+                "chunked_prefill": true,
+                "prefix_caching": true,
+                "allow_unverified_numerics": false,
+                "gemma3n_shared_kv_unused_keys_sha256": "3af234267719dd1d5560b77f21e2b9718b2c8b6728e42cd201c1df7192c9778e"
+              },
+              "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cu130",
+                "cuda_build": "13.0",
+                "transformers": "5.22.2",
+                "vllm": "0.34.0",
+                "driver": "535.261.03"
+              },
+              "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-03",
+              "model_revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+              "project_sha": "d333ca2aa395e532c7bfe5416448214b92d47760",
+              "workload_sha256": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+              "checkpoint_manifest_sha256": "e25c5ef535a8b419077bf43371d78929085d49770f691c2ac09fb8a35ab48573",
+              "patches": {
+                "structured-getitem-nonsplit-guard.patch": "01b292ec882902de5a998699fbd7a833d2bb74920ddabcca4480efbf9b046ad4",
+                "fig6-keep-arms-and-check-reset.patch": "7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188"
+              },
+              "gpus": 1,
+              "gpu": "NVIDIA L20",
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "generated_smoke_tokens": 1,
+              "native_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  5.0597,
+                  5.0574,
+                  5.0534
+                ],
+                "round_out_tokens": [
+                  13693,
+                  13693,
+                  13693
+                ],
+                "round_tok_s": [
+                  2706.3,
+                  2707.52,
+                  2709.65
+                ],
+                "median_tok_s": 2707.52,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "1281353614f5438f9e6eef7ff19bc1684011396d31ddd994dd42f6c92e0de49b",
+                "input_tokens": 24301,
+                "load_s": 164.439
+              },
+              "infergen_vllm": {
+                "num_prompts": 164,
+                "max_out": 256,
+                "round_wall_s": [
+                  5.2113,
+                  5.0931,
+                  5.2117
+                ],
+                "round_out_tokens": [
+                  13832,
+                  13698,
+                  13832
+                ],
+                "round_tok_s": [
+                  2654.23,
+                  2689.52,
+                  2654.02
+                ],
+                "median_tok_s": 2654.23,
+                "prefix_reset_acknowledged": 4,
+                "prompt_token_sha256": "1281353614f5438f9e6eef7ff19bc1684011396d31ddd994dd42f6c92e0de49b",
+                "input_tokens": 24301,
+                "load_s": 134.916,
+                "emit_s": 37.211,
+                "required_declared_fp32_agreement": false,
+                "required_unused_checkpoint_keys_count": 30
+              },
+              "independent_input_audit": {
+                "sha256": "8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e",
+                "prompt_token_sha256": "1281353614f5438f9e6eef7ff19bc1684011396d31ddd994dd42f6c92e0de49b"
+              },
+              "private_evidence_sha256": {
+                "summary": "4dbed683cd35477c435bd28fb06cc7f3de23a20469172e1dc4c40bca838bbb38",
+                "native": "d8c0ab96bef0bd1202691ca018580c837ef92bf508e7247079114b6ddc241638",
+                "infergen": "60d4bebf0b4d8fb8ea11d6aacba06940f6658ffa2204cb3e0fdb4b89a7f9a366",
+                "native_toks": "4c8f6a500ec0b42262582f9209b72c1fb3f7a218343d1bf75e9a1bf2603f0196",
+                "infergen_toks": "6efa9aa61c223616a6bcf6ee9a6fd12083b7a751f4539801c1880fd3f3a9df02"
+              },
+              "launcher_sha256": "16b5f9a686407049b4a4a020a62e67ae906f3af8811b577e049731d8db885239",
+              "terminal": {
+                "platform_state": "done",
+                "start_at_utc": "2026-12-30T06:49:15.000Z",
+                "stop_at_utc": "2026-12-30T07:06:25.000Z",
+                "business_exit": 0,
+                "private_stdout_sha256": "9452f5f4d33fce92aa14adbd09a9e353c6915e994a23fb376e19ef81ac519f41"
+              },
+              "observed_work": {
+                "native_batch_median_s": 5.0574,
+                "generated_batch_median_s": 5.2113,
+                "generated_batch_wall_change_pct": 3.0430656068335393,
+                "native_median_output_tokens": 13693,
+                "generated_median_output_tokens": 13832,
+                "generated_output_count_change_pct": 1.0151172131746211,
+                "native_output_count_constant_across_timed_rounds": true,
+                "generated_output_count_constant_across_timed_rounds": false,
+                "scope": "Independent medians and token-count stability, not token equality or a fixed-output latency comparison."
+              },
+              "ratio_delta_vs_paper_pct": 0.03,
+              "ratio_delta_vs_author_pct": -1.23
+            }
+          ],
+          "compatibility_stack_pairs": [],
+          "compatibility_attempts": []
+        }
       },
-      "interpretation": "FX getitem attempted to read .meta from an immutable_list. The launcher omitted the previously verified non-split guard. No formal timing."
+      "interpretation": "Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement."
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",

@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Gemma3n HumanEval passed on one target-stack L20 after the guarded FX fix, 2707.52→2654.23 tok/s, first token 164/164, full sequence 137/164, first-round mean common prefix 87.62%. Exactly 30 audited shared-KV keys were excluded, and there was no FP32 declaration retry. Three rounds per arm and clean Pod; Figure 6 is 13/18. [Receipt](results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json).
+
 - Gemma3n ShareGPT and GovReport reached native one-token smoke, then hit the same missing FX guard in generated emission. The fixed 8 GiB 8B run ended at archive staging on its final Trial. Ouro retry 02 proved the official download route timed out from that GPU Worker (0/9); 03 has a real receipt to transfer the locally SHA-verified nine files without changing the revision. None of these terminal failures produced a benchmark pair.
 
 - Two NanoGPT vocabulary-aligned retries and one guarded Gemma3n scheduler-trace retry have real submit/readback receipts. Preserve the original three Native observations per workload separately; no four-arm conclusion or scheduler numbers from submission.

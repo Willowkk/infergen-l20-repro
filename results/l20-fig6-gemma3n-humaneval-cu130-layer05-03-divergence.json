@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "target",
+  "model": "Gemma3n-E2B",
+  "workload": "humaneval",
+  "pair_run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-03",
+  "accepted_pair_sha256": "09cecbf2e9e4846fd9a213a2dee869c9abd290d0463dd33d63eaf04a6ab29c00",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 164,
+    "first_token_matches": 164,
+    "exact_sequence_matches": 137,
+    "mean_prefix_match_ratio": 0.8761975358051265,
+    "token_round": 1,
+    "overlapping_token_divergences": 27,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 9,
+    "generated_output_longer": 12,
+    "same_output_length": 143,
+    "both_reach_output_cap": 8,
+    "overlap_divergence_prefix_tokens_median": 17
+  }
+}

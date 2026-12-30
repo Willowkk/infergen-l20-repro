@@ -1214,19 +1214,21 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Completed",
       "evidence": [
         "results/cpu-gemma3n-fig6-keys-01.json",
         "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json",
         "results/l20-gemma3n-humaneval-01-cu130-interruption.json",
-        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json"
+        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-02-emission-failure.json",
+        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-pair.json",
+        "results/l20-fig6-gemma3n-humaneval-cu130-layer05-03-divergence.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-03",
-        "status": "Queued",
+        "status": "Completed",
         "scope": "Created after successful precheck; no valid timing yet."
       },
-      "reason": "FX getitem attempted to read .meta from an immutable_list. The launcher omitted the previously verified non-split guard. No formal timing.",
+      "reason": "Accepted target same-worker L20 pair, each arm three rounds. The minimal non-split FX guard is recorded; only the 30 audited shared-KV keys were excluded; no declared FP32 or unverified-numerical bypass.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-02",
