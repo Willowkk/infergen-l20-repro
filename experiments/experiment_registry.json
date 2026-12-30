@@ -2539,16 +2539,17 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Running",
+      "status": "Completed",
       "evidence": [
-        "results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json"
+        "results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json",
+        "results/l20-fig11ab-lfm2-govreport-cu130-layer05-02-pair.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig11ab-lfm2-govreport-cu130-layer05-02",
-        "status": "Running",
-        "scope": "Native GovReport has three rounds; generated benchmark and terminal evidence are pending."
+        "status": "Completed",
+        "scope": "64 GovReport inputs, BF16, three rounds and four cache reset acknowledgements for each arm, same worker, clean terminal receipt."
       },
-      "reason": "Target-scope L20 extension interrupted by SIGTERM during environment preparation; no model timings. Issuer not established.",
+      "reason": "Independent target-stack L20 fixed 8 GiB extension, not a Figure 6 point and not a reproduction of the original hardware.",
       "terminal_attempts": [
         {
           "run_id": "l20-fig11ab-lfm2-govreport-cu130-layer05-01",

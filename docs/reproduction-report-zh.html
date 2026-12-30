@@ -45,7 +45,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 34 · 部分完成 29 · 排队 3 · 运行中 5 · 有失败回执 2 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 35 · 部分完成 29 · 排队 3 · 运行中 4 · 有失败回执 2 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 16/18，吞吐比几何平均 1.0096×（分母 16）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 16/18。两栈不合并计算。</p>
 <p>去掉作者多模态／文本不对称路径后，目标栈几何平均 0.9949×（分母 14）。</p>
 <figure style="margin:1em 0"><div style="overflow-x:auto"><svg viewBox="0 0 780 432" width="780" height="432" role="img" aria-label="图6目标栈逐项吞吐比；虚线为原生和生成吞吐相同"><path d="M 310.0 14 V 402" stroke="#64748b" stroke-dasharray="4 4"/><text x="310.0" y="423" text-anchor="middle" fill="#475569" font-size="12">1.00×</text><text x="8" y="24" fill="#182b43" font-size="13">Qwen3-8B / sharegpt</text><path d="M 310.0 20 H 308.1" stroke="#09647c" stroke-width="4"/><circle cx="308.1" cy="20" r="4" fill="#09647c"/><text x="685" y="24" fill="#09647c" font-size="12">0.9983×</text><text x="8" y="45" fill="#182b43" font-size="13">Qwen3-8B / humaneval</text><path d="M 310.0 41 H 309.8" stroke="#09647c" stroke-width="4"/><circle cx="309.8" cy="41" r="4" fill="#09647c"/><text x="685" y="45" fill="#09647c" font-size="12">0.9998×</text><text x="8" y="66" fill="#182b43" font-size="13">Qwen3-8B / govreport</text><path d="M 310.0 62 H 309.6" stroke="#09647c" stroke-width="4"/><circle cx="309.6" cy="62" r="4" fill="#09647c"/><text x="685" y="66" fill="#09647c" font-size="12">0.9997×</text><text x="8" y="87" fill="#182b43" font-size="13">Qwen3-30B-A3B / sharegpt</text><path d="M 310.0 83 H 311.5" stroke="#09647c" stroke-width="4"/><circle cx="311.5" cy="83" r="4" fill="#09647c"/><text x="685" y="87" fill="#09647c" font-size="12">1.0013×</text><text x="8" y="108" fill="#182b43" font-size="13">Qwen3-30B-A3B / humaneval</text><path d="M 310.0 104 H 311.4" stroke="#09647c" stroke-width="4"/><circle cx="311.4" cy="104" r="4" fill="#09647c"/><text x="685" y="108" fill="#09647c" font-size="12">1.0012×</text><text x="8" y="129" fill="#182b43" font-size="13">Qwen3-30B-A3B / govreport</text><path d="M 310.0 125 H 295.5" stroke="#09647c" stroke-width="4"/><circle cx="295.5" cy="125" r="4" fill="#09647c"/><text x="685" y="129" fill="#09647c" font-size="12">0.9876×</text><text x="8" y="150" fill="#182b43" font-size="13">Qwen3.5-4B / sharegpt</text><text x="685" y="150" fill="#64748b" font-size="12">未验收</text><text x="8" y="171" fill="#182b43" font-size="13">Qwen3.5-4B / humaneval</text><path d="M 310.0 167 H 614.3" stroke="#b45309" stroke-width="4"/><circle cx="614.3" cy="167" r="4" fill="#b45309"/><text x="685" y="171" fill="#b45309" font-size="12">1.2609×</text><text x="8" y="192" fill="#182b43" font-size="13">Qwen3.5-4B / govreport</text><path d="M 310.0 188 H 301.9" stroke="#b45309" stroke-width="4"/><circle cx="301.9" cy="188" r="4" fill="#b45309"/><text x="685" y="192" fill="#b45309" font-size="12">0.9930×</text><text x="8" y="213" fill="#182b43" font-size="13">Zamba2-2.7B / sharegpt</text><path d="M 310.0 209 H 299.3" stroke="#09647c" stroke-width="4"/><circle cx="299.3" cy="209" r="4" fill="#09647c"/><text x="685" y="213" fill="#09647c" font-size="12">0.9909×</text><text x="8" y="234" fill="#182b43" font-size="13">Zamba2-2.7B / humaneval</text><path d="M 310.0 230 H 297.8" stroke="#09647c" stroke-width="4"/><circle cx="297.8" cy="230" r="4" fill="#09647c"/><text x="685" y="234" fill="#09647c" font-size="12">0.9895×</text><text x="8" y="255" fill="#182b43" font-size="13">Zamba2-2.7B / govreport</text><path d="M 310.0 251 H 282.9" stroke="#09647c" stroke-width="4"/><circle cx="282.9" cy="251" r="4" fill="#09647c"/><text x="685" y="255" fill="#09647c" font-size="12">0.9768×</text><text x="8" y="276" fill="#182b43" font-size="13">LFM2-2.6B / sharegpt</text><path d="M 310.0 272 H 312.1" stroke="#09647c" stroke-width="4"/><circle cx="312.1" cy="272" r="4" fill="#09647c"/><text x="685" y="276" fill="#09647c" font-size="12">1.0018×</text><text x="8" y="297" fill="#182b43" font-size="13">LFM2-2.6B / humaneval</text><path d="M 310.0 293 H 326.0" stroke="#09647c" stroke-width="4"/><circle cx="326.0" cy="293" r="4" fill="#09647c"/><text x="685" y="297" fill="#09647c" font-size="12">1.0137×</text><text x="8" y="318" fill="#182b43" font-size="13">LFM2-2.6B / govreport</text><path d="M 310.0 314 H 309.0" stroke="#09647c" stroke-width="4"/><circle cx="309.0" cy="314" r="4" fill="#09647c"/><text x="685" y="318" fill="#09647c" font-size="12">0.9991×</text><text x="8" y="339" fill="#182b43" font-size="13">Gemma3n-E2B / sharegpt</text><path d="M 310.0 335 H 297.7" stroke="#09647c" stroke-width="4"/><circle cx="297.7" cy="335" r="4" fill="#09647c"/><text x="685" y="339" fill="#09647c" font-size="12">0.9894×</text><text x="8" y="360" fill="#182b43" font-size="13">Gemma3n-E2B / humaneval</text><path d="M 310.0 356 H 287.0" stroke="#09647c" stroke-width="4"/><circle cx="287.0" cy="356" r="4" fill="#09647c"/><text x="685" y="360" fill="#09647c" font-size="12">0.9803×</text><text x="8" y="381" fill="#182b43" font-size="13">Gemma3n-E2B / govreport</text><text x="685" y="381" fill="#64748b" font-size="12">未验收</text></svg></div><figcaption>目标栈 InferGen-vLLM ÷ 原生 vLLM，以两侧三轮吞吐中位数计算。橙色为作者的多模态／纯文本不对称路径；空项不计入汇总。</figcaption></figure>
@@ -10367,7 +10367,136 @@
     }
   ]
 }</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Author cross-framework proxy measured; strict within-engine ablation not measured.<br>兼容栈尝试：完成<br>目标栈代理：排队<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig8cd-proxy-compat-01-pair.json">l20-lfm2-fig8cd-proxy-compat-01-pair</a></td></tr>
-<tr><td>fig11ab-l20-extension-lfm2-2.6b-govreport<br><b>运行中</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.<br>Target-scope L20 extension interrupted by SIGTERM during environment preparation; no model timings. Issuer not established.<br>目标栈尝试：运行中<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json">l20-fig11ab-lfm2-cu130-layer05-01-interrupted</a></td></tr>
+<tr><td>fig11ab-l20-extension-lfm2-2.6b-govreport<br><b>完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;target_fixed_8gib_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-fig11ab-lfm2-govreport-cu130-layer05-02-pair.json&quot;,
+      &quot;schema_version&quot;: 1,
+      &quot;source&quot;: &quot;independent_measurement&quot;,
+      &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+      &quot;model&quot;: &quot;LFM2-2.6B&quot;,
+      &quot;workload&quot;: &quot;govreport&quot;,
+      &quot;environment&quot;: &quot;target&quot;,
+      &quot;matched_pair_ratio&quot;: 1.001895401895402,
+      &quot;greedy_agreement&quot;: {
+        &quot;requests&quot;: 64,
+        &quot;first_token_matches&quot;: 64,
+        &quot;exact_sequence_matches&quot;: 32,
+        &quot;mean_prefix_match_ratio&quot;: 0.656167,
+        &quot;token_round&quot;: 1
+      },
+      &quot;configuration&quot;: {
+        &quot;dtype&quot;: &quot;bfloat16&quot;,
+        &quot;max_model_len&quot;: 16384,
+        &quot;max_num_batched_tokens&quot;: 8192,
+        &quot;max_num_seqs&quot;: 128,
+        &quot;gpu_memory_utilization&quot;: 0.9,
+        &quot;greedy&quot;: true,
+        &quot;eos_stopping&quot;: true,
+        &quot;cuda_graph&quot;: true,
+        &quot;chunked_prefill&quot;: true,
+        &quot;prefix_caching&quot;: true,
+        &quot;allow_unverified_numerics&quot;: false,
+        &quot;figure11_l20_kv_budget_bytes&quot;: 8589934592
+      },
+      &quot;versions&quot;: {
+        &quot;python&quot;: &quot;3.12.16&quot;,
+        &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+        &quot;cuda_build&quot;: &quot;13.0&quot;,
+        &quot;transformers&quot;: &quot;5.22.2&quot;,
+        &quot;vllm&quot;: &quot;0.34.0&quot;,
+        &quot;driver&quot;: &quot;535.261.03&quot;
+      },
+      &quot;run_id&quot;: &quot;l20-fig11ab-lfm2-govreport-cu130-layer05-02&quot;,
+      &quot;model_revision&quot;: &quot;36ed799f7024ef169ba92ffe184821835e15cc66&quot;,
+      &quot;project_sha&quot;: &quot;18c8cd7303da61314fcf7a23a898b64b2514719c&quot;,
+      &quot;workload_sha256&quot;: &quot;359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70&quot;,
+      &quot;checkpoint_manifest_sha256&quot;: &quot;33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a&quot;,
+      &quot;patches&quot;: {
+        &quot;fig6-keep-arms-and-check-reset.patch&quot;: &quot;7616cfbb6d73eb85cf2a93378acf13a7fe4f86aaeb642ed0e8393c742338e188&quot;
+      },
+      &quot;gpus&quot;: 1,
+      &quot;gpu&quot;: &quot;NVIDIA L20&quot;,
+      &quot;pod_exit_code&quot;: 0,
+      &quot;same_worker_verified&quot;: true,
+      &quot;generated_smoke_tokens&quot;: 1,
+      &quot;native_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          39.9,
+          40.189,
+          40.3556
+        ],
+        &quot;round_out_tokens&quot;: [
+          11450,
+          11450,
+          11450
+        ],
+        &quot;round_tok_s&quot;: [
+          286.97,
+          284.9,
+          283.73
+        ],
+        &quot;median_tok_s&quot;: 284.9,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;,
+        &quot;input_tokens&quot;: 603828,
+        &quot;load_s&quot;: 31.066
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;num_prompts&quot;: 64,
+        &quot;max_out&quot;: 256,
+        &quot;round_wall_s&quot;: [
+          39.6909,
+          39.724,
+          39.8521
+        ],
+        &quot;round_out_tokens&quot;: [
+          11339,
+          11339,
+          11339
+        ],
+        &quot;round_tok_s&quot;: [
+          285.68,
+          285.44,
+          284.53
+        ],
+        &quot;median_tok_s&quot;: 285.44,
+        &quot;prefix_reset_acknowledged&quot;: 4,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;,
+        &quot;input_tokens&quot;: 603828,
+        &quot;load_s&quot;: 40.517,
+        &quot;emit_s&quot;: 9.112,
+        &quot;required_declared_fp32_agreement&quot;: false,
+        &quot;required_unused_checkpoint_keys_count&quot;: 0
+      },
+      &quot;independent_input_audit&quot;: {
+        &quot;sha256&quot;: &quot;8be69b3b33a8cc4f6d111859f0229ab0d1e923dae63e2e96d2cf1c0020acea9e&quot;,
+        &quot;prompt_token_sha256&quot;: &quot;e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01&quot;
+      },
+      &quot;private_evidence_sha256&quot;: {
+        &quot;summary&quot;: &quot;132a41830c98900b6666266645eca8054419cc7f3b70ce397888444ee20fb114&quot;,
+        &quot;native&quot;: &quot;95cb048fe0d5dd98f65b0d79a1aedbd4f1bf70b695080c93c6066ebddcfa770c&quot;,
+        &quot;infergen&quot;: &quot;b6cab553ebd6547a1cfd88c89950b455b2517c673577faeefd2adad086ed5343&quot;,
+        &quot;native_toks&quot;: &quot;0733987d3507492085f55f05a912db0ca29fbaae8adea164032f3b632c65f272&quot;,
+        &quot;infergen_toks&quot;: &quot;022937ae0fa085e7bd223a6c8925dce55b8becf19496260a2a9a1885ebbcee05&quot;
+      },
+      &quot;launcher_sha256&quot;: &quot;ac749626d48fc4ac4797e281e3c803ee440d16425a32ab15e94ed879a49d9e94&quot;,
+      &quot;terminal&quot;: {
+        &quot;platform_state&quot;: &quot;done&quot;,
+        &quot;start_at_utc&quot;: &quot;2026-12-30T07:51:32.000Z&quot;,
+        &quot;stop_at_utc&quot;: &quot;2026-12-30T08:06:04.000Z&quot;,
+        &quot;business_exit&quot;: 0,
+        &quot;private_stdout_sha256&quot;: &quot;0ce03e63e7c341df02972b7fd3d26a20fc17233831a997d0c245d9f3b1cad971&quot;
+      },
+      &quot;snapshot_verifier&quot;: {
+        &quot;files_verified&quot;: 7,
+        &quot;receipt_sha256&quot;: &quot;3f80cd1a3a4eadd70728db24f81abddb086570767301974b4945c84e53c58428&quot;
+      }
+    }
+  ]
+}</pre></details></td><td>New hardware point on one L20, not a replacement for 5090, A100 or H200 measurements.<br>Independent target-stack L20 fixed 8 GiB extension, not a Figure 6 point and not a reproduction of the original hardware.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig11ab-lfm2-cu130-layer05-01-interrupted.json">l20-fig11ab-lfm2-cu130-layer05-01-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig11ab-lfm2-govreport-cu130-layer05-02-pair.json">l20-fig11ab-lfm2-govreport-cu130-layer05-02-pair</a></td></tr>
 <tr><td>fig11ab-original-lfm2-2.6b-govreport-rtx-5090<br><b>本次未测</b></td><td>ratio：0.98<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-5090.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-lfm2-2.6b-govreport-a100-80-gb<br><b>本次未测</b></td><td>ratio：1.04<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-lfm2-2.6b-govreport-h200<br><b>本次未测</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/LFM2-2.6B-H200.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>

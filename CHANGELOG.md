@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Accept the target LFM2 Figure 11 fixed-8-GiB pair; keep its actual output counts and sequence mismatch outside Figure 6 statistics.
+
 - Measure the actual driver export on the designated CPU for six Table 5 NanoGPT cold starts; retain the pinned benchmark totals and explain why its legacy capture hook reports zero. Correct the 8192-token and one-budget scheduler recovery instructions.
 
 - Accept target Qwen3-8B Figure 9 endpoint repeats and Qwen3.5/GovReport Figure 6; preserve software-stack and author-asymmetry labels. Archive vLLM compile observations without treating reported allocations as peak memory.
