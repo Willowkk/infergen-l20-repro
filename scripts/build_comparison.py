@@ -210,8 +210,13 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             v=x['workloads'][w]
             if set(v['arms']) != {'none_paged','auto_cow_paged','none_dense_copy'} or any(len(z)!=3 for z in v['arms'].values()):
                 raise ValueError(f'Figure 9 incomplete repeats: {rel}')
+            author_delta = (a['auto_e2e_s'] / a['no_cache_e2e_s'] - 1) * 100
+            observed_delta = v['auto_vs_no_cache_wall_delta_pct']
             repeats.append({'evidence':rel,'run_id':x['run_id'],'kv_planner_budget_bytes':x['kv_planner_budget_bytes'],
-                            'torch':x['torch'],'transformers':x['transformers'],**v})
+                            'torch':x['torch'],'transformers':x['transformers'],**v,
+                            'author_auto_vs_no_cache_e2e_delta_pct':author_delta,
+                            'independent_minus_author_e2e_delta_percentage_points':observed_delta-author_delta,
+                            'auto_request_hits_by_round':[z['cache_counters']['hits'] for z in v['arms']['auto_cow_paged']]})
         if repeats:
             n={'prior_single_round_compatibility':n,'instrumented_repeated_attempts':repeats}
             note='The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.'

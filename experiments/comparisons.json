@@ -4086,7 +4086,14 @@
                   "median_snapshot_d2d_helper_bytes": 0
                 }
               },
-              "auto_vs_no_cache_wall_delta_pct": -6.751743582133852
+              "auto_vs_no_cache_wall_delta_pct": -6.751743582133852,
+              "author_auto_vs_no_cache_e2e_delta_pct": -5.290834074913031,
+              "independent_minus_author_e2e_delta_percentage_points": -1.460909507220821,
+              "auto_request_hits_by_round": [
+                53,
+                53,
+                53
+              ]
             }
           ]
         }
@@ -4342,7 +4349,14 @@
                   "median_snapshot_d2d_helper_bytes": 0
                 }
               },
-              "auto_vs_no_cache_wall_delta_pct": 4.642110987092529
+              "auto_vs_no_cache_wall_delta_pct": 4.642110987092529,
+              "author_auto_vs_no_cache_e2e_delta_pct": -24.31493192046944,
+              "independent_minus_author_e2e_delta_percentage_points": 28.95704290756197,
+              "auto_request_hits_by_round": [
+                60,
+                60,
+                60
+              ]
             }
           ]
         }
@@ -4598,7 +4612,14 @@
                   "median_snapshot_d2d_helper_bytes": 0
                 }
               },
-              "auto_vs_no_cache_wall_delta_pct": -23.793724794783067
+              "auto_vs_no_cache_wall_delta_pct": -23.793724794783067,
+              "author_auto_vs_no_cache_e2e_delta_pct": -40.5130523222963,
+              "independent_minus_author_e2e_delta_percentage_points": 16.719327527513236,
+              "auto_request_hits_by_round": [
+                60,
+                60,
+                60
+              ]
             }
           ]
         }
@@ -4892,7 +4913,14 @@
                   "median_snapshot_d2d_helper_bytes": 0
                 }
               },
-              "auto_vs_no_cache_wall_delta_pct": 12.003569834895146
+              "auto_vs_no_cache_wall_delta_pct": 12.003569834895146,
+              "author_auto_vs_no_cache_e2e_delta_pct": 14.477308106813558,
+              "independent_minus_author_e2e_delta_percentage_points": -2.4737382719184122,
+              "auto_request_hits_by_round": [
+                21,
+                21,
+                21
+              ]
             }
           ]
         }
@@ -5186,7 +5214,14 @@
                   "median_snapshot_d2d_helper_bytes": 0
                 }
               },
-              "auto_vs_no_cache_wall_delta_pct": -13.168873571558137
+              "auto_vs_no_cache_wall_delta_pct": -13.168873571558137,
+              "author_auto_vs_no_cache_e2e_delta_pct": -12.030787448194202,
+              "independent_minus_author_e2e_delta_percentage_points": -1.1380861233639354,
+              "auto_request_hits_by_round": [
+                60,
+                60,
+                60
+              ]
             }
           ]
         }
@@ -5480,7 +5515,14 @@
                   "median_snapshot_d2d_helper_bytes": 0
                 }
               },
-              "auto_vs_no_cache_wall_delta_pct": -24.47565091610414
+              "auto_vs_no_cache_wall_delta_pct": -24.47565091610414,
+              "author_auto_vs_no_cache_e2e_delta_pct": -24.662721893491124,
+              "independent_minus_author_e2e_delta_percentage_points": 0.18707097738698408,
+              "auto_request_hits_by_round": [
+                60,
+                60,
+                60
+              ]
             }
           ]
         }
