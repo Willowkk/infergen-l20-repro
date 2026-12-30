@@ -20,6 +20,13 @@
   },
   "plugin_entry_point": "infergen.backends.sglang:register",
   "entry_point_loads_callable": true,
+  "cpu_hook_selection": {
+    "native_registrations": 0,
+    "infergen_registrations": 1,
+    "target": "sglang.srt.server_args.prepare_server_args",
+    "hook_type": "AFTER",
+    "scope": "Registration call observed with a recording replacement for HookRegistry.register; the hook and model were not run."
+  },
   "gpu_model_requests": 0,
   "limits": "Metadata and import validation on CPU; not backend runtime or GPU validation."
 }
