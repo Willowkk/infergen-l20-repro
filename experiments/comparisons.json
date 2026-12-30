@@ -6310,7 +6310,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-nanogpt41-fig7-compat-03-failure.json"
+          "results/l20-nanogpt41-fig7-compat-03-failure.json",
+          "results/cpu-fig7-nanogpt-bf16-capture-01.json"
         ],
         "values": null
       },
@@ -6375,7 +6376,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-nanogpt41-fig7-compat-03-failure.json"
+          "results/l20-nanogpt41-fig7-compat-03-failure.json",
+          "results/cpu-fig7-nanogpt-bf16-capture-01.json"
         ],
         "values": null
       },
@@ -6440,7 +6442,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-nanogpt41-fig7-compat-03-failure.json"
+          "results/l20-nanogpt41-fig7-compat-03-failure.json",
+          "results/cpu-fig7-nanogpt-bf16-capture-01.json"
         ],
         "values": null
       },
@@ -6504,7 +6507,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        ],
         "values": null
       },
       "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
@@ -6567,7 +6572,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        ],
         "values": null
       },
       "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."
@@ -6630,7 +6637,9 @@
         }
       },
       "independent": {
-        "evidence": [],
+        "evidence": [
+          "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+        ],
         "values": null
       },
       "interpretation": "Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result."

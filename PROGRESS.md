@@ -4,7 +4,7 @@
 
 ## Latest checkpoint
 
-- NanoGPT #41 and #85: on the designated CPU with target PyTorch, both full transcribed models synthesized a batch-eligible BF16 Derived plan and produced a vLLM package from FP32. This does not prove either runs on L20. The target #41 follow-up is prepared for the two author-generated paths, keeping existing certification and labeling the authors' numerical override. [CPU diagnostic](results/cpu-fig7-nanogpt-bf16-capture-01.json).
+- NanoGPT #41 and #85: on the designated CPU with target PyTorch, both full transcribed models synthesized a batch-eligible BF16 Derived plan and produced a vLLM package from FP32. This does not prove either runs on L20. The target #41 follow-up is queued for the two author-generated paths, keeping existing certification and labeling the authors' numerical override. [CPU diagnostic](results/cpu-fig7-nanogpt-bf16-capture-01.json).
 
 - Ran all 18 Figure 6 fixed-tokenizer input audits on the designated Linux CPU; both arms of all ten already accepted L20 receipts match the independent prompt SHA-256 values. The Zamba2 4096-context GovReport workload receives 242,149 input tokens (60 of 64 at the input limit), versus about 598k–604k tokens for the other models at context 16384. This is an input audit, not additional GPU timings. [Input readiness evidence](results/cpu-fig6-input-audit-01.json).
 

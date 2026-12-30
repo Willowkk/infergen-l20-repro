@@ -1569,9 +1569,15 @@
       "params": {},
       "status": "Failed",
       "evidence": [
-        "results/l20-nanogpt41-fig7-compat-03-failure.json"
+        "results/l20-nanogpt41-fig7-compat-03-failure.json",
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured."
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-fig7-nanogpt41-cu130-01",
+        "status": "Queued",
+        "scope": "Two generated arms only; no four-arm performance result."
+      }
     },
     {
       "id": "fig7-nanogpt41-humaneval",
@@ -1589,9 +1595,15 @@
       "params": {},
       "status": "Failed",
       "evidence": [
-        "results/l20-nanogpt41-fig7-compat-03-failure.json"
+        "results/l20-nanogpt41-fig7-compat-03-failure.json",
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured."
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-fig7-nanogpt41-cu130-01",
+        "status": "Queued",
+        "scope": "Two generated arms only; no four-arm performance result."
+      }
     },
     {
       "id": "fig7-nanogpt41-govreport",
@@ -1609,9 +1621,15 @@
       "params": {},
       "status": "Failed",
       "evidence": [
-        "results/l20-nanogpt41-fig7-compat-03-failure.json"
+        "results/l20-nanogpt41-fig7-compat-03-failure.json",
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
       ],
-      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured."
+      "reason": "Verified compressed inputs reached one L20; both requested InferGen arms failed before timing on the compatibility stack. The four-arm target-stack run remains unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-fig7-nanogpt41-cu130-01",
+        "status": "Queued",
+        "scope": "Two generated arms only; no four-arm performance result."
+      }
     },
     {
       "id": "fig7-nanogpt85-sharegpt",
@@ -1628,7 +1646,9 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+      ]
     },
     {
       "id": "fig7-nanogpt85-humaneval",
@@ -1645,7 +1665,9 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+      ]
     },
     {
       "id": "fig7-nanogpt85-govreport",
@@ -1662,7 +1684,9 @@
       "hardware": "L20",
       "params": {},
       "status": "Pending",
-      "evidence": []
+      "evidence": [
+        "results/cpu-fig7-nanogpt-bf16-capture-01.json"
+      ]
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",
