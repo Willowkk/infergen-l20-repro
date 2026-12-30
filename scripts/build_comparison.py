@@ -300,7 +300,18 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             if (x['upstream_sha'],x['model'],x['budget_mib'],x['pod_exit_code'],x['same_worker']) != (BASE,m,int(b),0,True):
                 raise ValueError(f'Figure 10 receipt does not match registry: {rel}')
             n={**x,'evidence':rel,'delta_vs_paper_throughput_pct':round(100*(x['shared_vs_independent_tok_s']/p['shared_vs_independent_throughput']-1),2)}
-            note='Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. Reported maximum concurrency is an engine estimate, not measured peak concurrency.'
+            note='Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. The maximum concurrency in the timing receipt is an engine estimate.'
+        for rel in row['evidence']:
+            if not rel.endswith('-scheduler-concurrency.json'):
+                continue
+            trace=json.loads((project/rel).read_text())
+            if (trace['upstream_sha'],trace['model'],trace['environment'],trace['scope'],trace['pod_exit_code']) != (
+                    BASE,m,'target','observed_scheduler_concurrency_untimed',0):
+                raise ValueError(f'Wrong live scheduler measurement: {rel}')
+            n=n or {}
+            n['target_observed_scheduler_cohorts']={'evidence':rel,'budget_mib':int(b),'arms':trace['budgets'][b],
+                                                     'scope':trace['limits']}
+            note+=' The separately instrumented target-stack scheduler cohort is untimed and must not be read as another performance repeat.'
     elif fig=='fig10c':
         L=w.rsplit('-',1)[1]; y=author('table1_fig8/LFM2-2.6B-inc-and-fig8d.json'); raw=y['table1_and_fig8ab']['retention_by_length'][L]
         corrected={'512':(52.031,6.28),'2048':(208.031,6.44),'8192':(832.031,6.49)}[L]

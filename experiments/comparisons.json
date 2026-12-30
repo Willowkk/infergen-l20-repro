@@ -7326,7 +7326,7 @@
           "delta_vs_paper_throughput_pct": -2.08
         }
       },
-      "interpretation": "Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. Reported maximum concurrency is an engine estimate, not measured peak concurrency."
+      "interpretation": "Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. The maximum concurrency in the timing receipt is an engine estimate."
     },
     {
       "id": "fig10ab-gemma3n-e2b-govreport-1024mib",
@@ -7541,7 +7541,7 @@
           "delta_vs_paper_throughput_pct": -1.87
         }
       },
-      "interpretation": "Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. Reported maximum concurrency is an engine estimate, not measured peak concurrency."
+      "interpretation": "Same-worker L20 comparison, three rounds for each of three arms. Runtime sharing targets validate the switch, not physical addresses. The maximum concurrency in the timing receipt is an engine estimate."
     },
     {
       "id": "fig10c-lfm2-2.6b-length-512",
