@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Matched Qwen3.5/GovReport startup stdout: model loading 4.311→4.326 s, CUDA Graph capturing 4→7 s (whole-second log resolution) and generated backbone compile 36.43 s. Native backbone compile was not reported in the benchmark arm and stays null. The native multimodal and generated text paths are asymmetric; no paired compile ratio or new workload point. [Receipt](results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-startup.json).
+
 - Zamba2 file-backed FP32 I/O probe, **one fresh process per arm, outside the three-round comparison**: after loading, Native recorded about 0.514 GiB process-attributed reads and 2,167 major faults; vLLM codegen about 6.228 GiB and 40,128 major faults. The observation window includes setup and cleanup, cannot identify which file was read, and does not show how much of the wall-time gap was due to paging. [Receipt](results/cpu-table5-zamba2-file-backed-io-01.json).
 
 - Ouro Table 5 file-backed FP32, designated CPU: Native 76.251 / 68.989 / 68.139 s (median 68.989); vLLM codegen 115.598 / 115.777 / 111.140 s (median 115.598). Six fresh workers exited zero without tripping the 1.5 GiB reserve, on the verified public 48-layer × 4-loop checkpoint and using the author's Transformers compatibility shims. Paper 21.4 / 26.2 s; author archive Native unavailable / vLLM 12.304 s. This is a full-weight alternative, not the original RAM-backed timing or a measurement of paging cost. [Receipt](results/cpu-table5-ouro-file-backed-01.json).

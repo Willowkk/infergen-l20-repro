@@ -5559,12 +5559,56 @@
           }
         },
         &quot;scope&quot;: &quot;Exact successful Worker and same timed outputs. Samples strictly inside the interval from the first timed cache reset through the final round log. Excludes smoke, warmup and most startup. These are sampled container/worker maxima, not instantaneous, per-process, allocator or whole-arm peaks.&quot;
+      },
+      &quot;startup_observation&quot;: {
+        &quot;evidence&quot;: &quot;results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-startup.json&quot;,
+        &quot;source&quot;: &quot;derived_from_independent_terminal_stdout&quot;,
+        &quot;environment&quot;: &quot;target&quot;,
+        &quot;run_id&quot;: &quot;l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01&quot;,
+        &quot;upstream_sha&quot;: &quot;e2a69855bb0de3663abef45b182dbc20e01dac01&quot;,
+        &quot;model&quot;: &quot;Qwen3.5-4B&quot;,
+        &quot;workload&quot;: &quot;govreport&quot;,
+        &quot;accepted_pair_sha256&quot;: &quot;f021304af7d8f033bc298ea2810d7d862da4d623347bbace0ec10993a092bb1c&quot;,
+        &quot;private_stdout_sha256&quot;: &quot;fb35b01bf6a33fe28e251cda3b6b571088b53fb85386a7324d524285a506ee6f&quot;,
+        &quot;arms&quot;: {
+          &quot;native_vllm&quot;: {
+            &quot;ranks&quot;: {
+              &quot;0&quot;: {
+                &quot;model_loading_gib&quot;: 8.56,
+                &quot;model_loading_s&quot;: 4.310856,
+                &quot;kv_budget_gib_reported&quot;: 29.71,
+                &quot;cuda_graph_s_rounded&quot;: 4.0,
+                &quot;cuda_graph_gib&quot;: 0.47,
+                &quot;backbone_compile_s&quot;: null
+              }
+            },
+            &quot;max_rank_backbone_compile_s&quot;: null
+          },
+          &quot;infergen_vllm&quot;: {
+            &quot;ranks&quot;: {
+              &quot;0&quot;: {
+                &quot;model_loading_gib&quot;: 7.98,
+                &quot;model_loading_s&quot;: 4.325503,
+                &quot;backbone_compile_s&quot;: 36.43,
+                &quot;kv_budget_gib_reported&quot;: 30.69,
+                &quot;cuda_graph_s_rounded&quot;: 7.0,
+                &quot;cuda_graph_gib&quot;: 0.32
+              }
+            },
+            &quot;max_rank_backbone_compile_s&quot;: 36.43
+          }
+        },
+        &quot;infergen_export_codegen_wall_s&quot;: null,
+        &quot;device_memory_peak_bytes&quot;: null,
+        &quot;host_memory_peak_bytes&quot;: null,
+        &quot;scope&quot;: &quot;Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory. In this Qwen3.5 author-asymmetric case, a missing native backbone compile line is unreported, not zero or inferred from another timer.&quot;,
+        &quot;partial_startup&quot;: true
       }
     }
   ],
   &quot;compatibility_stack_pairs&quot;: [],
   &quot;compatibility_attempts&quot;: []
-}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The published protocol compares a multimodal native path with a text-only generated path (312 excluded keys); not a like-for-like performance ablation.<br>Accepted target L20 three rounds per arm. Native multimodal vs generated text-only with stripped MRoPE, 312 excluded keys, and declared FP32 validation retry. Not a like-for-like architecture ablation.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-pair.json">l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-divergence.json">l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-sampled-resources.json">l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-sampled-resources</a></td></tr>
+}</pre></details></td><td>Target-stack matched L20 measurements are available; cross-hardware software and performance differences are not isolated. The published protocol compares a multimodal native path with a text-only generated path (312 excluded keys); not a like-for-like performance ablation.<br>Accepted target L20 three rounds per arm. Native multimodal vs generated text-only with stripped MRoPE, 312 excluded keys, and declared FP32 validation retry. Not a like-for-like architecture ablation.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-pair.json">l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-divergence.json">l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-divergence</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-sampled-resources.json">l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-sampled-resources</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-startup.json">l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-startup</a></td></tr>
 <tr><td>fig6-zamba2-2.7b-sharegpt<br><b>完成</b></td><td>ratio：1.04<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：3660.92<br>infergen_vllm：3650.98<br>ratio：0.9973<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Zamba2-2.7B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [
     {
