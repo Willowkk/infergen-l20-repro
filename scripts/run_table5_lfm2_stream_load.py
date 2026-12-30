@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Table 5 supplemental LFM2 run with an explicitly different, bounded FP32 loader."""
+"""Table 5 diagnostics with bounded FP32 loading of pinned LFM2 or Zamba2 weights."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -17,8 +18,10 @@ from verify_snapshot import verify
 
 BASE = 'e2a69855bb0de3663abef45b182dbc20e01dac01'
 BENCH = 'db8672573a28bc7218a22150ae84e36bc5c8e388359328b028cc6e334c4c2ddd'
-MODEL = 'LFM2-2.6B'
-REVISION = '36ed799f7024ef169ba92ffe184821835e15cc66'
+MODELS = {
+    'LFM2-2.6B': ('LiquidAI/LFM2-2.6B','36ed799f7024ef169ba92ffe184821835e15cc66',266,1,10277089280,'lfm2'),
+    'Zamba2-2.7B': ('Zyphra/Zamba2-2.7B','31afeeac4c66b4851a54290ba57c995a68c87861',531,121,10648858240,'zamba2'),
+}
 CHUNK = 8 * 2**20
 RESERVE_KIB = 1536 * 1024
 
@@ -37,62 +40,77 @@ def worker(a):
     if torch.__version__ != '2.14.0+cpu' or transformers.__version__ != '5.22.2':
         raise ValueError('unexpected runtime versions')
 
+    _, _, tensor_count, tie_count, expected_bytes, family = MODELS[a.model]
+
     def load(model_key, ckpt, trust_remote_code):
-        if model_key != MODEL or ckpt != str(a.snapshot) or trust_remote_code:
-            raise ValueError('loader is restricted to the pinned LFM2 model')
+        if model_key != a.model or ckpt != str(a.snapshot) or trust_remote_code:
+            raise ValueError('loader is restricted to the pinned local model')
         conf = transformers.AutoConfig.from_pretrained(ckpt, local_files_only=True)
+        if conf.model_type != family:
+            raise ValueError('unexpected model family')
         with torch.device('meta'):
             model = transformers.AutoModelForCausalLM.from_config(conf, attn_implementation='eager', dtype=torch.float32)
         keys = dict(model.named_parameters(remove_duplicate=False))
         ties = model.all_tied_weights_keys
-        if ties != {'lm_head.weight': 'model.embed_tokens.weight'}:
-            raise ValueError('unexpected tied weights')
-        fpath = a.snapshot / 'model.safetensors'
+        if len(ties)!=tie_count or ties.get('lm_head.weight')!='model.embed_tokens.weight' or any(
+                ref not in keys or keys.get(alias) is not keys[ref] for alias,ref in ties.items()):
+            raise ValueError('unexpected model weight-sharing topology')
         file_weights=os.environ.get('INFERGEN_TABLE5_FP32_MAPPING')
         mapped=None
         if a.file_backed:
             backing_file=Path(file_weights or '')
-            if not backing_file.is_file() or backing_file.stat().st_size != 10277089280:
+            if not backing_file.is_file() or backing_file.stat().st_size != expected_bytes:
                 raise ValueError('missing preallocated private FP32 backing')
-            mapped=torch.from_file(str(backing_file), shared=True, size=10277089280//4, dtype=torch.float32)
-        with fpath.open('rb', buffering=0) as f:
-            hlen = struct.unpack('<Q', f.read(8))[0]
-            if not 0 < hlen <= 2**20:
-                raise ValueError('unexpected safetensors header')
-            header = json.loads(f.read(hlen)); header.pop('__metadata__', None)
-            if set(header) != set(keys) - set(ties) or len(header) != 266:
-                raise ValueError('safetensors keys do not match the official model')
-            backing = bytes_read = 0
-            digest = hashlib.sha256()
-            for name, ent in sorted(header.items(), key=lambda p: p[1]['data_offsets'][0]):
-                orig = keys[name]
-                start, end = ent['data_offsets']
-                if (ent['dtype'], tuple(ent['shape']), end-start, start) != ('BF16', tuple(orig.shape), 2*orig.numel(), bytes_read):
-                    raise ValueError('invalid source dtype, shape or on-disk coverage')
-                buf = torch.empty(orig.shape, dtype=torch.float32) if mapped is None else mapped.narrow(0, backing//4, orig.numel()).view(orig.shape)
-                dst = buf.view(-1)
-                for off in range(0, orig.numel(), CHUNK // 2):
-                    count = min(CHUNK // 2, orig.numel()-off)
-                    raw = bytearray(2*count)
-                    if f.readinto(raw) != len(raw):
-                        raise ValueError('truncated streamed weights')
-                    digest.update(raw)
-                    dst[off:off+count].copy_(torch.frombuffer(raw, dtype=torch.bfloat16))
-                owner, _, attr = name.rpartition('.')
-                setattr(model.get_submodule(owner), attr, torch.nn.Parameter(buf, requires_grad=orig.requires_grad))
-                backing += orig.numel()*4
-                bytes_read += end-start
-            if len(f.read(1)) or bytes_read != backing//2 or f.tell() != fpath.stat().st_size:
-                raise ValueError('source byte coverage is not exact')
+            mapped=torch.from_file(str(backing_file), shared=True, size=expected_bytes//4, dtype=torch.float32)
+        manifest = json.loads(a.manifest.read_text())
+        files = sorted(row['file'] for row in manifest['weights'])
+        index = json.loads((a.snapshot/'model.safetensors.index.json').read_text())['weight_map'] if len(files)>1 else None
+        backing=bytes_read=0
+        digest=hashlib.sha256()
+        seen={}
+        for filename in files:
+            fpath=a.snapshot/filename
+            with fpath.open('rb', buffering=0) as f:
+                hlen = struct.unpack('<Q', f.read(8))[0]
+                if not 0 < hlen <= 2**20:
+                    raise ValueError('unexpected safetensors header')
+                header = json.loads(f.read(hlen)); header.pop('__metadata__', None)
+                shard_bytes=0
+                for name, ent in sorted(header.items(), key=lambda p: p[1]['data_offsets'][0]):
+                    if name in seen or name in ties or name not in keys:
+                        raise ValueError('safetensors parameter set differs from the pinned model')
+                    orig=keys[name]; start,end=ent['data_offsets']
+                    if (ent['dtype'],tuple(ent['shape']),end-start,start)!=('BF16',tuple(orig.shape),2*orig.numel(),shard_bytes):
+                        raise ValueError('invalid source dtype, shape or on-disk coverage')
+                    buf=torch.empty(orig.shape,dtype=torch.float32) if mapped is None else mapped.narrow(0,backing//4,orig.numel()).view(orig.shape)
+                    dst=buf.view(-1)
+                    for off in range(0,orig.numel(),CHUNK//2):
+                        count=min(CHUNK//2,orig.numel()-off); raw=bytearray(2*count)
+                        if f.readinto(raw)!=len(raw):
+                            raise ValueError('truncated streamed weights')
+                        digest.update(raw); dst[off:off+count].copy_(torch.frombuffer(raw,dtype=torch.bfloat16))
+                    owner, _, attr = name.rpartition('.')
+                    setattr(model.get_submodule(owner),attr,torch.nn.Parameter(buf,requires_grad=orig.requires_grad))
+                    seen[name]=filename; backing+=orig.numel()*4; shard_bytes+=end-start
+                if f.read(1) or f.tell()!=fpath.stat().st_size:
+                    raise ValueError('shard byte coverage is not exact')
+                bytes_read+=shard_bytes
+        if set(seen)!=set(keys)-set(ties) or (index is not None and seen!=index) or (len(seen),backing,bytes_read)!=(tensor_count,expected_bytes,expected_bytes//2):
+            raise ValueError('full checkpoint coverage differs from the pinned model')
         model.tie_weights()
-        if model.get_output_embeddings().weight is not model.get_input_embeddings().weight:
-            raise ValueError('tied embedding not restored')
-        model.model.rotary_emb = Lfm2RotaryEmbedding(conf)
+        actual=dict(model.named_parameters(remove_duplicate=False))
+        if actual.keys()!=keys.keys() or any(actual[alias] is not actual[ref] for alias,ref in ties.items()):
+            raise ValueError('declared parameter sharing was not restored')
+        if family=='lfm2':
+            model.model.rotary_emb = Lfm2RotaryEmbedding(conf)
+        elif list(model.named_buffers()):
+            raise ValueError('unexpected buffers in pinned Zamba2 model')
         if any(p.device.type!='cpu' or p.dtype!=torch.float32 for p in model.parameters()) or any(b.device.type!='cpu' for b in model.buffers()):
             raise ValueError('model contains non-CPU state or non-FP32 parameters')
-        data = {'tensors':len(header),'source_bf16_payload_bytes':bytes_read,
+        data = {'tensors':len(seen),'source_bf16_payload_bytes':bytes_read,
               'source_payload_sha256':digest.hexdigest(),'unique_fp32_parameter_bytes':backing,
-              'tied_embedding':True,'rotary_initialized_with_official_constructor':True}
+              'tied_embedding':True,'declared_tied_parameters_verified':len(ties),
+              'rotary_initialized_with_official_constructor':family=='lfm2'}
         if mapped is not None:
             with backing_file.open('rb') as f:
                 os.fsync(f.fileno())
@@ -101,7 +119,7 @@ def worker(a):
         return model.eval(), int(conf.vocab_size), False
 
     bench._load_model = load
-    bench._run_one(argparse.Namespace(model=MODEL, ckpt=str(a.snapshot), trust_remote_code=False,
+    bench._run_one(argparse.Namespace(model=a.model, ckpt=str(a.snapshot), trust_remote_code=False,
                    threads=8, target=a.worker[0], run_idx=int(a.worker[1])-1, max_length=16384))
 
 
@@ -127,12 +145,12 @@ def trial(a, target, number):
                 return dict(row,status='insufficient_private_disk',timing=None)
             backing=Path(cache)/'weights-fp32.bin'
             with backing.open('xb') as f:
-                os.posix_fallocate(f.fileno(),0,10277089280)
+                os.posix_fallocate(f.fileno(),0,MODELS[a.model][4])
             env['INFERGEN_TABLE5_FP32_MAPPING']=str(backing)
             flags=['--file-backed']
         with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
             proc = subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),str(a.upstream),str(a.snapshot),str(a.manifest),
-                                    str(a.output), *flags, '--worker', target,str(number)], env=env, stdout=out, stderr=err, start_new_session=True)
+                                    str(a.output),'--model',a.model,*flags,'--worker',target,str(number)], env=env, stdout=out, stderr=err, start_new_session=True)
             deadline = time.monotonic()+240
             try:
                 while proc.poll() is None:
@@ -173,6 +191,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for k in ('upstream','snapshot','manifest','output'):
         p.add_argument(k,type=Path)
+    p.add_argument('--model',choices=tuple(MODELS),default='LFM2-2.6B')
     p.add_argument('--file-backed',action='store_true',help='separate storage probe; uses disposable private disk for FP32 backing')
     p.add_argument('--worker',nargs=2,metavar=('ARM','ROUND'))
     a=p.parse_args()
@@ -185,20 +204,25 @@ def main():
     if subprocess.check_output(['git','-C',str(a.upstream),'rev-parse','HEAD'],text=True).strip()!=BASE or subprocess.check_output(['git','-C',str(a.upstream),'status','--porcelain','--untracked-files=no']):
         p.error('upstream tree differs')
     verified=verify(a.manifest,a.snapshot)
-    if (verified['model'],verified['revision'])!=('LiquidAI/LFM2-2.6B',REVISION):
+    hub_model, revision, _, _, _, family = MODELS[a.model]
+    if (verified['model'],verified['revision'])!=(hub_model,revision):
         p.error('unexpected checkpoint')
+    if family!='lfm2' and not a.file_backed:
+        p.error('the additional model is enabled only for the supplemental file-backed experiment')
     rows=[]
+    started=datetime.now(timezone.utc).isoformat(timespec='seconds')
     for target in ('native','vllm'):
         for i in range(1,4):
             r=trial(a,target,i); rows.append(r)
             print(target,i,r['status'],r.get('model_load') is not None,flush=True)
             if r['timing'] is None:
                 break
-    date=dict(source='independent_cpu_table5_loader_variant',run_id='cpu-table5-lfm2-file-backed-01' if a.file_backed else 'cpu-table5-lfm2-stream-load-01',upstream_sha=BASE,
-              benchmark_sha256=BENCH,script_sha256=sha(Path(__file__)),model=MODEL,model_revision=REVISION,
+    date=dict(source='independent_cpu_table5_loader_variant',run_id=f'cpu-table5-{family}-file-backed-01' if a.file_backed else 'cpu-table5-lfm2-stream-load-01',upstream_sha=BASE,
+              benchmark_sha256=BENCH,script_sha256=sha(Path(__file__)),model=a.model,model_revision=revision,
               manifest_sha256=sha(a.manifest),torch='2.14.0+cpu',transformers='5.22.2',dtype='FP32',threads=8,batch=1,
               prompt_tokens=16,model_load_in_timing=False,chunk_bytes=CHUNK,reserve_kib=RESERVE_KIB,rows=rows,
-              weights_file_backed=a.file_backed,
+              weights_file_backed=a.file_backed, started_utc=started,
+              finished_utc=datetime.now(timezone.utc).isoformat(timespec='seconds'),
               scope='Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked.')
     with a.output.open('x') as f:
         json.dump(date,f,indent=2,allow_nan=False);f.write('\n')
