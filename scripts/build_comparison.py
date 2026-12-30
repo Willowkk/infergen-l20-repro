@@ -310,6 +310,16 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
             n = n or {}
             n['supplemental_snapshot_sensitivity'] = slot_trials
         for rel in row['evidence']:
+            if '-fig9-phase-slots-' not in rel:
+                continue
+            x = json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['model'],x['source'],x['scope'],x['pod_exit_code']) != (BASE,m,'independent_measurement','supplemental_phase_and_snapshot_intervention',0):
+                raise ValueError(f'Invalid Figure 9 phase intervention: {rel}')
+            if [(z['repeat'],z['snapshot_slots']) for z in x['cohorts']] != [(1,32),(1,128),(2,128),(2,32),(3,32),(3,128)]:
+                raise ValueError(f'Incomplete Figure 9 phase intervention: {rel}')
+            n = n or {}
+            n['supplemental_phase_and_snapshot_intervention'] = {'evidence':rel,'run_id':x['run_id'],'summary':x['summary'][w],'limitations':x['limitations']}
+        for rel in row['evidence']:
             if not rel.endswith('-fig9-prefix-01.json'):
                 continue
             x=json.loads((project/rel).read_text())

@@ -7225,7 +7225,8 @@
           "results/cpu-fig9-rust-wheel-cp312-01.json",
           "results/cpu-fig9-phase-meter-01.json",
           "results/cpu-fig9-lfm2-full-weight-01.json",
-          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
+          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+          "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -7695,6 +7696,57 @@
               ]
             }
           ],
+          "supplemental_phase_and_snapshot_intervention": {
+            "evidence": "results/l20-lfm2-fig9-phase-slots-cu130-01.json",
+            "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
+            "summary": {
+              "32": {
+                "none_paged": {
+                  "median_wall_s": 15.364,
+                  "median_prefill_admission_cuda_stream_ms": 1518.1337585449219,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 17.238,
+                  "median_prefill_admission_cuda_stream_ms": 3312.2523498535156,
+                  "median_snapshot_d2d_helper_bytes": 32169984,
+                  "median_restored_tokens": 5344,
+                  "median_hits": 21,
+                  "median_evictions_snapshots": 66
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 15.276,
+                  "median_prefill_admission_cuda_stream_ms": 1509.8545532226562,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                }
+              },
+              "128": {
+                "none_paged": {
+                  "median_wall_s": 15.062,
+                  "median_prefill_admission_cuda_stream_ms": 1518.636962890625,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 16.489,
+                  "median_prefill_admission_cuda_stream_ms": 2960.592498779297,
+                  "median_snapshot_d2d_helper_bytes": 40280064,
+                  "median_restored_tokens": 14624,
+                  "median_hits": 57,
+                  "median_evictions_snapshots": 0
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 15.039,
+                  "median_prefill_admission_cuda_stream_ms": 1510.4444427490234,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                }
+              }
+            },
+            "limitations": "Three repeats per slot count in one allocation; snapshot backing is additional to the active planner budget. Prefill admission includes restore and first token. CUDA events include stream gaps, not summed kernel time; decode paths can be nested. Instrumented wall times are not the reference benchmark. Snapshot helper counts logical tensor bytes, not all COW traffic or physical device I/O."
+          },
           "cpu_input_analysis": {
             "evidence": "results/cpu-lfm2-fig9-prefix-01.json",
             "scope": "Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.",
@@ -7763,7 +7815,8 @@
           "results/cpu-lfm2-fig9-rust-replay-01.json",
           "results/cpu-fig9-rust-wheel-cp312-01.json",
           "results/cpu-fig9-phase-meter-01.json",
-          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
+          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+          "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -8233,6 +8286,57 @@
               ]
             }
           ],
+          "supplemental_phase_and_snapshot_intervention": {
+            "evidence": "results/l20-lfm2-fig9-phase-slots-cu130-01.json",
+            "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
+            "summary": {
+              "32": {
+                "none_paged": {
+                  "median_wall_s": 16.442,
+                  "median_prefill_admission_cuda_stream_ms": 7140.9564208984375,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 14.057,
+                  "median_prefill_admission_cuda_stream_ms": 4886.06502532959,
+                  "median_snapshot_d2d_helper_bytes": 50823168,
+                  "median_restored_tokens": 61440,
+                  "median_hits": 60,
+                  "median_evictions_snapshots": 96
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 16.46,
+                  "median_prefill_admission_cuda_stream_ms": 7147.9373779296875,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                }
+              },
+              "128": {
+                "none_paged": {
+                  "median_wall_s": 16.43,
+                  "median_prefill_admission_cuda_stream_ms": 7135.3494873046875,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 14.063,
+                  "median_prefill_admission_cuda_stream_ms": 4867.802864074707,
+                  "median_snapshot_d2d_helper_bytes": 50823168,
+                  "median_restored_tokens": 61440,
+                  "median_hits": 60,
+                  "median_evictions_snapshots": 10
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 16.242,
+                  "median_prefill_admission_cuda_stream_ms": 7149.89111328125,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                }
+              }
+            },
+            "limitations": "Three repeats per slot count in one allocation; snapshot backing is additional to the active planner budget. Prefill admission includes restore and first token. CUDA events include stream gaps, not summed kernel time; decode paths can be nested. Instrumented wall times are not the reference benchmark. Snapshot helper counts logical tensor bytes, not all COW traffic or physical device I/O."
+          },
           "cpu_input_analysis": {
             "evidence": "results/cpu-lfm2-fig9-prefix-01.json",
             "scope": "Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.",
@@ -8301,7 +8405,8 @@
           "results/cpu-lfm2-fig9-rust-replay-01.json",
           "results/cpu-fig9-rust-wheel-cp312-01.json",
           "results/cpu-fig9-phase-meter-01.json",
-          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
+          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+          "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -8771,6 +8876,57 @@
               ]
             }
           ],
+          "supplemental_phase_and_snapshot_intervention": {
+            "evidence": "results/l20-lfm2-fig9-phase-slots-cu130-01.json",
+            "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
+            "summary": {
+              "32": {
+                "none_paged": {
+                  "median_wall_s": 16.426,
+                  "median_prefill_admission_cuda_stream_ms": 7156.020751953125,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 12.382,
+                  "median_prefill_admission_cuda_stream_ms": 3153.776191711426,
+                  "median_snapshot_d2d_helper_bytes": 34603008,
+                  "median_restored_tokens": 92160,
+                  "median_hits": 60,
+                  "median_evictions_snapshots": 36
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 16.402,
+                  "median_prefill_admission_cuda_stream_ms": 7160.806396484375,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                }
+              },
+              "128": {
+                "none_paged": {
+                  "median_wall_s": 16.141,
+                  "median_prefill_admission_cuda_stream_ms": 7157.716796875,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 12.217,
+                  "median_prefill_admission_cuda_stream_ms": 3143.9998092651367,
+                  "median_snapshot_d2d_helper_bytes": 34603008,
+                  "median_restored_tokens": 92160,
+                  "median_hits": 60,
+                  "median_evictions_snapshots": 0
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 16.232,
+                  "median_prefill_admission_cuda_stream_ms": 7157.7210693359375,
+                  "median_snapshot_d2d_helper_bytes": 0,
+                  "median_restored_tokens": 0
+                }
+              }
+            },
+            "limitations": "Three repeats per slot count in one allocation; snapshot backing is additional to the active planner budget. Prefill admission includes restore and first token. CUDA events include stream gaps, not summed kernel time; decode paths can be nested. Instrumented wall times are not the reference benchmark. Snapshot helper counts logical tensor bytes, not all COW traffic or physical device I/O."
+          },
           "cpu_input_analysis": {
             "evidence": "results/cpu-lfm2-fig9-prefix-01.json",
             "scope": "Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.",
@@ -11759,7 +11915,7 @@
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",
-      "status": "Queued",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -11778,14 +11934,88 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-fig11cd-lfm2-hf-sharegpt-cu130-layer05-01-pair.json"
+        ],
+        "values": {
+          "target_pairs": [
+            {
+              "environment": "target",
+              "model": "LFM2-2.6B",
+              "run_id": "l20-fig11cd-lfm2-hf-sharegpt-cu130-layer05-01",
+              "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "gpu": "NVIDIA L20",
+              "gpus": 1,
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "started_utc": "2026-12-30T06:46:27.000Z",
+              "finished_utc": "2026-12-30T07:13:21.000Z",
+              "torch": "2.14.0+cu130",
+              "transformers": "5.22.2",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "figure": "fig11cd",
+              "workload": "sharegpt",
+              "engine": "transformers",
+              "sample_count": 32,
+              "input_sha256": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+              "requested_sdpa_for_both": true,
+              "sdpa_kernel_dispatch_measured": false,
+              "sequence_agreement": null,
+              "private_stdout_sha256": "55997e67ac3edc82e7f66bf8fc3f3b6cbeadead352c788ec358738b7babf4233",
+              "matched_pair_ratio": 0.8736587054344064,
+              "native_hf": {
+                "num_prompts": 32,
+                "round_wall_s": [
+                  137.028,
+                  136.935,
+                  140.507
+                ],
+                "round_tok_s": [
+                  86.67,
+                  86.73,
+                  84.52
+                ],
+                "median_tok_s": 86.67,
+                "round_out_tokens": [
+                  11876,
+                  11876,
+                  11876
+                ],
+                "load_s": 2.633
+              },
+              "infergen_hf": {
+                "num_prompts": 32,
+                "round_wall_s": [
+                  164.121,
+                  159.25,
+                  156.411
+                ],
+                "round_tok_s": [
+                  73.47,
+                  75.72,
+                  77.09
+                ],
+                "median_tok_s": 75.72,
+                "round_out_tokens": [
+                  12058,
+                  12058,
+                  12058
+                ],
+                "load_s": 9.391
+              },
+              "evidence": "results/l20-fig11cd-lfm2-hf-sharegpt-cu130-layer05-01-pair.json",
+              "delta_vs_paper_pct": -6.06
+            }
+          ]
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Same-worker measurement using the author workload subset. Target and compatibility stacks are separate. Requested SDPA is recorded; kernel dispatch and token equality were not measured."
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-transformers",
-      "status": "Partial",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -11805,7 +12035,8 @@
       },
       "independent": {
         "evidence": [
-          "results/l20-fig11cd-lfm2-hf-govreport-compat-01-pair.json"
+          "results/l20-fig11cd-lfm2-hf-govreport-compat-01-pair.json",
+          "results/l20-fig11cd-lfm2-hf-govreport-cu130-layer05-01-pair.json"
         ],
         "values": {
           "compatibility_pairs": [
@@ -11877,6 +12108,77 @@
               },
               "evidence": "results/l20-fig11cd-lfm2-hf-govreport-compat-01-pair.json",
               "delta_vs_paper_pct": 0.09
+            }
+          ],
+          "target_pairs": [
+            {
+              "environment": "target",
+              "model": "LFM2-2.6B",
+              "run_id": "l20-fig11cd-lfm2-hf-govreport-cu130-layer05-01",
+              "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+              "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+              "gpu": "NVIDIA L20",
+              "gpus": 1,
+              "pod_exit_code": 0,
+              "same_worker_verified": true,
+              "started_utc": "2026-12-30T06:46:27.000Z",
+              "finished_utc": "2026-12-30T07:13:21.000Z",
+              "torch": "2.14.0+cu130",
+              "transformers": "5.22.2",
+              "schema_version": 1,
+              "source": "independent_measurement",
+              "figure": "fig11cd",
+              "workload": "govreport",
+              "engine": "transformers",
+              "sample_count": 16,
+              "input_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+              "requested_sdpa_for_both": true,
+              "sdpa_kernel_dispatch_measured": false,
+              "sequence_agreement": null,
+              "private_stdout_sha256": "55997e67ac3edc82e7f66bf8fc3f3b6cbeadead352c788ec358738b7babf4233",
+              "matched_pair_ratio": 0.9240017812082528,
+              "native_hf": {
+                "num_prompts": 16,
+                "round_wall_s": [
+                  47.589,
+                  47.813,
+                  47.225
+                ],
+                "round_tok_s": [
+                  67.37,
+                  67.05,
+                  67.89
+                ],
+                "median_tok_s": 67.37,
+                "round_out_tokens": [
+                  3206,
+                  3206,
+                  3206
+                ],
+                "load_s": 2.633
+              },
+              "infergen_hf": {
+                "num_prompts": 16,
+                "round_wall_s": [
+                  51.907,
+                  52.014,
+                  51.799
+                ],
+                "round_tok_s": [
+                  62.25,
+                  62.12,
+                  62.38
+                ],
+                "median_tok_s": 62.25,
+                "round_out_tokens": [
+                  3231,
+                  3231,
+                  3231
+                ],
+                "load_s": 9.391
+              },
+              "evidence": "results/l20-fig11cd-lfm2-hf-govreport-cu130-layer05-01-pair.json",
+              "delta_vs_paper_pct": -4.74
             }
           ]
         }

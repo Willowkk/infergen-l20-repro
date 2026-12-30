@@ -1,0 +1,2840 @@
+{
+  "source": "independent_measurement",
+  "environment": "target",
+  "scope": "supplemental_phase_and_snapshot_intervention",
+  "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "gpu": "NVIDIA L20",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.22.2",
+  "platform_state": "done",
+  "pod_exit_code": 0,
+  "exact_worker_stdout_sha256": "cdbf38e167f28a63e5fc0cfd54f7281df5c966e87163fb3d16740123d8e68e8e",
+  "kv_planner_budget_bytes": 8589934592,
+  "cohorts": [
+    {
+      "repeat": 1,
+      "snapshot_slots": 32,
+      "workloads": {
+        "sharegpt_3turn": {
+          "requests": 96,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.519,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 2089.086613,
+                  "cuda_stream_ms": 2089.2218475341797
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 14035.714307,
+                  "cuda_stream_ms": 14324.62590789795
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 2089.2218475341797,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 18.736,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 5344,
+                "scheduled_suffix_tokens": 23507
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 6,
+                  "host_ms": 4518.786527,
+                  "cuda_stream_ms": 4518.874694824219
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13817.365568,
+                  "cuda_stream_ms": 14105.498559951782
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 4518.874694824219,
+              "snapshot_d2d_helper_bytes": 32169984,
+              "cache_counters": {
+                "requests": 96,
+                "hits": 21,
+                "cached_prompt_tokens": 5344,
+                "total_prompt_tokens": 28851,
+                "savepoints_sealed": 98,
+                "cow_restores": 21,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 66,
+                "cached_blocks": 839,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.005,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1506.289228,
+                  "cuda_stream_ms": 1506.5006866455078
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 14100.84292,
+                  "cuda_stream_ms": 14389.240762710571
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1506.5006866455078,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_50": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.442,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7113.1705,
+                  "cuda_stream_ms": 7113.2423095703125
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 9051.723918,
+                  "cuda_stream_ms": 9243.793672561646
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7113.2423095703125,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 14.057,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 61440,
+                "scheduled_suffix_tokens": 69632
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 4885.958577,
+                  "cuda_stream_ms": 4886.06502532959
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8883.281519,
+                  "cuda_stream_ms": 9076.013313293457
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 4886.06502532959,
+              "snapshot_d2d_helper_bytes": 50823168,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 61440,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 128,
+                "cow_restores": 60,
+                "evictions_blocks": 336,
+                "evictions_snapshots": 96,
+                "cached_blocks": 3952,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.46,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7141.586614,
+                  "cuda_stream_ms": 7141.651611328125
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 9040.279903,
+                  "cuda_stream_ms": 9232.139333724976
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7141.651611328125,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_75": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.531,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7150.055626,
+                  "cuda_stream_ms": 7150.1197509765625
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 9101.538655,
+                  "cuda_stream_ms": 9293.332571029663
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7150.1197509765625,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 12.382,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 92160,
+                "scheduled_suffix_tokens": 38912
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 3152.736105,
+                  "cuda_stream_ms": 3152.851287841797
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8943.276203,
+                  "cuda_stream_ms": 9135.824914932251
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3152.851287841797,
+              "snapshot_d2d_helper_bytes": 34603008,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 92160,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 68,
+                "cow_restores": 60,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 36,
+                "cached_blocks": 2368,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 18.192,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7154.797896,
+                  "cuda_stream_ms": 7154.905029296875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 10749.146801,
+                  "cuda_stream_ms": 10937.55775642395
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7154.905029296875,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "snapshot_slots": 128,
+      "workloads": {
+        "sharegpt_3turn": {
+          "requests": 96,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 15.062,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1518.514962,
+                  "cuda_stream_ms": 1518.636962890625
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13148.748496,
+                  "cuda_stream_ms": 13438.762033462524
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1518.636962890625,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 16.305,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 14624,
+                "scheduled_suffix_tokens": 14227
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 6,
+                  "host_ms": 2924.952218,
+                  "cuda_stream_ms": 2925.03564453125
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 12983.944268,
+                  "cuda_stream_ms": 13274.266857147217
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 2925.03564453125,
+              "snapshot_d2d_helper_bytes": 40280064,
+              "cache_counters": {
+                "requests": 96,
+                "hits": 57,
+                "cached_prompt_tokens": 14624,
+                "total_prompt_tokens": 28851,
+                "savepoints_sealed": 92,
+                "cow_restores": 57,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 0,
+                "cached_blocks": 839,
+                "cached_snapshots": 92,
+                "free_snapshots": 36,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 15.021,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1510.048426,
+                  "cuda_stream_ms": 1510.17724609375
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13121.470226,
+                  "cuda_stream_ms": 13411.588735580444
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1510.17724609375,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_50": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.103,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7135.31124,
+                  "cuda_stream_ms": 7135.3494873046875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8692.275391,
+                  "cuda_stream_ms": 8885.581182479858
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7135.3494873046875,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 13.886,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 61440,
+                "scheduled_suffix_tokens": 69632
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 4867.712126,
+                  "cuda_stream_ms": 4867.802864074707
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8725.571835,
+                  "cuda_stream_ms": 8919.080171585083
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 4867.802864074707,
+              "snapshot_d2d_helper_bytes": 50823168,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 61440,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 128,
+                "cow_restores": 60,
+                "evictions_blocks": 336,
+                "evictions_snapshots": 10,
+                "cached_blocks": 3952,
+                "cached_snapshots": 118,
+                "free_snapshots": 10,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.242,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7149.860131,
+                  "cuda_stream_ms": 7149.89111328125
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8818.289891,
+                  "cuda_stream_ms": 9011.42850112915
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7149.89111328125,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_75": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.106,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7157.682369,
+                  "cuda_stream_ms": 7157.716796875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8672.304337,
+                  "cuda_stream_ms": 8865.621843338013
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7157.716796875,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 12.095,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 92160,
+                "scheduled_suffix_tokens": 38912
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 3143.890753,
+                  "cuda_stream_ms": 3143.9998092651367
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8668.865017,
+                  "cuda_stream_ms": 8861.943883895874
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3143.9998092651367,
+              "snapshot_d2d_helper_bytes": 34603008,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 92160,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 68,
+                "cow_restores": 60,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 0,
+                "cached_blocks": 2368,
+                "cached_snapshots": 68,
+                "free_snapshots": 60,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.306,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7162.435889,
+                  "cuda_stream_ms": 7162.4744873046875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8868.465865,
+                  "cuda_stream_ms": 9061.475803375244
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7162.4744873046875,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "snapshot_slots": 128,
+      "workloads": {
+        "sharegpt_3turn": {
+          "requests": 96,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 14.927,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1517.531855,
+                  "cuda_stream_ms": 1517.638427734375
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13014.556519,
+                  "cuda_stream_ms": 13304.923280715942
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1517.638427734375,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 16.489,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 14624,
+                "scheduled_suffix_tokens": 14227
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 6,
+                  "host_ms": 2960.515363,
+                  "cuda_stream_ms": 2960.592498779297
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13134.0888,
+                  "cuda_stream_ms": 13424.762865066528
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 2960.592498779297,
+              "snapshot_d2d_helper_bytes": 40280064,
+              "cache_counters": {
+                "requests": 96,
+                "hits": 57,
+                "cached_prompt_tokens": 14624,
+                "total_prompt_tokens": 28851,
+                "savepoints_sealed": 92,
+                "cow_restores": 57,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 0,
+                "cached_blocks": 839,
+                "cached_snapshots": 92,
+                "free_snapshots": 36,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 15.039,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1510.343541,
+                  "cuda_stream_ms": 1510.4444427490234
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13142.105818,
+                  "cuda_stream_ms": 13432.579271316528
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1510.4444427490234,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_50": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.43,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7131.461249,
+                  "cuda_stream_ms": 7131.5208740234375
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 9022.620002,
+                  "cuda_stream_ms": 9215.699460983276
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7131.5208740234375,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 14.063,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 61440,
+                "scheduled_suffix_tokens": 69632
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 4865.212729,
+                  "cuda_stream_ms": 4865.303619384766
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8910.735796,
+                  "cuda_stream_ms": 9104.099258422852
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 4865.303619384766,
+              "snapshot_d2d_helper_bytes": 50823168,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 61440,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 128,
+                "cow_restores": 60,
+                "evictions_blocks": 336,
+                "evictions_snapshots": 10,
+                "cached_blocks": 3952,
+                "cached_snapshots": 118,
+                "free_snapshots": 10,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.191,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7145.105081,
+                  "cuda_stream_ms": 7145.15869140625
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8770.399278,
+                  "cuda_stream_ms": 8963.847482681274
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7145.15869140625,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_75": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.141,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7147.974665,
+                  "cuda_stream_ms": 7148.006591796875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8717.52283,
+                  "cuda_stream_ms": 8911.023115158081
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7148.006591796875,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 12.217,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 92160,
+                "scheduled_suffix_tokens": 38912
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 3153.576925,
+                  "cuda_stream_ms": 3153.6894454956055
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8781.810449,
+                  "cuda_stream_ms": 8974.93097114563
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3153.6894454956055,
+              "snapshot_d2d_helper_bytes": 34603008,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 92160,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 68,
+                "cow_restores": 60,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 0,
+                "cached_blocks": 2368,
+                "cached_snapshots": 68,
+                "free_snapshots": 60,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.153,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7151.272657,
+                  "cuda_stream_ms": 7151.2955322265625
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8727.228565,
+                  "cuda_stream_ms": 8920.84400177002
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7151.2955322265625,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "snapshot_slots": 32,
+      "workloads": {
+        "sharegpt_3turn": {
+          "requests": 96,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 15.238,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1518.000105,
+                  "cuda_stream_ms": 1518.1337585449219
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13325.333531,
+                  "cuda_stream_ms": 13615.392477035522
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1518.1337585449219,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 16.84,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 5344,
+                "scheduled_suffix_tokens": 23507
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 6,
+                  "host_ms": 3244.156302,
+                  "cuda_stream_ms": 3244.235809326172
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13200.576384,
+                  "cuda_stream_ms": 13490.51152229309
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3244.235809326172,
+              "snapshot_d2d_helper_bytes": 32169984,
+              "cache_counters": {
+                "requests": 96,
+                "hits": 21,
+                "cached_prompt_tokens": 5344,
+                "total_prompt_tokens": 28851,
+                "savepoints_sealed": 98,
+                "cow_restores": 21,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 66,
+                "cached_blocks": 839,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 15.048,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1511.946245,
+                  "cuda_stream_ms": 1512.0671081542969
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13146.043829,
+                  "cuda_stream_ms": 13436.050645828247
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1512.0671081542969,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_50": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.163,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7140.905173,
+                  "cuda_stream_ms": 7140.9564208984375
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8746.092132,
+                  "cuda_stream_ms": 8939.41464805603
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7140.9564208984375,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 13.959,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 61440,
+                "scheduled_suffix_tokens": 69632
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 4880.748201,
+                  "cuda_stream_ms": 4880.849945068359
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8792.815465,
+                  "cuda_stream_ms": 8985.992736816406
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 4880.849945068359,
+              "snapshot_d2d_helper_bytes": 50823168,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 61440,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 128,
+                "cow_restores": 60,
+                "evictions_blocks": 336,
+                "evictions_snapshots": 96,
+                "cached_blocks": 3952,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.252,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7147.897503,
+                  "cuda_stream_ms": 7147.9373779296875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8828.359911,
+                  "cuda_stream_ms": 9021.332206726074
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7147.9373779296875,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_75": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.167,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7155.989881,
+                  "cuda_stream_ms": 7156.020751953125
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8734.668647,
+                  "cuda_stream_ms": 8927.859952926636
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7156.020751953125,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 12.343,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 92160,
+                "scheduled_suffix_tokens": 38912
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 3153.676141,
+                  "cuda_stream_ms": 3153.776191711426
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8905.606769,
+                  "cuda_stream_ms": 9099.014066696167
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3153.776191711426,
+              "snapshot_d2d_helper_bytes": 34603008,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 92160,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 68,
+                "cow_restores": 60,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 36,
+                "cached_blocks": 2368,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.257,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7160.765244,
+                  "cuda_stream_ms": 7160.806396484375
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8820.79053,
+                  "cuda_stream_ms": 9013.905267715454
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7160.806396484375,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "snapshot_slots": 32,
+      "workloads": {
+        "sharegpt_3turn": {
+          "requests": 96,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 15.364,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1515.420653,
+                  "cuda_stream_ms": 1515.5271301269531
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13455.078968,
+                  "cuda_stream_ms": 13745.167831420898
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1515.5271301269531,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 17.238,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 5344,
+                "scheduled_suffix_tokens": 23507
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 6,
+                  "host_ms": 3312.176902,
+                  "cuda_stream_ms": 3312.2523498535156
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13529.004988,
+                  "cuda_stream_ms": 13818.58432006836
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3312.2523498535156,
+              "snapshot_d2d_helper_bytes": 32169984,
+              "cache_counters": {
+                "requests": 96,
+                "hits": 21,
+                "cached_prompt_tokens": 5344,
+                "total_prompt_tokens": 28851,
+                "savepoints_sealed": 98,
+                "cow_restores": 21,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 66,
+                "cached_blocks": 839,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 15.276,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1509.72978,
+                  "cuda_stream_ms": 1509.8545532226562
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13373.233183,
+                  "cuda_stream_ms": 13663.631456375122
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1509.8545532226562,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_50": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.52,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7146.915368,
+                  "cuda_stream_ms": 7146.94873046875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 9095.720956,
+                  "cuda_stream_ms": 9288.793418884277
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7146.94873046875,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 14.155,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 61440,
+                "scheduled_suffix_tokens": 69632
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 4899.509086,
+                  "cuda_stream_ms": 4899.610214233398
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8969.329774,
+                  "cuda_stream_ms": 9162.400699615479
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 4899.610214233398,
+              "snapshot_d2d_helper_bytes": 50823168,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 61440,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 128,
+                "cow_restores": 60,
+                "evictions_blocks": 336,
+                "evictions_snapshots": 96,
+                "cached_blocks": 3952,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.528,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7156.275758,
+                  "cuda_stream_ms": 7156.342041015625
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 9094.826599,
+                  "cuda_stream_ms": 9287.531692504883
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7156.342041015625,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_75": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.426,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7163.836011,
+                  "cuda_stream_ms": 7163.8935546875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8987.171843,
+                  "cuda_stream_ms": 9180.488325119019
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7163.8935546875,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 12.406,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 92160,
+                "scheduled_suffix_tokens": 38912
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 8650752,
+                "combined_backing_bytes": 1086988288,
+                "slots": 16,
+                "snapshot_slots": 32
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 3180.711504,
+                  "cuda_stream_ms": 3180.8085327148438
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8942.184911,
+                  "cuda_stream_ms": 9135.95278930664
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3180.8085327148438,
+              "snapshot_d2d_helper_bytes": 34603008,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 92160,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 68,
+                "cow_restores": 60,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 36,
+                "cached_blocks": 2368,
+                "cached_snapshots": 32,
+                "free_snapshots": 0,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.402,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7164.39684,
+                  "cuda_stream_ms": 7164.434326171875
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8962.011506,
+                  "cuda_stream_ms": 9155.144927978516
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7164.434326171875,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "snapshot_slots": 128,
+      "workloads": {
+        "sharegpt_3turn": {
+          "requests": 96,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 15.466,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1519.388836,
+                  "cuda_stream_ms": 1519.5293579101562
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13550.949253,
+                  "cuda_stream_ms": 13840.293096542358
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1519.5293579101562,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 16.764,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 14624,
+                "scheduled_suffix_tokens": 14227
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 6,
+                  "host_ms": 2991.641518,
+                  "cuda_stream_ms": 2991.7295837402344
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13374.210026,
+                  "cuda_stream_ms": 13664.20414352417
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 2991.7295837402344,
+              "snapshot_d2d_helper_bytes": 40280064,
+              "cache_counters": {
+                "requests": 96,
+                "hits": 57,
+                "cached_prompt_tokens": 14624,
+                "total_prompt_tokens": 28851,
+                "savepoints_sealed": 92,
+                "cow_restores": 57,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 0,
+                "cached_blocks": 839,
+                "cached_snapshots": 92,
+                "free_snapshots": 36,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 15.403,
+              "output_tokens": 12288,
+              "admissions": {
+                "admitted_requests": 96,
+                "retry_admissions": 0,
+                "admitted_tokens": 28851,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 28851
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 6,
+                  "host_ms": 1512.89895,
+                  "cuda_stream_ms": 1513.053451538086
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 762,
+                  "host_ms": 13498.218721,
+                  "cuda_stream_ms": 13787.577611923218
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 1513.053451538086,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_50": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.489,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7143.73041,
+                  "cuda_stream_ms": 7143.8040771484375
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 9066.582094,
+                  "cuda_stream_ms": 9259.183280944824
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7143.8040771484375,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 14.145,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 61440,
+                "scheduled_suffix_tokens": 69632
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 4881.733651,
+                  "cuda_stream_ms": 4881.83561706543
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8975.798526,
+                  "cuda_stream_ms": 9168.895002365112
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 4881.83561706543,
+              "snapshot_d2d_helper_bytes": 50823168,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 61440,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 128,
+                "cow_restores": 60,
+                "evictions_blocks": 336,
+                "evictions_snapshots": 10,
+                "cached_blocks": 3952,
+                "cached_snapshots": 118,
+                "free_snapshots": 10,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.319,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7151.830911,
+                  "cuda_stream_ms": 7151.889892578125
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8891.174983,
+                  "cuda_stream_ms": 9083.973573684692
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7151.889892578125,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        },
+        "overlap_75": {
+          "requests": 64,
+          "exact_input_repeats": 0,
+          "arms": {
+            "none_paged": {
+              "wall_s": 16.364,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7158.593276,
+                  "cuda_stream_ms": 7158.663330078125
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8923.925903,
+                  "cuda_stream_ms": 9116.89172744751
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7158.663330078125,
+              "snapshot_d2d_helper_bytes": 0
+            },
+            "auto_cow_paged": {
+              "wall_s": 12.303,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 92160,
+                "scheduled_suffix_tokens": 38912
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 34603008,
+                "combined_backing_bytes": 1112940544,
+                "slots": 16,
+                "snapshot_slots": 128
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "prefill_prefix": {
+                  "calls": 8,
+                  "host_ms": 3140.787654,
+                  "cuda_stream_ms": 3140.9062576293945
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8878.528183,
+                  "cuda_stream_ms": 9070.96722984314
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 3140.9062576293945,
+              "snapshot_d2d_helper_bytes": 34603008,
+              "cache_counters": {
+                "requests": 64,
+                "hits": 60,
+                "cached_prompt_tokens": 92160,
+                "total_prompt_tokens": 131072,
+                "savepoints_sealed": 68,
+                "cow_restores": 60,
+                "evictions_blocks": 0,
+                "evictions_snapshots": 0,
+                "cached_blocks": 2368,
+                "cached_snapshots": 68,
+                "free_snapshots": 60,
+                "suffix_captures": 0,
+                "suffix_replays": 0
+              }
+            },
+            "none_dense_copy": {
+              "wall_s": 16.232,
+              "output_tokens": 8192,
+              "admissions": {
+                "admitted_requests": 64,
+                "retry_admissions": 0,
+                "admitted_tokens": 131072,
+                "restored_tokens": 0,
+                "scheduled_suffix_tokens": 131072
+              },
+              "backing": {
+                "active_backing_bytes": 1078337536,
+                "snapshot_backing_bytes": 0,
+                "combined_backing_bytes": 1078337536,
+                "slots": 16,
+                "snapshot_slots": 0
+              },
+              "phase_samples": {
+                "prefill_uncached": {
+                  "calls": 4,
+                  "host_ms": 7157.68008,
+                  "cuda_stream_ms": 7157.7210693359375
+                },
+                "prefill_prefix": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                },
+                "decode_forward": {
+                  "calls": 508,
+                  "host_ms": 8798.462989,
+                  "cuda_stream_ms": 8991.31311416626
+                },
+                "decode_chunk": {
+                  "calls": 0,
+                  "host_ms": 0.0,
+                  "cuda_stream_ms": 0.0
+                }
+              },
+              "prefill_admission_cuda_stream_ms": 7157.7210693359375,
+              "snapshot_d2d_helper_bytes": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "sharegpt_3turn": {
+      "32": {
+        "none_paged": {
+          "median_wall_s": 15.364,
+          "median_prefill_admission_cuda_stream_ms": 1518.1337585449219,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 17.238,
+          "median_prefill_admission_cuda_stream_ms": 3312.2523498535156,
+          "median_snapshot_d2d_helper_bytes": 32169984,
+          "median_restored_tokens": 5344,
+          "median_hits": 21,
+          "median_evictions_snapshots": 66
+        },
+        "none_dense_copy": {
+          "median_wall_s": 15.276,
+          "median_prefill_admission_cuda_stream_ms": 1509.8545532226562,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        }
+      },
+      "128": {
+        "none_paged": {
+          "median_wall_s": 15.062,
+          "median_prefill_admission_cuda_stream_ms": 1518.636962890625,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 16.489,
+          "median_prefill_admission_cuda_stream_ms": 2960.592498779297,
+          "median_snapshot_d2d_helper_bytes": 40280064,
+          "median_restored_tokens": 14624,
+          "median_hits": 57,
+          "median_evictions_snapshots": 0
+        },
+        "none_dense_copy": {
+          "median_wall_s": 15.039,
+          "median_prefill_admission_cuda_stream_ms": 1510.4444427490234,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        }
+      }
+    },
+    "overlap_50": {
+      "32": {
+        "none_paged": {
+          "median_wall_s": 16.442,
+          "median_prefill_admission_cuda_stream_ms": 7140.9564208984375,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 14.057,
+          "median_prefill_admission_cuda_stream_ms": 4886.06502532959,
+          "median_snapshot_d2d_helper_bytes": 50823168,
+          "median_restored_tokens": 61440,
+          "median_hits": 60,
+          "median_evictions_snapshots": 96
+        },
+        "none_dense_copy": {
+          "median_wall_s": 16.46,
+          "median_prefill_admission_cuda_stream_ms": 7147.9373779296875,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        }
+      },
+      "128": {
+        "none_paged": {
+          "median_wall_s": 16.43,
+          "median_prefill_admission_cuda_stream_ms": 7135.3494873046875,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 14.063,
+          "median_prefill_admission_cuda_stream_ms": 4867.802864074707,
+          "median_snapshot_d2d_helper_bytes": 50823168,
+          "median_restored_tokens": 61440,
+          "median_hits": 60,
+          "median_evictions_snapshots": 10
+        },
+        "none_dense_copy": {
+          "median_wall_s": 16.242,
+          "median_prefill_admission_cuda_stream_ms": 7149.89111328125,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        }
+      }
+    },
+    "overlap_75": {
+      "32": {
+        "none_paged": {
+          "median_wall_s": 16.426,
+          "median_prefill_admission_cuda_stream_ms": 7156.020751953125,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 12.382,
+          "median_prefill_admission_cuda_stream_ms": 3153.776191711426,
+          "median_snapshot_d2d_helper_bytes": 34603008,
+          "median_restored_tokens": 92160,
+          "median_hits": 60,
+          "median_evictions_snapshots": 36
+        },
+        "none_dense_copy": {
+          "median_wall_s": 16.402,
+          "median_prefill_admission_cuda_stream_ms": 7160.806396484375,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        }
+      },
+      "128": {
+        "none_paged": {
+          "median_wall_s": 16.141,
+          "median_prefill_admission_cuda_stream_ms": 7157.716796875,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        },
+        "auto_cow_paged": {
+          "median_wall_s": 12.217,
+          "median_prefill_admission_cuda_stream_ms": 3143.9998092651367,
+          "median_snapshot_d2d_helper_bytes": 34603008,
+          "median_restored_tokens": 92160,
+          "median_hits": 60,
+          "median_evictions_snapshots": 0
+        },
+        "none_dense_copy": {
+          "median_wall_s": 16.232,
+          "median_prefill_admission_cuda_stream_ms": 7157.7210693359375,
+          "median_snapshot_d2d_helper_bytes": 0,
+          "median_restored_tokens": 0
+        }
+      }
+    }
+  },
+  "limitations": "Three repeats per slot count in one allocation; snapshot backing is additional to the active planner budget. Prefill admission includes restore and first token. CUDA events include stream gaps, not summed kernel time; decode paths can be nested. Instrumented wall times are not the reference benchmark. Snapshot helper counts logical tensor bytes, not all COW traffic or physical device I/O."
+}

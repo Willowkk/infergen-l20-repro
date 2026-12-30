@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- LFM2 Figure 9 slot/phase diagnostic completed six cohorts on one target L20. In the real three-turn workload, 32→128 slots reduced snapshot evictions 66→0 and increased hits 21→57 of 96; medians still slower than without caching (17.238 vs 15.364 s and 16.489 vs 15.062 s). The observed snapshot backing was 8.25→33 MiB. Synthetic overlap reduced Prefill admission stream intervals; these include restore/first-token work, not paper-only Prefill or device I/O. [Receipt](results/l20-lfm2-fig9-phase-slots-cu130-01.json).
+- Figure 11 LFM2 Transformers, target: ShareGPT author subset 86.67→75.72 tok/s (0.8737×), GovReport 67.37→62.25 (0.9240×). Three rounds per arm, one L20, clean exit; both request SDPA but dispatch and sequence equality were not measured. The repaired SGLang performance job has a verified launch receipt, not a result.
+
 - Figure 11 LFM2 SGLang performance attempt 01 never created a Worker: the service rejected a 275,131-byte entrypoint against a 262,144-byte cap, and exact-name readback found no run. The revised launcher is 28,107 bytes: it transfers the existing SHA-256-pinned lockfile separately and retains the same dependency versions and inputs. This is a launch fix, not a new performance result.
 
 - Zamba2 ShareGPT accepted: target L20 2045.64→2026.94 tok/s, first token 251/256 and complete 89/256. Figure 6 reaches 14/18; both remaining Gemma3n workloads have new guarded receipts. SGLang LFM2 isolated 0.5.23 emitted a real token on both paths, with generated forward proven and Pod 0; first real generated smoke, not a performance measurement. [Smoke](results/l20-sglang-lfm2-offline-smoke-03-passed.json).

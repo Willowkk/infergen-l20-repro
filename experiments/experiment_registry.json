@@ -1429,7 +1429,8 @@
         "results/cpu-fig9-rust-wheel-cp312-01.json",
         "results/cpu-fig9-phase-meter-01.json",
         "results/cpu-fig9-lfm2-full-weight-01.json",
-        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
+        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+        "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
       ],
       "reason": "Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.",
       "active_compatibility_attempt": {
@@ -1442,8 +1443,8 @@
       },
       "active_phase_slot_attempt": {
         "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
-        "status": "Queued",
-        "scope": "Separate instrumented 32/128 slot cohorts, three repeats per level. No result until same-Pod verification."
+        "status": "Completed",
+        "scope": "Same L20, six instrumented cohorts, terminal Pod 0. Phase timings include restore and first-token work, not the paper Prefill metric."
       }
     },
     {
@@ -1471,7 +1472,8 @@
         "results/cpu-lfm2-fig9-rust-replay-01.json",
         "results/cpu-fig9-rust-wheel-cp312-01.json",
         "results/cpu-fig9-phase-meter-01.json",
-        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
+        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+        "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
       ],
       "reason": "Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.",
       "active_compatibility_attempt": {
@@ -1484,8 +1486,8 @@
       },
       "active_phase_slot_attempt": {
         "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
-        "status": "Queued",
-        "scope": "Separate instrumented 32/128 slot cohorts, three repeats per level. No result until same-Pod verification."
+        "status": "Completed",
+        "scope": "Same L20, six instrumented cohorts, terminal Pod 0. Phase timings include restore and first-token work, not the paper Prefill metric."
       }
     },
     {
@@ -1513,7 +1515,8 @@
         "results/cpu-lfm2-fig9-rust-replay-01.json",
         "results/cpu-fig9-rust-wheel-cp312-01.json",
         "results/cpu-fig9-phase-meter-01.json",
-        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
+        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+        "results/l20-lfm2-fig9-phase-slots-cu130-01.json"
       ],
       "reason": "Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.",
       "active_compatibility_attempt": {
@@ -1526,8 +1529,8 @@
       },
       "active_phase_slot_attempt": {
         "run_id": "l20-lfm2-fig9-phase-slots-cu130-01",
-        "status": "Queued",
-        "scope": "Separate instrumented 32/128 slot cohorts, three repeats per level. No result until same-Pod verification."
+        "status": "Completed",
+        "scope": "Same L20, six instrumented cohorts, terminal Pod 0. Phase timings include restore and first-token work, not the paper Prefill metric."
       }
     },
     {
@@ -2472,6 +2475,11 @@
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
         "status": "Queued",
         "scope": "One-token gate only; required event and generated forward still need confirmation."
+      },
+      "active_target_attempt": {
+        "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
+        "status": "Queued",
+        "scope": "Accepted L20 performance job after reducing the entrypoint size; no timed result yet."
       }
     },
     {
@@ -2505,6 +2513,11 @@
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
         "status": "Queued",
         "scope": "One-token gate only; required event and generated forward still need confirmation."
+      },
+      "active_target_attempt": {
+        "run_id": "l20-fig11cd-lfm2-sglang-cu130-02",
+        "status": "Queued",
+        "scope": "Accepted L20 performance job after reducing the entrypoint size; no timed result yet."
       }
     },
     {
@@ -2519,13 +2532,16 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Queued",
-      "evidence": [],
+      "status": "Completed",
+      "evidence": [
+        "results/l20-fig11cd-lfm2-hf-sharegpt-cu130-layer05-01-pair.json"
+      ],
       "active_target_attempt": {
-        "run_id": "l20-fig11cd-lfm2-hf-cu130-01",
-        "status": "Queued",
-        "scope": "Author subsets and SDPA requested for both arms; not yet accepted."
-      }
+        "run_id": "l20-fig11cd-lfm2-hf-sharegpt-cu130-layer05-01",
+        "status": "Completed",
+        "scope": "Author serial subset, 3 timed rounds per arm; requested SDPA, no token parity or kernel dispatch evidence."
+      },
+      "reason": "Author serial subset, 3 timed rounds per arm; requested SDPA, no token parity or kernel dispatch evidence."
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-transformers",
@@ -2539,19 +2555,20 @@
       ],
       "hardware": "L20",
       "params": {},
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
-        "results/l20-fig11cd-lfm2-hf-govreport-compat-01-pair.json"
+        "results/l20-fig11cd-lfm2-hf-govreport-compat-01-pair.json",
+        "results/l20-fig11cd-lfm2-hf-govreport-cu130-layer05-01-pair.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig11cd-lfm2-hf-govreport-compat-01",
         "status": "Completed"
       },
-      "reason": "A same-worker CUDA 12.8 compatibility pair exists; the requested target stack and output agreement are not verified.",
+      "reason": "Author serial subset, 3 timed rounds per arm; requested SDPA, no token parity or kernel dispatch evidence.",
       "active_target_attempt": {
-        "run_id": "l20-fig11cd-lfm2-hf-cu130-01",
-        "status": "Queued",
-        "scope": "Author subsets and SDPA requested for both arms; not yet accepted."
+        "run_id": "l20-fig11cd-lfm2-hf-govreport-cu130-layer05-01",
+        "status": "Completed",
+        "scope": "Author serial subset, 3 timed rounds per arm; requested SDPA, no token parity or kernel dispatch evidence."
       }
     }
   ]

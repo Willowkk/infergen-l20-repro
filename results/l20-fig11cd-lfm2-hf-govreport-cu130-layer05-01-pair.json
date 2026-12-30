@@ -1,0 +1,67 @@
+{
+  "environment": "target",
+  "model": "LFM2-2.6B",
+  "run_id": "l20-fig11cd-lfm2-hf-govreport-cu130-layer05-01",
+  "model_revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "pod_exit_code": 0,
+  "same_worker_verified": true,
+  "started_utc": "2026-12-30T06:46:27.000Z",
+  "finished_utc": "2026-12-30T07:13:21.000Z",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.22.2",
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "figure": "fig11cd",
+  "workload": "govreport",
+  "engine": "transformers",
+  "sample_count": 16,
+  "input_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "requested_sdpa_for_both": true,
+  "sdpa_kernel_dispatch_measured": false,
+  "sequence_agreement": null,
+  "private_stdout_sha256": "55997e67ac3edc82e7f66bf8fc3f3b6cbeadead352c788ec358738b7babf4233",
+  "matched_pair_ratio": 0.9240017812082528,
+  "native_hf": {
+    "num_prompts": 16,
+    "round_wall_s": [
+      47.589,
+      47.813,
+      47.225
+    ],
+    "round_tok_s": [
+      67.37,
+      67.05,
+      67.89
+    ],
+    "median_tok_s": 67.37,
+    "round_out_tokens": [
+      3206,
+      3206,
+      3206
+    ],
+    "load_s": 2.633
+  },
+  "infergen_hf": {
+    "num_prompts": 16,
+    "round_wall_s": [
+      51.907,
+      52.014,
+      51.799
+    ],
+    "round_tok_s": [
+      62.25,
+      62.12,
+      62.38
+    ],
+    "median_tok_s": 62.25,
+    "round_out_tokens": [
+      3231,
+      3231,
+      3231
+    ],
+    "load_s": 9.391
+  }
+}
