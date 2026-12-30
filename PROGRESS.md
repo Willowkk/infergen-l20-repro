@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- LFM2 target Table 1/8192 preserved two real recompute rounds, 507.708 and 509.663 s, before SIGTERM; no incremental timing, so no target speedup. [Interrupted run](results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json). SGLang retry 02 received and verified the wheelhouse but was interrupted during installation, before the fixed hook. [Interrupted smoke](results/l20-sglang-lfm2-offline-smoke-02-interrupted.json). Gemma3n HumanEval was preempted during image pull. [Lifecycle evidence](results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json).
+- Both remaining same-host TP4 workloads, Qwen3-8B GovReport, Qwen3.5 GovReport, Zamba2 ShareGPT and Qwen3-8B Figure 9 have unique platform receipts and are tracked; first readback is not experimental evidence.
+
 - Zamba2/GovReport target 352.80→344.62 tok/s, first token 62/64, full sequence 1/64. Figure 6 is now 9 target and 9 distinct of 18. [Receipt](results/l20-fig6-zamba2-govreport-cu130-layer05-02-pair.json). NanoGPT attempt 02 was preempted during image pull; the launcher fix was not exercised. [Lifecycle evidence](results/l20-fig7-nanogpt41-cu130-02-preempted.json).
 
 - Target same-host TP=4 Qwen3-30B-A3B/HumanEval: 2210.62→2213.18 tok/s, first token 164/164, full sequence 24/164, audited 16 weight shards and original four-rank BF16 collective. The distinct Qwen3-8B/ShareGPT target pair measured 2044.98→2041.60 tok/s, full sequence 28/256. [TP4](results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json) · [8B](results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json).

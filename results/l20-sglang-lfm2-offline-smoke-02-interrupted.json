@@ -1,0 +1,16 @@
+{
+  "source": "independent_attempt",
+  "run_id": "l20-sglang-lfm2-offline-smoke-02",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_state": "failed",
+  "reported_pod_status_code": -25535,
+  "pod_stop_time_available": true,
+  "accepted_performance_pair": false,
+  "termination": "SIGTERM from unverified origin; failed platform state takes precedence over wrapper exit marker 0.",
+  "private_terminal_archive_sha256": "0e512b4eb69ee64407b38b08fe79981adef7a9022cf8b0d82e5e365ce3bcde64",
+  "business_exit_marker": 0,
+  "wheelhouse_verified": true,
+  "stage": "isolated environment installation",
+  "valid_timed_rounds": 0,
+  "generated_fix_exercised": false
+}

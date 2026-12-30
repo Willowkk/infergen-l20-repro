@@ -515,16 +515,17 @@
         "results/l20-lfm2-table1-8192-compat-03-checkpoint.json",
         "results/l20-lfm2-table1-8192-compat-03-pair.json",
         "results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json",
-        "results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json"
+        "results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json",
+        "results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json"
       ],
-      "reason": "Three rounds per arm remain valid on CUDA 12.8 (43.32×). CUDA 13 attempt 02 received SIGTERM while waiting for the fixed source archive, with Pod exit 2, no CUDA gate or timings.",
+      "reason": "Compatibility has three rounds per arm; target attempt 03 measured two recompute rounds and no incremental rounds before a failure. No target ratio.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-table1-8192-compat-03",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-8192-cu130-layer05-03",
-        "status": "Running"
+        "status": "Failed"
       }
     },
     {
@@ -646,8 +647,9 @@
       },
       "reason": "Target stack ran native and generated smoke, then 3 native and 1 generated GovReport rounds before interruption; no accepted pair.",
       "active_target_attempt": {
-        "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-01",
-        "status": "Failed"
+        "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
       }
     },
     {
@@ -674,7 +676,7 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
@@ -685,6 +687,11 @@
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
         "status": "Failed"
+      },
+      "active_target_attempt": {
+        "run_id": "l20-fig6-qwen3-30b-a3b-sharegpt-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
       }
     },
     {
@@ -771,8 +778,9 @@
         "status": "Failed"
       },
       "active_target_attempt": {
-        "status": "Failed",
-        "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02"
+        "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
       }
     },
     {
@@ -868,8 +876,13 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Queued",
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-fig6-qwen35-4b-govreport-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
+      }
     },
     {
       "id": "fig6-zamba2-2.7b-sharegpt",
@@ -895,13 +908,14 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig6-zamba2-sharegpt-cu130-layer05-01-diagnostic.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-01",
-        "status": "Failed"
+        "run_id": "l20-fig6-zamba2-sharegpt-cu130-layer05-02",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
       }
     },
     {
@@ -1162,15 +1176,17 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Queued",
+      "status": "Failed",
       "evidence": [
-        "results/cpu-gemma3n-fig6-keys-01.json"
+        "results/cpu-gemma3n-fig6-keys-01.json",
+        "results/l20-fig6-gemma3n-humaneval-cu130-01-preempted.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-gemma3n-humaneval-cu130-layer05-01",
-        "status": "Queued",
+        "status": "Failed",
         "scope": "Precheck succeeded; not submitted. Await a verified L20 allocation candidate."
-      }
+      },
+      "reason": "Preempted during image pull before application output; not a model failure."
     },
     {
       "id": "fig6-gemma3n-e2b-govreport",
@@ -1232,7 +1248,12 @@
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
         "status": "Completed"
       },
-      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured."
+      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
+      }
     },
     {
       "id": "fig9-qwen3-8b-overlap_50",
@@ -1265,7 +1286,12 @@
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
         "status": "Completed"
       },
-      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured."
+      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
+      }
     },
     {
       "id": "fig9-qwen3-8b-overlap_75",
@@ -1298,7 +1324,12 @@
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
         "status": "Completed"
       },
-      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured."
+      "reason": "Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "active_target_attempt": {
+        "run_id": "l20-qwen3-8b-fig9-8gib-cu130-layer05-01",
+        "status": "Queued",
+        "scope": "Unique submission and platform readback; no timing claimed."
+      }
     },
     {
       "id": "fig9-lfm2-2.6b-sharegpt_3turn",
@@ -2147,7 +2178,8 @@
       "evidence": [
         "results/sglang-cu130-image-02-diagnostic.json",
         "results/sglang-linux-offline-plugin-02.json",
-        "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json"
+        "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
+        "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json"
       ],
       "environment_gate": {
         "run_id": "l20-sglang-lfm2-offline-smoke-01",
@@ -2157,8 +2189,8 @@
       "reason": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-02",
-        "status": "Queued",
-        "scope": "Smoke only, not performance; accepted by platform and still launching at last check."
+        "status": "Failed",
+        "scope": "Verified wheelhouse; SIGTERM during installation, before plugin hook."
       }
     },
     {
@@ -2177,7 +2209,8 @@
       "evidence": [
         "results/sglang-cu130-image-02-diagnostic.json",
         "results/sglang-linux-offline-plugin-02.json",
-        "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json"
+        "results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json",
+        "results/l20-sglang-lfm2-offline-smoke-02-interrupted.json"
       ],
       "environment_gate": {
         "run_id": "l20-sglang-lfm2-offline-smoke-01",
@@ -2187,8 +2220,8 @@
       "reason": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-02",
-        "status": "Queued",
-        "scope": "Smoke only, not performance; accepted by platform and still launching at last check."
+        "status": "Failed",
+        "scope": "Verified wheelhouse; SIGTERM during installation, before plugin hook."
       }
     },
     {

@@ -1,0 +1,20 @@
+{
+  "source": "independent_attempt",
+  "run_id": "l20-lfm2-table1-8192-03",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "platform_state": "failed",
+  "reported_pod_status_code": -25535,
+  "pod_stop_time_available": true,
+  "accepted_performance_pair": false,
+  "termination": "SIGTERM from unverified origin; failed platform state takes precedence over wrapper exit marker 0.",
+  "private_terminal_archive_sha256": "1918b70863f317ae47814dd29d6eaf1c050947b355fdf477556c841108decbe8",
+  "business_exit_marker": 0,
+  "model": "LFM2-2.6B",
+  "input_tokens": 8192,
+  "completed_recompute_seconds": [
+    507.708,
+    509.663
+  ],
+  "incremental_rounds": 0,
+  "paired_ratio": null
+}
