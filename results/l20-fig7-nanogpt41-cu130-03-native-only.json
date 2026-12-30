@@ -91,6 +91,6 @@
   "infergen_vllm_valid_rounds": 0,
   "seed": 42,
   "weights": "author transcribed model, random initialization",
-  "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+  "scope": "Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.",
   "failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs."
 }

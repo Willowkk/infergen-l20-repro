@@ -66,7 +66,7 @@ def capture(stdout, terminal, meta):
                 started_utc=meta['started_utc'], finished_utc=meta['finished_utc'], stdout_sha256=hashlib.sha256(stdout).hexdigest(),
                 scope='two generated arms, vocabulary-aligned diagnostic', weights='author public transcription and seed 42 random weights',
                 matched_pair_ratio=None, matched_four_arm_comparison=None, sequence_agreement=None,
-                limitations='Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.',
+                limitations='Native performs the author's short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.',
                 workloads=rows)
 
 

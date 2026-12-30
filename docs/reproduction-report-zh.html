@@ -8431,7 +8431,7 @@
     {
       &quot;evidence&quot;: &quot;results/l20-fig7-nanogpt41-cu130-03-native-only.json&quot;,
       &quot;run_id&quot;: &quot;l20-fig7-nanogpt41-cu130-03&quot;,
-      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.&quot;,
+      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.&quot;,
       &quot;emitted_vllm_failure&quot;: &quot;Generated-vLLM GPU index assertion (&lt;50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.&quot;,
       &quot;requests&quot;: 256,
       &quot;output_cap&quot;: 512,
@@ -8519,7 +8519,7 @@
           &quot;median_tok_s&quot;: 15562.33
         }
       },
-      &quot;limitations&quot;: &quot;Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
+      &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
   ]
 }</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a></td></tr>
@@ -8572,7 +8572,7 @@
     {
       &quot;evidence&quot;: &quot;results/l20-fig7-nanogpt41-cu130-03-native-only.json&quot;,
       &quot;run_id&quot;: &quot;l20-fig7-nanogpt41-cu130-03&quot;,
-      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.&quot;,
+      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.&quot;,
       &quot;emitted_vllm_failure&quot;: &quot;Generated-vLLM GPU index assertion (&lt;50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.&quot;,
       &quot;requests&quot;: 164,
       &quot;output_cap&quot;: 256,
@@ -8660,7 +8660,7 @@
           &quot;median_tok_s&quot;: 13532.26
         }
       },
-      &quot;limitations&quot;: &quot;Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
+      &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
   ]
 }</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a></td></tr>
@@ -8713,7 +8713,7 @@
     {
       &quot;evidence&quot;: &quot;results/l20-fig7-nanogpt41-cu130-03-native-only.json&quot;,
       &quot;run_id&quot;: &quot;l20-fig7-nanogpt41-cu130-03&quot;,
-      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.&quot;,
+      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.&quot;,
       &quot;emitted_vllm_failure&quot;: &quot;Generated-vLLM GPU index assertion (&lt;50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.&quot;,
       &quot;requests&quot;: 64,
       &quot;output_cap&quot;: 256,
@@ -8801,7 +8801,7 @@
           &quot;median_tok_s&quot;: 1675.84
         }
       },
-      &quot;limitations&quot;: &quot;Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
+      &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
   ]
 }</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-nanogpt41-fig7-compat-03-failure.json">l20-nanogpt41-fig7-compat-03-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-01-launch-failure.json">l20-fig7-nanogpt41-cu130-01-launch-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-02-preempted.json">l20-fig7-nanogpt41-cu130-02-preempted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-03-native-only.json">l20-fig7-nanogpt41-cu130-03-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt41-cu130-04-generated-diagnostic.json">l20-fig7-nanogpt41-cu130-04-generated-diagnostic</a></td></tr>
@@ -8854,7 +8854,7 @@
     {
       &quot;evidence&quot;: &quot;results/l20-fig7-nanogpt85-cu130-01-native-only.json&quot;,
       &quot;run_id&quot;: &quot;l20-fig7-nanogpt85-cu130-01&quot;,
-      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.&quot;,
+      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.&quot;,
       &quot;emitted_vllm_failure&quot;: &quot;Generated-vLLM GPU index assertion (&lt;50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.&quot;,
       &quot;requests&quot;: 256,
       &quot;output_cap&quot;: 512,
@@ -8942,7 +8942,7 @@
           &quot;median_tok_s&quot;: 13111.73
         }
       },
-      &quot;limitations&quot;: &quot;Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
+      &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
   ]
 }</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a></td></tr>
@@ -8995,7 +8995,7 @@
     {
       &quot;evidence&quot;: &quot;results/l20-fig7-nanogpt85-cu130-01-native-only.json&quot;,
       &quot;run_id&quot;: &quot;l20-fig7-nanogpt85-cu130-01&quot;,
-      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.&quot;,
+      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.&quot;,
       &quot;emitted_vllm_failure&quot;: &quot;Generated-vLLM GPU index assertion (&lt;50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.&quot;,
       &quot;requests&quot;: 164,
       &quot;output_cap&quot;: 256,
@@ -9083,7 +9083,7 @@
           &quot;median_tok_s&quot;: 11782.4
         }
       },
-      &quot;limitations&quot;: &quot;Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
+      &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
   ]
 }</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a></td></tr>
@@ -9136,7 +9136,7 @@
     {
       &quot;evidence&quot;: &quot;results/l20-fig7-nanogpt85-cu130-01-native-only.json&quot;,
       &quot;run_id&quot;: &quot;l20-fig7-nanogpt85-cu130-01&quot;,
-      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.&quot;,
+      &quot;scope&quot;: &quot;Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.&quot;,
       &quot;emitted_vllm_failure&quot;: &quot;Generated-vLLM GPU index assertion (&lt;50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.&quot;,
       &quot;requests&quot;: 64,
       &quot;output_cap&quot;: 256,
@@ -9224,7 +9224,7 @@
           &quot;median_tok_s&quot;: 1607.72
         }
       },
-      &quot;limitations&quot;: &quot;Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
+      &quot;limitations&quot;: &quot;Native performs the author&#x27;s short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup.&quot;
     }
   ]
 }</pre></details></td><td>Vocabulary-aligned run measured both generated paths but not recompute or handwritten. Warmup, output counts and sequence equivalence preclude a controlled speedup claim.<br>The vocabulary-aligned target run produced real tokens in both generation paths. Not a four-arm performance or sequence-equivalence result.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-01-native-only.json">l20-fig7-nanogpt85-cu130-01-native-only</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig7-nanogpt85-cu130-02-generated-diagnostic.json">l20-fig7-nanogpt85-cu130-02-generated-diagnostic</a></td></tr>

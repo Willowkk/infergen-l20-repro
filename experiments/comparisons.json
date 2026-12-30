@@ -9933,7 +9933,7 @@
             {
               "evidence": "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
               "run_id": "l20-fig7-nanogpt41-cu130-03",
-              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "scope": "Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.",
               "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
               "requests": 256,
               "output_cap": 512,
@@ -10021,7 +10021,7 @@
                   "median_tok_s": 15562.33
                 }
               },
-              "limitations": "Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
+              "limitations": "Native performs the author's short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
             }
           ]
         }
@@ -10101,7 +10101,7 @@
             {
               "evidence": "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
               "run_id": "l20-fig7-nanogpt41-cu130-03",
-              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "scope": "Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.",
               "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
               "requests": 164,
               "output_cap": 256,
@@ -10189,7 +10189,7 @@
                   "median_tok_s": 13532.26
                 }
               },
-              "limitations": "Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
+              "limitations": "Native performs the author's short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
             }
           ]
         }
@@ -10269,7 +10269,7 @@
             {
               "evidence": "results/l20-fig7-nanogpt41-cu130-03-native-only.json",
               "run_id": "l20-fig7-nanogpt41-cu130-03",
-              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "scope": "Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.",
               "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
               "requests": 64,
               "output_cap": 256,
@@ -10357,7 +10357,7 @@
                   "median_tok_s": 1675.84
                 }
               },
-              "limitations": "Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
+              "limitations": "Native performs the author's short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
             }
           ]
         }
@@ -10434,7 +10434,7 @@
             {
               "evidence": "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
               "run_id": "l20-fig7-nanogpt85-cu130-01",
-              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "scope": "Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.",
               "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
               "requests": 256,
               "output_cap": 512,
@@ -10522,7 +10522,7 @@
                   "median_tok_s": 13111.73
                 }
               },
-              "limitations": "Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
+              "limitations": "Native performs the author's short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
             }
           ]
         }
@@ -10599,7 +10599,7 @@
             {
               "evidence": "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
               "run_id": "l20-fig7-nanogpt85-cu130-01",
-              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "scope": "Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.",
               "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
               "requests": 164,
               "output_cap": 256,
@@ -10687,7 +10687,7 @@
                   "median_tok_s": 11782.4
                 }
               },
-              "limitations": "Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
+              "limitations": "Native performs the author's short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
             }
           ]
         }
@@ -10764,7 +10764,7 @@
             {
               "evidence": "results/l20-fig7-nanogpt85-cu130-01-native-only.json",
               "run_id": "l20-fig7-nanogpt85-cu130-01",
-              "scope": "Original author generated-arm diagnostic. No separate warmup for InferGen-native; first timing may include startup. Not a four-arm benchmark.",
+              "scope": "Original author generated-arm diagnostic. Author uses a short warmup, not workload-shaped; first timing may include additional startup. Not a four-arm benchmark.",
               "emitted_vllm_failure": "Generated-vLLM GPU index assertion (<50304); the independent tokenizer audit shows raw input IDs above this bound. Re-test with explicit alignment before attributing all failures to the inputs.",
               "requests": 64,
               "output_cap": 256,
@@ -10852,7 +10852,7 @@
                   "median_tok_s": 1607.72
                 }
               },
-              "limitations": "Native first round has no separate warmup; vLLM timing can also include startup. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
+              "limitations": "Native performs the author's short HumanEval warmup, not a full workload-shaped warmup; first-round timing can include additional compilation or startup in either arm. Exact GPU prompt digest/sequence parity not observed; CPU tokenizer audit is separate. Do not compare missing recompute or handwritten arms, or infer a controlled speedup."
             }
           ]
         }
