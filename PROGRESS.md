@@ -4,6 +4,9 @@
 
 ## Latest checkpoint
 
+- Figure 6 expanded to two more isolated target-stack jobs (Zamba2/GovReport, Qwen3.5/ShareGPT), each using one L20, hash-staged source and inputs, and the original three rounds per arm. This records submissions, not timings. Zamba2's registry now uses the authors' actual 4096-token context. Qwen3.5 retains the authors' explicitly asymmetric multimodal/text protocol.
+- Figure 6 cross-stack output diagnostic: checked the original first-round outputs and the four input hashes per point for the three workloads measured on both stacks. Even the native arm differed between stacks: 82/164 exact for LFM2/HumanEval, 47/256 for LFM2/ShareGPT, 64/164 for Qwen3-8B/HumanEval. The two environments and worker allocations were not experimentally isolated, so this does not identify a cause or excuse the within-stack mismatch. [Aggregate receipt](results/fig6-cross-stack-token-diagnostic-01.json).
+
 - Qwen3-8B Figure 8(c) author-protocol proxy submitted to a separate authorized L20 queue. Both batch sizes retain 16 fixed 2048-token prompts and 128 output tokens. The HF DynamicCache versus generated vLLM comparison is not a within-engine kernel-only ablation; no timing is claimed before the worker starts.
 
 

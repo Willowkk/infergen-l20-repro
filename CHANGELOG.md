@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Queue two additional target Figure 6 points with hash-verified transport, align the Zamba2 registry to the 4096-token protocol, and archive a cross-stack first-round token comparison of three accepted points (no additional benchmark coverage).
+
 - Recover and validate the third Qwen3-8B Figure 9 round from terminal logs; archive the complete nine-arm comparison separately from the target stack. Archive the missing-input Gemma3n retry, interrupted LFM2 input staging and SGLang build timeout.
 
 - Accept LFM2/ShareGPT on the target stack using the same-run L20 three-round-per-arm receipt; preserve token divergence separately. Report a second Figure 6 geometric mean excluding the author's asymmetric Qwen3.5 path.

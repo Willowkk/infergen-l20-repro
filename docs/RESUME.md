@@ -1,5 +1,7 @@
 # Resume the reproduction
 
+**Current Figure 6 checkpoint:** use the registry to recover the existing same-host four-L20 TP=4 target run and the independent single-card target runs; the separately submitted Zamba2/GovReport and Qwen3.5/ShareGPT do not close coverage until both arms finish and the exact Pod exits 0. Hash-staged fixed source and workload inputs can be delivered only to the active worker. On termination, use the platform archive rather than SSH. `scripts/fig6_cross_stack_diagnostic.py` compares private first-round tokens only from preaccepted pairs after matching model/data/input hashes; do not turn it into a cross-worker performance comparison.
+
 **Latest target-stack gate:** the first LFM2/HumanEval Figure 6 pair is archived. The job-local NVIDIA user-mode compatibility library and explicit CUTLASS package path are part of this environment; do not silently substitute the older stack. Read `active_target_attempt` alongside `active_compatibility_attempt` and the private receipts. The new Figure 9 process-isolation attempt was interrupted before model execution; keep its failure separate from the earlier two valid rounds followed by OOM. For Table 1, report target and legacy paired receipts in separate buckets; preserve incomplete rounds without computing speedup.
 
 1. Read `PROGRESS.md` and `experiments/experiment_registry.json`. Verify the fetched upstream `arxiv_repro` remains at the pinned SHA before using it. Use the pinned revision for all measurements; a newer revision is a separate study.

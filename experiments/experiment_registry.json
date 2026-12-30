@@ -786,8 +786,13 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
-      "evidence": []
+      "status": "Queued",
+      "evidence": [],
+      "active_target_attempt": {
+        "run_id": "l20-fig6-qwen3.5-4b-sharegpt-cu130-layer05-01",
+        "status": "Queued"
+      },
+      "reason": "Uses the author's native multimodal vs generated text-only protocol; not an equivalent-architecture ablation."
     },
     {
       "id": "fig6-qwen3.5-4b-humaneval",
@@ -866,7 +871,7 @@
         "tp": 1,
         "requests": 256,
         "max_output": 512,
-        "max_context": 16384,
+        "max_context": 4096,
         "batched_tokens": 8192,
         "max_seqs": 128,
         "memory_fraction": 0.9,
@@ -899,7 +904,7 @@
         "tp": 1,
         "requests": 164,
         "max_output": 256,
-        "max_context": 16384,
+        "max_context": 4096,
         "batched_tokens": 8192,
         "max_seqs": 128,
         "memory_fraction": 0.9,
@@ -939,7 +944,7 @@
         "tp": 1,
         "requests": 64,
         "max_output": 256,
-        "max_context": 16384,
+        "max_context": 4096,
         "batched_tokens": 8192,
         "max_seqs": 128,
         "memory_fraction": 0.9,
@@ -948,14 +953,15 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-01",
-        "status": "Failed"
-      }
+        "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-02",
+        "status": "Queued"
+      },
+      "reason": "Same published model/workload protocol at the author's 4096-token limit; pinned source and data now staged by hash before timing."
     },
     {
       "id": "fig6-lfm2-2.6b-sharegpt",

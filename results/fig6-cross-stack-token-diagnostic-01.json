@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "scope": "First timed round, same inputs and fixed weights. Cross-stack outputs are not same-worker repeats; software and physical worker effects are not isolated. No throughput ratio, accuracy or causal inference. Length labels from summarize use compatibility as reference.",
+  "points": [
+    {
+      "model": "LFM2-2.6B",
+      "workload": "humaneval",
+      "requests": 164,
+      "prompt_token_sha256": "f7771aa4a0ca71d404eef3ae2eb4578b675712adea4b27ca389f1946bd7f84fd",
+      "pairs": {
+        "target": {
+          "run_id": "l20-fig6-lfm2-humaneval-cu130-layer05-03",
+          "sha256": "356d7b34c290959d5d92db2f442dc0e841448cd57f620cfe8aff722d00c04ecd"
+        },
+        "compatibility": {
+          "run_id": "l20-fig6-lfm2-humaneval-compat-09",
+          "sha256": "cd002e7e456a4b2f3b2ff9750648057eda1d1fe4213312538caf72c2eb7e1964"
+        }
+      },
+      "same_arm_across_stacks": {
+        "native": {
+          "requests": 164,
+          "first_token_matches": 164,
+          "exact_sequence_matches": 82,
+          "mean_prefix_match_ratio": 0.6870474466463414,
+          "token_round": 1,
+          "overlapping_token_divergences": 82,
+          "strict_prefix_only_differences": 0,
+          "generated_output_shorter": 0,
+          "generated_output_longer": 0,
+          "same_output_length": 164,
+          "both_reach_output_cap": 164,
+          "overlap_divergence_prefix_tokens_median": 87.5
+        },
+        "infergen": {
+          "requests": 164,
+          "first_token_matches": 164,
+          "exact_sequence_matches": 73,
+          "mean_prefix_match_ratio": 0.7198218368902439,
+          "token_round": 1,
+          "overlapping_token_divergences": 91,
+          "strict_prefix_only_differences": 0,
+          "generated_output_shorter": 0,
+          "generated_output_longer": 0,
+          "same_output_length": 164,
+          "both_reach_output_cap": 164,
+          "overlap_divergence_prefix_tokens_median": 124
+        }
+      },
+      "within_stack_agreement_by_request": {
+        "exact_in_both_stacks": 45,
+        "exact_in_target_only": 36,
+        "exact_in_compatibility_only": 29,
+        "exact_in_neither_stack": 54
+      }
+    },
+    {
+      "model": "LFM2-2.6B",
+      "workload": "sharegpt",
+      "requests": 256,
+      "prompt_token_sha256": "4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501",
+      "pairs": {
+        "target": {
+          "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-06",
+          "sha256": "4cc43b0256f4bfa5b7a4f10008b76e6a535822a4e877afc2ac22cedb3e27f8a7"
+        },
+        "compatibility": {
+          "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
+          "sha256": "7908aa3c7e46b6da6191e97885cc0a5590f3848d92b304271a271815079a94bb"
+        }
+      },
+      "same_arm_across_stacks": {
+        "native": {
+          "requests": 256,
+          "first_token_matches": 251,
+          "exact_sequence_matches": 47,
+          "mean_prefix_match_ratio": 0.3241516205495479,
+          "token_round": 1,
+          "overlapping_token_divergences": 209,
+          "strict_prefix_only_differences": 0,
+          "generated_output_shorter": 32,
+          "generated_output_longer": 40,
+          "same_output_length": 184,
+          "both_reach_output_cap": 156,
+          "overlap_divergence_prefix_tokens_median": 38
+        },
+        "infergen": {
+          "requests": 256,
+          "first_token_matches": 251,
+          "exact_sequence_matches": 48,
+          "mean_prefix_match_ratio": 0.3361649664274225,
+          "token_round": 1,
+          "overlapping_token_divergences": 208,
+          "strict_prefix_only_differences": 0,
+          "generated_output_shorter": 32,
+          "generated_output_longer": 30,
+          "same_output_length": 194,
+          "both_reach_output_cap": 160,
+          "overlap_divergence_prefix_tokens_median": 44.5
+        }
+      },
+      "within_stack_agreement_by_request": {
+        "exact_in_both_stacks": 30,
+        "exact_in_target_only": 19,
+        "exact_in_compatibility_only": 15,
+        "exact_in_neither_stack": 192
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "workload": "humaneval",
+      "requests": 164,
+      "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+      "pairs": {
+        "target": {
+          "run_id": "l20-fig6-qwen3-8b-humaneval-cu130-layer05-02",
+          "sha256": "1c7e33b805640052188191b907c56c78caf58adc42e03dc7202a1aea225b8182"
+        },
+        "compatibility": {
+          "run_id": "l20-fig6-qwen3-8b-humaneval-compat-03",
+          "sha256": "7e22578d3b938672b18395eaa082cb27cb227f1a63749499c682b7ac49445836"
+        }
+      },
+      "same_arm_across_stacks": {
+        "native": {
+          "requests": 164,
+          "first_token_matches": 164,
+          "exact_sequence_matches": 64,
+          "mean_prefix_match_ratio": 0.640696455792683,
+          "token_round": 1,
+          "overlapping_token_divergences": 100,
+          "strict_prefix_only_differences": 0,
+          "generated_output_shorter": 0,
+          "generated_output_longer": 1,
+          "same_output_length": 163,
+          "both_reach_output_cap": 163,
+          "overlap_divergence_prefix_tokens_median": 89.0
+        },
+        "infergen": {
+          "requests": 164,
+          "first_token_matches": 164,
+          "exact_sequence_matches": 52,
+          "mean_prefix_match_ratio": 0.5831745426829268,
+          "token_round": 1,
+          "overlapping_token_divergences": 112,
+          "strict_prefix_only_differences": 0,
+          "generated_output_shorter": 0,
+          "generated_output_longer": 0,
+          "same_output_length": 164,
+          "both_reach_output_cap": 164,
+          "overlap_divergence_prefix_tokens_median": 85.5
+        }
+      },
+      "within_stack_agreement_by_request": {
+        "exact_in_both_stacks": 28,
+        "exact_in_target_only": 27,
+        "exact_in_compatibility_only": 32,
+        "exact_in_neither_stack": 77
+      }
+    }
+  ]
+}
