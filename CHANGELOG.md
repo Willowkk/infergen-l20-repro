@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Record the designated CPU's independent input-tokenization audit for all 18 Figure 6 workloads. Validate the optional archival input gate on ten accepted L20 pairs and on mismatching hashes.
+
 - Queue two additional target Figure 6 points with hash-verified transport, align the Zamba2 registry to the 4096-token protocol, and archive a cross-stack first-round token comparison of three accepted points (no additional benchmark coverage).
 
 - Recover and validate the third Qwen3-8B Figure 9 round from terminal logs; archive the complete nine-arm comparison separately from the target stack. Archive the missing-input Gemma3n retry, interrupted LFM2 input staging and SGLang build timeout.

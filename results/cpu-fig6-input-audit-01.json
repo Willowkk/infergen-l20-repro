@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "source": "independent_cpu_input_audit",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "author_helper_sha256": "48ca2958e2c82e8110869a12f351cc36ed0f1e3cda3284399d3da6824b1446d4",
+  "dataset_sha256": {
+    "sharegpt": "1a5074614b4ca53ab88a32ee26fe851de59e02ff1ad699b3d24a22057487bf76",
+    "humaneval": "139c8f52892ef7f67eb4da72fccca4cbd960c8a5e270fdfbbdd896d880c45b62",
+    "govreport": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70"
+  },
+  "transformers": "5.22.2",
+  "python": "3.12.16",
+  "cpu_arch": "x86_64",
+  "scope": "Tokenizer only, no weights or GPU time. Inputs at the limit may have been truncated or naturally exact length.",
+  "points": [
+    {
+      "model": "Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+      "workload": "sharegpt",
+      "requests": 256,
+      "output_cap": 512,
+      "context": 16384,
+      "input_tokens": 102925,
+      "min_input_tokens": 3,
+      "max_input_tokens": 5670,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241"
+    },
+    {
+      "model": "Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+      "workload": "humaneval",
+      "requests": 164,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 21991,
+      "min_input_tokens": 38,
+      "max_input_tokens": 391,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+      "verified_gpu_input_references": [
+        "l20-fig6-qwen3-8b-humaneval-compat-03-pair.json",
+        "l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-pair.json"
+      ]
+    },
+    {
+      "model": "Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+      "workload": "govreport",
+      "requests": 64,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 600625,
+      "min_input_tokens": 2479,
+      "max_input_tokens": 16127,
+      "at_input_limit": 8,
+      "prompt_token_sha256": "079426ac77bda45bce432cdabdd66e51df2375da1ee8760c76ed4b51d93f60a1"
+    },
+    {
+      "model": "Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "manifest_sha256": "b22c52e993b01e8cab764c674cf12a65339bbc61e7beac3f03df83bc62e8696d",
+      "workload": "sharegpt",
+      "requests": 256,
+      "output_cap": 512,
+      "context": 16384,
+      "input_tokens": 102925,
+      "min_input_tokens": 3,
+      "max_input_tokens": 5670,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "cc5f8b34ce59dd88f4ccbc443de8063909a4be1699e53cf0b0dbca353a037241"
+    },
+    {
+      "model": "Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "manifest_sha256": "b22c52e993b01e8cab764c674cf12a65339bbc61e7beac3f03df83bc62e8696d",
+      "workload": "humaneval",
+      "requests": 164,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 21991,
+      "min_input_tokens": 38,
+      "max_input_tokens": 391,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "9b421674d69d0dc1d91c89f5067975d4ad300dae57ffa05efe8c82c66b394879",
+      "verified_gpu_input_references": [
+        "l20-fig6-qwen3-30b-a3b-humaneval-compat-02-pair.json"
+      ]
+    },
+    {
+      "model": "Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "manifest_sha256": "b22c52e993b01e8cab764c674cf12a65339bbc61e7beac3f03df83bc62e8696d",
+      "workload": "govreport",
+      "requests": 64,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 600625,
+      "min_input_tokens": 2479,
+      "max_input_tokens": 16127,
+      "at_input_limit": 8,
+      "prompt_token_sha256": "079426ac77bda45bce432cdabdd66e51df2375da1ee8760c76ed4b51d93f60a1"
+    },
+    {
+      "model": "Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "manifest_sha256": "c58a093cb347c535495043a9e3a57801f88942d4ebda63f76fcfccda1cd9ef94",
+      "workload": "sharegpt",
+      "requests": 256,
+      "output_cap": 512,
+      "context": 16384,
+      "input_tokens": 105024,
+      "min_input_tokens": 3,
+      "max_input_tokens": 5707,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "f221ff37f9810314975fcb3c4a5914479815fed54c5306cb2c30a2ebd806ad01"
+    },
+    {
+      "model": "Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "manifest_sha256": "c58a093cb347c535495043a9e3a57801f88942d4ebda63f76fcfccda1cd9ef94",
+      "workload": "humaneval",
+      "requests": 164,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 23266,
+      "min_input_tokens": 43,
+      "max_input_tokens": 407,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "192acdde012f24c0d5cc0f32bf8c6885c06c68eefd604f119ce9ba959c2848c6",
+      "verified_gpu_input_references": [
+        "l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-pair.json"
+      ]
+    },
+    {
+      "model": "Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "manifest_sha256": "c58a093cb347c535495043a9e3a57801f88942d4ebda63f76fcfccda1cd9ef94",
+      "workload": "govreport",
+      "requests": 64,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 600246,
+      "min_input_tokens": 2475,
+      "max_input_tokens": 16127,
+      "at_input_limit": 8,
+      "prompt_token_sha256": "353e8928704e055f062f9d50a501274e791b2f538c795ce119cf1709aa4d9919"
+    },
+    {
+      "model": "Zamba2-2.7B",
+      "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+      "manifest_sha256": "1462c3f81a5a56ea971e03c37e6b70020705183ea0dc758601984675122bcbf7",
+      "workload": "sharegpt",
+      "requests": 256,
+      "output_cap": 512,
+      "context": 4096,
+      "input_tokens": 113509,
+      "min_input_tokens": 5,
+      "max_input_tokens": 3583,
+      "at_input_limit": 3,
+      "prompt_token_sha256": "0c917c095a54712e1199096989945d9998752fd114a416c081b51528da781039"
+    },
+    {
+      "model": "Zamba2-2.7B",
+      "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+      "manifest_sha256": "1462c3f81a5a56ea971e03c37e6b70020705183ea0dc758601984675122bcbf7",
+      "workload": "humaneval",
+      "requests": 164,
+      "output_cap": 256,
+      "context": 4096,
+      "input_tokens": 25836,
+      "min_input_tokens": 45,
+      "max_input_tokens": 437,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "769afbfa80432ce5479e142ec5f8eea40ad60f9a2835d0f55e6e4ce66cf4a2a9",
+      "verified_gpu_input_references": [
+        "l20-fig6-zamba2-humaneval-cu130-layer05-01-pair.json"
+      ]
+    },
+    {
+      "model": "Zamba2-2.7B",
+      "revision": "31afeeac4c66b4851a54290ba57c995a68c87861",
+      "manifest_sha256": "1462c3f81a5a56ea971e03c37e6b70020705183ea0dc758601984675122bcbf7",
+      "workload": "govreport",
+      "requests": 64,
+      "output_cap": 256,
+      "context": 4096,
+      "input_tokens": 242149,
+      "min_input_tokens": 2818,
+      "max_input_tokens": 3839,
+      "at_input_limit": 60,
+      "prompt_token_sha256": "4e344c84f83d38fcc5547989167c453346483085ec24b21f6f83c23cb12d5942"
+    },
+    {
+      "model": "LFM2-2.6B",
+      "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+      "manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+      "workload": "sharegpt",
+      "requests": 256,
+      "output_cap": 512,
+      "context": 16384,
+      "input_tokens": 106713,
+      "min_input_tokens": 4,
+      "max_input_tokens": 5920,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "4ac05d33a874f5b378750fb3eef296106d3dc994d803abe9369bad901fa12501",
+      "verified_gpu_input_references": [
+        "l20-fig6-lfm2-sharegpt-compat-08-pair.json",
+        "l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair.json"
+      ]
+    },
+    {
+      "model": "LFM2-2.6B",
+      "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+      "manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+      "workload": "humaneval",
+      "requests": 164,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 23090,
+      "min_input_tokens": 43,
+      "max_input_tokens": 407,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "f7771aa4a0ca71d404eef3ae2eb4578b675712adea4b27ca389f1946bd7f84fd",
+      "verified_gpu_input_references": [
+        "l20-fig6-lfm2-humaneval-compat-09-pair.json",
+        "l20-fig6-lfm2-humaneval-cu130-layer05-03-pair.json"
+      ]
+    },
+    {
+      "model": "LFM2-2.6B",
+      "revision": "36ed799f7024ef169ba92ffe184821835e15cc66",
+      "manifest_sha256": "33e5a5fbe89bbe18bcd20f6aded44335090d7938911aec0728673fcf8743cc8a",
+      "workload": "govreport",
+      "requests": 64,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 603828,
+      "min_input_tokens": 2462,
+      "max_input_tokens": 16127,
+      "at_input_limit": 8,
+      "prompt_token_sha256": "e98c317e1bd1d1d2ef341e3bed3f0e2856f6afa3e6d88d6f305c77458ba27f01",
+      "verified_gpu_input_references": [
+        "l20-fig6-lfm2-govreport-compat-05-pair.json"
+      ]
+    },
+    {
+      "model": "Gemma3n-E2B",
+      "revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+      "manifest_sha256": "e25c5ef535a8b419077bf43371d78929085d49770f691c2ac09fb8a35ab48573",
+      "workload": "sharegpt",
+      "requests": 256,
+      "output_cap": 512,
+      "context": 16384,
+      "input_tokens": 106583,
+      "min_input_tokens": 3,
+      "max_input_tokens": 5743,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "150cfcedbe7e0165dfcf7dc83bc3f5b55cd6810b1dfcdb9ca8ab42251676320e"
+    },
+    {
+      "model": "Gemma3n-E2B",
+      "revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+      "manifest_sha256": "e25c5ef535a8b419077bf43371d78929085d49770f691c2ac09fb8a35ab48573",
+      "workload": "humaneval",
+      "requests": 164,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 24301,
+      "min_input_tokens": 42,
+      "max_input_tokens": 422,
+      "at_input_limit": 0,
+      "prompt_token_sha256": "1281353614f5438f9e6eef7ff19bc1684011396d31ddd994dd42f6c92e0de49b"
+    },
+    {
+      "model": "Gemma3n-E2B",
+      "revision": "c4291af6285b4f90d88bdf6f9a634a8d2f262cc8",
+      "manifest_sha256": "e25c5ef535a8b419077bf43371d78929085d49770f691c2ac09fb8a35ab48573",
+      "workload": "govreport",
+      "requests": 64,
+      "output_cap": 256,
+      "context": 16384,
+      "input_tokens": 598011,
+      "min_input_tokens": 2466,
+      "max_input_tokens": 16127,
+      "at_input_limit": 8,
+      "prompt_token_sha256": "a2fbb21b5a8e039ac271105249a2762ad448e1719ff66672f35f4b13b75d8f9a"
+    }
+  ],
+  "accepted_gpu_input_hash_crosschecks": {
+    "compatibility": 5,
+    "target": 5
+  },
+  "run_id": "cpu-fig6-input-audit-01"
+}

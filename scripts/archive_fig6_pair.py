@@ -142,12 +142,31 @@ def file_sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def verify_input_audit(pair, path):
+    audit = json.loads(path.read_text())
+    need(audit['source'] == 'independent_cpu_input_audit' and audit['upstream_sha'] == BASE,
+         'input audit must use the fixed author helper on CPU')
+    pts = [x for x in audit['points'] if (x['model'], x['workload']) == (pair['model'], pair['workload'])]
+    need(len(pts) == 1, 'missing or duplicate input audit point')
+    x, = pts
+    need((x['revision'], x['manifest_sha256'], x['context'], audit['dataset_sha256'][x['workload']]) ==
+         (pair['model_revision'], pair['checkpoint_manifest_sha256'], pair['configuration']['max_model_len'],
+          pair['workload_sha256']), 'audited revision, manifest, context or dataset does not match')
+    for arm in ARMS:
+        got = pair[arm]
+        need((got['prompt_token_sha256'], got['input_tokens'], got['num_prompts'], got['max_out']) ==
+             (x['prompt_token_sha256'], x['input_tokens'], x['requests'], x['output_cap']),
+             'worker did not use the independently audited input tokens')
+    return {'sha256': file_sha(path), 'prompt_token_sha256': x['prompt_token_sha256']}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('summary', type=Path)
     p.add_argument('metadata', type=Path)
     p.add_argument('workload', choices=tuple(WORKLOADS))
     p.add_argument('output', type=Path)
+    p.add_argument('--input-audit', type=Path, help='check both arm hashes against independent fixed-tokenizer CPU inputs')
     a = p.parse_args()
     base = a.summary.with_suffix('.arms')
     paths = {k: base / f'{k}.json' for k in ('native','infergen','native_toks','infergen_toks')}
@@ -159,6 +178,8 @@ def main():
     workers = dict(zip(ARMS, (files['native'],files['infergen'])))
     tokens = dict(zip(ARMS, (files['native_toks'],files['infergen_toks'])))
     out = capture(files['summary'], workers, tokens, meta, a.workload)
+    if a.input_audit is not None:
+        out['independent_input_audit'] = verify_input_audit(out, a.input_audit)
     out['private_evidence_sha256'] = {k:file_sha(v) for k,v in receipt_paths.items()}
     with a.output.open('x') as stream:
         json.dump(out, stream, indent=2, allow_nan=False)
