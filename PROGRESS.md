@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- LFM2 Table 1 / 8192 target attempt 05 was preempted during image pull with no timing. Qwen3-8B Table 1 8192 and its fixed-8-GiB Figure 11 extension both have new launch readbacks. The former extends only the wrapper deadline to 9000 seconds (three original timed repeats still required); the latter selects the same-model successful placement. These launches do not count as results. [LFM2 placement receipt](results/l20-lfm2-table1-8192-cu130-layer05-05-placement-failure.json).
+
 - Qwen3-8B Table 1 / 8192 attempt 02: exact stdout and terminal archive agree on incremental 34.467/34.079/34.126 s and only one recompute observation (1909.410 s). SIGTERM with Pod 1; no three-repeat speedup or identified signal initiator. The separate Qwen3-8B fixed-8-GiB Figure 11 extension attempt 02 was preempted during image pull with zero timings. [Table 1 receipt](results/l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted.json) · [Figure 11 failure](results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02-placement-failure.json).
 
 - Qwen3.5 ShareGPT attempt 04 passed dry-run and platform precheck, and read back under the placement that completed Qwen3.5 GovReport with the same image. It keeps the full request set and the author’s documented asymmetry. Both the exact input bundle and paired result collection are monitored; no timing accepted from launch.

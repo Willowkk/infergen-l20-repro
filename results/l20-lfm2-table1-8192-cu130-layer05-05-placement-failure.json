@@ -1,0 +1,30 @@
+{
+  "source": "independent_attempt",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "run_id": "l20-lfm2-table1-8192-cu130-layer05-05",
+  "model": "LFM2-2.6B",
+  "gpu": "NVIDIA L20",
+  "input_tokens": 8192,
+  "platform_state": "failed",
+  "pod_exit_code": null,
+  "nonstandard_platform_pod_status": -25535,
+  "valid_timed_rounds": 0,
+  "matched_pair_ratio": null,
+  "diagnosis": "Preempted during image pull. No signed application streams, TLS rows, or timing.",
+  "observed_events": [
+    {
+      "event": "Pulling",
+      "epoch_microseconds": 1798617404000000
+    },
+    {
+      "event": "ImagePullCanceled",
+      "epoch_microseconds": 1798617602000000
+    },
+    {
+      "event": "Preempted",
+      "epoch_microseconds": 1798617602992163
+    }
+  ],
+  "private_lifecycle_evidence_sha256": "24328779b033aac298a500bd1fec35bf506b1b8833b40d5218a7f327d9193eef"
+}

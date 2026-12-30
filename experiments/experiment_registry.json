@@ -424,9 +424,9 @@
         "results/l20-qwen3-8b-table1-8192-cu130-layer05-02-interrupted.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-02",
-        "status": "Failed",
-        "scope": "Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair."
+        "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-03",
+        "status": "Queued",
+        "scope": "Increases the outer deadline from 5000 to 9000 s, without changing the timed blocks or claiming the old termination was that deadline."
       },
       "reason": "Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair.",
       "terminal_attempts": [
@@ -434,6 +434,11 @@
           "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-01",
           "status": "Failed",
           "scope": "Accepted; three full repeats explicitly requested, not a timing result."
+        },
+        {
+          "run_id": "l20-qwen3-8b-table1-8192-cu130-layer05-02",
+          "status": "Failed",
+          "scope": "Attempt 02 ended on SIGTERM with Pod 1 after three incremental rounds and one recompute round. No complete pair."
         }
       ]
     },
@@ -534,17 +539,18 @@
         "results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json",
         "results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json",
         "results/l20-lfm2-table1-8192-03-cu130-interruption.json",
-        "results/l20-lfm2-table1-8192-cu130-layer05-04-interrupted.json"
+        "results/l20-lfm2-table1-8192-cu130-layer05-04-interrupted.json",
+        "results/l20-lfm2-table1-8192-cu130-layer05-05-placement-failure.json"
       ],
-      "reason": "Target attempt 03 retained two recompute rounds; reverse-order attempt 04 stopped in model staging with zero rounds. No accepted target pair; the compatibility measurement remains separate.",
+      "reason": "Target attempt 03 has two recompute observations, 04 failed in weight staging, and 05 was preempted during image pull. Three-round compatibility result remains separate.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-table1-8192-compat-03",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-lfm2-table1-8192-cu130-layer05-05",
-        "status": "Queued",
-        "scope": "8192 tokens, incremental-first, alternate authorized placement; both arms must finish here."
+        "status": "Failed",
+        "scope": "Attempt 05 preempted during image pull, before model execution."
       },
       "terminal_attempts": [
         {
@@ -2229,15 +2235,15 @@
         "budget_gib": 8,
         "requests": 64
       },
-      "status": "Failed",
+      "status": "Queued",
       "evidence": [
         "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01-terminal-failure.json",
         "results/l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02-placement-failure.json"
       ],
       "active_target_attempt": {
-        "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02",
-        "status": "Failed",
-        "scope": "Attempt 02 was preempted during image pull before any benchmark timing. No independent comparison."
+        "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-03",
+        "status": "Queued",
+        "scope": "Same image and fixed 8 GiB on the placement already proven for the same model and workload."
       },
       "reason": "Attempt 02 was preempted during image pull before any benchmark timing. No independent comparison.",
       "terminal_attempts": [
@@ -2245,6 +2251,11 @@
           "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-01",
           "status": "Failed",
           "scope": "Submitted; no accepted measurement yet."
+        },
+        {
+          "run_id": "l20-fig11ab-qwen3-8b-govreport-cu130-layer05-02",
+          "status": "Failed",
+          "scope": "Attempt 02 was preempted during image pull before any benchmark timing. No independent comparison."
         }
       ]
     },
