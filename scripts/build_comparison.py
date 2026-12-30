@@ -163,8 +163,19 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         y=author(f'table1_fig8/{m}-recompute.json'); z=author(f'table1_fig8/{m}-inc-and-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')
         a={'recompute':y.get('recompute_torch_compile',{}).get(L),'incremental':z['table1_and_fig8ab']['infergen_incremental_native'].get(L)}
         pairs={'compatibility_stack_pairs': [], 'target_stack_pairs': []}
+        partial_target={}
         for rel in row['evidence']:
             x=json.loads((project/rel).read_text())
+            if (x.get('source'),x.get('environment'),x.get('model'),x.get('input_tokens'),x.get('platform_state')) == (
+                    'independent_attempt','target',m,int(L),'failed') and 'recompute_rounds' in x:
+                rounds=x['recompute_rounds']
+                if (x.get('paired_ratio') is not None or x['incremental_timed_rounds'] != 0 or
+                    not rounds or any(type(q['round']) is not int or q['round']!=i or not math.isfinite(q['wall_s']) or
+                         q['wall_s']<=0 for i,q in enumerate(rounds,1))):
+                    raise ValueError(f'Invalid partial Table 1 target run: {rel}')
+                partial_target[x['run_id']]={'evidence':rel,'recompute_rounds':rounds,'incremental_timed_rounds':0,
+                                            'matched_pair_ratio':None,'termination':x['diagnosis']}
+                continue
             kind=x.get('kind')
             if (kind not in ('legacy_stack_table1_protocol', 'target_stack_table1_protocol') or
                     x.get('paired_ratio') is None or not all(x.get('rounds',{}).get(k)==3 for k in
@@ -194,6 +205,9 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         if any(pairs.values()):
             n={'compatibility_stack_only':not bool(pairs['target_stack_pairs']), **pairs}
             note='Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.'
+        if partial_target:
+            n=n or {}
+            n['partial_target_attempts']=[{'run_id':run,**attempt} for run,attempt in partial_target.items()]
     elif fig=='fig8cd':
         b=w.rsplit('-b',1)[1]; k='bs'+b; p={'ratio':{('Qwen3-8B','1'):1.34,('Qwen3-8B','16'):7.52,('LFM2-2.6B','1'):1.35,('LFM2-2.6B','16'):9.17}[m,b]}
         y=author(f'table1_fig8/{m}-fig8'+('c' if m=='Qwen3-8B' else 'd')+'.json')['fig8cd_kernel_ablation']

@@ -1614,7 +1614,28 @@
               }
             }
           ],
-          "target_stack_pairs": []
+          "target_stack_pairs": [],
+          "partial_target_attempts": [
+            {
+              "run_id": "l20-lfm2-table1-8192-cu130-layer05-03",
+              "evidence": "results/l20-lfm2-table1-8192-03-cu130-interruption.json",
+              "recompute_rounds": [
+                {
+                  "round": 1,
+                  "wall_s": 507.708,
+                  "throughput_tok_s": 2.02
+                },
+                {
+                  "round": 2,
+                  "wall_s": 509.663,
+                  "throughput_tok_s": 2.01
+                }
+              ],
+              "incremental_timed_rounds": 0,
+              "matched_pair_ratio": null,
+              "termination": "Received SIGTERM. The issuer was not independently identified. Business wrapper 0 does not override the failed platform state."
+            }
+          ]
         }
       },
       "interpretation": "Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated."

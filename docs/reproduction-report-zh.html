@@ -1069,7 +1069,28 @@
       }
     }
   ],
-  &quot;target_stack_pairs&quot;: []
+  &quot;target_stack_pairs&quot;: [],
+  &quot;partial_target_attempts&quot;: [
+    {
+      &quot;run_id&quot;: &quot;l20-lfm2-table1-8192-cu130-layer05-03&quot;,
+      &quot;evidence&quot;: &quot;results/l20-lfm2-table1-8192-03-cu130-interruption.json&quot;,
+      &quot;recompute_rounds&quot;: [
+        {
+          &quot;round&quot;: 1,
+          &quot;wall_s&quot;: 507.708,
+          &quot;throughput_tok_s&quot;: 2.02
+        },
+        {
+          &quot;round&quot;: 2,
+          &quot;wall_s&quot;: 509.663,
+          &quot;throughput_tok_s&quot;: 2.01
+        }
+      ],
+      &quot;incremental_timed_rounds&quot;: 0,
+      &quot;matched_pair_ratio&quot;: null,
+      &quot;termination&quot;: &quot;Received SIGTERM. The issuer was not independently identified. Business wrapper 0 does not override the failed platform state.&quot;
+    }
+  ]
 }</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Two target recompute rounds before SIGTERM; no target incremental measurement. The earlier accepted compatibility result is separate.<br>目标栈尝试：排队<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-8192-legacy-01-failure.json">l20-lfm2-8192-legacy-01-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-8192-legacy-02-failure.json">l20-lfm2-8192-legacy-02-failure</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-compat-03-checkpoint.json">l20-lfm2-table1-8192-compat-03-checkpoint</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-compat-03-pair.json">l20-lfm2-table1-8192-compat-03-pair</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-cu130-layer05-01-diagnostic.json">l20-lfm2-table1-8192-cu130-layer05-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-cu130-layer05-02-diagnostic.json">l20-lfm2-table1-8192-cu130-layer05-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-cu130-layer05-03-interrupted.json">l20-lfm2-table1-8192-cu130-layer05-03-interrupted</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-8192-03-cu130-interruption.json">l20-lfm2-table1-8192-03-cu130-interruption</a></td></tr>
 <tr><td>fig6-qwen3-8b-sharegpt<br><b>完成</b></td><td>ratio：0.99<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native_vllm：3376.1<br>infergen_vllm：3364.42<br>ratio：0.9965<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig6/Qwen3-8B.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;target_stack_pairs&quot;: [
