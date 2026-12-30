@@ -310,7 +310,8 @@
       },
       "status": "Completed",
       "evidence": [
-        "results/cpu-03.json"
+        "results/cpu-03.json",
+        "results/cpu-table5-export-stage-01.json"
       ]
     },
     {
@@ -332,7 +333,8 @@
       },
       "status": "Completed",
       "evidence": [
-        "results/cpu-03.json"
+        "results/cpu-03.json",
+        "results/cpu-table5-export-stage-01.json"
       ]
     },
     {

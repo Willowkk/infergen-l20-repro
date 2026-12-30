@@ -1,0 +1,171 @@
+{
+    "source": "independent_cpu_diagnostic",
+    "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+    "benchmark_sha256": "db8672573a28bc7218a22150ae84e36bc5c8e388359328b028cc6e334c4c2ddd",
+    "scope": "NanoGPT seeded vLLM-codegen stage attribution; not replacement Table 5 totals",
+    "threads": 8,
+    "batch": 1,
+    "prompt_tokens": 16,
+    "seed": 42,
+    "fresh_process_and_cache": true,
+    "model_load_in_timing": false,
+    "rounds": [
+        {
+            "model": "NanoGPT41",
+            "round": 1,
+            "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cpu",
+                "transformers": "5.22.2"
+            },
+            "upstream_reported": {
+                "model": "NanoGPT41",
+                "target": "vllm",
+                "run": 0,
+                "ok": true,
+                "total_s": 3.15,
+                "cap_s": 0.0,
+                "plan_s": 2.855,
+                "lower_s": 2.855,
+                "emit_s": 0.295,
+                "render_validate_s": 0.129
+            },
+            "actual_driver_export_calls": 1,
+            "actual_driver_export_s": [
+                1.5630766730755568
+            ],
+            "actual_driver_export_total_s": 1.5630766730755568
+        },
+        {
+            "model": "NanoGPT41",
+            "round": 2,
+            "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cpu",
+                "transformers": "5.22.2"
+            },
+            "upstream_reported": {
+                "model": "NanoGPT41",
+                "target": "vllm",
+                "run": 1,
+                "ok": true,
+                "total_s": 3.253,
+                "cap_s": 0.0,
+                "plan_s": 2.981,
+                "lower_s": 2.981,
+                "emit_s": 0.272,
+                "render_validate_s": 0.129
+            },
+            "actual_driver_export_calls": 1,
+            "actual_driver_export_s": [
+                1.6169266663491726
+            ],
+            "actual_driver_export_total_s": 1.6169266663491726
+        },
+        {
+            "model": "NanoGPT41",
+            "round": 3,
+            "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cpu",
+                "transformers": "5.22.2"
+            },
+            "upstream_reported": {
+                "model": "NanoGPT41",
+                "target": "vllm",
+                "run": 2,
+                "ok": true,
+                "total_s": 2.922,
+                "cap_s": 0.0,
+                "plan_s": 2.691,
+                "lower_s": 2.691,
+                "emit_s": 0.232,
+                "render_validate_s": 0.119
+            },
+            "actual_driver_export_calls": 1,
+            "actual_driver_export_s": [
+                1.4525478761643171
+            ],
+            "actual_driver_export_total_s": 1.4525478761643171
+        },
+        {
+            "model": "NanoGPT85",
+            "round": 1,
+            "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cpu",
+                "transformers": "5.22.2"
+            },
+            "upstream_reported": {
+                "model": "NanoGPT85",
+                "target": "vllm",
+                "run": 0,
+                "ok": true,
+                "total_s": 3.981,
+                "cap_s": 0.0,
+                "plan_s": 3.603,
+                "lower_s": 3.603,
+                "emit_s": 0.378,
+                "render_validate_s": 0.226
+            },
+            "actual_driver_export_calls": 1,
+            "actual_driver_export_s": [
+                2.1954708602279425
+            ],
+            "actual_driver_export_total_s": 2.1954708602279425
+        },
+        {
+            "model": "NanoGPT85",
+            "round": 2,
+            "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cpu",
+                "transformers": "5.22.2"
+            },
+            "upstream_reported": {
+                "model": "NanoGPT85",
+                "target": "vllm",
+                "run": 1,
+                "ok": true,
+                "total_s": 3.871,
+                "cap_s": 0.0,
+                "plan_s": 3.6,
+                "lower_s": 3.6,
+                "emit_s": 0.271,
+                "render_validate_s": 0.142
+            },
+            "actual_driver_export_calls": 1,
+            "actual_driver_export_s": [
+                2.1652813404798508
+            ],
+            "actual_driver_export_total_s": 2.1652813404798508
+        },
+        {
+            "model": "NanoGPT85",
+            "round": 3,
+            "versions": {
+                "python": "3.12.16",
+                "torch": "2.14.0+cpu",
+                "transformers": "5.22.2"
+            },
+            "upstream_reported": {
+                "model": "NanoGPT85",
+                "target": "vllm",
+                "run": 2,
+                "ok": true,
+                "total_s": 3.844,
+                "cap_s": 0.0,
+                "plan_s": 3.58,
+                "lower_s": 3.58,
+                "emit_s": 0.264,
+                "render_validate_s": 0.128
+            },
+            "actual_driver_export_calls": 1,
+            "actual_driver_export_s": [
+                2.1828427724540234
+            ],
+            "actual_driver_export_total_s": 2.1828427724540234
+        }
+    ],
+    "limitations": "Driver export is nested in lowering. It excludes surrounding preparation and other validation exports. Render/validate is nested in post-lowering emission. Timings must not be added across parent and child phases. This diagnostic cannot identify the cause of paper/author machine-SW differences."
+}

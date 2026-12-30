@@ -1024,7 +1024,8 @@
       },
       "independent": {
         "evidence": [
-          "results/cpu-03.json"
+          "results/cpu-03.json",
+          "results/cpu-table5-export-stage-01.json"
         ],
         "values": {
           "native": {
@@ -1046,6 +1047,14 @@
             "median": 3.095,
             "delta_vs_paper_pct": -18.55,
             "delta_vs_author_archive_pct": -90.7
+          },
+          "supplemental_vllm_stage_diagnostic": {
+            "evidence": "results/cpu-table5-export-stage-01.json",
+            "median_driver_export_s": 1.5630766730755568,
+            "median_render_validate_s": 0.129,
+            "median_codegen_total_s": 3.15,
+            "upstream_reported_capture_s": 0,
+            "limitations": "Driver export is nested in lowering. It excludes surrounding preparation and other validation exports. Render/validate is nested in post-lowering emission. Timings must not be added across parent and child phases. This diagnostic cannot identify the cause of paper/author machine-SW differences."
           }
         }
       },
@@ -1072,7 +1081,8 @@
       },
       "independent": {
         "evidence": [
-          "results/cpu-03.json"
+          "results/cpu-03.json",
+          "results/cpu-table5-export-stage-01.json"
         ],
         "values": {
           "native": {
@@ -1094,6 +1104,14 @@
             "median": 3.679,
             "delta_vs_paper_pct": -18.24,
             "delta_vs_author_archive_pct": -90.1
+          },
+          "supplemental_vllm_stage_diagnostic": {
+            "evidence": "results/cpu-table5-export-stage-01.json",
+            "median_driver_export_s": 2.1828427724540234,
+            "median_render_validate_s": 0.142,
+            "median_codegen_total_s": 3.871,
+            "upstream_reported_capture_s": 0,
+            "limitations": "Driver export is nested in lowering. It excludes surrounding preparation and other validation exports. Render/validate is nested in post-lowering emission. Timings must not be added across parent and child phases. This diagnostic cannot identify the cause of paper/author machine-SW differences."
           }
         }
       },

@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Measure the actual driver export on the designated CPU for six Table 5 NanoGPT cold starts; retain the pinned benchmark totals and explain why its legacy capture hook reports zero. Correct the 8192-token and one-budget scheduler recovery instructions.
+
 - Accept target Qwen3-8B Figure 9 endpoint repeats and Qwen3.5/GovReport Figure 6; preserve software-stack and author-asymmetry labels. Archive vLLM compile observations without treating reported allocations as peak memory.
 
 - Add an isolated Figure 10 scheduler-concurrency diagnostic. Validate the callback on the designated CPU with real vLLM 0.34.0 classes and fixture inputs, with no live engine, model timing, or GPU concurrency result.

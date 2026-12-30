@@ -680,8 +680,16 @@
     &quot;median&quot;: 3.095,
     &quot;delta_vs_paper_pct&quot;: -18.55,
     &quot;delta_vs_author_archive_pct&quot;: -90.7
+  },
+  &quot;supplemental_vllm_stage_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-table5-export-stage-01.json&quot;,
+    &quot;median_driver_export_s&quot;: 1.5630766730755568,
+    &quot;median_render_validate_s&quot;: 0.129,
+    &quot;median_codegen_total_s&quot;: 3.15,
+    &quot;upstream_reported_capture_s&quot;: 0,
+    &quot;limitations&quot;: &quot;Driver export is nested in lowering. It excludes surrounding preparation and other validation exports. Render/validate is nested in post-lowering emission. Timings must not be added across parent and child phases. This diagnostic cannot identify the cause of paper/author machine-SW differences.&quot;
   }
-}</pre></details></td><td>Both code-generation paths ran with three cold processes. The author’s archived vLLM render/validation segment differs; no controlled attribution.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a></td></tr>
+}</pre></details></td><td>Both code-generation paths ran with three cold processes. The author’s archived vLLM render/validation segment differs; no controlled attribution.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-export-stage-01.json">cpu-table5-export-stage-01</a></td></tr>
 <tr><td>table5-nanogpt85-cold-compile<br><b>完成</b></td><td>native_s：4.8<br>vllm_codegen_s：4.5<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>native：4.839<br>vllm：37.155<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table5/NanoGPT85.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;native&quot;: {
     &quot;seconds&quot;: [
@@ -702,8 +710,16 @@
     &quot;median&quot;: 3.679,
     &quot;delta_vs_paper_pct&quot;: -18.24,
     &quot;delta_vs_author_archive_pct&quot;: -90.1
+  },
+  &quot;supplemental_vllm_stage_diagnostic&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-table5-export-stage-01.json&quot;,
+    &quot;median_driver_export_s&quot;: 2.1828427724540234,
+    &quot;median_render_validate_s&quot;: 0.142,
+    &quot;median_codegen_total_s&quot;: 3.871,
+    &quot;upstream_reported_capture_s&quot;: 0,
+    &quot;limitations&quot;: &quot;Driver export is nested in lowering. It excludes surrounding preparation and other validation exports. Render/validate is nested in post-lowering emission. Timings must not be added across parent and child phases. This diagnostic cannot identify the cause of paper/author machine-SW differences.&quot;
   }
-}</pre></details></td><td>Both code-generation paths ran with three cold processes. The author’s archived vLLM render/validation segment differs; no controlled attribution.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a></td></tr>
+}</pre></details></td><td>Both code-generation paths ran with three cold processes. The author’s archived vLLM render/validation segment differs; no controlled attribution.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-03.json">cpu-03</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-export-stage-01.json">cpu-table5-export-stage-01</a></td></tr>
 </tbody></table></div>
 <h3>P1</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>

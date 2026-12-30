@@ -50,6 +50,23 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 result['delta_vs_paper_pct']=round((mid/p[mapping[key]]-1)*100,2) if mid is not None else None
                 result['delta_vs_author_archive_pct']=round((mid/a[key]-1)*100,2) if mid is not None and a[key] else None
             note='Both code-generation paths ran with three cold processes. The author’s archived vLLM render/validation segment differs; no controlled attribution.'
+        for rel in row['evidence']:
+            if not rel.endswith('-table5-export-stage-01.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['source'],x['threads'],x['batch'],x['prompt_tokens'],x['seed'],x['fresh_process_and_cache'],x['model_load_in_timing']) != (BASE,'independent_cpu_diagnostic',8,1,16,42,True,False):
+                raise ValueError(f'Invalid Table 5 diagnostic protocol: {rel}')
+            trials=[r for r in x['rounds'] if r['model']==m]
+            if [r['round'] for r in trials]!=[1,2,3] or any(
+                not r['upstream_reported']['ok'] or r['upstream_reported']['cap_s']!=0
+                or r['actual_driver_export_calls']!=len(r['actual_driver_export_s'])
+                or not 0<sum(r['actual_driver_export_s'])==r['actual_driver_export_total_s']<=r['upstream_reported']['lower_s']+.000501
+                for r in trials):
+                raise ValueError(f'Invalid nested export observations: {rel}')
+            n['supplemental_vllm_stage_diagnostic']={'evidence':rel,'median_driver_export_s':median(r['actual_driver_export_total_s'] for r in trials),
+               'median_render_validate_s':median(r['upstream_reported']['render_validate_s'] for r in trials),
+               'median_codegen_total_s':median(r['upstream_reported']['total_s'] for r in trials),'upstream_reported_capture_s':0,
+               'limitations':x['limitations']}
     elif fig=='fig6':
         p={'ratio':P6[m][WORKLOADS.index(w)]}; y=author(f'fig6/{m}.json')
         a={k:y.get(k,{}).get('workloads',{}).get(w,{}).get('median_tok_s') for k in ('native_vllm','infergen_vllm')}
