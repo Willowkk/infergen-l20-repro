@@ -17,7 +17,10 @@ def sha(p):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     for k in ('upstream','weights','dataset'): cli.add_argument(k,type=Path)
+    cli.add_argument('--target', action='store_true', help='Require and label the author CUDA 13 software stack')
     a=cli.parse_args()
+    if a.target:
+        assert sha(a.dataset/'govreport.json')=='359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70'
     assert sha(a.weights/'model.safetensors')=='15ee648709c5d878c254882ae9539ea8c7b2ea8b863a686b60a7feb76a117b5b'
     sys.path[:0]=[str(a.upstream.resolve()),str(a.upstream.resolve()/'paper-repro/scripts')]
     import os
@@ -36,6 +39,8 @@ def main():
     from infergen.planning import synthesize_forward
 
     assert torch.cuda.device_count()==1 and 'L20' in torch.cuda.get_device_name()
+    if a.target:
+        assert sys.version_info[:2]==(3,12) and (torch.__version__,torch.version.cuda,hf.__version__)==('2.14.0+cu130','13.0','5.22.2')
     tok=hf.AutoTokenizer.from_pretrained(a.weights,local_files_only=True)
     model=hf.AutoModelForCausalLM.from_pretrained(a.weights,local_files_only=True,dtype=torch.bfloat16,attn_implementation='eager').cuda().eval()
     class Trunk(torch.nn.Module):
@@ -82,7 +87,7 @@ def main():
                      allocator_after_bytes=torch.cuda.memory_allocated(), allocator_peak_bytes=torch.cuda.max_memory_allocated())
             rows.append(row)
             print('INFERGEN_STATE_ROW='+json.dumps(row,allow_nan=False),flush=True)
-    print('INFERGEN_STATE_RECEIPT='+json.dumps(dict(source='independent_measurement',kind='compatibility_fig10c_measurement',gpu=torch.cuda.get_device_name(),torch=torch.__version__,cuda=torch.version.cuda,transformers=hf.__version__,mode=mode,rows=rows,limits='Logical state and unique allocation are distinct; full history is a counterfactual estimate, not actual storage I/O.'),allow_nan=False),flush=True)
+    print('INFERGEN_STATE_RECEIPT='+json.dumps(dict(source='independent_measurement',kind='target_fig10c_measurement' if a.target else 'compatibility_fig10c_measurement',gpu=torch.cuda.get_device_name(),torch=torch.__version__,cuda=torch.version.cuda,transformers=hf.__version__,mode=mode,rows=rows,limits='Logical state and unique allocation are distinct; full history is a counterfactual estimate, not actual storage I/O.'),allow_nan=False),flush=True)
 
 
 if __name__=='__main__': main()
