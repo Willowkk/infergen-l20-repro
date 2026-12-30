@@ -2734,8 +2734,8 @@
       "reason": "preempted during image pulling. Prior functional evidence remains separate; no performance.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
-        "status": "Queued",
-        "scope": "One-token gate only; required event and generated forward still need confirmation."
+        "status": "Completed",
+        "scope": "Exact L20 Worker exited cleanly after both one-token requests and an observed generated forward. Not performance."
       },
       "active_target_attempt": {
         "run_id": "l20-fig11cd-lfm2-sglang-cu130-03",
@@ -2780,8 +2780,8 @@
       "reason": "preempted during image pulling. Prior functional evidence remains separate; no performance.",
       "active_smoke_attempt": {
         "run_id": "l20-sglang-lfm2-offline-smoke-03",
-        "status": "Queued",
-        "scope": "One-token gate only; required event and generated forward still need confirmation."
+        "status": "Completed",
+        "scope": "Exact L20 Worker exited cleanly after both one-token requests and an observed generated forward. Not performance."
       },
       "active_target_attempt": {
         "run_id": "l20-fig11cd-lfm2-sglang-cu130-03",

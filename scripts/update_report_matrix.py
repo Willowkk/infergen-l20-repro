@@ -124,7 +124,11 @@ def matrix(registry, index, project):
             attempts = [f'{label}：{STATES[row[key]["status"]]}' for key,label in
                         (('active_target_attempt','目标栈尝试'), ('active_compatibility_attempt','兼容栈尝试'),
                          ('active_phase_slot_attempt','分段插桩'), ('active_concurrency_attempt','并发诊断'),
-                         ('active_author_scope_four_arm_attempt','作者四路径'), ('active_target_proxy_attempt','目标栈代理')) if key in row]
+                         ('active_author_scope_four_arm_attempt','作者四路径'), ('active_target_proxy_attempt','目标栈代理'),
+                         ('active_smoke_attempt','单 token 功能验证')) if key in row]
+            isolated = row.get('active_isolated_attempts', {})
+            attempts.extend(f'{label}：{STATES[isolated[key]["status"]]}' for key,label in
+                            (('handwritten','独立手写路径'),('generated','独立生成路径')) if key in isolated)
             explain = '<br>'.join(escape(str(x)) for x in (comparison['interpretation'],row.get('reason')) if x)
             detail = '<br>'.join(filter(None,[explain,*attempts,' · '.join(cites)]))
             cells=[escape(row['id'])+'<br><b>'+STATES[row['status']]+'</b>',
