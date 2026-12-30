@@ -387,13 +387,16 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
-      "evidence": [],
+      "status": "Completed",
+      "evidence": [
+        "results/l20-qwen3-8b-table1-2048-cu130-layer05-01-pair.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-table1-2048-cu130-layer05-01",
-        "status": "Running",
+        "status": "Completed",
         "scope": "Accepted; three full repeats explicitly requested, not a timing result."
-      }
+      },
+      "reason": "Target L20, three verified same-worker rounds per arm, full eight-input protocol, 14.6330x from median latency. Independent token equality and per-arm peak memory remain unmeasured."
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",

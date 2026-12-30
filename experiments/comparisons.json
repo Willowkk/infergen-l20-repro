@@ -1183,7 +1183,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-2048",
-      "status": "Running",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1219,10 +1219,53 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-qwen3-8b-table1-2048-cu130-layer05-01-pair.json"
+        ],
+        "values": {
+          "compatibility_stack_only": false,
+          "compatibility_stack_pairs": [],
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-qwen3-8b-table1-2048-cu130-layer05-01-pair.json",
+              "run_id": "l20-qwen3-8b-table1-2048-cu130-layer05-01",
+              "recompute": {
+                "round_latency_s": [
+                  352.871,
+                  354.13,
+                  354.119
+                ],
+                "median_latency_s": 354.119,
+                "throughput_tok_s": 2.89
+              },
+              "incremental": {
+                "round_latency_s": [
+                  24.191,
+                  24.2,
+                  24.205
+                ],
+                "median_latency_s": 24.2,
+                "throughput_tok_s": 42.31
+              },
+              "paired_ratio": 14.633016528925621,
+              "upstream_early_stop_disabled": true,
+              "arm_order": [
+                "recompute_torch_compile",
+                "infergen_incremental_native"
+              ],
+              "delta_vs_paper_pct": {
+                "recompute": 82.54,
+                "incremental": 103.36
+              },
+              "delta_vs_author_pct": {
+                "recompute": 85.24,
+                "incremental": 108.14
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-8192",
