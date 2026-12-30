@@ -1189,7 +1189,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
+        "results/cpu-qwen3-fig9-prefix-01.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
@@ -1219,7 +1220,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
+        "results/cpu-qwen3-fig9-prefix-01.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",
@@ -1249,7 +1251,8 @@
         "results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json",
         "results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json",
-        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json"
+        "results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json",
+        "results/cpu-qwen3-fig9-prefix-01.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-fig9-8gib-compat-04",

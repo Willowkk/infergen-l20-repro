@@ -220,6 +220,14 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
         if repeats:
             n={'prior_single_round_compatibility':n,'instrumented_repeated_attempts':repeats}
             note='The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.'
+        for rel in row['evidence']:
+            if not rel.endswith('-fig9-prefix-01.json'):
+                continue
+            x=json.loads((project/rel).read_text())
+            if (x['upstream_sha'],x['model'],x['source'],x['page_tokens']) != (BASE,m,'independent_cpu_tokenizer_trace',16):
+                raise ValueError(f'Figure 9 input analysis does not match registry: {rel}')
+            n = n or {}
+            n['cpu_input_analysis']={'evidence':rel,'scope':x['scope'],**x['workloads'][w]}
     elif fig=='fig10ab':
         b=w.removeprefix('govreport-').removesuffix('mib'); p={'shared_vs_independent_throughput':1.62 if b=='256' else 1.01,'paper_peak_concurrency_ratio':2.0 if b=='256' else 1.53};a=author('fig10/Gemma3n-E2B-shared-kv.json')['budgets'][b+'MiB']
         partial=[]

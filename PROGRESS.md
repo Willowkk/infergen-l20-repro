@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Qwen3-8B Figure 9 input audit on the designated CPU: the fixed 96 prompts contain 69 requests with any prior lexical prefix, of which 54 are eligible at a 16-token page boundary under the prior-visible/no-eviction analytical model. The L20 engine observed 53/96 hits in all three rounds. At 50%/75% overlap both eligibility and measured hits are 60/64. This constrains the input explanation for the paper's 92/96; it does not identify which paper input or hit semantics differed. [CPU trace and comparison](results/cpu-qwen3-fig9-prefix-01.json).
+
 - Qwen3-8B Table 1: submitted a separate target-stack 512-token experiment with three measured repeats required. The 2048/8192 entries are still unmeasured. The terminal marker validator was exercised on the accepted LFM2 receipt and rejected a bad CUDA gate and a nonzero business exit.
 
 - SGLang recovery: installed all 207 locked wheels in a fresh isolated environment on the designated Linux CPU and confirmed that the pinned InferGen plugin entry point loads. The separate L20 smoke job is queued; the new formal Figure 11 runner is locally checked for receipt accounting, not yet GPU-validated. [Offline plugin receipt](results/sglang-linux-offline-plugin-02.json).

@@ -38,7 +38,7 @@
 <!-- BEGIN L20 RETENTION -->
 <section id="retention-chart"><h2>逻辑状态量与实际分配不是一回事</h2><p>实线：逻辑保留；虚线：去重后的底层张量容量。三点使用同一个固定长度上限。</p><svg viewBox="0 0 560 250" role="img" aria-label="三种输入长度的逻辑状态量与底层张量容量" style="display:block;width:100%;max-width:680px;height:auto" xmlns="http://www.w3.org/2000/svg"><title>LFM2 状态逻辑量与实际分配</title><desc>按 8192 最大上下文运行三个前缀，逻辑状态随输入增长，底层容量固定。单位 MiB。</desc><text x="19" y="25" fill="#50627b" font-size="12">MiB</text><path d="M54 201.00H534" stroke="#dbe3ee"/><text x="46" y="205.00" text-anchor="end" fill="#50627b" font-size="11">0</text><path d="M54 166.95H534" stroke="#dbe3ee"/><text x="46" y="170.95" text-anchor="end" fill="#50627b" font-size="11">32</text><path d="M54 132.89H534" stroke="#dbe3ee"/><text x="46" y="136.89" text-anchor="end" fill="#50627b" font-size="11">64</text><path d="M54 98.84H534" stroke="#dbe3ee"/><text x="46" y="102.84" text-anchor="end" fill="#50627b" font-size="11">96</text><path d="M54 64.79H534" stroke="#dbe3ee"/><text x="46" y="68.79" text-anchor="end" fill="#50627b" font-size="11">128</text><polyline points="94,64.48 295,64.48 496,64.48" fill="none" stroke="#60728b" stroke-width="3" stroke-dasharray="7 4"/><polyline points="94,192.18 295,166.64 496,64.48" fill="none" stroke="#1553a3" stroke-width="3"/><circle cx="94" cy="192.18" r="4" fill="#1553a3"/><text x="94" y="183.18" text-anchor="middle" fill="#1553a3" font-size="12" font-weight="bold">8.29</text><text x="94" y="222" text-anchor="middle" fill="#50627b" font-size="12">512</text><circle cx="295" cy="166.64" r="4" fill="#1553a3"/><text x="295" y="157.64" text-anchor="middle" fill="#1553a3" font-size="12" font-weight="bold">32.29</text><text x="295" y="222" text-anchor="middle" fill="#50627b" font-size="12">2048</text><circle cx="496" cy="64.48" r="4" fill="#1553a3"/><text x="496" y="84.48" text-anchor="middle" fill="#1553a3" font-size="12" font-weight="bold">128.29</text><text x="496" y="222" text-anchor="middle" fill="#50627b" font-size="12">8192</text><text x="294" y="244" text-anchor="middle" fill="#50627b" font-size="12">输入 token 数（分组轴）</text></svg></section>
 <!-- END L20 RETENTION -->
-<section><h2>新增消融实测</h2><p>LFM2 图 8(d) 跨框架代理对照：batch 1 为 24.548 对 22.249 秒（1.1033×），batch 16 为 3.677 对 3.040 秒（1.2095×）；每臂三轮，不是同一引擎内的 kernel mapping 开关。Qwen3-8B 图 9 新跑完两轮，第三轮加载参数时显存不足。保留原负载和 8 GiB KV 规划预算的独立进程补跑收到了校验通过的输入，但在准备权重时收到 SIGTERM，Pod 退出码 2，未进入首轮。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">中断证据</a>。第 04 次在同一张 L20 上用独立进程完成三轮，并从归档找回第三轮，容器退出 0。Qwen3-8B 的分页无缓存 → 自动 COW 中位数为：三轮会话 26.956 → 25.136 秒（−6.75%），50% 重合 34.941 → 36.563 秒（+4.64%），75% 重合 34.963 → 26.644 秒（−23.79%）。两组重合负载同为 60/64 请求命中，但耗时一升一降。作者公开归档的 50% 重合组耗时下降 24.31%，本次上升 4.64%；原因尚未用受控实验隔离。三轮会话命中 53/96，与作者归档相同，低于论文的 92/96；本文测量端到端时间，不能验证论文的 Prefill 1.70×。快照复制辅助路径未触发，不代表总复制量为零。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">三轮证据</a>。</p></section>
+<section><h2>新增消融实测</h2><p>LFM2 图 8(d) 跨框架代理对照：batch 1 为 24.548 对 22.249 秒（1.1033×），batch 16 为 3.677 对 3.040 秒（1.2095×）；每臂三轮，不是同一引擎内的 kernel mapping 开关。Qwen3-8B 图 9 新跑完两轮，第三轮加载参数时显存不足。保留原负载和 8 GiB KV 规划预算的独立进程补跑收到了校验通过的输入，但在准备权重时收到 SIGTERM，Pod 退出码 2，未进入首轮。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">中断证据</a>。第 04 次在同一张 L20 上用独立进程完成三轮，并从归档找回第三轮，容器退出 0。Qwen3-8B 的分页无缓存 → 自动 COW 中位数为：三轮会话 26.956 → 25.136 秒（−6.75%），50% 重合 34.941 → 36.563 秒（+4.64%），75% 重合 34.963 → 26.644 秒（−23.79%）。两组重合负载同为 60/64 请求命中，但耗时一升一降。作者公开归档的 50% 重合组耗时下降 24.31%，本次上升 4.64%；原因尚未用受控实验隔离。三轮会话命中 53/96，与作者归档相同，低于论文的 92/96。指定 CPU 重做固定输入的分词：按“先前请求都可见、无驱逐”的口径，96 条中 69 条有非空前缀，按 16-token 页对齐后只剩 54 条可复用。这个输入分析支持 53/96 与公开脚本相符，但没有定位论文具体用了哪种输入或命中定义。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-qwen3-fig9-prefix-01.json">输入核查</a>；本文测量端到端时间，不能验证论文的 Prefill 1.70×。快照复制辅助路径未触发，不代表总复制量为零。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">三轮证据</a>。</p></section>
 <section><h2>表 1：CUDA 13 实测</h2><p>LFM2、512 输入 token、8 条 GovReport，每条固定生成 128 token。同一张 L20 两臂各三轮，重算与增量时间中位数为 <b>33.295 秒 → 7.940 秒（4.1933×）</b>；论文为 18.3 秒 → 4.2 秒，作者公开复跑为 18.083 秒 → 4.051 秒。加速方向一致，绝对延迟不同；未隔离硬件与软件因素，也未验证输出 token 等价。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-table1-512-cu130-layer05-01-pair.json">逐轮计时和配置</a>。</p></section>
 <section><h2>图 10(a–b)：Gemma3n 256 MiB 三臂已验收</h2><p>CUDA 12.8 兼容环境、同一张 L20、输入相同、各三轮，吞吐中位数为 <b>共享 KV 364.67、独立 KV 229.89、原生 vLLM 365.30 tok/s</b>。共享比独立快 1.5863×，论文为 1.62×。按运行时共享目标推导，三臂分别用 20、30、20 组 KV；引擎并发估算不是实测。32 条输入的首 token 全一致，但共享侧完整输出只与独立侧匹配 5/32、与原生侧匹配 6/32。</p><p>此前两次只有生成模型两臂，第 07 次还观测到原生 vLLM 的单 rank TCPStore 超时。第 08 次改用单机回环地址后，三臂均从实际日志核验、Pod 正常退出。1024 MiB 仍缺有效结果。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-08-three-arm.json">九轮计时与正确性</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig10ab-gemma3n-compat-07-partial.json">之前的中断记录</a>。</p></section>
 <!-- BEGIN EXPERIMENT MATRIX -->
@@ -3033,8 +3033,28 @@
         53
       ]
     }
-  ]
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">l20-qwen3-8b-fig9-8gib-compat-04-repeated</a></td></tr>
+  ],
+  &quot;cpu_input_analysis&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-qwen3-fig9-prefix-01.json&quot;,
+    &quot;scope&quot;: &quot;Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.&quot;,
+    &quot;requests&quot;: 96,
+    &quot;input_tokens&quot;: 27200,
+    &quot;exact_prior_matches&quot;: 0,
+    &quot;lexical_nonempty_prefix_matches&quot;: 69,
+    &quot;block_eligible_prior_matches&quot;: 54,
+    &quot;block_eligible_tokens&quot;: 13792,
+    &quot;observed_gpu_hits_by_round&quot;: [
+      53,
+      53,
+      53
+    ],
+    &quot;observed_gpu_cached_tokens_by_round&quot;: [
+      13776,
+      13776,
+      13776
+    ]
+  }
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">l20-qwen3-8b-fig9-8gib-compat-04-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-qwen3-fig9-prefix-01.json">cpu-qwen3-fig9-prefix-01</a></td></tr>
 <tr><td>fig9-qwen3-8b-overlap_50<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;requests&quot;: 64,
   &quot;exact_hits&quot;: 0,
@@ -3273,8 +3293,28 @@
         60
       ]
     }
-  ]
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">l20-qwen3-8b-fig9-8gib-compat-04-repeated</a></td></tr>
+  ],
+  &quot;cpu_input_analysis&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-qwen3-fig9-prefix-01.json&quot;,
+    &quot;scope&quot;: &quot;Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.&quot;,
+    &quot;requests&quot;: 64,
+    &quot;input_tokens&quot;: 131072,
+    &quot;exact_prior_matches&quot;: 0,
+    &quot;lexical_nonempty_prefix_matches&quot;: 60,
+    &quot;block_eligible_prior_matches&quot;: 60,
+    &quot;block_eligible_tokens&quot;: 61440,
+    &quot;observed_gpu_hits_by_round&quot;: [
+      60,
+      60,
+      60
+    ],
+    &quot;observed_gpu_cached_tokens_by_round&quot;: [
+      61440,
+      61440,
+      61440
+    ]
+  }
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">l20-qwen3-8b-fig9-8gib-compat-04-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-qwen3-fig9-prefix-01.json">cpu-qwen3-fig9-prefix-01</a></td></tr>
 <tr><td>fig9-qwen3-8b-overlap_75<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;requests&quot;: 64,
   &quot;exact_hits&quot;: 0,
@@ -3513,8 +3553,28 @@
         60
       ]
     }
-  ]
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">l20-qwen3-8b-fig9-8gib-compat-04-repeated</a></td></tr>
+  ],
+  &quot;cpu_input_analysis&quot;: {
+    &quot;evidence&quot;: &quot;results/cpu-qwen3-fig9-prefix-01.json&quot;,
+    &quot;scope&quot;: &quot;Tokenized prompts are real. Prior-visible and no-eviction counts are analytical, not scheduler or device measurements.&quot;,
+    &quot;requests&quot;: 64,
+    &quot;input_tokens&quot;: 131072,
+    &quot;exact_prior_matches&quot;: 0,
+    &quot;lexical_nonempty_prefix_matches&quot;: 60,
+    &quot;block_eligible_prior_matches&quot;: 60,
+    &quot;block_eligible_tokens&quot;: 92160,
+    &quot;observed_gpu_hits_by_round&quot;: [
+      60,
+      60,
+      60
+    ],
+    &quot;observed_gpu_cached_tokens_by_round&quot;: [
+      92160,
+      92160,
+      92160
+    ]
+  }
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Accepted compatibility-stack endpoint comparison: three rounds per arm on the same L20 using isolated processes and Rust. Separate prefill/decode and target-stack results are missing.<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-01-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-02-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-03-diagnostic.json">l20-qwen3-8b-fig9-8gib-compat-03-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig9-8gib-compat-04-repeated.json">l20-qwen3-8b-fig9-8gib-compat-04-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-qwen3-fig9-prefix-01.json">cpu-qwen3-fig9-prefix-01</a></td></tr>
 <tr><td>fig9-lfm2-2.6b-sharegpt_3turn<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;requests&quot;: 96,
   &quot;exact_hits&quot;: 0,
