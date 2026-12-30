@@ -1,0 +1,53 @@
+{
+  "source": "derived_from_independent_terminal_tls",
+  "environment": "target",
+  "run_id": "l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3.5-4B",
+  "workload": "humaneval",
+  "accepted_pair_sha256": "6fcc2c7292918eb1564c2bde269ded97bd4876493a7b25cf78c6f984bed9e925",
+  "private_tls_archive_sha256": "1621cf15296137dfbc59c1b24c2635a411599556c97250cd5c41eb5044cd886d",
+  "terminal_binding": {
+    "pod_exit_code": 0,
+    "business_exit": 0,
+    "rounds_matched_per_arm": 3,
+    "resets_matched_per_arm": 4,
+    "embedded_receipts_matched": 3,
+    "private_bundle_hash_matches": 5,
+    "clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+    "staging_log_style": "snapshot_verified"
+  },
+  "arms": {
+    "native_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 8.56,
+          "model_loading_s": 3.894315,
+          "kv_budget_gib_reported": 29.71,
+          "cuda_graph_s_rounded": 4.0,
+          "cuda_graph_gib": 0.47,
+          "backbone_compile_s": null
+        }
+      },
+      "max_rank_backbone_compile_s": null
+    },
+    "infergen_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 7.98,
+          "model_loading_s": 3.952484,
+          "backbone_compile_s": 36.25,
+          "kv_budget_gib_reported": 30.69,
+          "cuda_graph_s_rounded": 6.0,
+          "cuda_graph_gib": 0.32
+        }
+      },
+      "max_rank_backbone_compile_s": 36.25
+    }
+  },
+  "infergen_export_codegen_wall_s": null,
+  "device_memory_peak_bytes": null,
+  "host_memory_peak_bytes": null,
+  "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory. In this Qwen3.5 author-asymmetric case, a missing native backbone compile line is unreported, not zero or inferred from another timer.",
+  "partial_startup": true
+}

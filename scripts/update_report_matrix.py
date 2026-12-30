@@ -51,6 +51,32 @@ def figure6_plot(index):
     return ''.join(box)
 
 
+def figure6_startup(index):
+    items=[]
+    for row in index['comparisons']:
+        if not row['id'].startswith('fig6-'):
+            continue
+        pairs=(row['independent']['values'] or {}).get('target_stack_pairs',[])
+        if pairs and 'startup_observation' in pairs[-1]:
+            items.append((pairs[-1],pairs[-1]['startup_observation']))
+    if not items:
+        return ''
+    def fmt(v):
+        return '未报告' if v is None else f'{v:.2f}'
+    rows=[]; comparable=0; slower=0
+    for p,x in items:
+        a,b=(x['arms'][k]['max_rank_backbone_compile_s'] for k in ('native_vllm','infergen_vllm'))
+        if a is not None and b is not None:
+            comparable+=1; slower+=b>a
+        rows.append(f'<tr><td>{escape(p["model"])} / {escape(p["workload"])}</td><td>{fmt(a)}</td><td>{fmt(b)}</td>'
+                    f'<td><a href="{REPOSITORY}{escape(x["evidence"],quote=True)}">启动记录</a></td></tr>')
+    return (f'<h4>图 6 · vLLM 启动编译观察</h4><p>{len(items)} 个已验收点有记录，其中 {comparable} 组双侧都报告了 '
+            f'backbone 编译，生成侧耗时较长的有 {slower} 组。不是独立冷编译、端到端启动时间或显存峰值；四卡用最慢 rank。'
+            'Qwen3.5 原生多模态与生成文本不对称，原生缺值不按零计。</p>'
+            '<div style="overflow-x:auto"><table><thead><tr><th>模型 / 负载</th><th>原生（秒）</th><th>生成（秒）</th>'
+            '<th>证据</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>')
+
+
 def figure6_resources(index):
     samples=[]
     for row in index['comparisons']:
@@ -107,6 +133,7 @@ def matrix(registry, index, project):
                           f'{d["requests"]} 个请求中，{d["overlapping_token_divergences"]} 个在共同输出长度内换了 token，'
                           f'{d["strict_prefix_only_differences"]} 个仅表现为一侧是另一侧的严格前缀。后者也不能单凭长度判定为 EOS。</p>')
     output.append(figure6_plot(index))
+    output.append(figure6_startup(index))
     output.append(figure6_resources(index))
     for stage in dict.fromkeys(row['stage'] for row in rows):
         output.extend([f'<h3>{escape(stage)}</h3>', '<div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>'])

@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Recovered startup observations for five earlier accepted Figure 6 pairs from exact terminal pod archive logs, matching all six rounds, eight reset markers and the same private bundle. Startup coverage is now 17/17 accepted target pairs: 15 report both backbone compile times; the two asymmetric Qwen3.5 pairs keep the native value missing. Generated compile took longer in 13 of the 15 reported comparisons, including all three Qwen3-30B-A3B TP=4 workloads. This is observed vLLM backbone compilation, not end-to-end startup, cold compilation or additional throughput evidence.
+
 - Matched Qwen3.5/GovReport startup stdout: model loading 4.311→4.326 s, CUDA Graph capturing 4→7 s (whole-second log resolution) and generated backbone compile 36.43 s. Native backbone compile was not reported in the benchmark arm and stays null. The native multimodal and generated text paths are asymmetric; no paired compile ratio or new workload point. [Receipt](results/l20-fig6-qwen3.5-4b-govreport-cu130-layer05-01-startup.json).
 
 - Zamba2 file-backed FP32 I/O probe, **one fresh process per arm, outside the three-round comparison**: after loading, Native recorded about 0.514 GiB process-attributed reads and 2,167 major faults; vLLM codegen about 6.228 GiB and 40,128 major faults. The observation window includes setup and cleanup, cannot identify which file was read, and does not show how much of the wall-time gap was due to paging. [Receipt](results/cpu-table5-zamba2-file-backed-io-01.json).

@@ -1,0 +1,52 @@
+{
+  "source": "derived_from_independent_terminal_tls",
+  "environment": "target",
+  "run_id": "l20-fig6-lfm2-sharegpt-cu130-layer05-06",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "LFM2-2.6B",
+  "workload": "sharegpt",
+  "accepted_pair_sha256": "4cc43b0256f4bfa5b7a4f10008b76e6a535822a4e877afc2ac22cedb3e27f8a7",
+  "private_tls_archive_sha256": "51a4da92c7ccf132f82e98f42c7883eba089d443b560f9c41586f44693553176",
+  "terminal_binding": {
+    "pod_exit_code": 0,
+    "business_exit": 0,
+    "rounds_matched_per_arm": 3,
+    "resets_matched_per_arm": 4,
+    "embedded_receipts_matched": 3,
+    "private_bundle_hash_matches": 5,
+    "clock_encoding": "epoch_milliseconds_rendered_as_seconds_corrected",
+    "staging_log_style": "legacy_weight_checksum"
+  },
+  "arms": {
+    "native_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 4.81,
+          "model_loading_s": 4.805767,
+          "backbone_compile_s": 9.93,
+          "kv_budget_gib_reported": 34.51,
+          "cuda_graph_s_rounded": 4.0,
+          "cuda_graph_gib": 0.28
+        }
+      },
+      "max_rank_backbone_compile_s": 9.93
+    },
+    "infergen_vllm": {
+      "ranks": {
+        "0": {
+          "model_loading_gib": 4.81,
+          "model_loading_s": 5.560639,
+          "backbone_compile_s": 22.62,
+          "kv_budget_gib_reported": 34.51,
+          "cuda_graph_s_rounded": 4.0,
+          "cuda_graph_gib": 0.26
+        }
+      },
+      "max_rank_backbone_compile_s": 22.62
+    }
+  },
+  "infergen_export_codegen_wall_s": null,
+  "device_memory_peak_bytes": null,
+  "host_memory_peak_bytes": null,
+  "scope": "Startup logs from the benchmark arms only, not smoke. Compile totals are vLLM backbone per-rank observations; max rank is not wall clock, and capture time has whole-second resolution. Reported model load, graph storage and KV budget are not independent device or host peak memory."
+}

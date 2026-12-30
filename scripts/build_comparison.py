@@ -278,10 +278,24 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                     continue
                 rec=json.loads((project/rel).read_text())
                 pair=by_run[rec['run_id']]
-                if ((rec['upstream_sha'],rec['model'],rec['workload'],rec['private_stdout_sha256']) !=
-                    (BASE,m,w,pair['terminal']['private_stdout_sha256']) or
-                    rec['accepted_pair_sha256']!=file_sha(project/pair['evidence'])):
+                if (rec['upstream_sha'],rec['model'],rec['workload'],rec['environment'],rec['accepted_pair_sha256']) != (
+                    BASE,m,w,'target',file_sha(project/pair['evidence'])):
                     raise ValueError(f'Unbound Figure 6 startup evidence: {rel}')
+                if rec['source']=='derived_from_independent_terminal_stdout':
+                    if rec['private_stdout_sha256']!=pair['terminal']['private_stdout_sha256']:
+                        raise ValueError(f'Unbound Figure 6 stdout: {rel}')
+                elif rec['source']=='derived_from_independent_terminal_tls':
+                    binding=rec['terminal_binding']
+                    keys=('pod_exit_code','business_exit','rounds_matched_per_arm','resets_matched_per_arm',
+                          'embedded_receipts_matched','private_bundle_hash_matches')
+                    digest=rec['private_tls_archive_sha256']
+                    if (tuple(binding[k] for k in keys)!=(0,0,3,4,3,5) or pair['gpus']!=1
+                        or binding['clock_encoding'] not in ('standard_utc','epoch_milliseconds_rendered_as_seconds_corrected')
+                        or binding['staging_log_style']!=('legacy_weight_checksum' if m=='LFM2-2.6B' and w in ('sharegpt','humaneval') else 'snapshot_verified')
+                        or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest)):
+                        raise ValueError(f'Unverified Figure 6 terminal log binding: {rel}')
+                else:
+                    raise ValueError(f'Unknown startup evidence source: {rel}')
                 if 'startup_observation' in pair:
                     raise ValueError(f'Duplicate Figure 6 startup evidence: {rel}')
                 pair['startup_observation']={'evidence':rel, **rec}

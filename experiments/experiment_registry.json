@@ -643,7 +643,8 @@
         "results/l20-fig6-qwen3-8b-humaneval-compat-03-divergence.json",
         "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-01-diagnostic.json",
         "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-pair.json",
-        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-divergence.json"
+        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-divergence.json",
+        "results/l20-fig6-qwen3-8b-humaneval-cu130-layer05-02-startup.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-humaneval-compat-03",
@@ -913,7 +914,8 @@
       "status": "Completed",
       "evidence": [
         "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-pair.json",
-        "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-divergence.json"
+        "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-divergence.json",
+        "results/l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01-startup.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3.5-4b-humaneval-cu130-layer05-01",
@@ -1026,7 +1028,8 @@
       "evidence": [
         "results/l20-fig6-zamba2-humaneval-compat-01-interrupted.json",
         "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-pair.json",
-        "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-divergence.json"
+        "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-divergence.json",
+        "results/l20-fig6-zamba2-humaneval-cu130-layer05-01-startup.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-zamba2-humaneval-compat-01",
@@ -1107,7 +1110,8 @@
         "results/l20-fig6-lfm2-sharegpt-compat-08-divergence.json",
         "results/l20-fig6-lfm2-sharegpt-cu130-layer05-05-diagnostic.json",
         "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-pair.json",
-        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-divergence.json"
+        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-divergence.json",
+        "results/l20-fig6-lfm2-sharegpt-cu130-layer05-06-startup.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-sharegpt-compat-08",
@@ -1152,7 +1156,8 @@
         "results/l20-cu130-layer05-runtime-01-failure.json",
         "results/l20-cu130-layer05-runtime-02-diagnostic.json",
         "results/l20-fig6-lfm2-humaneval-cu130-layer05-03-pair.json",
-        "results/l20-fig6-lfm2-humaneval-cu130-layer05-03-divergence.json"
+        "results/l20-fig6-lfm2-humaneval-cu130-layer05-03-divergence.json",
+        "results/l20-fig6-lfm2-humaneval-cu130-layer05-03-startup.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-lfm2-humaneval-compat-09",
