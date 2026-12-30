@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import struct
 import subprocess
@@ -47,6 +48,13 @@ def worker(a):
         if ties != {'lm_head.weight': 'model.embed_tokens.weight'}:
             raise ValueError('unexpected tied weights')
         fpath = a.snapshot / 'model.safetensors'
+        file_weights=os.environ.get('INFERGEN_TABLE5_FP32_MAPPING')
+        mapped=None
+        if a.file_backed:
+            backing_file=Path(file_weights or '')
+            if not backing_file.is_file() or backing_file.stat().st_size != 10277089280:
+                raise ValueError('missing preallocated private FP32 backing')
+            mapped=torch.from_file(str(backing_file), shared=True, size=10277089280//4, dtype=torch.float32)
         with fpath.open('rb', buffering=0) as f:
             hlen = struct.unpack('<Q', f.read(8))[0]
             if not 0 < hlen <= 2**20:
@@ -61,7 +69,7 @@ def worker(a):
                 start, end = ent['data_offsets']
                 if (ent['dtype'], tuple(ent['shape']), end-start, start) != ('BF16', tuple(orig.shape), 2*orig.numel(), bytes_read):
                     raise ValueError('invalid source dtype, shape or on-disk coverage')
-                buf = torch.empty(orig.shape, dtype=torch.float32)
+                buf = torch.empty(orig.shape, dtype=torch.float32) if mapped is None else mapped.narrow(0, backing//4, orig.numel()).view(orig.shape)
                 dst = buf.view(-1)
                 for off in range(0, orig.numel(), CHUNK // 2):
                     count = min(CHUNK // 2, orig.numel()-off)
@@ -82,9 +90,14 @@ def worker(a):
         model.model.rotary_emb = Lfm2RotaryEmbedding(conf)
         if any(p.device.type!='cpu' or p.dtype!=torch.float32 for p in model.parameters()) or any(b.device.type!='cpu' for b in model.buffers()):
             raise ValueError('model contains non-CPU state or non-FP32 parameters')
-        print('STREAM_LOAD=' + json.dumps({'tensors':len(header),'source_bf16_payload_bytes':bytes_read,
+        data = {'tensors':len(header),'source_bf16_payload_bytes':bytes_read,
               'source_payload_sha256':digest.hexdigest(),'unique_fp32_parameter_bytes':backing,
-              'tied_embedding':True,'rotary_initialized_with_official_constructor':True}), flush=True)
+              'tied_embedding':True,'rotary_initialized_with_official_constructor':True}
+        if mapped is not None:
+            with backing_file.open('rb') as f:
+                os.fsync(f.fileno())
+            data['private_file_backed_fp32']=True
+        print('STREAM_LOAD=' + json.dumps(data), flush=True)
         return model.eval(), int(conf.vocab_size), False
 
     bench._load_model = load
@@ -104,21 +117,33 @@ def trial(a, target, number):
     row = {'target':target,'round':number,'preflight_available_kib':minimum}
     if minimum is None or minimum < 11300*1024:
         return dict(row, status='insufficient_preflight_memory', timing=None)
-    peak, stop = 0, None
-    with tempfile.TemporaryDirectory(prefix='lfm2-table5-stream-') as cache:
+    peak, stop, triggering_sample = 0, None, None
+    with tempfile.TemporaryDirectory(prefix='lfm2-table5-stream-', dir=a.output.resolve().parent if a.file_backed else None) as cache:
         env = dict(os.environ, CUDA_VISIBLE_DEVICES='', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
                    OMP_NUM_THREADS='8', MKL_NUM_THREADS='8', TORCHINDUCTOR_CACHE_DIR=cache+'/inductor', TRITON_CACHE_DIR=cache+'/triton')
+        flags=[]
+        if a.file_backed:
+            if shutil.disk_usage(cache).free < 14*2**30:
+                return dict(row,status='insufficient_private_disk',timing=None)
+            backing=Path(cache)/'weights-fp32.bin'
+            with backing.open('xb') as f:
+                os.posix_fallocate(f.fileno(),0,10277089280)
+            env['INFERGEN_TABLE5_FP32_MAPPING']=str(backing)
+            flags=['--file-backed']
         with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
             proc = subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),str(a.upstream),str(a.snapshot),str(a.manifest),
-                                    str(a.output), '--worker', target,str(number)], env=env, stdout=out, stderr=err, start_new_session=True)
+                                    str(a.output), *flags, '--worker', target,str(number)], env=env, stdout=out, stderr=err, start_new_session=True)
             deadline = time.monotonic()+240
             try:
                 while proc.poll() is None:
                     now = mem('MemAvailable','/proc/meminfo')
-                    if now is None or now < RESERVE_KIB:
-                        stop = 'host_safety_reserve'; break
+                    if now is None:
+                        stop = 'host_memory_metric_unavailable'; break
                     minimum = min(minimum,now)
                     peak = max(peak,mem('VmHWM',f'/proc/{proc.pid}/status') or 0)
+                    if now < RESERVE_KIB:
+                        triggering_sample = now
+                        stop = 'host_safety_reserve'; break
                     if time.monotonic()>deadline:
                         stop = 'time_limit'; break
                     time.sleep(.05)
@@ -139,7 +164,7 @@ def trial(a, target, number):
     timing={k:v for k,v in results[0].items() if k in ('ok','total_s','mode','cap_s','plan_s','lower_s','emit_s','render_validate_s')} if ok else None
     failure='model_or_compiler_error' if results and not results[-1].get('ok') else 'worker_exited_without_accepted_result'
     return dict(row,status='accepted' if ok else (stop or failure),returncode=proc.returncode,
-                sampled_min_available_kib=minimum,sampled_peak_worker_rss_kib=peak,
+                sampled_min_available_kib=minimum,safety_trigger_sample_kib=triggering_sample,sampled_peak_worker_rss_kib=peak,
                 model_load=loads[0] if len(loads)==1 else None,timing=timing,
                 diagnostics_hash=hashlib.sha256(stdout.encode()+b'\0'+stderr).hexdigest())
 
@@ -148,6 +173,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for k in ('upstream','snapshot','manifest','output'):
         p.add_argument(k,type=Path)
+    p.add_argument('--file-backed',action='store_true',help='separate storage probe; uses disposable private disk for FP32 backing')
     p.add_argument('--worker',nargs=2,metavar=('ARM','ROUND'))
     a=p.parse_args()
     for k in ('upstream','snapshot','manifest'):
@@ -168,11 +194,12 @@ def main():
             print(target,i,r['status'],r.get('model_load') is not None,flush=True)
             if r['timing'] is None:
                 break
-    date=dict(source='independent_cpu_table5_loader_variant',run_id='cpu-table5-lfm2-stream-load-01',upstream_sha=BASE,
+    date=dict(source='independent_cpu_table5_loader_variant',run_id='cpu-table5-lfm2-file-backed-01' if a.file_backed else 'cpu-table5-lfm2-stream-load-01',upstream_sha=BASE,
               benchmark_sha256=BENCH,script_sha256=sha(Path(__file__)),model=MODEL,model_revision=REVISION,
               manifest_sha256=sha(a.manifest),torch='2.14.0+cpu',transformers='5.22.2',dtype='FP32',threads=8,batch=1,
               prompt_tokens=16,model_load_in_timing=False,chunk_bytes=CHUNK,reserve_kib=RESERVE_KIB,rows=rows,
-              scope='Full pinned BF16 checkpoint promoted to FP32 into preallocated parameters; only loader replaced. Exact coverage, dtype, tensor shapes and tied embeddings checked. Separate loader variant, not the author default or proof of complete mathematical parity.')
+              weights_file_backed=a.file_backed,
+              scope='Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked.')
     with a.output.open('x') as f:
         json.dump(date,f,indent=2,allow_nan=False);f.write('\n')
 
