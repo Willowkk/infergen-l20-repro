@@ -21,12 +21,19 @@ def verify(stdout, pair):
     ranks, smoke = {}, {}
     for line in lines[begin+1:end]:
         if line.startswith('{"check": "nccl-bf16"'):
-            a = json.loads(line)
-            r = a['rank']
-            need(type(r) is int and r in range(4) and r not in ranks and a['payload_mib']==32 and
-                 a['expected_sum']==10 and a['ok'] is True and len(a['timings_s'])==3 and
-                 all(math.isfinite(t) and t>0 for t in a['timings_s']), 'invalid or repeated NCCL rank')
-            ranks[r] = a['timings_s']
+            # Concurrent stdout pipes can omit the newline between whole rank records.
+            # Parse complete consecutive objects only; no extraction through damaged text.
+            decoder = json.JSONDecoder()
+            pending = line
+            while pending:
+                a, offset = decoder.raw_decode(pending)
+                need(isinstance(a,dict) and a.get('check')=='nccl-bf16', 'mixed record in NCCL output')
+                r = a['rank']
+                need(type(r) is int and r in range(4) and r not in ranks and a['payload_mib']==32 and
+                     a['expected_sum']==10 and a['ok'] is True and len(a['timings_s'])==3 and
+                     all(math.isfinite(t) and t>0 for t in a['timings_s']), 'invalid or repeated NCCL rank')
+                ranks[r] = a['timings_s']
+                pending = pending[offset:].lstrip()
         if line.startswith(arm_marker):
             a = json.loads(line[len(arm_marker):])
             key = a['generated_arch']

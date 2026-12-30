@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "derived_from_independent_greedy_outputs",
+  "environment": "target",
+  "model": "Qwen3-8B",
+  "workload": "govreport",
+  "pair_run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
+  "accepted_pair_sha256": "5e86d37c1957d814f659f8c5c0c0161d7f252a838dd9dabcfe377407b04504c8",
+  "note": "First timed round only. Shorter output does not, by itself, identify EOS or the cause of divergence.",
+  "counts": {
+    "requests": 64,
+    "first_token_matches": 62,
+    "exact_sequence_matches": 28,
+    "mean_prefix_match_ratio": 0.51055908203125,
+    "token_round": 1,
+    "overlapping_token_divergences": 36,
+    "strict_prefix_only_differences": 0,
+    "generated_output_shorter": 0,
+    "generated_output_longer": 0,
+    "same_output_length": 64,
+    "both_reach_output_cap": 64,
+    "overlap_divergence_prefix_tokens_median": 18.5
+  }
+}

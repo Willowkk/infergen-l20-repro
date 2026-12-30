@@ -642,20 +642,22 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-8b-govreport-compat-04-diagnostic.json",
-        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json"
+        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-01-diagnostic.json",
+        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-pair.json",
+        "results/l20-fig6-qwen3-8b-govreport-cu130-layer05-02-divergence.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-govreport-compat-04",
         "status": "Failed"
       },
-      "reason": "Target stack ran native and generated smoke, then 3 native and 1 generated GovReport rounds before interruption; no accepted pair.",
+      "reason": "Same L20 allocation and clean termination; three verified rounds per arm. Token metrics are from the first timed round only.",
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-8b-govreport-cu130-layer05-02",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -770,23 +772,25 @@
         "chunked_prefill": true,
         "cuda_graph": true
       },
-      "status": "Partial",
+      "status": "Completed",
       "evidence": [
         "results/l20-tp4-smoke-01-failure.json",
         "results/l20-tp4-smoke-02-failure.json",
         "results/l20-tp4-smoke-03.json",
         "results/l20-fig6-qwen3-30b-a3b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-01-diagnostic.json",
-        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json"
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-02-diagnostic.json",
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-pair.json",
+        "results/l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03-divergence.json"
       ],
-      "reason": "Target TP=4 inference verified; two trials interrupted without a paired result.",
+      "reason": "Same L20 allocation and clean termination; three verified rounds per arm. Token metrics are from the first timed round only.",
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-compat-01",
         "status": "Failed"
       },
       "active_target_attempt": {
         "run_id": "l20-fig6-qwen3-30b-a3b-govreport-cu130-layer05-03",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
