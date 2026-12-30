@@ -34,8 +34,15 @@ def extract(raw, meta):
     need(len(summary)<=1,'ambiguous final receipt')
     final=summary[0] if summary else None
     clean=meta['platform_state'] in ('done','success') and meta['pod_exit_code']==0 and lines.count('INFERGEN_JOB_EXIT=0')==1 and final is not None
+    isolated=[x.partition('=')[2] for x in lines if x.startswith('INFERGEN_OURO_ISOLATED=')]
+    need(not isolated or (ouro and isolated in (['generated'],['handwritten'])), 'unexpected Figure 7 isolation mode')
+    selected = set(arm_names.values()) if not isolated else (
+        {'infergen_native','infergen_vllm'} if isolated[0]=='generated' else {'recompute_torch_compile','handwritten_authors'})
     if final:
-        need(final.get('model_label' if ouro else 'model')==model and set(final['systems'])==set(arm_names.values()),'unexpected model or arms in final receipt')
+        need(final.get('model_label' if ouro else 'model')==model and set(final['systems'])==selected,'unexpected model or arms in final receipt')
+        if isolated==['handwritten']:
+            need(final['systems']['recompute_torch_compile']=={'skipped':True},'isolated handwritten job unexpectedly ran recompute')
+    observed_arms=selected-({'recompute_torch_compile'} if isolated==['handwritten'] else set())
     data={w:{} for w in WORKLOADS}
     for line in lines:
         if m:=TIMING.fullmatch(line):
@@ -55,6 +62,7 @@ def extract(raw, meta):
         margin=.000501 if arm=='infergen_vllm' else .005001
         need(0<t<=n*cap and s>margin and t/(s+margin)-.0051<=r<=t/(s-margin)+.0051,'invalid output count or printed rate')
         k=arm_names[arm]
+        need(k in observed_arms,'unexpected timed arm in isolated run')
         z=data[w].setdefault(k,dict(configured_request_limit=n,configured_output_limit=cap,observations=[]))
         z['observations'].append(dict(round=j,output_tokens=t,wall_s_log=s,tok_s=r))
     notes={}
@@ -77,18 +85,24 @@ def extract(raw, meta):
                 z['author_scope_complete']=False;z['median_tok_s']=None
             z['required_author_observations']=reps
     if ouro and final:
-        vllm=final['systems']['infergen_vllm']; native=final['systems']['infergen_native'];cfg=native.get('_native_cfg')
+        vllm=final['systems'].get('infergen_vllm',{}); native=final['systems'].get('infergen_native',{});cfg=native.get('_native_cfg')
         notes={'unrolled_attention_sites':192,'layers':48,'loop_steps':4,'direct_emit_s':final['direct_vllm_emit'].get('emit_s'),
                'direct_emit_ok':final['direct_vllm_emit'].get('ok'),'vllm_used_context':vllm.get('_max_model_len'),
                'native_configuration':{k:cfg[k] for k in ('max_batch_size','max_seq_len','use_cudagraph')} if cfg else None,
                'arms_with_error':[k for k,v in final['systems'].items() if 'error' in v]}
     all_arms=clean and all(set(w)==set(arm_names.values()) and all(a['author_scope_complete'] for a in w.values()) for w in data.values())
-    return dict(source='independent_measurement' if all_arms else 'independent_attempt',environment='target',upstream_sha=BASE,
+    result=dict(source='independent_measurement' if all_arms else 'independent_attempt',environment='target',upstream_sha=BASE,
                 run_id=meta['run_id'],model=model,gpu='NVIDIA L20',platform_state=meta['platform_state'],pod_exit_code=meta['pod_exit_code'],
                 stdout_sha256=meta['stdout_sha256'],scope='author_protocol_unequal_arms',clean_final_receipt=clean,
                 all_author_arms_observed=all_arms,matched_four_arm_comparison=None,sequence_agreement=None,
                 model_protocol=notes,workloads=data,
                 limitations='Serial arms use different input subsets and output/stop policies. Recompute normally has two rounds and can stop a round early. Output token totals are measured; per-round actual request counts and cross-arm token parity are not. This is not a same-input four-arm speedup.')
+    if isolated:
+        result['isolated_mode']=isolated[0]
+        result['selected_author_arms_complete']=clean and all(set(w)==observed_arms and all(a['author_scope_complete'] for a in w.values()) for w in data.values())
+        if result['selected_author_arms_complete']:
+            result['source']='independent_measurement'
+    return result
 
 
 def main():
