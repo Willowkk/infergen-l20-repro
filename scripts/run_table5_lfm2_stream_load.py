@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Table 5 diagnostics with bounded FP32 loading of pinned LFM2 or Zamba2 weights."""
+"""Supplemental Table 5 diagnostics with pinned, bounded FP32 loading on Linux."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
+import resource
 import shutil
 import signal
 import struct
@@ -32,6 +33,14 @@ RESERVE_KIB = 1536 * 1024
 def sha(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def counters():
+    usage=resource.getrusage(resource.RUSAGE_SELF)
+    with open('/proc/self/io') as f:
+        io={k:int(v) for k,v in (line.split(':',1) for line in f)}
+    return dict(process_read_bytes=io['read_bytes'],process_write_bytes=io['write_bytes'],
+                minor_faults=usage.ru_minflt,major_faults=usage.ru_majflt)
 
 
 def worker(a):
@@ -140,11 +149,15 @@ def worker(a):
                 os.fsync(f.fileno())
             data['private_file_backed_fp32']=True
         print('STREAM_LOAD=' + json.dumps(data), flush=True)
+        if a.process_io:
+            print('PROCESS_AFTER_LOAD='+json.dumps(counters()),flush=True)
         return model.eval(), int(conf.vocab_size), False
 
     bench._load_model = load
     bench._run_one(argparse.Namespace(model=a.model, ckpt=str(a.snapshot), trust_remote_code=ouro,
                    threads=8, target=a.worker[0], run_idx=int(a.worker[1])-1, max_length=16384))
+    if a.process_io:
+        print('PROCESS_AFTER_BENCH='+json.dumps(counters()),flush=True)
 
 
 def mem(key, file):
@@ -173,6 +186,8 @@ def trial(a, target, number):
                 os.posix_fallocate(f.fileno(),0,MODELS[a.model][4])
             env['INFERGEN_TABLE5_FP32_MAPPING']=str(backing)
             flags=['--file-backed']
+        if a.process_io:
+            flags.append('--process-io')
         with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
             proc = subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),str(a.upstream),str(a.snapshot),str(a.manifest),
                                     str(a.output),'--model',a.model,*flags,'--worker',target,str(number)], env=env, stdout=out, stderr=err, start_new_session=True)
@@ -206,10 +221,20 @@ def trial(a, target, number):
     ok=proc.returncode==0 and stop is None and len(loads)==len(results)==1 and results[0].get('ok') is True
     timing={k:v for k,v in results[0].items() if k in ('ok','total_s','mode','cap_s','plan_s','lower_s','emit_s','render_validate_s')} if ok else None
     failure='model_or_compiler_error' if results and not results[-1].get('ok') else 'worker_exited_without_accepted_result'
+    observation={}
+    if a.process_io and ok:
+        def unique(label):
+            data=[json.loads(l.split('=',1)[1]) for l in stdout.splitlines() if l.startswith(label+'=')]
+            v,=data
+            return v
+        first,last=unique('PROCESS_AFTER_LOAD'),unique('PROCESS_AFTER_BENCH')
+        if first.keys()!=last.keys() or any(last[k]<v for k,v in first.items()):
+            raise ValueError('non-monotonic process counters')
+        observation['post_load_process_counters']={k:last[k]-v for k,v in first.items()}
     return dict(row,status='accepted' if ok else (stop or failure),returncode=proc.returncode,
                 sampled_min_available_kib=minimum,safety_trigger_sample_kib=triggering_sample,sampled_peak_worker_rss_kib=peak,
                 model_load=loads[0] if len(loads)==1 else None,timing=timing,
-                diagnostics_hash=hashlib.sha256(stdout.encode()+b'\0'+stderr).hexdigest())
+                diagnostics_hash=hashlib.sha256(stdout.encode()+b'\0'+stderr).hexdigest(),**observation)
 
 
 def main():
@@ -218,6 +243,8 @@ def main():
         p.add_argument(k,type=Path)
     p.add_argument('--model',choices=tuple(MODELS),default='LFM2-2.6B')
     p.add_argument('--file-backed',action='store_true',help='separate storage probe; uses disposable private disk for FP32 backing')
+    p.add_argument('--process-io',action='store_true',help='separate diagnostic: observe worker-attributed I/O and faults around the benchmark')
+    p.add_argument('--rounds',type=int,choices=(1,3),default=3)
     p.add_argument('--worker',nargs=2,metavar=('ARM','ROUND'))
     a=p.parse_args()
     for k in ('upstream','snapshot','manifest'):
@@ -234,20 +261,28 @@ def main():
         p.error('unexpected checkpoint')
     if family!='lfm2' and not a.file_backed:
         p.error('the additional model is enabled only for the supplemental file-backed experiment')
+    if (a.process_io and not a.file_backed) or (a.rounds!=3 and not a.process_io):
+        p.error('round overrides are restricted to the separate file-backed process-I/O diagnostic')
     rows=[]
     started=datetime.now(timezone.utc).isoformat(timespec='seconds')
     for target in ('native','vllm'):
-        for i in range(1,4):
+        for i in range(1,a.rounds+1):
             r=trial(a,target,i); rows.append(r)
             print(target,i,r['status'],r.get('model_load') is not None,flush=True)
             if r['timing'] is None:
                 break
-    date=dict(source='independent_cpu_table5_loader_variant',run_id=f'cpu-table5-{family}-file-backed-01' if a.file_backed else 'cpu-table5-lfm2-stream-load-01',upstream_sha=BASE,
+    identifier=f'cpu-table5-{family}-file-backed-01' if a.file_backed else 'cpu-table5-lfm2-stream-load-01'
+    if a.process_io:
+        identifier=f'cpu-table5-{family}-file-backed-io-01'
+    date=dict(source='independent_cpu_table5_process_io' if a.process_io else 'independent_cpu_table5_loader_variant',
+              run_id=identifier,upstream_sha=BASE,
               benchmark_sha256=BENCH,script_sha256=sha(Path(__file__)),model=a.model,model_revision=revision,
               manifest_sha256=sha(a.manifest),torch='2.14.0+cpu',transformers='5.22.2',dtype='FP32',threads=8,batch=1,
               prompt_tokens=16,model_load_in_timing=False,chunk_bytes=CHUNK,reserve_kib=RESERVE_KIB,rows=rows,
-              weights_file_backed=a.file_backed, started_utc=started,
+              weights_file_backed=a.file_backed, started_utc=started, requested_rounds=a.rounds,
               finished_utc=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+              process_io_scope=('Deltas around the post-load benchmark including untimed imports/setup/cleanup, '
+                                'from Linux process accounting. Not per-file, device telemetry, or a paging-time attribution.') if a.process_io else None,
               scope='Full pinned BF16 checkpoint promoted to FP32. Only the loader/backing is different. In file-backed mode paging can enter timings; never report as the original RAM-only Table 5 protocol. Exact tensor coverage, dtype, shapes and ties checked.')
     with a.output.open('x') as f:
         json.dump(date,f,indent=2,allow_nan=False);f.write('\n')
