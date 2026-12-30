@@ -1,0 +1,76 @@
+{
+  "source": "independent_measurement",
+  "schema_version": 1,
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "kind": "target_stack_table1_protocol",
+  "model": "Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "gpu": "NVIDIA L20",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "python": "3.12.16",
+  "transformers": "5.22.2",
+  "inputs": {
+    "requests": 8,
+    "prompt_tokens": 512,
+    "output_tokens": 128,
+    "batch": 1,
+    "dtype": "BF16"
+  },
+  "rounds": {
+    "recompute_torch_compile": 3,
+    "infergen_incremental_native": 3
+  },
+  "status": "Completed",
+  "checkpoint_manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+  "govreport_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "started_at": "2026-12-30T05:50:14.070656+00:00",
+  "finished_at": "2026-12-30T05:58:05.620108+00:00",
+  "peak_allocator_allocated_bytes": 18609914368,
+  "peak_allocator_reserved_bytes": 18685624320,
+  "run_id": "l20-qwen3-8b-table1-512-cu130-layer05-01",
+  "pod_exit_code": 0,
+  "project_sha": "f0b169d8cbfcf8a080c7037b85fd391679afece7",
+  "runner_sha256": "d04075d53992c30d7f4712302184282ed3b15146c8f6d73b3f0bdbbd0e7c1f6c",
+  "reference_result": {
+    "recompute_torch_compile": {
+      "512": {
+        "round_latency_s": [
+          92.31,
+          93.62,
+          93.956
+        ],
+        "median_latency_s": 93.62,
+        "throughput_tok_s": 10.94
+      }
+    },
+    "infergen_incremental_native": {
+      "512": {
+        "round_latency_s": [
+          22.098,
+          22.101,
+          22.105
+        ],
+        "median_latency_s": 22.101,
+        "throughput_tok_s": 46.33
+      }
+    }
+  },
+  "paired_ratio": 4.236007420478712,
+  "upstream_early_stop_disabled": true,
+  "driver_user_mode_compatibility": {
+    "driver_api": 13000,
+    "host_driver_changed": false
+  },
+  "private_stdout_sha256": "c65b39727e95c1f6a3d43c0664223d8a7d07bb5cb8cdccd1de41bbaa57449728",
+  "token_equivalence_measured": false,
+  "memory_scope": "Maximum PyTorch allocator use over both arms; not per-arm or NVML peak.",
+  "launcher_sha256": "5c5b78443f741ce36bb4d4f76f009c6026ab9ba6463d262cde8de9533ba9b28b",
+  "terminal": {
+    "platform_state": "done",
+    "start_at_utc": "2026-12-30T05:41:52.000Z",
+    "stop_at_utc": "2026-12-30T05:58:18.000Z",
+    "business_exit": 0,
+    "host_driver": "535.183.06"
+  }
+}

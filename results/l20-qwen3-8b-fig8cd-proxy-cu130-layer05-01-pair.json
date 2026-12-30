@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "source": "independent_measurement",
+  "comparison": "cross_framework_proxy",
+  "environment": "target",
+  "upstream_sha": "e2a69855bb0de3663abef45b182dbc20e01dac01",
+  "model": "Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "project_sha": "6e4b63e308389c2d8cc2ec7894a4de702a663e9f",
+  "checkpoint_manifest_sha256": "1323ce5718171c64a66c0586d28382ce1005862283c0ce314ea65c945bd56a0c",
+  "gpu": "NVIDIA L20",
+  "gpus": 1,
+  "pod_exit_code": 0,
+  "run_id": "l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01",
+  "input_sha256": "359778bc1ca8f1ef0374f86b7fd434e2ce77513be5788be84f0cc744fe9aaa70",
+  "same_worker": true,
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "driver": "535.261.03"
+  },
+  "requests": 16,
+  "input_tokens_per_request": 2048,
+  "output_tokens_per_request": 128,
+  "rounds": 3,
+  "proof_scope": "Both arms use the author runner. HF fixed length is configured but its output count is not logged; vLLM logs 2048 output tokens per round. Cache layout, framework and scheduler differ; no same-engine ablation or token-equivalence inference.",
+  "private_stdout_sha256": "2429bf47ae43931ef7875afdd52eee6e2628c65895bbeeb79acee717a22a4196",
+  "batch": {
+    "1": {
+      "hf_dynamic_cache": {
+        "round_latency_s": [
+          58.871,
+          58.876,
+          58.962
+        ],
+        "median_latency_s": 58.876
+      },
+      "infergen_vllm": {
+        "round_latency_s": [
+          49.753,
+          49.767,
+          49.777
+        ],
+        "median_latency_s": 49.767
+      },
+      "proxy_speedup": 1.1830329334699698
+    },
+    "16": {
+      "hf_dynamic_cache": {
+        "round_latency_s": [
+          11.689,
+          11.692,
+          11.714
+        ],
+        "median_latency_s": 11.692
+      },
+      "infergen_vllm": {
+        "round_latency_s": [
+          8.484,
+          8.513,
+          8.514
+        ],
+        "median_latency_s": 8.513
+      },
+      "proxy_speedup": 1.3734288734876072
+    }
+  },
+  "launcher_sha256": "32d92e3e18e41390e00debf018478cb38272215a93848e2899dace8abc8d6b1c",
+  "terminal": {
+    "platform_state": "done",
+    "start_at_utc": "2026-12-30T05:44:27.000Z",
+    "stop_at_utc": "2026-12-30T05:59:01.000Z",
+    "business_exit": 0,
+    "host_driver": "535.261.03"
+  }
+}

@@ -4,6 +4,10 @@
 
 ## Latest checkpoint
 
+- Target Table 1, Qwen3-8B/512: 93.620 s recompute vs 22.101 s incremental (4.2360×), same L20 and three rounds per arm; independently rerun, not equal to paper absolute timings. [results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json](results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json).
+- Target Figure 9 LFM2: prefix restore changes median endpoint time by +12.23% for real three-turn ShareGPT, −14.00% and −24.56% for the synthetic 50% and 75% overlap. Hits are 21/96 and 60/64 for both synthetic groups; real Rust, three isolated rounds, clean exit. No phase split or storage I/O. [Receipt](results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json).
+- Figure 8(c) Qwen3-8B target cross-framework proxy: B1 58.876→49.767 s (1.1830×) and B16 11.692→8.513 s (1.3734×). Higher paper ratios are not reproduced by this proxy; the same-engine ablation is not measured. [Receipt](results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json).
+
 - Figure 6 LFM2/GovReport target stack accepted on one L20: 281.80 vs 281.56 tok/s, three rounds per arm and four acknowledged cache resets per arm, exact Pod exit 0. First token 64/64; complete sequence 30/64. This adds a target-stack result, not a new deduplicated point. [Three rounds and output agreement](results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json).
 - An isolated L20 SGLang 0.5.23 run validated the offline wheelhouse, Triton and native one-token generation. Its generated path bypassed the author’s hook when calling Engine with kwargs. The fixed CLI preparation path invoked the AFTER hook once on the designated Linux CPU, retaining all benchmark settings; follow up on L20 before timing. [Diagnostic](results/l20-sglang-lfm2-offline-smoke-01-diagnostic.json).
 

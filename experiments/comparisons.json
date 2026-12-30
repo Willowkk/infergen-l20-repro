@@ -1091,7 +1091,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-512",
-      "status": "Running",
+      "status": "Completed",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1129,11 +1129,49 @@
       "independent": {
         "evidence": [
           "results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json",
-          "results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json"
+          "results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json",
+          "results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json"
         ],
-        "values": null
+        "values": {
+          "compatibility_stack_only": false,
+          "compatibility_stack_pairs": [],
+          "target_stack_pairs": [
+            {
+              "evidence": "results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json",
+              "run_id": "l20-qwen3-8b-table1-512-cu130-layer05-01",
+              "recompute": {
+                "round_latency_s": [
+                  92.31,
+                  93.62,
+                  93.956
+                ],
+                "median_latency_s": 93.62,
+                "throughput_tok_s": 10.94
+              },
+              "incremental": {
+                "round_latency_s": [
+                  22.098,
+                  22.101,
+                  22.105
+                ],
+                "median_latency_s": 22.101,
+                "throughput_tok_s": 46.33
+              },
+              "paired_ratio": 4.236007420478712,
+              "upstream_early_stop_disabled": true,
+              "delta_vs_paper_pct": {
+                "recompute": 83.93,
+                "incremental": 104.64
+              },
+              "delta_vs_author_pct": {
+                "recompute": 90.59,
+                "incremental": 111.19
+              }
+            }
+          ]
+        }
       },
-      "interpretation": "Target L20 attempt was submitted independently with three repeats required and the fixed normalized input. No target timing yet."
+      "interpretation": "Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated."
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-2048",
@@ -4992,7 +5030,8 @@
           "results/cpu-lfm2-fig9-rust-replay-01.json",
           "results/cpu-fig9-rust-wheel-cp312-01.json",
           "results/cpu-fig9-phase-meter-01.json",
-          "results/cpu-fig9-lfm2-full-weight-01.json"
+          "results/cpu-fig9-lfm2-full-weight-01.json",
+          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5248,6 +5287,218 @@
                 21,
                 21
               ]
+            },
+            {
+              "evidence": "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+              "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
+              "kv_planner_budget_bytes": 8589934592,
+              "torch": "2.14.0+cu130",
+              "transformers": "5.22.2",
+              "arms": {
+                "none_paged": [
+                  {
+                    "round": 1,
+                    "wall_s": 15.934,
+                    "output_tokens": 12288,
+                    "tok_per_s": 771.1811221287812,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 14.807,
+                    "output_tokens": 12288,
+                    "tok_per_s": 829.8777605186735,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 14.991,
+                    "output_tokens": 12288,
+                    "tok_per_s": 819.6918150890534,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  }
+                ],
+                "auto_cow_paged": [
+                  {
+                    "round": 1,
+                    "wall_s": 17.807,
+                    "output_tokens": 12288,
+                    "tok_per_s": 690.0657044982311,
+                    "snapshot_d2d_helper_bytes": 32169984,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 96,
+                      "hits": 21,
+                      "cached_prompt_tokens": 5344,
+                      "total_prompt_tokens": 28851,
+                      "savepoints_sealed": 98,
+                      "cow_restores": 21,
+                      "evictions_blocks": 0,
+                      "evictions_snapshots": 66,
+                      "cached_blocks": 839,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 16.753,
+                    "output_tokens": 12288,
+                    "tok_per_s": 733.4805706440637,
+                    "snapshot_d2d_helper_bytes": 32169984,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 96,
+                      "hits": 21,
+                      "cached_prompt_tokens": 5344,
+                      "total_prompt_tokens": 28851,
+                      "savepoints_sealed": 98,
+                      "cow_restores": 21,
+                      "evictions_blocks": 0,
+                      "evictions_snapshots": 66,
+                      "cached_blocks": 839,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 16.824,
+                    "output_tokens": 12288,
+                    "tok_per_s": 730.3851640513551,
+                    "snapshot_d2d_helper_bytes": 32169984,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 96,
+                      "hits": 21,
+                      "cached_prompt_tokens": 5344,
+                      "total_prompt_tokens": 28851,
+                      "savepoints_sealed": 98,
+                      "cow_restores": 21,
+                      "evictions_blocks": 0,
+                      "evictions_snapshots": 66,
+                      "cached_blocks": 839,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  }
+                ],
+                "none_dense_copy": [
+                  {
+                    "round": 1,
+                    "wall_s": 15.412,
+                    "output_tokens": 12288,
+                    "tok_per_s": 797.3008045678691,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 14.938,
+                    "output_tokens": 12288,
+                    "tok_per_s": 822.600080332039,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 15.09,
+                    "output_tokens": 12288,
+                    "tok_per_s": 814.3141153081511,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  }
+                ]
+              },
+              "exact_input_repeats": 0,
+              "summary": {
+                "none_paged": {
+                  "median_wall_s": 14.991,
+                  "median_tok_per_s": 819.6918150890534,
+                  "median_snapshot_d2d_helper_bytes": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 16.824,
+                  "median_tok_per_s": 730.3851640513551,
+                  "median_snapshot_d2d_helper_bytes": 32169984
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 15.09,
+                  "median_tok_per_s": 814.3141153081511,
+                  "median_snapshot_d2d_helper_bytes": 0
+                }
+              },
+              "auto_vs_no_cache_wall_delta_pct": 12.227336401841127,
+              "author_auto_vs_no_cache_e2e_delta_pct": 14.477308106813558,
+              "independent_minus_author_e2e_delta_percentage_points": -2.249971704972431,
+              "auto_request_hits_by_round": [
+                21,
+                21,
+                21
+              ]
             }
           ],
           "cpu_input_analysis": {
@@ -5317,7 +5568,8 @@
           "results/cpu-lfm2-fig9-prefix-01.json",
           "results/cpu-lfm2-fig9-rust-replay-01.json",
           "results/cpu-fig9-rust-wheel-cp312-01.json",
-          "results/cpu-fig9-phase-meter-01.json"
+          "results/cpu-fig9-phase-meter-01.json",
+          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5573,6 +5825,218 @@
                 60,
                 60
               ]
+            },
+            {
+              "evidence": "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+              "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
+              "kv_planner_budget_bytes": 8589934592,
+              "torch": "2.14.0+cu130",
+              "transformers": "5.22.2",
+              "arms": {
+                "none_paged": [
+                  {
+                    "round": 1,
+                    "wall_s": 16.178,
+                    "output_tokens": 8192,
+                    "tok_per_s": 506.36667078748917,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 16.127,
+                    "output_tokens": 8192,
+                    "tok_per_s": 507.96800396850006,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 16.029,
+                    "output_tokens": 8192,
+                    "tok_per_s": 511.07367895689066,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  }
+                ],
+                "auto_cow_paged": [
+                  {
+                    "round": 1,
+                    "wall_s": 13.893,
+                    "output_tokens": 8192,
+                    "tok_per_s": 589.6494637587274,
+                    "snapshot_d2d_helper_bytes": 50823168,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 64,
+                      "hits": 60,
+                      "cached_prompt_tokens": 61440,
+                      "total_prompt_tokens": 131072,
+                      "savepoints_sealed": 128,
+                      "cow_restores": 60,
+                      "evictions_blocks": 336,
+                      "evictions_snapshots": 96,
+                      "cached_blocks": 3952,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 13.672,
+                    "output_tokens": 8192,
+                    "tok_per_s": 599.18080748976,
+                    "snapshot_d2d_helper_bytes": 50823168,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 64,
+                      "hits": 60,
+                      "cached_prompt_tokens": 61440,
+                      "total_prompt_tokens": 131072,
+                      "savepoints_sealed": 128,
+                      "cow_restores": 60,
+                      "evictions_blocks": 336,
+                      "evictions_snapshots": 96,
+                      "cached_blocks": 3952,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 13.869,
+                    "output_tokens": 8192,
+                    "tok_per_s": 590.6698392097484,
+                    "snapshot_d2d_helper_bytes": 50823168,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 64,
+                      "hits": 60,
+                      "cached_prompt_tokens": 61440,
+                      "total_prompt_tokens": 131072,
+                      "savepoints_sealed": 128,
+                      "cow_restores": 60,
+                      "evictions_blocks": 336,
+                      "evictions_snapshots": 96,
+                      "cached_blocks": 3952,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  }
+                ],
+                "none_dense_copy": [
+                  {
+                    "round": 1,
+                    "wall_s": 16.085,
+                    "output_tokens": 8192,
+                    "tok_per_s": 509.2943736400373,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 15.861,
+                    "output_tokens": 8192,
+                    "tok_per_s": 516.4869806443478,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 16.052,
+                    "output_tokens": 8192,
+                    "tok_per_s": 510.341390480937,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  }
+                ]
+              },
+              "exact_input_repeats": 0,
+              "summary": {
+                "none_paged": {
+                  "median_wall_s": 16.127,
+                  "median_tok_per_s": 507.96800396850006,
+                  "median_snapshot_d2d_helper_bytes": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 13.869,
+                  "median_tok_per_s": 590.6698392097484,
+                  "median_snapshot_d2d_helper_bytes": 50823168
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 16.052,
+                  "median_tok_per_s": 510.341390480937,
+                  "median_snapshot_d2d_helper_bytes": 0
+                }
+              },
+              "auto_vs_no_cache_wall_delta_pct": -14.001364171885655,
+              "author_auto_vs_no_cache_e2e_delta_pct": -12.030787448194202,
+              "independent_minus_author_e2e_delta_percentage_points": -1.9705767236914529,
+              "auto_request_hits_by_round": [
+                60,
+                60,
+                60
+              ]
             }
           ],
           "cpu_input_analysis": {
@@ -5642,7 +6106,8 @@
           "results/cpu-lfm2-fig9-prefix-01.json",
           "results/cpu-lfm2-fig9-rust-replay-01.json",
           "results/cpu-fig9-rust-wheel-cp312-01.json",
-          "results/cpu-fig9-phase-meter-01.json"
+          "results/cpu-fig9-phase-meter-01.json",
+          "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
         ],
         "values": {
           "prior_single_round_compatibility": {
@@ -5893,6 +6358,218 @@
               "auto_vs_no_cache_wall_delta_pct": -24.47565091610414,
               "author_auto_vs_no_cache_e2e_delta_pct": -24.662721893491124,
               "independent_minus_author_e2e_delta_percentage_points": 0.18707097738698408,
+              "auto_request_hits_by_round": [
+                60,
+                60,
+                60
+              ]
+            },
+            {
+              "evidence": "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json",
+              "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
+              "kv_planner_budget_bytes": 8589934592,
+              "torch": "2.14.0+cu130",
+              "transformers": "5.22.2",
+              "arms": {
+                "none_paged": [
+                  {
+                    "round": 1,
+                    "wall_s": 16.024,
+                    "output_tokens": 8192,
+                    "tok_per_s": 511.23315027458807,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 15.911,
+                    "output_tokens": 8192,
+                    "tok_per_s": 514.8639306140407,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 16.005,
+                    "output_tokens": 8192,
+                    "tok_per_s": 511.8400499843799,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  }
+                ],
+                "auto_cow_paged": [
+                  {
+                    "round": 1,
+                    "wall_s": 12.118,
+                    "output_tokens": 8192,
+                    "tok_per_s": 676.0191450734444,
+                    "snapshot_d2d_helper_bytes": 34603008,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 64,
+                      "hits": 60,
+                      "cached_prompt_tokens": 92160,
+                      "total_prompt_tokens": 131072,
+                      "savepoints_sealed": 68,
+                      "cow_restores": 60,
+                      "evictions_blocks": 0,
+                      "evictions_snapshots": 36,
+                      "cached_blocks": 2368,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 11.811,
+                    "output_tokens": 8192,
+                    "tok_per_s": 693.5907205147744,
+                    "snapshot_d2d_helper_bytes": 34603008,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 64,
+                      "hits": 60,
+                      "cached_prompt_tokens": 92160,
+                      "total_prompt_tokens": 131072,
+                      "savepoints_sealed": 68,
+                      "cow_restores": 60,
+                      "evictions_blocks": 0,
+                      "evictions_snapshots": 36,
+                      "cached_blocks": 2368,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 12.074,
+                    "output_tokens": 8192,
+                    "tok_per_s": 678.4826900778532,
+                    "snapshot_d2d_helper_bytes": 34603008,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 8650752,
+                      "combined_backing_bytes": 1086988288,
+                      "slots": 16,
+                      "snapshot_slots": 32
+                    },
+                    "cache_counters": {
+                      "requests": 64,
+                      "hits": 60,
+                      "cached_prompt_tokens": 92160,
+                      "total_prompt_tokens": 131072,
+                      "savepoints_sealed": 68,
+                      "cow_restores": 60,
+                      "evictions_blocks": 0,
+                      "evictions_snapshots": 36,
+                      "cached_blocks": 2368,
+                      "cached_snapshots": 32,
+                      "free_snapshots": 0,
+                      "suffix_captures": 0,
+                      "suffix_replays": 0
+                    }
+                  }
+                ],
+                "none_dense_copy": [
+                  {
+                    "round": 1,
+                    "wall_s": 16.091,
+                    "output_tokens": 8192,
+                    "tok_per_s": 509.10446833633705,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 2,
+                    "wall_s": 15.83,
+                    "output_tokens": 8192,
+                    "tok_per_s": 517.4984207201516,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  },
+                  {
+                    "round": 3,
+                    "wall_s": 15.947,
+                    "output_tokens": 8192,
+                    "tok_per_s": 513.7016366714743,
+                    "snapshot_d2d_helper_bytes": 0,
+                    "backing": {
+                      "active_backing_bytes": 1078337536,
+                      "snapshot_backing_bytes": 0,
+                      "combined_backing_bytes": 1078337536,
+                      "slots": 16,
+                      "snapshot_slots": 0
+                    }
+                  }
+                ]
+              },
+              "exact_input_repeats": 0,
+              "summary": {
+                "none_paged": {
+                  "median_wall_s": 16.005,
+                  "median_tok_per_s": 511.8400499843799,
+                  "median_snapshot_d2d_helper_bytes": 0
+                },
+                "auto_cow_paged": {
+                  "median_wall_s": 12.074,
+                  "median_tok_per_s": 678.4826900778532,
+                  "median_snapshot_d2d_helper_bytes": 34603008
+                },
+                "none_dense_copy": {
+                  "median_wall_s": 15.947,
+                  "median_tok_per_s": 513.7016366714743,
+                  "median_snapshot_d2d_helper_bytes": 0
+                }
+              },
+              "auto_vs_no_cache_wall_delta_pct": -24.56107466416745,
+              "author_auto_vs_no_cache_e2e_delta_pct": -24.662721893491124,
+              "independent_minus_author_e2e_delta_percentage_points": 0.10164722932367454,
               "auto_request_hits_by_round": [
                 60,
                 60,
@@ -6926,7 +7603,7 @@
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b1",
-      "status": "Running",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -6958,14 +7635,41 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json"
+        ],
+        "values": {
+          "target_cross_framework_proxies": [
+            {
+              "evidence": "results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json",
+              "run_id": "l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01",
+              "hf_dynamic_cache": {
+                "round_latency_s": [
+                  58.871,
+                  58.876,
+                  58.962
+                ],
+                "median_latency_s": 58.876
+              },
+              "infergen_vllm": {
+                "round_latency_s": [
+                  49.753,
+                  49.767,
+                  49.777
+                ],
+                "median_latency_s": 49.767
+              },
+              "proxy_speedup": 1.1830329334699698
+            }
+          ],
+          "compatibility_cross_framework_proxies": []
+        }
       },
-      "interpretation": "Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result."
+      "interpretation": "Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion."
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b16",
-      "status": "Running",
+      "status": "Partial",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -6997,10 +7701,37 @@
         }
       },
       "independent": {
-        "evidence": [],
-        "values": null
+        "evidence": [
+          "results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json"
+        ],
+        "values": {
+          "target_cross_framework_proxies": [
+            {
+              "evidence": "results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json",
+              "run_id": "l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01",
+              "hf_dynamic_cache": {
+                "round_latency_s": [
+                  11.689,
+                  11.692,
+                  11.714
+                ],
+                "median_latency_s": 11.692
+              },
+              "infergen_vllm": {
+                "round_latency_s": [
+                  8.484,
+                  8.513,
+                  8.514
+                ],
+                "median_latency_s": 8.513
+              },
+              "proxy_speedup": 1.3734288734876072
+            }
+          ],
+          "compatibility_cross_framework_proxies": []
+        }
       },
-      "interpretation": "Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result."
+      "interpretation": "Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion."
     },
     {
       "id": "fig11ab-l20-extension-qwen3-8b-govreport",

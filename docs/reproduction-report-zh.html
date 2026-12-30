@@ -3,7 +3,7 @@
 <style>
 :root{color-scheme:light;--ink:#15223a;--muted:#50627b;--line:#dbe3ee;--blue:#1553a3;--ice:#eaf3ff;--paper:#f6f8fc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:1080px;margin:auto;padding:28px 24px 56px}header{padding:27px 30px;background:#102a4c;color:#fff;border-radius:14px}h1{font-size:clamp(24px,4vw,42px);line-height:1.2;margin:5px 0 12px}header p{margin:3px 0}header small{color:#d6e5fa}section{margin:20px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:18px 24px}h2{margin:0 0 9px;font-size:22px}h3{margin:12px 0 5px}p,ul{margin:8px 0}nav{display:flex;gap:15px;flex-wrap:wrap;margin:16px 0}a{color:var(--blue)}.stats,.flow{display:grid;gap:10px;align-items:stretch}.stats{grid-template-columns:repeat(3,1fr);margin:18px 0}.flow{grid-template-columns:1fr auto 1fr auto 1fr;margin:14px 0}.card,.node{background:var(--ice);border-radius:8px;padding:9px 12px}.stats b{display:block;font-size:25px;color:#133c74}.arrow{align-self:center;color:var(--blue);font-size:23px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#edf2f9}td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.scroll{overflow:auto}.foot{font-size:14px;color:var(--muted)}.chart{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;align-items:center;font-size:13px}.bars span{display:inline-block;background:#1553a3;color:white;white-space:nowrap;padding:1px 5px;min-width:38px;border-radius:3px}.bars{background:#eef2f7;border-radius:3px}code{font-size:.88em;overflow-wrap:anywhere}.badge{display:inline-block;background:#fff2d9;color:#6d4400;border-radius:4px;padding:0 7px;font-size:13px}@media(max-width:635px){main{padding:14px 10px}.flow{grid-template-columns:1fr}.arrow{justify-self:center;transform:rotate(90deg)}section,header{padding:16px}.stats{grid-template-columns:1fr}.chart{grid-template-columns:102px 1fr}}
 </style></head><body><main>
-<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 6/18，兼容栈验收 5/18，去重覆盖 7 组（含 Qwen3.5 作者不对称路径）。</strong> LFM2 / GovReport 目标栈已通过：原生 281.80、生成侧 281.56 tok/s，首 token 64/64，完整序列 30/64。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json">同卡三轮证据</a>。Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 / 2048 token 增量快 4.19× / 13.36×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p></header>
+<header><small>arXiv:2612.18018v1 · 独立复现 · 未结项</small><h1>InferGen 论文复现阶段报告</h1><p><strong>图 6：目标软件栈验收 6/18，兼容栈验收 5/18，去重覆盖 7 组（含 Qwen3.5 作者不对称路径）。</strong> LFM2 / GovReport 目标栈已通过：原生 281.80、生成侧 281.56 tok/s，首 token 64/64，完整序列 30/64。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json">同卡三轮证据</a>。Qwen3-8B / HumanEval：原生 2218.13、生成侧 2217.68 tok/s，同卡各三轮。首 token 164/164 一致，完整序列仅 55/164 一致。表 1：目标栈 LFM2 在 512 / 2048 token 增量快 4.19× / 13.36×；兼容栈 512 / 2048 / 8192 token 分别快 4.20× / 13.45× / 43.32×。CPU 机制和两组 NanoGPT 冷编译已验证。</p><p>新增目标栈：Qwen3-8B / 512 在表 1 的增量路径为 4.24×；图 9 LFM2 自动前缀恢复使真实三轮会话端到端慢 12.23%，两组构造重叠则快 14.00% 和 24.56%。</p></header>
 <nav aria-label="报告目录"><a href="#mechanism">原理与 CPU</a><a href="#compile">冷编译</a><a href="#map">逐图逐表</a><a href="#fig9">前缀复用</a><a href="#retention-chart">显存与状态</a><a href="#recover">恢复</a></nav>
 <div class="stats"><div class="card"><b>41 / 41</b>必需 CPU 回归条目（三批去重，均通过）</div><div class="card"><b>8 / 2 / 2</b>抽查派生 / Replay / 非因果拒绝</div><div class="card"><b>12 轮</b>NanoGPT 冷编译有效计时</div></div>
 <section id="mechanism"><h2>InferGen 在做什么</h2>
@@ -45,7 +45,7 @@
 <!-- BEGIN EXPERIMENT MATRIX -->
 <section id="experiment-matrix"><h2>84 项逐项对照与剩余问题</h2>
 <p>注册表状态与作业尝试状态分开。空值是未测或没有可对齐数值，不是零。同一项在两套软件栈都有结果时只计一项。</p>
-<p>完成 17 · 部分完成 17 · 待运行 27 · 运行中 6 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
+<p>完成 18 · 部分完成 19 · 待运行 27 · 运行中 3 · 有失败回执 6 · 已证实阻塞 5 · 本次未测 6</p>
 <p>图 6：目标栈 6/18，吞吐比几何平均 1.0400×（分母 6）；兼容栈 5/18，吞吐比几何平均 1.0004×（分母 5）；去重覆盖 7/18。两栈不合并计算。</p>
 <p>去掉作者多模态／文本不对称路径后，目标栈几何平均 1.0008×（分母 5）。</p>
 <h3>P0</h3>
@@ -706,7 +706,7 @@
 </tbody></table></div>
 <h3>P1</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>实验 / 状态</th><th>论文</th><th>作者复跑</th><th>独立实测</th><th>偏差、缺口及证据</th></tr></thead><tbody>
-<tr><td>table1-fig8ab-qwen3-8b-govreport-512<br><b>运行中</b></td><td>recompute_s：50.9<br>incremental_s：10.8<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>table1-fig8ab-qwen3-8b-govreport-512<br><b>完成</b></td><td>recompute_s：50.9<br>incremental_s：10.8<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute&quot;: {
     &quot;median_latency_s&quot;: 49.121,
     &quot;throughput_tok_s&quot;: 20.85,
@@ -726,7 +726,44 @@
     ],
     &quot;speedup_over_recompute&quot;: null
   }
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-recompute.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-inc-and-fig8c.json">作者来源 2</a></td><td>—</td><td>Target L20 attempt was submitted independently with three repeats required and the fixed normalized input. No target timing yet.<br>Target L20 attempt was submitted independently with three repeats required and the fixed normalized input. No target timing yet.<br>目标栈尝试：运行中<br>兼容栈尝试：部分完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json">l20-qwen3-8b-table1-512-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json">l20-qwen3-8b-table1-512-compat-02-diagnostic</a></td></tr>
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-recompute.json">作者来源 1</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-inc-and-fig8c.json">作者来源 2</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;compatibility_stack_only&quot;: false,
+  &quot;compatibility_stack_pairs&quot;: [],
+  &quot;target_stack_pairs&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json&quot;,
+      &quot;run_id&quot;: &quot;l20-qwen3-8b-table1-512-cu130-layer05-01&quot;,
+      &quot;recompute&quot;: {
+        &quot;round_latency_s&quot;: [
+          92.31,
+          93.62,
+          93.956
+        ],
+        &quot;median_latency_s&quot;: 93.62,
+        &quot;throughput_tok_s&quot;: 10.94
+      },
+      &quot;incremental&quot;: {
+        &quot;round_latency_s&quot;: [
+          22.098,
+          22.101,
+          22.105
+        ],
+        &quot;median_latency_s&quot;: 22.101,
+        &quot;throughput_tok_s&quot;: 46.33
+      },
+      &quot;paired_ratio&quot;: 4.236007420478712,
+      &quot;upstream_early_stop_disabled&quot;: true,
+      &quot;delta_vs_paper_pct&quot;: {
+        &quot;recompute&quot;: 83.93,
+        &quot;incremental&quot;: 104.64
+      },
+      &quot;delta_vs_author_pct&quot;: {
+        &quot;recompute&quot;: 90.59,
+        &quot;incremental&quot;: 111.19
+      }
+    }
+  ]
+}</pre></details></td><td>Three same-worker L20 rounds per arm. Target and compatibility software stacks are separate. Generated token agreement was not recorded; individual hardware and software effects are not isolated.<br>Same L20, three timed rounds per arm in the target stack; allocator peak covers both arms; no token equivalence check.<br>目标栈尝试：完成<br>兼容栈尝试：部分完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json">l20-qwen3-8b-table1-512-compat-01-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json">l20-qwen3-8b-table1-512-compat-02-diagnostic</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json">l20-qwen3-8b-table1-512-cu130-layer05-01-pair</a></td></tr>
 <tr><td>table1-fig8ab-qwen3-8b-govreport-2048<br><b>待运行</b></td><td>recompute_s：194.0<br>incremental_s：11.9<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;recompute&quot;: {
     &quot;median_latency_s&quot;: 191.164,
@@ -4098,6 +4135,218 @@
         21,
         21
       ]
+    },
+    {
+      &quot;evidence&quot;: &quot;results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json&quot;,
+      &quot;run_id&quot;: &quot;l20-lfm2-fig9-8gib-cu130-layer05-01&quot;,
+      &quot;kv_planner_budget_bytes&quot;: 8589934592,
+      &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+      &quot;transformers&quot;: &quot;5.22.2&quot;,
+      &quot;arms&quot;: {
+        &quot;none_paged&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 15.934,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 771.1811221287812,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 14.807,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 829.8777605186735,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 14.991,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 819.6918150890534,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          }
+        ],
+        &quot;auto_cow_paged&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 17.807,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 690.0657044982311,
+            &quot;snapshot_d2d_helper_bytes&quot;: 32169984,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 96,
+              &quot;hits&quot;: 21,
+              &quot;cached_prompt_tokens&quot;: 5344,
+              &quot;total_prompt_tokens&quot;: 28851,
+              &quot;savepoints_sealed&quot;: 98,
+              &quot;cow_restores&quot;: 21,
+              &quot;evictions_blocks&quot;: 0,
+              &quot;evictions_snapshots&quot;: 66,
+              &quot;cached_blocks&quot;: 839,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 16.753,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 733.4805706440637,
+            &quot;snapshot_d2d_helper_bytes&quot;: 32169984,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 96,
+              &quot;hits&quot;: 21,
+              &quot;cached_prompt_tokens&quot;: 5344,
+              &quot;total_prompt_tokens&quot;: 28851,
+              &quot;savepoints_sealed&quot;: 98,
+              &quot;cow_restores&quot;: 21,
+              &quot;evictions_blocks&quot;: 0,
+              &quot;evictions_snapshots&quot;: 66,
+              &quot;cached_blocks&quot;: 839,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 16.824,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 730.3851640513551,
+            &quot;snapshot_d2d_helper_bytes&quot;: 32169984,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 96,
+              &quot;hits&quot;: 21,
+              &quot;cached_prompt_tokens&quot;: 5344,
+              &quot;total_prompt_tokens&quot;: 28851,
+              &quot;savepoints_sealed&quot;: 98,
+              &quot;cow_restores&quot;: 21,
+              &quot;evictions_blocks&quot;: 0,
+              &quot;evictions_snapshots&quot;: 66,
+              &quot;cached_blocks&quot;: 839,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          }
+        ],
+        &quot;none_dense_copy&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 15.412,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 797.3008045678691,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 14.938,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 822.600080332039,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 15.09,
+            &quot;output_tokens&quot;: 12288,
+            &quot;tok_per_s&quot;: 814.3141153081511,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          }
+        ]
+      },
+      &quot;exact_input_repeats&quot;: 0,
+      &quot;summary&quot;: {
+        &quot;none_paged&quot;: {
+          &quot;median_wall_s&quot;: 14.991,
+          &quot;median_tok_per_s&quot;: 819.6918150890534,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 0
+        },
+        &quot;auto_cow_paged&quot;: {
+          &quot;median_wall_s&quot;: 16.824,
+          &quot;median_tok_per_s&quot;: 730.3851640513551,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 32169984
+        },
+        &quot;none_dense_copy&quot;: {
+          &quot;median_wall_s&quot;: 15.09,
+          &quot;median_tok_per_s&quot;: 814.3141153081511,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 0
+        }
+      },
+      &quot;auto_vs_no_cache_wall_delta_pct&quot;: 12.227336401841127,
+      &quot;author_auto_vs_no_cache_e2e_delta_pct&quot;: 14.477308106813558,
+      &quot;independent_minus_author_e2e_delta_percentage_points&quot;: -2.249971704972431,
+      &quot;auto_request_hits_by_round&quot;: [
+        21,
+        21,
+        21
+      ]
     }
   ],
   &quot;cpu_input_analysis&quot;: {
@@ -4120,7 +4369,7 @@
       5344
     ]
   }
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.<br>目标栈尝试：运行中<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-lfm2-full-weight-01.json">cpu-fig9-lfm2-full-weight-01</a></td></tr>
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-lfm2-full-weight-01.json">cpu-fig9-lfm2-full-weight-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">l20-lfm2-fig9-8gib-cu130-layer05-01-repeated</a></td></tr>
 <tr><td>fig9-lfm2-2.6b-overlap_50<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;requests&quot;: 64,
   &quot;exact_hits&quot;: 0,
@@ -4398,6 +4647,218 @@
         60,
         60
       ]
+    },
+    {
+      &quot;evidence&quot;: &quot;results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json&quot;,
+      &quot;run_id&quot;: &quot;l20-lfm2-fig9-8gib-cu130-layer05-01&quot;,
+      &quot;kv_planner_budget_bytes&quot;: 8589934592,
+      &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+      &quot;transformers&quot;: &quot;5.22.2&quot;,
+      &quot;arms&quot;: {
+        &quot;none_paged&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 16.178,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 506.36667078748917,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 16.127,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 507.96800396850006,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 16.029,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 511.07367895689066,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          }
+        ],
+        &quot;auto_cow_paged&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 13.893,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 589.6494637587274,
+            &quot;snapshot_d2d_helper_bytes&quot;: 50823168,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 64,
+              &quot;hits&quot;: 60,
+              &quot;cached_prompt_tokens&quot;: 61440,
+              &quot;total_prompt_tokens&quot;: 131072,
+              &quot;savepoints_sealed&quot;: 128,
+              &quot;cow_restores&quot;: 60,
+              &quot;evictions_blocks&quot;: 336,
+              &quot;evictions_snapshots&quot;: 96,
+              &quot;cached_blocks&quot;: 3952,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 13.672,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 599.18080748976,
+            &quot;snapshot_d2d_helper_bytes&quot;: 50823168,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 64,
+              &quot;hits&quot;: 60,
+              &quot;cached_prompt_tokens&quot;: 61440,
+              &quot;total_prompt_tokens&quot;: 131072,
+              &quot;savepoints_sealed&quot;: 128,
+              &quot;cow_restores&quot;: 60,
+              &quot;evictions_blocks&quot;: 336,
+              &quot;evictions_snapshots&quot;: 96,
+              &quot;cached_blocks&quot;: 3952,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 13.869,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 590.6698392097484,
+            &quot;snapshot_d2d_helper_bytes&quot;: 50823168,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 64,
+              &quot;hits&quot;: 60,
+              &quot;cached_prompt_tokens&quot;: 61440,
+              &quot;total_prompt_tokens&quot;: 131072,
+              &quot;savepoints_sealed&quot;: 128,
+              &quot;cow_restores&quot;: 60,
+              &quot;evictions_blocks&quot;: 336,
+              &quot;evictions_snapshots&quot;: 96,
+              &quot;cached_blocks&quot;: 3952,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          }
+        ],
+        &quot;none_dense_copy&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 16.085,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 509.2943736400373,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 15.861,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 516.4869806443478,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 16.052,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 510.341390480937,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          }
+        ]
+      },
+      &quot;exact_input_repeats&quot;: 0,
+      &quot;summary&quot;: {
+        &quot;none_paged&quot;: {
+          &quot;median_wall_s&quot;: 16.127,
+          &quot;median_tok_per_s&quot;: 507.96800396850006,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 0
+        },
+        &quot;auto_cow_paged&quot;: {
+          &quot;median_wall_s&quot;: 13.869,
+          &quot;median_tok_per_s&quot;: 590.6698392097484,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 50823168
+        },
+        &quot;none_dense_copy&quot;: {
+          &quot;median_wall_s&quot;: 16.052,
+          &quot;median_tok_per_s&quot;: 510.341390480937,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 0
+        }
+      },
+      &quot;auto_vs_no_cache_wall_delta_pct&quot;: -14.001364171885655,
+      &quot;author_auto_vs_no_cache_e2e_delta_pct&quot;: -12.030787448194202,
+      &quot;independent_minus_author_e2e_delta_percentage_points&quot;: -1.9705767236914529,
+      &quot;auto_request_hits_by_round&quot;: [
+        60,
+        60,
+        60
+      ]
     }
   ],
   &quot;cpu_input_analysis&quot;: {
@@ -4420,7 +4881,7 @@
       61440
     ]
   }
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.<br>目标栈尝试：运行中<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a></td></tr>
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">l20-lfm2-fig9-8gib-cu130-layer05-01-repeated</a></td></tr>
 <tr><td>fig9-lfm2-2.6b-overlap_75<br><b>部分完成</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;requests&quot;: 64,
   &quot;exact_hits&quot;: 0,
@@ -4698,6 +5159,218 @@
         60,
         60
       ]
+    },
+    {
+      &quot;evidence&quot;: &quot;results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json&quot;,
+      &quot;run_id&quot;: &quot;l20-lfm2-fig9-8gib-cu130-layer05-01&quot;,
+      &quot;kv_planner_budget_bytes&quot;: 8589934592,
+      &quot;torch&quot;: &quot;2.14.0+cu130&quot;,
+      &quot;transformers&quot;: &quot;5.22.2&quot;,
+      &quot;arms&quot;: {
+        &quot;none_paged&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 16.024,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 511.23315027458807,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 15.911,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 514.8639306140407,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 16.005,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 511.8400499843799,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          }
+        ],
+        &quot;auto_cow_paged&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 12.118,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 676.0191450734444,
+            &quot;snapshot_d2d_helper_bytes&quot;: 34603008,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 64,
+              &quot;hits&quot;: 60,
+              &quot;cached_prompt_tokens&quot;: 92160,
+              &quot;total_prompt_tokens&quot;: 131072,
+              &quot;savepoints_sealed&quot;: 68,
+              &quot;cow_restores&quot;: 60,
+              &quot;evictions_blocks&quot;: 0,
+              &quot;evictions_snapshots&quot;: 36,
+              &quot;cached_blocks&quot;: 2368,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 11.811,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 693.5907205147744,
+            &quot;snapshot_d2d_helper_bytes&quot;: 34603008,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 64,
+              &quot;hits&quot;: 60,
+              &quot;cached_prompt_tokens&quot;: 92160,
+              &quot;total_prompt_tokens&quot;: 131072,
+              &quot;savepoints_sealed&quot;: 68,
+              &quot;cow_restores&quot;: 60,
+              &quot;evictions_blocks&quot;: 0,
+              &quot;evictions_snapshots&quot;: 36,
+              &quot;cached_blocks&quot;: 2368,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 12.074,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 678.4826900778532,
+            &quot;snapshot_d2d_helper_bytes&quot;: 34603008,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 8650752,
+              &quot;combined_backing_bytes&quot;: 1086988288,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 32
+            },
+            &quot;cache_counters&quot;: {
+              &quot;requests&quot;: 64,
+              &quot;hits&quot;: 60,
+              &quot;cached_prompt_tokens&quot;: 92160,
+              &quot;total_prompt_tokens&quot;: 131072,
+              &quot;savepoints_sealed&quot;: 68,
+              &quot;cow_restores&quot;: 60,
+              &quot;evictions_blocks&quot;: 0,
+              &quot;evictions_snapshots&quot;: 36,
+              &quot;cached_blocks&quot;: 2368,
+              &quot;cached_snapshots&quot;: 32,
+              &quot;free_snapshots&quot;: 0,
+              &quot;suffix_captures&quot;: 0,
+              &quot;suffix_replays&quot;: 0
+            }
+          }
+        ],
+        &quot;none_dense_copy&quot;: [
+          {
+            &quot;round&quot;: 1,
+            &quot;wall_s&quot;: 16.091,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 509.10446833633705,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;wall_s&quot;: 15.83,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 517.4984207201516,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;wall_s&quot;: 15.947,
+            &quot;output_tokens&quot;: 8192,
+            &quot;tok_per_s&quot;: 513.7016366714743,
+            &quot;snapshot_d2d_helper_bytes&quot;: 0,
+            &quot;backing&quot;: {
+              &quot;active_backing_bytes&quot;: 1078337536,
+              &quot;snapshot_backing_bytes&quot;: 0,
+              &quot;combined_backing_bytes&quot;: 1078337536,
+              &quot;slots&quot;: 16,
+              &quot;snapshot_slots&quot;: 0
+            }
+          }
+        ]
+      },
+      &quot;exact_input_repeats&quot;: 0,
+      &quot;summary&quot;: {
+        &quot;none_paged&quot;: {
+          &quot;median_wall_s&quot;: 16.005,
+          &quot;median_tok_per_s&quot;: 511.8400499843799,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 0
+        },
+        &quot;auto_cow_paged&quot;: {
+          &quot;median_wall_s&quot;: 12.074,
+          &quot;median_tok_per_s&quot;: 678.4826900778532,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 34603008
+        },
+        &quot;none_dense_copy&quot;: {
+          &quot;median_wall_s&quot;: 15.947,
+          &quot;median_tok_per_s&quot;: 513.7016366714743,
+          &quot;median_snapshot_d2d_helper_bytes&quot;: 0
+        }
+      },
+      &quot;auto_vs_no_cache_wall_delta_pct&quot;: -24.56107466416745,
+      &quot;author_auto_vs_no_cache_e2e_delta_pct&quot;: -24.662721893491124,
+      &quot;independent_minus_author_e2e_delta_percentage_points&quot;: 0.10164722932367454,
+      &quot;auto_request_hits_by_round&quot;: [
+        60,
+        60,
+        60
+      ]
     }
   ],
   &quot;cpu_input_analysis&quot;: {
@@ -4720,7 +5393,7 @@
       92160
     ]
   }
-}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.<br>目标栈尝试：运行中<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a></td></tr>
+}</pre></details></td><td>The instrumented repeats are separate from original runs. Their active KV planner cap is not a total memory cap; copy bytes cover the snapshot helper only. Endpoint time is not Prefill time and no storage device I/O was measured.<br>Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.<br>目标栈尝试：完成<br>兼容栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-legacy-01.json">l20-lfm2-fig9-legacy-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-compat-02-repeated.json">l20-lfm2-fig9-8gib-compat-02-repeated</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-prefix-01.json">cpu-lfm2-fig9-prefix-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-fig9-rust-replay-01.json">cpu-lfm2-fig9-rust-replay-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-rust-wheel-cp312-01.json">cpu-fig9-rust-wheel-cp312-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig9-phase-meter-01.json">cpu-fig9-phase-meter-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">l20-lfm2-fig9-8gib-cu130-layer05-01-repeated</a></td></tr>
 <tr><td>fig10ab-gemma3n-e2b-govreport-256mib<br><b>部分完成</b></td><td>shared_vs_independent_throughput：1.62<br>paper_peak_concurrency_ratio：2.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;shared_kv&quot;: {
     &quot;label&quot;: &quot;shared_kv&quot;,
@@ -5382,7 +6055,7 @@
     ]
   }
 }</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig7/NanoGPT85.json">作者来源 1</a></td><td>—</td><td>Compare matching workload sizes, stop conditions and checkpoint topology before attributing differences. No independent GPU result.<br> The designated CPU verified a separate handwritten-prefill window correction at five input lengths; it is not a matched four-arm GPU result.<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-bf16-capture-01.json">cpu-fig7-nanogpt-bf16-capture-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-inputs-01.json">cpu-fig7-nanogpt-inputs-01</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig7-nanogpt-handwritten-window-01.json">cpu-fig7-nanogpt-handwritten-window-01</a></td></tr>
-<tr><td>fig8cd-qwen3-8b-govreport-b1<br><b>运行中</b></td><td>ratio：1.34<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+<tr><td>fig8cd-qwen3-8b-govreport-b1<br><b>部分完成</b></td><td>ratio：1.34<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;off_hf&quot;: {
     &quot;median_latency_s&quot;: 33.666,
     &quot;round_latency_s&quot;: [
@@ -5400,8 +6073,33 @@
     ]
   },
   &quot;proxy_speedup&quot;: 1.34
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td>—</td><td>Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.<br>Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation.<br>目标栈尝试：运行中</td></tr>
-<tr><td>fig8cd-qwen3-8b-govreport-b16<br><b>运行中</b></td><td>ratio：7.52<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;target_cross_framework_proxies&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json&quot;,
+      &quot;run_id&quot;: &quot;l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01&quot;,
+      &quot;hf_dynamic_cache&quot;: {
+        &quot;round_latency_s&quot;: [
+          58.871,
+          58.876,
+          58.962
+        ],
+        &quot;median_latency_s&quot;: 58.876
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;round_latency_s&quot;: [
+          49.753,
+          49.767,
+          49.777
+        ],
+        &quot;median_latency_s&quot;: 49.767
+      },
+      &quot;proxy_speedup&quot;: 1.1830329334699698
+    }
+  ],
+  &quot;compatibility_cross_framework_proxies&quot;: []
+}</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Three target-stack timing repeats per arm reproduce the author cross-framework proxy. Strict within-vLLM kernel-only ablation remains unmeasured.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json">l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair</a></td></tr>
+<tr><td>fig8cd-qwen3-8b-govreport-b16<br><b>部分完成</b></td><td>ratio：7.52<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
   &quot;off_hf&quot;: {
     &quot;median_latency_s&quot;: 5.951,
     &quot;round_latency_s&quot;: [
@@ -5419,7 +6117,32 @@
     ]
   },
   &quot;proxy_speedup&quot;: 1.39
-}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td>—</td><td>Published Off arm is HF DynamicCache; not a strict within-vLLM ablation. No independent result.<br>Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation.<br>目标栈尝试：运行中</td></tr>
+}</pre></details><br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/table1_fig8/Qwen3-8B-fig8c.json">作者来源 1</a></td><td><details><summary>展开</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;target_cross_framework_proxies&quot;: [
+    {
+      &quot;evidence&quot;: &quot;results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json&quot;,
+      &quot;run_id&quot;: &quot;l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01&quot;,
+      &quot;hf_dynamic_cache&quot;: {
+        &quot;round_latency_s&quot;: [
+          11.689,
+          11.692,
+          11.714
+        ],
+        &quot;median_latency_s&quot;: 11.692
+      },
+      &quot;infergen_vllm&quot;: {
+        &quot;round_latency_s&quot;: [
+          8.484,
+          8.513,
+          8.514
+        ],
+        &quot;median_latency_s&quot;: 8.513
+      },
+      &quot;proxy_speedup&quot;: 1.3734288734876072
+    }
+  ],
+  &quot;compatibility_cross_framework_proxies&quot;: []
+}</pre></details></td><td>Independent cross-framework proxy, three rounds per arm. Framework and scheduling effects were not isolated; no same-engine numerical or kernel-only conclusion.<br>Three target-stack timing repeats per arm reproduce the author cross-framework proxy. Strict within-vLLM kernel-only ablation remains unmeasured.<br>目标栈尝试：完成<br><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json">l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair</a></td></tr>
 <tr><td>fig11ab-l20-extension-qwen3-8b-govreport<br><b>待运行</b></td><td>—<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>New hardware point; no paper L20 reference and no independent result. Keep 8 GiB fixed.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-rtx-5090<br><b>本次未测</b></td><td>ratio：1.01<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>ratio：—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/results/fig11/Qwen3-8B-5090.json">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
 <tr><td>fig11ab-original-qwen3-8b-govreport-a100-80-gb<br><b>本次未测</b></td><td>ratio：1.0<br><a href="https://arxiv.org/html/2612.18018v1">论文</a></td><td>—<br><a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者来源 1</a></td><td>—</td><td>No independent matched measurement; deviation and replication verdict are not estimable.</td></tr>
@@ -5604,4 +6327,4 @@
 </section>
 <!-- END EXPERIMENT MATRIX -->
 <section><h2>图 6：相同输入下的跨栈输出诊断</h2><p>在指定 CPU 用真实 Gemma3n 配置和权重索引核对作者记录的 30 个生成侧未使用键：全部对应 10 个共享 KV 层的 K 投影、V 投影和 K 归一化权重，运行时结构指向前面的层，没有排除视觉路径。单卡 HumanEval 入口已通过预检，尚未产生 GPU 结果。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-gemma3n-fig6-keys-01.json">模型结构审计</a>。</p><p>另用完整 LFM2 权重在指定 CPU 做同历史对照：两侧每一步看到的是同一串 token，而不是让各侧的预测各自滚动。严格模式在第一次追加时拒绝未认证的浮点重排；显式采用作者表 1 研究选项后，32 步的最佳 token 全匹配，但两档最大 logits 绝对差分别为 0.375 和 0.28125。不能把这组短输入 CPU 结果当成 GPU 等价或用于解释图 6 的 vLLM 分叉。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-lfm2-teacher-forced-01.json">严格拒绝与数值原件</a>。</p><p>核对三个两栈均验收的实验点的权重、输入 token 哈希和首个计时轮原始输出。即使只比较原生 vLLM，两栈的完整序列也分别只匹配 82/164（LFM2 / HumanEval）、47/256（LFM2 / ShareGPT）、64/164（Qwen3-8B / HumanEval）。两栈与物理 Worker 未单独控制，不能确认是哪一项导致分叉，也不能用这些结果解释掉同栈原生与生成侧的差异。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/fig6-cross-stack-token-diagnostic-01.json">脱敏计数和成对记录哈希</a>。</p><p>另在指定 Linux CPU 上跑完 18 组固定输入分词，仅校验输入，不跑模型。已验收的 10 份 GPU 配对记录，两侧输入哈希均与 CPU 独立生成的哈希一致。GovReport 在 Zamba2 的作者配置下为 242,149 个输入 token，64 条中有 60 条达到输入上限；其他模型按 16,384 上下文约为 59.8 万至 60.4 万 token。因此应在每个模型内比较双臂，不能拿不同模型的吞吐量直接推断算子差异。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-fig6-input-audit-01.json">18 组输入审计</a>。</p></section>
-<section id="recover"><h2>恢复入口与存储启发</h2><p>早期 12 个作业曾等待 Spot 撮合；随后全部拿到 Worker，11 个进入运行。四卡作业的权重及四 rank BF16 通信已通过，不能代替双臂模型性能。续跑先读原 Run、Trial 和 Pod，查到终态及结果后才更新验收。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-scheduling-checkpoint-02.json">调度实查</a>。</p><p>表 5 的内存预检在指定 CPU 机执行：按锁定配置构造模型、处理权重共享，但不分配真实权重。Qwen3.5-4B 的文本路径参数需约 15.67 GiB，Gemma3n-E2B 实际选择的完整条件生成模型需约 20.19 GiB；两者仅参数就超过该机 15.40 GiB 物理内存，无 Swap。Zamba2 仅参数约 9.92 GiB。已在指定 CPU 验回完整权重，两条 FP32 冷编译路径均在计时前因地址空间保护失败；单独用 BF16 加载同一权重，16 token 前向返回有限 logits，但这不是 Table 5。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-guarded-01.json">双臂与替代实验回执</a>。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">预检证据</a>。这些数字不是冷编译计时，也不是实测 RSS。</p><p>三类工作负载已从固定原件重建并校验。CUDA 13 主栈的 202 个依赖包已在指定 Linux CPU 开发机按哈希离线安装，依赖检查通过；Torch、Transformers、vLLM 和 Triton Python 模块可导入。该机无 CUDA 设备，vLLM 原生扩展仍缺 <code>libcuda.so</code>，这不是 L20 验收。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/vllm-linux-offline-install-01.json">离线安装与导入回执</a>。此前 GPU 作业在接收离线包期间终止，未开始安装。另一条路线已构建通过 CUDA 13 候选镜像，但首次单卡作业在平台显示启动后以 255 退出，未取得应用日志，原因不明。第四版隔离构建采用此前可运行的底座，但分批下载 CUDA 依赖时连接多次中断，流水线在 150 分钟上限超时，没有进入 GPU 验收。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-cu130-image-build-04-failure.json">构建超时回执</a>。第五版改用已构建镜像的 Python 依赖层，保留此前能在平台启动的底座，避免重新下载全部 wheel。区域构建已成功，已实际提交 L20 验收与 LFM2 / HumanEval 目标环境双臂；首次 CUDA 初始化失败，实际加载的驱动 API 只报告 12080。厂商用户态兼容库在不修改宿主驱动的前提下，已使 L20 的 BF16 计算、Triton 和 vLLM 0.34.0 原生扩展通过。LFM2 权重载入后因 CUTLASS 导入失败而零模型 token；包路径修复随后在 L20 通过；两侧各生成真实 token，且完成 HumanEval 双臂。驱动兼容库仅作用于作业，未修改宿主。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-cu130-layer05-runtime-02-diagnostic.json">GPU 运算及首个失败证据</a>。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-cu130-offline-01-failure.json">失败回执</a></p><p>先按状态类型记录事件：KV 页追加、共享、快照恢复、尾页 COW、驱逐与重算。用真实执行校准事件和字节，才能把这些事件放进模拟器。GPU 读写、主机拷贝和远端存储 I/O 是不同层：这轮没有设备 I/O 测量，不支持存储性能结论。</p><p><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/PROGRESS.md">公开最新进度</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/experiments/experiment_registry.json">实验矩阵</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/docs/RESUME.md">恢复说明</a> · <a href="https://arxiv.org/html/2612.18018v1#S8">论文 §8</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者复跑报告</a></p><p class="foot">基线：<code>e2a69855bb0de3663abef45b182dbc20e01dac01</code>。作者结果、论文原值、本项目实测三者分开；未测格没有用参考数据补齐。</p></section></main></body></html>
+<section><h2>新增同卡三轮实测：表 1、图 8(c) 与图 9</h2><table><thead><tr><th>实验</th><th>L20 目标栈</th><th>论文 / 作者与判断边界</th></tr></thead><tbody><tr><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json">表 1 · Qwen3-8B / 512</a></td><td>93.620 → 22.101 s；4.2360×</td><td>论文 50.9 → 10.8 s；作者 49.121 → 10.465 s。支持增量收益方向，不等于复现绝对耗时。</td></tr><tr><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json">图 8(c) · Qwen3-8B</a></td><td>B1 58.876 → 49.767 s；B16 11.692 → 8.513 s</td><td>比值 1.1830×、1.3734×；论文 1.34×、7.52×；作者跨框架代理 1.34×、1.39×。代理不能隔离映射内核。</td></tr><tr><td><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json">图 9 · LFM2</a></td><td>三轮会话 14.991 → 16.824 s；50% 重叠 16.127 → 13.869 s；75% 重叠 16.005 → 12.074 s</td><td>实际 Rust 命中 21/96、60/64、60/64。端到端耗时不是 Prefill 时间；复制辅助函数计数不是设备 I/O。</td></tr></tbody></table></section><section id="recover"><h2>恢复入口与存储启发</h2><p>早期 12 个作业曾等待 Spot 撮合；随后全部拿到 Worker，11 个进入运行。四卡作业的权重及四 rank BF16 通信已通过，不能代替双臂模型性能。续跑先读原 Run、Trial 和 Pod，查到终态及结果后才更新验收。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-scheduling-checkpoint-02.json">调度实查</a>。</p><p>表 5 的内存预检在指定 CPU 机执行：按锁定配置构造模型、处理权重共享，但不分配真实权重。Qwen3.5-4B 的文本路径参数需约 15.67 GiB，Gemma3n-E2B 实际选择的完整条件生成模型需约 20.19 GiB；两者仅参数就超过该机 15.40 GiB 物理内存，无 Swap。Zamba2 仅参数约 9.92 GiB。已在指定 CPU 验回完整权重，两条 FP32 冷编译路径均在计时前因地址空间保护失败；单独用 BF16 加载同一权重，16 token 前向返回有限 logits，但这不是 Table 5。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-zamba2-table5-guarded-01.json">双臂与替代实验回执</a>。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/cpu-table5-parameter-guard-01.json">预检证据</a>。这些数字不是冷编译计时，也不是实测 RSS。</p><p>三类工作负载已从固定原件重建并校验。CUDA 13 主栈的 202 个依赖包已在指定 Linux CPU 开发机按哈希离线安装，依赖检查通过；Torch、Transformers、vLLM 和 Triton Python 模块可导入。该机无 CUDA 设备，vLLM 原生扩展仍缺 <code>libcuda.so</code>，这不是 L20 验收。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/vllm-linux-offline-install-01.json">离线安装与导入回执</a>。此前 GPU 作业在接收离线包期间终止，未开始安装。另一条路线已构建通过 CUDA 13 候选镜像，但首次单卡作业在平台显示启动后以 255 退出，未取得应用日志，原因不明。第四版隔离构建采用此前可运行的底座，但分批下载 CUDA 依赖时连接多次中断，流水线在 150 分钟上限超时，没有进入 GPU 验收。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-cu130-image-build-04-failure.json">构建超时回执</a>。第五版改用已构建镜像的 Python 依赖层，保留此前能在平台启动的底座，避免重新下载全部 wheel。区域构建已成功，已实际提交 L20 验收与 LFM2 / HumanEval 目标环境双臂；首次 CUDA 初始化失败，实际加载的驱动 API 只报告 12080。厂商用户态兼容库在不修改宿主驱动的前提下，已使 L20 的 BF16 计算、Triton 和 vLLM 0.34.0 原生扩展通过。LFM2 权重载入后因 CUTLASS 导入失败而零模型 token；包路径修复随后在 L20 通过；两侧各生成真实 token，且完成 HumanEval 双臂。驱动兼容库仅作用于作业，未修改宿主。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-cu130-layer05-runtime-02-diagnostic.json">GPU 运算及首个失败证据</a>。<a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/results/l20-cu130-offline-01-failure.json">失败回执</a></p><p>先按状态类型记录事件：KV 页追加、共享、快照恢复、尾页 COW、驱逐与重算。用真实执行校准事件和字节，才能把这些事件放进模拟器。GPU 读写、主机拷贝和远端存储 I/O 是不同层：这轮没有设备 I/O 测量，不支持存储性能结论。</p><p><a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/PROGRESS.md">公开最新进度</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/experiments/experiment_registry.json">实验矩阵</a> · <a href="https://github.com/Willowkk/infergen-l20-repro/blob/main/docs/RESUME.md">恢复说明</a> · <a href="https://arxiv.org/html/2612.18018v1#S8">论文 §8</a> · <a href="https://github.com/Sunt-ing/InferGen/blob/e2a69855bb0de3663abef45b182dbc20e01dac01/paper-repro/REPRO-REPORT.md">作者复跑报告</a></p><p class="foot">基线：<code>e2a69855bb0de3663abef45b182dbc20e01dac01</code>。作者结果、论文原值、本项目实测三者分开；未测格没有用参考数据补齐。</p></section></main></body></html>

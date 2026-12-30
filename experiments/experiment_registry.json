@@ -353,10 +353,11 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Running",
+      "status": "Completed",
       "evidence": [
         "results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json",
-        "results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json"
+        "results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json",
+        "results/l20-qwen3-8b-table1-512-cu130-layer05-01-pair.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-table1-512-compat-02",
@@ -364,9 +365,9 @@
       },
       "active_target_attempt": {
         "run_id": "l20-qwen3-8b-table1-512-cu130-layer05-01",
-        "status": "Running"
+        "status": "Completed"
       },
-      "reason": "Target L20 attempt was submitted independently with three repeats required and the fixed normalized input. No target timing yet."
+      "reason": "Same L20, three timed rounds per arm in the target stack; allocator peak covers both arms; no token equivalence check."
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-2048",
@@ -1309,16 +1310,17 @@
         "results/cpu-lfm2-fig9-rust-replay-01.json",
         "results/cpu-fig9-rust-wheel-cp312-01.json",
         "results/cpu-fig9-phase-meter-01.json",
-        "results/cpu-fig9-lfm2-full-weight-01.json"
+        "results/cpu-fig9-lfm2-full-weight-01.json",
+        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
       ],
-      "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "reason": "Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1345,16 +1347,17 @@
         "results/cpu-lfm2-fig9-prefix-01.json",
         "results/cpu-lfm2-fig9-rust-replay-01.json",
         "results/cpu-fig9-rust-wheel-cp312-01.json",
-        "results/cpu-fig9-phase-meter-01.json"
+        "results/cpu-fig9-phase-meter-01.json",
+        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
       ],
-      "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "reason": "Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1381,16 +1384,17 @@
         "results/cpu-lfm2-fig9-prefix-01.json",
         "results/cpu-lfm2-fig9-rust-replay-01.json",
         "results/cpu-fig9-rust-wheel-cp312-01.json",
-        "results/cpu-fig9-phase-meter-01.json"
+        "results/cpu-fig9-phase-meter-01.json",
+        "results/l20-lfm2-fig9-8gib-cu130-layer05-01-repeated.json"
       ],
-      "reason": "Three valid instrumented L20 compatibility repeats plus the original one-round run. The 8 GiB scope is active KV planning only; physical I/O and separate Prefill/Decode are unmeasured. The Rust phase probe passed a separate CPU fixture; the CUDA event instrument and phase timing remain unmeasured.",
+      "reason": "Target and compatibility each have clean three-repeat Rust endpoint measurements. Actual Prefill/Decode split and full physical copy/I/O not measured.",
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-compat-02",
         "status": "Completed"
       },
       "active_target_attempt": {
         "run_id": "l20-lfm2-fig9-8gib-cu130-layer05-01",
-        "status": "Running"
+        "status": "Completed"
       }
     },
     {
@@ -1748,13 +1752,15 @@
         "batch": 1,
         "public_off_path": "Transformers proxy only"
       },
-      "status": "Running",
-      "evidence": [],
+      "status": "Partial",
+      "evidence": [
+        "results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig8c-qwen3-8b-cu130-proxy-01",
-        "status": "Running"
+        "status": "Completed"
       },
-      "reason": "Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation."
+      "reason": "Three target-stack timing repeats per arm reproduce the author cross-framework proxy. Strict within-vLLM kernel-only ablation remains unmeasured."
     },
     {
       "id": "fig8cd-qwen3-8b-govreport-b16",
@@ -1774,13 +1780,15 @@
         "batch": 16,
         "public_off_path": "Transformers proxy only"
       },
-      "status": "Running",
-      "evidence": [],
+      "status": "Partial",
+      "evidence": [
+        "results/l20-qwen3-8b-fig8cd-proxy-cu130-layer05-01-pair.json"
+      ],
       "active_target_attempt": {
         "run_id": "l20-fig8c-qwen3-8b-cu130-proxy-01",
-        "status": "Running"
+        "status": "Completed"
       },
-      "reason": "Submitted the public HF DynamicCache versus InferGen-vLLM author-protocol proxy, on one L20 for batch 1 and 16. This is not an equivalent within-vLLM kernel-mapping ablation."
+      "reason": "Three target-stack timing repeats per arm reproduce the author cross-framework proxy. Strict within-vLLM kernel-only ablation remains unmeasured."
     },
     {
       "id": "fig11ab-l20-extension-qwen3-8b-govreport",
@@ -2127,7 +2135,12 @@
         "status": "Failed",
         "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
       },
-      "reason": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result."
+      "reason": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result.",
+      "active_smoke_attempt": {
+        "run_id": "l20-sglang-lfm2-offline-smoke-02",
+        "status": "Queued",
+        "scope": "Smoke only, not performance; accepted by platform and still launching at last check."
+      }
     },
     {
       "id": "fig11cd-lfm2-2.6b-govreport-sglang",
@@ -2152,7 +2165,12 @@
         "status": "Failed",
         "scope": "SGLang one-token smoke only; not a Figure 11 timing attempt."
       },
-      "reason": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result."
+      "reason": " Same-worker target native SGLang produced one token; the generated path did not pass the plugin gate. No performance result.",
+      "active_smoke_attempt": {
+        "run_id": "l20-sglang-lfm2-offline-smoke-02",
+        "status": "Queued",
+        "scope": "Smoke only, not performance; accepted by platform and still launching at last check."
+      }
     },
     {
       "id": "fig11cd-lfm2-2.6b-sharegpt-transformers",
