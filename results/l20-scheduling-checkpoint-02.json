@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "run_id": "l20-scheduling-checkpoint-02",
+  "source": "independent_platform_status_readback",
+  "checked_utc": "2026-12-30T04:42:40+00:00",
+  "observed_runs": [
+    {
+      "experiment": "lfm2-fig9-8gib-01",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 31.6,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "lfm2-govreport-07",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 69.7,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "lfm2-table1-8192-03",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 69.1,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "nanogpt41-fig7-01",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 8.4,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "qwen3-30b-a3b-humaneval-02",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 69.7,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "qwen3-8b-fig8c-proxy-01",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 27.8,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "qwen3-8b-sharegpt-02",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 69.7,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "qwen3-8b-table1-512-01",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 52.8,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "qwen35-4b-sharegpt-01",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 22.8,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "sglang-lfm2-offline-smoke-01",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 63.8,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "zamba2-govreport-02",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 22.8,
+      "context": "compatibility or target as recorded in the experiment registry"
+    },
+    {
+      "experiment": "gemma3n-fig10ab-compat-1024-03",
+      "requested_gpu_model": "NVIDIA L20",
+      "state": "queued",
+      "pod_count": 0,
+      "timeline_events": [
+        "job_created",
+        "task_group_submit"
+      ],
+      "minutes_since_submit": 69.7,
+      "context": "compatibility or target as recorded in the experiment registry"
+    }
+  ],
+  "ui_checks": [
+    {
+      "experiment": "Qwen3-30B-A3B target Figure 6 HumanEval (TP=4)",
+      "status_message": "spot contract is pending"
+    },
+    {
+      "experiment": "Zamba2 target Figure 6 GovReport (TP=1)",
+      "status_message": "spot contract is pending"
+    }
+  ],
+  "current_capacity_rows": {
+    "visible_leaf_rows": 0,
+    "project_group_leaf_rows": 0,
+    "visible_parent_rows": 0
+  },
+  "scope": "Time-bounded status evidence. Capacity visibility is not physical inventory; no wait duration estimate, failure root cause, measurements or permanent blocker inferred."
+}
