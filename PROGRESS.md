@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Qwen3-8B Table 1: submitted a separate target-stack 512-token experiment with three measured repeats required. The 2048/8192 entries are still unmeasured. The terminal marker validator was exercised on the accepted LFM2 receipt and rejected a bad CUDA gate and a nonzero business exit.
+
 - SGLang recovery: installed all 207 locked wheels in a fresh isolated environment on the designated Linux CPU and confirmed that the pinned InferGen plugin entry point loads. The separate L20 smoke job is queued; the new formal Figure 11 runner is locally checked for receipt accounting, not yet GPU-validated. [Offline plugin receipt](results/sglang-linux-offline-plugin-02.json).
 
 - New parallel batch accepted for scheduling: target Figure 6 LFM2/GovReport, Qwen3-8B/ShareGPT, Qwen3-30B-A3B/HumanEval on one four-L20 host; target Table 1 LFM2/8192; and compatibility Figure 10 Gemma3n/1024 MiB. All five initially read back as queued; this did not add any measurements. The uploader follows current trials so a retry after staging is not mistaken for a worker with the same files.

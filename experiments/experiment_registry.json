@@ -353,7 +353,7 @@
         "batch": 1,
         "dtype": "BF16"
       },
-      "status": "Pending",
+      "status": "Queued",
       "evidence": [
         "results/l20-qwen3-8b-table1-512-compat-01-diagnostic.json",
         "results/l20-qwen3-8b-table1-512-compat-02-diagnostic.json"
@@ -361,7 +361,12 @@
       "active_compatibility_attempt": {
         "run_id": "l20-qwen3-8b-table1-512-compat-02",
         "status": "Partial"
-      }
+      },
+      "active_target_attempt": {
+        "run_id": "l20-qwen3-8b-table1-512-cu130-layer05-01",
+        "status": "Queued"
+      },
+      "reason": "Target L20 attempt was submitted independently with three repeats required and the fixed normalized input. No target timing yet."
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-2048",

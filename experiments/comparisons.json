@@ -1090,7 +1090,7 @@
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-512",
-      "status": "Pending",
+      "status": "Queued",
       "paper": {
         "reference": "https://arxiv.org/html/2612.18018v1",
         "values": {
@@ -1132,7 +1132,7 @@
         ],
         "values": null
       },
-      "interpretation": "No independent matched measurement; deviation and replication verdict are not estimable."
+      "interpretation": "Target L20 attempt was submitted independently with three repeats required and the fixed normalized input. No target timing yet."
     },
     {
       "id": "table1-fig8ab-qwen3-8b-govreport-2048",
