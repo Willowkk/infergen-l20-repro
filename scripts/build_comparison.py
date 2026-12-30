@@ -129,6 +129,21 @@ def build(row, project, receipts, cpu, retention, fig9, cpu_extended, cpu_remain
                 if any(v['configuration'].get('gemma3n_shared_kv_unused_keys_sha256')!='3af234267719dd1d5560b77f21e2b9718b2c8b6728e42cd201c1df7192c9778e' or v['infergen_vllm']['required_unused_checkpoint_keys_count']!=30 for pset in pairs.values() for v in pset):
                     raise ValueError('Gemma3n shared-KV checkpoint key evidence is required')
                 note+=' The 30 unused keys are checkpoint entries for the actual ten shared-KV layers, not a vision/text path replacement.'
+        if pairs['target']:
+            from archive_fig6_pair import file_sha
+            by_run={x['run_id']:x for x in pairs['target']}
+            for rel in row['evidence']:
+                if not rel.endswith('-startup.json'):
+                    continue
+                rec=json.loads((project/rel).read_text())
+                pair=by_run[rec['run_id']]
+                if ((rec['upstream_sha'],rec['model'],rec['workload'],rec['private_stdout_sha256']) !=
+                    (BASE,m,w,pair['terminal']['private_stdout_sha256']) or
+                    rec['accepted_pair_sha256']!=file_sha(project/pair['evidence'])):
+                    raise ValueError(f'Unbound Figure 6 startup evidence: {rel}')
+                if 'startup_observation' in pair:
+                    raise ValueError(f'Duplicate Figure 6 startup evidence: {rel}')
+                pair['startup_observation']={'evidence':rel, **rec}
         if interrupted:
             if n is None:
                 n={'target_stack_pairs':[],'compatibility_stack_pairs':[]}

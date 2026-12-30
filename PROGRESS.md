@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Audited four accepted target pairs' exact terminal stdout. Native → generated vLLM backbone compile reports (maximum rank, seconds): LFM2/GovReport 9.89→21.83; 8B/ShareGPT 19.08→47.03; 30B TP=4/HumanEval 24.26→61.52; Zamba2/GovReport 12.38→33.17. These are observed startup costs, not InferGen export/emission wall time or a controlled cold-cache study. Reported model-load memory, graph allocations and available KV budget are not peak device or host memory; those fields remain null.
+
 - First-round token audit for the four newly accepted Figure 6 points: 34 LFM2/GovReport, 228 Qwen3-8B/ShareGPT, 140 TP4/HumanEval, and 63 Zamba2/GovReport sequences differed. Every difference included a mismatching token inside the shared output length; no strict-prefix-only difference. Median common-prefix positions at divergence: 34.5, 54, 88, and 14 tokens. This rules out a pure stopping-position explanation for those rows, but does not identify the numerical cause. The separate Figure 9 phase × snapshot-slot intervention was submitted.
 
 - Added verified submission receipts for the alternate-placement Zamba2 and SGLang retries, both NanoGPT diagnostics and the author Ouro run, both target Transformers benchmarks, and the separate Gemma3n live scheduler probe. No timing is inferred from submission. The Transformers archiver reproduced the prior actual compatibility receipt and rejected non-clean or cross-worker metadata.

@@ -558,7 +558,8 @@
       "evidence": [
         "results/l20-fig6-qwen3-8b-compat-01-interrupted.json",
         "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-pair.json",
-        "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-divergence.json"
+        "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-divergence.json",
+        "results/l20-fig6-qwen3-8b-sharegpt-cu130-layer05-02-startup.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-fig6-qwen3-8b-compat-01",
@@ -729,7 +730,8 @@
         "results/l20-fig6-qwen3-30b-a3b-humaneval-compat-02-divergence.json",
         "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-01-diagnostic.json",
         "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-pair.json",
-        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-divergence.json"
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-divergence.json",
+        "results/l20-fig6-qwen3-30b-a3b-humaneval-cu130-layer05-02-startup.json"
       ],
       "reason": "Clean exact Worker; corresponding target pair accepted, with full-sequence agreement separately reported.",
       "active_compatibility_attempt": {
@@ -989,7 +991,8 @@
       "evidence": [
         "results/l20-fig6-zamba2-govreport-cu130-layer05-01-diagnostic.json",
         "results/l20-fig6-zamba2-govreport-cu130-layer05-02-pair.json",
-        "results/l20-fig6-zamba2-govreport-cu130-layer05-02-divergence.json"
+        "results/l20-fig6-zamba2-govreport-cu130-layer05-02-divergence.json",
+        "results/l20-fig6-zamba2-govreport-cu130-layer05-02-startup.json"
       ],
       "active_target_attempt": {
         "run_id": "l20-fig6-zamba2-govreport-cu130-layer05-02",
@@ -1117,7 +1120,8 @@
         "results/l20-fig6-lfm2-govreport-compat-05-pair.json",
         "results/l20-fig6-lfm2-govreport-cu130-layer05-04-diagnostic.json",
         "results/l20-fig6-lfm2-govreport-cu130-layer05-07-pair.json",
-        "results/l20-fig6-lfm2-govreport-cu130-layer05-07-divergence.json"
+        "results/l20-fig6-lfm2-govreport-cu130-layer05-07-divergence.json",
+        "results/l20-fig6-lfm2-govreport-cu130-layer05-07-startup.json"
       ],
       "active_compatibility_attempt": {
         "run_id": "l20-lfm2-fig6-compat-05",
