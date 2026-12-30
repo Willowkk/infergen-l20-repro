@@ -4,6 +4,8 @@
 
 ## Latest checkpoint
 
+- Qwen3.5 ShareGPT attempt 04 passed dry-run and platform precheck, and read back under the placement that completed Qwen3.5 GovReport with the same image. It keeps the full request set and the author’s documented asymmetry. Both the exact input bundle and paired result collection are monitored; no timing accepted from launch.
+
 - Qwen3.5 ShareGPT attempt 03 reached image pull, then an exact-Pod `Preempted` event and canceled pull. Both signed application log streams were absent, and TLS returned no rows. This is a failed placement attempt, not a model error or permanent blocker. [Receipt](results/l20-fig6-qwen35-4b-sharegpt-cu130-layer05-03-placement-failure.json).
 
 - Table 5 supplement on the designated CPU: six fresh processes observed the actual vLLM-codegen driver export for the two seeded NanoGPT transcriptions. The pinned benchmark recorded `cap_s=0` in all six because its hook looks for `compiler.capture.capture_graph`, whereas this path calls `lowering.driver.export_forward`. Median observed driver export was 1.563 s (#41) and 2.183 s (#85); render/validate was 0.129 s and 0.142 s. These nested stages are not additive and the independent instrumented totals do not replace the Table 5 benchmark. [Receipt](results/cpu-table5-export-stage-01.json).
