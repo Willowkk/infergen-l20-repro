@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Lock each model snapshot staging directory across worker processes and retain the lock in an in-flight curl child. Verified on the designated Linux CPU that concurrent writers are refused until the inheriting process exits. Existing verified files remain read-only and older launch configurations should not write to the same directory concurrently.
+
 - Prepare separate LFM2 Figure 9 snapshot-capacity treatments and validate that the archival parser rejects mixed or wrongly reported slot counts without changing the existing 27 measured arm rows. No capacity-intervention GPU timing has been collected.
 
 - Add a Figure 8(c–d) proxy archiver, verified against all 12 timed rows of the existing LFM2 stdout; the comparison builder now preserves target and compatibility receipts independently.

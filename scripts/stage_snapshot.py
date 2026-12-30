@@ -2,7 +2,9 @@
 """Resume downloading a public, SHA-256-pinned model snapshot; never publish the model files."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import fcntl
 import hashlib
+import os
 import json
 from pathlib import Path
 import re
@@ -13,6 +15,17 @@ from urllib.parse import quote
 def sha(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def lock_destination(directory):
+    lock = directory / '.snapshot-writer.lock'
+    fd = os.open(lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
 
 
 def main():
@@ -36,6 +49,13 @@ def main():
         assert re.fullmatch(r'[\w.-]+', r['file']) and r['file'] not in ('.', '..')
         assert re.fullmatch(r'[0-9a-f]{64}', r['sha256'])
     a.destination.mkdir(exist_ok=True)
+    if a.destination.is_symlink() or not a.destination.is_dir():
+        cli.error('destination must be a real directory')
+    try:
+        _lock_fd = lock_destination(a.destination)
+    except BlockingIOError:
+        cli.error('another snapshot writer holds this destination')
+    # Keep the lock for the lifetime of the process; never unlink the lock file.
     base = (f'https://huggingface.co/{model}/resolve/{rev}' if a.source == 'huggingface'
             else f'https://modelscope.cn/models/{model}/resolve/master')
 
@@ -56,7 +76,8 @@ def main():
                 break
             status = subprocess.run(['curl', '-fLsS', '-C', '-', '--connect-timeout', '15',
                                      '--max-time', str(a.transfer_timeout_s),
-                                     '-o', str(part), f'{base}/{quote(f.name)}?download=true&resume_at={offset}']).returncode
+                                     '-o', str(part), f'{base}/{quote(f.name)}?download=true&resume_at={offset}'],
+                                    pass_fds=(_lock_fd,)).returncode
             if status == 0 or (r.get('bytes') is not None and part.exists() and part.stat().st_size == r['bytes']):
                 break
         if not good(part):
